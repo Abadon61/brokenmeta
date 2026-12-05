@@ -23,7 +23,8 @@ Two formats (`format`, default "article"):
     A brief WITHOUT links is rendered noindex (a bare summary of someone else's news adds nothing for Google).
     `kind` may be None for a brief (no up/nerf verdict).
 
-Blocks of `body` (per language): ("p", text), ("h2", text), ("list", [text, ...]), ("table", {"head": [...],
+`summary` (per language, optional, 2026-12-05): 3-4 one-line bullets shown as an "L'essentiel" / "Key takeaways" box under the lede
+(skill .claude/skills/brokenmeta-article). Blocks of `body` (per language): ("p", text), ("h2", text), ("list", [text, ...]), ("table", {"head": [...],
 "rows": [[...], ...]}), ("note", text). `faq` is a list of (question, answer).
 
 Inline markup (rendered by the `artfmt` filter in build_site.py, after HTML-escaping the text):
@@ -2415,6 +2416,13 @@ from wow_articles_tuning1030 import TUNING_1030  # noqa: E402  (Druid/Paladin ta
 ARTICLES.insert(1, TUNING_1030)
 from wow_articles_devnotes1103 import DEVNOTES_1103  # noqa: E402  (official development notes and class tuning, 3 Nov 2026)
 ARTICLES.insert(1, DEVNOTES_1103)
+from wow_articles_dec05 import DEC05_BRIEFS  # noqa: E402  (news of 1-5 Dec 2026, written with the brokenmeta-article skill; drafts)
+ARTICLES[1:1] = DEC05_BRIEFS
+from wow_articles_summaries import SUMMARIES  # noqa: E402  ('L'essentiel' boxes of the analysis articles, 2026-12-05)
+for _a in ARTICLES:
+    for _l in ("fr", "en"):
+        if _a["slug"] in SUMMARIES and not _a[_l].get("summary"):
+            _a[_l]["summary"] = SUMMARIES[_a["slug"]][_l]
 
 KIND_LABEL = {"up": ("UP", "UP"), "nerf": ("NERF", "NERF"), "eq": ("ÉQUILIBRAGE", "BALANCE")}
 FORMAT_LABEL = {"article": ("Analyse", "Analysis"), "brief": ("Brève", "Brief"), "guide": ("Guide", "Guide")}

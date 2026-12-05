@@ -55,6 +55,9 @@ export function hunterKit(build = {}, data = null) {
     const ss = fut('Sniper Shot'); if (ss) { H.sniper.cost = ss.rank.cost.amount; H.sniper.cast = ss.rank.cast_ms / 1000; H.sniper.cd = ss.rank.cooldown_ms / 1000; const e = ss.rank.effects.find((x) => x.effect === 121); if (e) H.sniper.flat = e.base; }
     if (H.announced) H.sniper.flat *= 2.0;
   }
+  // Hotfix 4 Dec 2026 (Wowhead news 384100 / 384110): Arcane Shot damage about -30 % on all ranks, Lone Wolf 15 % (20 %), Summon Hawk damage about -25 %,
+  // Hunter's Mark 90 ranged attack power (143) and Trueshot Aura 90 (100) in presets.js. Not simulated: Volley 30 s cooldown, Strider Kick sharing the Aimed / Multi-Shot cooldown (the melee kit casts neither).
+  H.arcane.flat *= 0.7; H.loneWolf.dmg = 0.15; H.hawk.flat *= 0.75; H.hawk.rapFrac *= 0.75;
 
   return {
     name: 'hunter', build: b, H,

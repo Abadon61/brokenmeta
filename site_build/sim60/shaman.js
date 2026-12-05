@@ -50,7 +50,8 @@ export const SHAMAN = {
   improvedFireNova: { dmg: 0.1, cd: 2 }, mentalQuickness: { sp: 0.15 }, manaPotion: { cd: 120, min: 1350, max: 2250 }, manaGem: { cd: 120, min: 1073, max: 1127 },
   // build 1.60.1.70425: Elemental Mastery (31 points, 3 min cooldown): Lightning Bolt and Lava Burst cast 0.5 s faster and Chain Lightning has no cooldown for 15 s;
   // Call of Flame also lengthens Flame Shock by 3 s per rank
-  elementalMastery: { cd: 180, dur: 15, cast: 0.5 }, callOfFlameShock: { sec: 3 },
+  elementalMastery: { cd: 120, dur: 15, cast: 0.5 },      // Lightning Mastery: 2 min cooldown from Mon 7 Dec 2026 (3 min before, Wowhead 384100)
+  callOfFlameShock: { sec: 3 },
 };
 
 export const SHAMAN_ELE_DEFAULT_BUILD = {
@@ -108,7 +109,8 @@ export function shamanElementalKit(build = {}, data = null) {
     cost(sim, s) {
       if (s.totem) return Math.round(s.cost * (1 - 0.05 * b.totemicFocus));
       if (sim.aClear.active) return 0;
-      return Math.round(s.cost * (s.bolt || s.shock ? 1 - H.convection.cost * b.convection : 1));
+      // Call of Thunder (7 Dec 2026, Wowhead 384100) also halves the mana cost of Lightning Bolt and Chain Lightning (ASSUMED: at any rank of the talent)
+      return Math.round(s.cost * (s.bolt || s.shock ? 1 - H.convection.cost * b.convection : 1) * ((s === S.lb || s === S.cl) && b.callOfThunder ? 0.5 : 1));
     },
     beforeCast(sim, s) { if (s.totem) return; if (sim.aClear.active) sim.aClear.expire(); if (s.shock) sim.cdAt.shock = sim.now + Math.max(1.5, 6 - H.reverberation.cd * b.reverberation * 5); },
     afterHit(sim, s, outcome) {
@@ -162,7 +164,8 @@ export const SHAMAN_ENH = {
   // notes 3 Nov 2026: Stormstrike 150% normalized weapon damage (100%), 6 s cooldown (8 s)
   // hotfix 10 Nov 2026: Stormstrike 100% weapon damage (was 150%), cooldown 8 s (was 6 s)
   stormstrike: { cost: 125, cd: 8, wpn: 1.0, nature: 1.2, dur: 12 }, rockbiter: { ap: 118 }, windfury: { chance: 0.20, ap: 333, extra: 2 },
-  flurry: { perRank: 0.06, charges: 3, expire: 15 }, maelstrom: { perStack: 0.20, perMin: [6, 7, 8, 9, 10], max: 5, dur: 30 }, improvedStormstrike: { keep: 0.5, dur: 15 }, convection: { cost: 0.02 }, elementalFocus: { chance: 0.10 }, elementalAlacrity: { cast: 1 / 6 }, farseer: { haste: 1.3, dur: 25, cd: 180 },
+  // Maelstrom hit / dmg: 7 Dec 2026 (Wowhead 384100), with 1..5 stacks also +1/3/5/7/9 % spell hit and +3/6/9/12/15 % Lightning Bolt damage
+  flurry: { perRank: 0.06, charges: 3, expire: 15 }, maelstrom: { perStack: 0.20, perMin: [6, 7, 8, 9, 10], max: 5, dur: 30, hit: [0.01, 0.03, 0.05, 0.07, 0.09], dmg: [0.03, 0.06, 0.09, 0.12, 0.15] }, improvedStormstrike: { keep: 0.5, dur: 15 }, convection: { cost: 0.02 }, elementalFocus: { chance: 0.10 }, elementalAlacrity: { cast: 1 / 6 }, farseer: { haste: 1.3, dur: 25, cd: 180 },
   thunderingStrikes: { crit: 0.01 }, ancestralKnowledge: { int: 0.02 }, mentalDexterity: { ap: 1 / 3 }, mentalQuickness: { sp: 0.15 }, elementalWeapons: { rock: 0.2 / 3, wf: 0.4 / 3 },
   shamanisticFocus: { cost: 0.45 }, concussion: { dmg: 0.01 }, callOfFlame: { dmg: 0.05 }, improvedFireNova: { dmg: 0.1, cd: 2 }, manaPotion: { cd: 120, min: 1350, max: 2250 }, manaGem: { cd: 120, min: 1073, max: 1127 },
 };
@@ -308,7 +311,8 @@ export function shamanEnhancementKit(build = {}, data = null) {
           if (mwStacks) sim.aMW.expire(); spendMana(sim, lbCost); sim.lastCastAt = now; sim.gcdReadyAt = now + castT; sim.entry('Lightning Bolt').casts++;
           const ssBonus = sim.aSS.active ? E.stormstrike.nature : 1; if (sim.aSS.active) sim.aSS.expire();
           const raw = L.direct.min + (L.direct.max - L.direct.min) * sim.rng() + spPow * L.direct.coeff;
-          resolveSpell(sim, 'Lightning Bolt', raw, { hit: 0, crit: sim.mods.critBonus, dmg: ssBonus * conc, critBonus: 0 });
+          const mwI = Math.min(E.maelstrom.max, mwStacks) - 1;
+          resolveSpell(sim, 'Lightning Bolt', raw, { hit: mwI >= 0 ? E.maelstrom.hit[mwI] : 0, crit: sim.mods.critBonus, dmg: ssBonus * conc * (mwI >= 0 ? 1 + E.maelstrom.dmg[mwI] : 1), critBonus: 0 });
           afterSpell(lbCost);
           return castT;
         }

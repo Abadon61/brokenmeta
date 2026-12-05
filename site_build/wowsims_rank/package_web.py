@@ -32,12 +32,12 @@ NAMES = {  # spec id -> (fr, en)
 
 PRESET = {  # export label -> WoWSims preset name, as their site shows it
     "warrior_fury": "Fury Pre-BiS", "warrior_fury_2h": "Fury 2H Pre-BiS", "warrior_arms": "Arms Pre-BiS",
-    "rogue_asn_muti": "Asn Muti", "rogue_combat_ss": "Combat SS", "rogue_combat_bs": "Combat BS", "rogue_sub_hemo": "Subtlety Hemo",
+    "rogue_asn_muti": "Asn Muti", "rogue_combat_ss": "Combat SS", "rogue_combat_bs": "Combat BS", "rogue_sub_hemo": "Subtlety Death Mark",
     "rogue_combat_venom": "Combat Venom", "rogue_hemo_seal_fate": "Hemo Seal Fate",
     "hunter_sv_weave": "SV Weave", "hunter_mm": "MM", "hunter_bm": "BM", "hunter_sv": "SV", "hunter_sv_melee": "SV Melee",
     "mage_arcane": "Arcane", "mage_arcane_fire": "Arcane Fire", "mage_ffb": "FFB", "mage_fire": "Fire", "mage_frost_incin": "Frost Incin", "mage_frost_med": "Frost Med",
     "warlock_demo_fire": "Demo (Fire Brand)", "warlock_demo_shadow": "Demo (Shadow Brand)", "warlock_destro": "Destro", "warlock_sm_ruin": "SM/Ruin", "warlock_aff_wrack": "Aff (Wrack)",
-    "shaman_elemental": "Default", "shaman_enhancement": "Default", "druid_balance": "Default", "druid_feral": "Default",
+    "shaman_elemental": "Default", "shaman_enhancement": "Default", "druid_balance": "Default", "druid_feral": "Default", "druid_feral_cat": "Cat", "druid_feral_hybrid": "Hybrid",
     "priest_shadow": "Shadow", "paladin_ret_uw": "Unsealed Wrath", "paladin_ret_holy_shock": "Holy Shock",
 }
 

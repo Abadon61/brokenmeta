@@ -8,8 +8,9 @@ import { dotActive, dotLeft } from './spells.js';
 import { setPieces } from './shared.js';
 
 export const PRIEST = {
-  shadowFocus: { hit: 0.01 }, improvedSwp: { ticks: 1 }, improvedMindBlast: { cd: 0.5 }, improvedMindFlay: { ramp: 0.10 },   // build 1.60.1.70425: each Mind Flay tick deals 10% / 20% more than the previous tick (was +10% / +20% on the whole channel)
-   shadowWeaving: { dmg: 0.02, max: 5, dur: 15 },
+  shadowFocus: { hit: 0.01 }, improvedSwp: { ticks: 1 }, improvedMindBlast: { cd: 0.5 }, improvedMindFlay: { ramp: 0.10, byRank: [0, 0.18, 0.25] },      // 7 Dec 2026 (Wowhead 384100): 18 / 25 % per subsequent tick (10 / 20)
+    // build 1.60.1.70425: each Mind Flay tick deals 10% / 20% more than the previous tick (was +10% / +20% on the whole channel)
+   shadowWeaving: { dmg: 0.03, max: 5, dur: 15 },      // 7 Dec 2026 (Wowhead 384100): 3 % a stack (2 %)
   darkness: { dmg: 0.02 }, shadowform: { dmg: 0.10, cost: 0.5, critBonus: 1 }, devouringContagion: { cost: 0.25 }, twinDisciplines: { dmg: 0.01 }, mentalAgility: { cost: 1 / 30 },
   mentalStrength: { int: 0.02 },     // build 70425: +2% Intellect per rank (was 3%)
   meditation: { keep: 1 / 6 }, powerInfusion: { dmg: 1.2, dur: 15, cd: 180 }, innerFocus: { crit: 0.25, cd: 180 },   // cooldowns ASSUMED
@@ -63,7 +64,7 @@ export function priestKit(build = {}, data = null) {
       if (sim.innerFocus && s.direct) crit += P.innerFocus.crit;
       return { hit, crit, dmg, critBonus };
     },
-    tickMult: (sim, s, i) => (s === def.S.mf && b.improvedMindFlay ? Math.pow(1 + P.improvedMindFlay.ramp * b.improvedMindFlay, i - 1) : 1),
+    tickMult: (sim, s, i) => (s === def.S.mf && b.improvedMindFlay ? Math.pow(1 + P.improvedMindFlay.byRank[Math.min(2, b.improvedMindFlay)], i - 1) : 1),
     castTime: (sim, s) => s.cast,
     cost(sim, s) {
       if (sim.innerFocus) return 0;

@@ -29,8 +29,8 @@ export const BUFFS = {
   // Mage
   arcane_intellect: { name: 'Arcane Brilliance (Mage)', int: 31 },
   // Hunter
-  hunters_mark: { name: "Hunter's Mark (Hunter)", ap: 110 },                // ranged attack power on the target (ranged Hunters only)
-  trueshot_aura: { name: 'Trueshot Aura (Hunter)', ap: 50 },
+  hunters_mark: { name: "Hunter's Mark (Hunter)", ap: 90 },      // hotfix 4 Dec 2026: 90 at max rank (Wowhead 384100)                // ranged attack power on the target (ranged Hunters only)
+  trueshot_aura: { name: 'Trueshot Aura (Hunter)', ap: 90 },      // hotfix 4 Dec 2026: 90 (Wowhead 384100; we had the Classic 50)
 };
 
 // Consumables: the stat scrolls, flasks, elixirs, juju and foods that exist in the Forever client (level-60 ranks). Weapon oils are Classic numbers (ASSUMED).

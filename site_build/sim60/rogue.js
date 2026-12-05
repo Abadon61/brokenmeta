@@ -63,6 +63,17 @@ export function rogueKit(build = {}, data = null) {
     const st = sd && sd.effects.find((e) => e.base !== undefined); if (st) { R.sliceAndDice.base = st.base; R.sliceAndDice.perPoint = st.per_point; R.sliceAndDice.cost = sd.resource_cost.energy; }
     const mu = (data.rogue.future || []).find((f) => f.name === 'Mutilate'); if (mu) R.mutilate.cost = mu.rank.cost.amount;
   }
+  // Class tuning live Mon 7 Dec 2026 (Wowhead news 384100, "Rogue Buffs and Tank Threat Changes"): all specs Eviscerate +11 %, Deadly Poison +35 %, Instant Poison +20 %, Rupture +18 % (Garrote too, not in this kit);
+  // Mutilate 100 % weapon damage (90 %) and +50 % vs poisoned targets (20 %); Aggression 10/20/30 % (5/10/15); Hemorrhage 145 % weapon damage (100), 210 % with a dagger (145), and +40 % to Rupture (15 %);
+  // Death Mark stored-damage cap +50 %. Not simulated: Boot Knife's -10 energy on the next finisher.
+  {
+    R.eviscerate.table = Object.fromEntries(Object.entries(R.eviscerate.table).map(([k, v]) => [k, v.map((x) => x * 1.11)]));      // a new object: the table may be the shared client data
+    R.deadlyPoison.total *= 1.35; R.deadlyPoison.apTotal *= 1.35; R.instantPoison.min *= 1.2; R.instantPoison.max *= 1.2; R.instantPoison.apCoeff *= 1.2;
+    R.rupture.base *= 1.18; R.rupture.perPoint *= 1.18; R.rupture.apByPoint = R.rupture.apByPoint.map((v) => v * 1.18);
+    R.mutilate.pct = 1.0; R.poison.mutilateBonus = 1.5; R.aggression.perRank = 0.10;
+    R.hemorrhage.pct = 1.45; R.hemorrhage.pctDagger = 2.10; R.hemorrhageDebuff.taken = 1.40;
+    R.deathMark.capBase *= 1.5; R.deathMark.capPerPoint *= 1.5; R.deathMark.capAp *= 1.5;
+  }
   return {
     name: 'rogue', build: b, R,
     setup(sim) {

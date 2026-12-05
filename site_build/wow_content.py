@@ -407,9 +407,14 @@ PAGES_FR = {
             ]},
             {"h2": "Les raids", "blocks": [
                 {"type": "list", "items": [
-                    "The Barrow Deeps : raid à 10 joueurs, 8 rencontres (Wowhead, Warcraft Wiki, Icy Veins).",
-                    "Hyjal Summit : raid à 20 joueurs, 13 rencontres (Wowhead, Warcraft Wiki, Icy Veins).",
-                    "Onyxia's Lair : raid à 40 joueurs, de retour le 9 décembre 2026 (Wowhead, Icy Veins). Blizzard n'a pas confirmé si le raid est remanié.",
+                    "The Barrow Deeps : raid à 10 joueurs, 8 rencontres, sous Mount Hyjal, avec des entrées reliées à Mount Hyjal, Winterspring et Blackmaw Hold (Blizzard, Wowhead).",
+                    "Hyjal Summit : raid à 20 joueurs, 13 rencontres, au sommet de Mount Hyjal près de Nordrassil ; plusieurs chemins possibles après le premier boss (Blizzard, Wowhead).",
+                    "Onyxia's Lair : raid à 40 joueurs dans le Marécage d'Âprefange. Il faut le Drakefire Amulet (harmonisation par chaîne de quêtes, différente pour l'Alliance et la Horde) et de la résistance au feu (Blizzard, Wowhead).",
+                ]},
+                {"type": "p", "text": "Réinitialisation hebdomadaire, à la même heure pour les trois raids d'une région : Europe le mercredi à 04:00 GMT, Amérique du Nord le mardi à 07:00 PST, Corée le jeudi à 08:00 KST, Taïwan le jeudi à 07:00 CST (Blizzard, 4 décembre 2026). Ouverture le 9 décembre 2026 à 23:00 PST, soit le 10 décembre au matin en Europe."},
+                {"type": "list", "items": [
+                    "Barrow Deeps : les trois derniers boss sont derrière une porte dont la clé se fabrique avec une réputation. Blizzard s'attend à ce qu'il faille plus d'une semaine pour l'ouvrir : la première semaine, cinq boss sur huit (podcast WoW: Forever, relayé par Wowhead).",
+                    "Onyxia n'est pas une copie exacte de 2004 : le combat est relevé pour Forever et des mécaniques comme le Souffle profond sont retouchées. Blizzard conseille de venir à 40 au début (podcast WoW: Forever, relayé par Wowhead).",
                 ]},
                 {"type": "p", "text": "Les trois raids s'ouvrent le 9 décembre 2026. Rencontres listées par les succès « Conqueror of the Deeps » et « Conqueror of the Wilds » de la base Wowhead Forever (ordre de la liste, pas un ordre de combat confirmé)."},
                 {"type": "table", "head": ["Raid", "Rencontres"], "rows": [
@@ -639,9 +644,14 @@ PAGES_EN = {
             ]},
             {"h2": "The raids", "blocks": [
                 {"type": "list", "items": [
-                    "The Barrow Deeps: a 10-player raid, 8 encounters (Wowhead, Warcraft Wiki, Icy Veins).",
-                    "Hyjal Summit: a 20-player raid, 13 encounters (Wowhead, Warcraft Wiki, Icy Veins).",
-                    "Onyxia's Lair: a 40-player raid, returning on December 9, 2026 (Wowhead, Icy Veins). Blizzard has not confirmed whether it is reworked.",
+                    "The Barrow Deeps: a 10-player raid, 8 encounters, beneath Mount Hyjal, with entrances connected to Mount Hyjal, Winterspring and Blackmaw Hold (Blizzard, Wowhead).",
+                    "Hyjal Summit: a 20-player raid, 13 encounters, at the summit of Mount Hyjal near Nordrassil; several paths open after the first boss (Blizzard, Wowhead).",
+                    "Onyxia's Lair: a 40-player raid in Dustwallow Marsh. Every player needs the Drakefire Amulet (a faction-specific attunement quest chain) and some fire resistance (Blizzard, Wowhead).",
+                ]},
+                {"type": "p", "text": "Weekly lockout, all raids of a region resetting together: Europe on Wednesdays at 04:00 GMT, North America on Tuesdays at 07:00 PST, Korea on Thursdays at 08:00 KST, Taiwan on Thursdays at 07:00 CST (Blizzard, December 4, 2026). The raids open on December 9, 2026 at 23:00 PST."},
+                {"type": "list", "items": [
+                    "Barrow Deeps: the last three bosses sit behind a door whose key is crafted with a reputation. Blizzard expects it to take more than a week to open, so five of the eight bosses in the first week (WoW: Forever podcast, via Wowhead).",
+                    "Onyxia is not a 1:1 copy of 2004: the fight is tuned up for Forever and mechanics such as Deep Breath were cleaned up. Blizzard advises bringing a full 40 early on (WoW: Forever podcast, via Wowhead).",
                 ]},
                 {"type": "p", "text": "All three raids open on December 9, 2026. Encounters are listed by the \"Conqueror of the Deeps\" and \"Conqueror of the Wilds\" achievements in the Wowhead Forever database (list order, not a confirmed fight order)."},
                 {"type": "table", "head": ["Raid", "Encounters"], "rows": [

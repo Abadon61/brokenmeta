@@ -168,7 +168,8 @@ function buildCharacter0(spec) {
   armor = Math.max(0, armor);
 
   const tank = rules.tank ? {
-    armor: gear.armor, health: rules.tank.baseHealth + 10 * prim.sta, defense: 300 + Math.floor(gear.defRating / RATING_PER_PCT.defense),
+    armor: gear.armor, health: rules.tank.baseHealth + Math.min(20, prim.sta) + 15 * Math.max(0, prim.sta - 20),      // hotfix 1 Dec 2026 (Wowhead 384039): 15 health per Stamina above 20 (10)
+    defense: 300 + Math.floor(gear.defRating / RATING_PER_PCT.defense),
     dodge: rules.tank.dodgeBase + prim.agi / rules.tank.agiPerDodge / 100 + gear.dodgePct / 100, parry: rules.tank.parry, block: rules.tank.block,
     blockValue: gear.shield ? rules.tank.bvBase + prim.str / 20 + (gear.bv || 0) : 0, shield: gear.shield, stamina: prim.sta,
   } : undefined;

@@ -9,13 +9,18 @@ import wow_rank_ws
 
 PROJECT = Path(__file__).resolve().parent.parent
 SRC = PROJECT / "data" / "wow_ranking_wowsims_by_spec.json"
+PREV = PROJECT / "data" / "wow_ranking_wowsims_prev.json"      # the previous WoWSims run, for the "what changed" block (2026-12-05)
 REPO = "https://github.com/wowsims/forever"
 SITE = "https://www.wowsims.com/forever/"
-NOT_RANKED = {"druid_feral"}     # WoWSims has no feral build preset yet: its page default (Tauren, pre-raid) is not a build
+NOT_RANKED = set()     # 2026-12-05: WoWSims now publishes feral presets (Cat, Hybrid), so Feral is ranked again (it was left out while only the page default existed)
 
 
 def load():
     return json.loads(SRC.read_text(encoding="utf-8")) if SRC.exists() else None
+
+
+def load_prev():
+    return json.loads(PREV.read_text(encoding="utf-8")) if PREV.exists() else None
 
 
 def apply(rows, ws):
@@ -63,7 +68,7 @@ TX = {
         "faq0": ("Quelle est la meilleure classe de WoW Forever au niveau 60 ?", "Avec le moteur WoWSims et les builds Pre-BiS, la spécialisation DPS la plus haute est {name} ({dps} DPS). Le palier S compte : {s_list}. Le classement complet des {n} spécialisations DPS est sur cette page, avec la méthode."),
         "chg_h": "Ce qui a changé avec le moteur WoWSims",
         "chg_p": "{reason}. Les écarts ci-dessous comparent les chiffres WoWSims à ceux de notre ancien simulateur, qui incluait des objets de raid.",
-        "chg_reason": "Le classement DPS est désormais calculé avec le moteur WoWSims Forever, sur les builds Pre-BiS de WoWSims",
+        "chg_reason": "réglages de classes de Blizzard (Chasseur en ligne le 4 décembre ; Voleur, Prêtre Ombre, Chaman, Druide et Paladin annoncés pour le 7 décembre 2026) pris en compte par le moteur WoWSims Forever",
         "chg_note": "Les tanks restent sur notre simulateur pour le moment.",
         "cond_h": "Conditions de simulation et marge d'erreur",
         "cond_p": "Chaque chiffre DPS de cette page est la moyenne de {iters} combats simulés de {fight} secondes contre un boss de niveau 63, avec le moteur WoWSims et le build Pre-BiS de chaque spécialisation.",
@@ -93,7 +98,7 @@ TX = {
         "faq0": ("What is the best class in WoW: Forever at level 60?", "With the WoWSims engine and Pre-BiS builds, the highest DPS spec is {name} ({dps} DPS). The full ranking of the {n} DPS specs is on this page, with the method."),
         "chg_h": "What changed with the WoWSims engine",
         "chg_p": "{reason}. The gaps below compare the WoWSims numbers with those of our former simulator, which included raid items.",
-        "chg_reason": "The DPS ranking is now computed with the WoWSims Forever engine, on WoWSims' Pre-BiS builds",
+        "chg_reason": "Blizzard's class tuning (Hunter live on December 4; Rogue, Shadow Priest, Shaman, Druid and Paladin announced for December 7, 2026) now in the WoWSims Forever engine",
         "chg_note": "Tanks stay on our simulator for now.",
         "cond_h": "Simulation conditions and margin of error",
         "cond_p": "Every DPS number on this page is the mean of {iters} simulated {fight}-second fights against a level 63 boss, with the WoWSims engine and each spec's Pre-BiS build.",

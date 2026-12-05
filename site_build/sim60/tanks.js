@@ -186,6 +186,9 @@ export function paladinProtKit(build = {}, data = null) {
   if (hst) { P.holyStrike.cost = hst.cost.amount; P.holyStrike.cd = hst.cooldown_ms / 1000; const e = hst.effects.find((x) => x.effect === 121); if (e) { P.holyStrike.flat = e.base; P.holyStrike.spCoeff = e.sp_coeff; } }
   if (jor) { const e = jor.effects.find((x) => x.effect === 2); P.judgement.dmg = e.base + e.per_level * Math.max(0, 60 - jor.spell_level); P.judgement.spCoeff = e.sp_coeff; }
   if (rf) P.rf.threat = 1 + rf.effects.find((e) => e.aura === 10).base / 100;
+  // Class tuning live Mon 7 Dec 2026 (Wowhead news 384100): Righteous Fury +80 % threat on everything (33 %; the +90 % on Holy stays additive), Holy Shield damage about -18 %,
+  // Improved Righteous Fury -4/8/12 % damage taken (3/6/9). Seal / Judgement of Fury (-18 %, 100 % absorb) are not in this kit: it uses Seal of Righteousness.
+  P.rf.threat = 1.80; P.rf.holy = P.rf.threat + 0.90; P.holyShield.dmg *= 0.82; P.improvedRf.taken = 0.04;
   return {
     name: 'paladin_protection', build: b, P,
     setup(sim) {
@@ -282,6 +285,9 @@ export function druidBearKit(build = {}, data = null) {
   if (sw) { B.swipe.cost = sw.cost.amount / 10; B.swipe.dmg = sw.effects.find((e) => e.effect === 2).base; }
   if (la) { B.lacerate.cost = la.cost.amount / 10; const d = la.effects.find((e) => e.aura === 3); B.lacerate.tick = d.base; B.lacerate.interval = d.period_ms / 1000; B.lacerate.ticks = Math.round(la.duration_ms / d.period_ms); B.lacerate.hit = la.effects.find((e) => e.effect === 3).base; }
   if (en) { B.enrage.cd = en.cooldown_ms / 1000; B.enrage.rage = en.effects.find((e) => e.effect === 30).base / 10; }
+  // Class tuning live Mon 7 Dec 2026 (Wowhead news 384100): Natural Reaction 2 % dodge a rank (1 %), Lacerate 20 % weapon damage a stack (10 %), threat multipliers
+  // Maul 1.2 (1.75), Lacerate hit 1.5 (3.33), Lacerate bleed 2.3 (3.33), Primal Bite 2.1 (3), Swipe 1.75 unchanged. Thick Hide 1/2/3 armor per level = 60 a rank at 60, as we already had.
+  B.naturalReaction.dodge = 0.02; B.lacerate.hit = 20; B.abilityThreat = { Swipe: B.swipe.threat, Maul: 1.2, Lacerate: 1.5, 'Lacerate (bleed)': 2.3, 'Primal Bite': 2.1 };
   return {
     name: 'druid_bear', build: b, B,
     setup(sim) {
@@ -289,9 +295,9 @@ export function druidBearKit(build = {}, data = null) {
       const t = sim.tank, mods = sim.mods;
       sim.player = Object.assign({}, sim.player, { weapons: [{ min: sim.stats.catMax ? sim.stats.catMin * B.natural.speed : B.natural.min, max: sim.stats.catMax ? sim.stats.catMax * B.natural.speed : B.natural.max, speed: B.natural.speed, type: '' }], dualWield: false });      // the paw swings the equipped weapon's damage per second at the form's speed
       t.armor = t.armor * B.armorMult + B.thickHide.armor * b.thickHide; t.dodge += B.naturalReaction.dodge * b.naturalReaction + B.feralSwiftness.dodge * b.feralSwiftness;
-      t.health += 10 * Math.floor((t.stamina || 0) * B.heartOfTheWild.sta * b.heartOfTheWild);
+      t.health += 15 * Math.floor((t.stamina || 0) * B.heartOfTheWild.sta * b.heartOfTheWild);      // hotfix 1 Dec 2026: 15 health per Stamina point above 20
       mods.apBonus += B.predatoryStrikes.ap * b.predatoryStrikes; mods.critBonus += B.sharpenedClaws.crit * b.sharpenedClaws + B.leaderOfThePack.crit * b.leaderOfThePack;
-      sim.threatMult = (name) => B.threat * (name === 'Swipe' ? B.swipe.threat : 1);      // Swipe x1.75 (WoWSims Forever swipe.go)
+      sim.threatMult = (name) => B.threat * (B.abilityThreat[name] || 1);      // per-ability multipliers (Swipe x1.75 as WoWSims swipe.go; the rest from the 7 Dec 2026 tuning)
       sim.rageThreat = (x) => { sim.gainRage(x); sim.threatSplit(5 * x * B.threat); };      // rage not made by hitting or being hit: 5 threat each (Forever), shared by the mobs
       sim.demoUntil = -1;
       sim.rageCap = 100;
@@ -341,7 +347,8 @@ export function druidBearKit(build = {}, data = null) {
       if (!b.alwaysLacerate && rage >= lacCost && (now >= sim.lacerateUntil - 2 || sim.lacerateStacks < 5) && rem > 4) {
         return castGcd(sim, spell('Lacerate'), () => {
           sim.spendRage(lacCost);
-          const o = yellowAttack(sim, 'Lacerate', () => B.lacerate.hit * (1 + 0));
+          const w1 = sim.player.weapons[0], nx = Math.min(5, sim.lacerateStacks + 1);      // WoWSims lacerate.go: the hit deals hit % of weapon damage x the stacks after the cast (1:2:3:4:5)
+          const o = yellowAttack(sim, 'Lacerate', () => (w1 ? sim.weaponRoll(w1) + sim.ap() / 14 * w1.speed : 0) * (B.lacerate.hit / 100) * nx * sim.rt());
           if (o === 'miss' || o === 'dodge') return;
           sim.lacerateStacks = Math.min(5, sim.lacerateStacks + 1); sim.lacerateUntil = now + B.lacerate.ticks * B.lacerate.interval;
           const my = (sim.lacToken = (sim.lacToken || 0) + 1); let n = 0;

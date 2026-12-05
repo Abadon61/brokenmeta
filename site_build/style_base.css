@@ -3403,6 +3403,18 @@ footer { border-top: 1px solid var(--border); background: transparent; }
   .art2-main { min-width: 0; }
   .art2-lede { margin: 0 0 16px; padding: 16px 18px; border: 1px solid var(--border-bright); border-left: 3px solid var(--magenta); border-radius: 12px; background: var(--bg-2); font-size: 16.5px; line-height: 1.6; color: var(--cream); }
   .art2-body { padding: 6px 4px; }
+  /* 2026-12-05: article centred in the content area (it sat left at 820 px with an empty right side), its breadcrumb aligned on it,
+     and the "L'essentiel" / "Key takeaways" box under the lede (skill brokenmeta-article). */
+  .art.art2 { max-width: 1040px; margin-inline: auto; }
+  .crumbs:has(~ .art2), .art-draft:has(~ .art2) { max-width: 1040px; margin-inline: auto; }
+  .art2 .gh-hero .gh-in { justify-content: center; text-align: center; }
+  .art2 .gh-hero .fiche-kicker { justify-content: center; }
+  @media (max-width: 600px) { .art2 .gh-hero .gh-in { flex-direction: column; } }
+  .art2-sum { margin: 0 0 18px; padding: 14px 18px 12px; border: 1px solid var(--border); border-radius: 12px; background: linear-gradient(180deg, rgba(70, 215, 168, .07), transparent 70%), var(--bg-2); }
+  .art2-sum h2 { margin: 0 0 8px; font: 600 11.5px 'Space Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #46d7a8; }
+  .art2-sum ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .art2-sum li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.5; color: var(--cream); }
+  .art2-sum li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: #46d7a8; }
   .art2-body .fiche-section-title { margin: 26px 0 10px; scroll-margin-top: 90px; }
   .art2-body .art-p { line-height: 1.7; }
   .art2 .art2-faq { margin-top: 22px; }
@@ -3719,3 +3731,5 @@ footer { border-top: 1px solid var(--border); background: transparent; }
   /* Actualités de l'accueil : 2 tuiles visibles (les plus récentes), les anciennes en défilant */
   .dash-cols .wf-grid { overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y proximity; padding-right: 8px; scrollbar-width: thin; scrollbar-color: #34419f transparent; }
   .dash-cols .wf-card { scroll-snap-align: start; }
+/* rare-spawn bosses on the dungeon pages (art.json "extra") */
+.dg-rare { font-size: .62em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #c9a227; border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px; margin-left: 6px; vertical-align: middle; }

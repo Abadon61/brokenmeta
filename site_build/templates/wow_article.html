@@ -32,6 +32,7 @@
   <div class="art2-layout">
   <div class="art2-main">
   <p class="art2-lede">{{ art.lede|artfmt(lang) }}</p>
+  {% if art.summary %}<section class="art2-sum" aria-label="{{ "L'essentiel" if fr else 'Key takeaways' }}"><h2>{{ "L'essentiel" if fr else 'Key takeaways' }}</h2><ul>{% for li in art.summary %}<li>{{ li|artfmt(lang) }}</li>{% endfor %}</ul></section>{% endif %}
   <div class="art2-body">
   {% set hn = namespace(n=0) %}
   {% for kind_, x in art.body %}

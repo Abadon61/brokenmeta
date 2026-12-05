@@ -837,7 +837,14 @@ DUNGEON_LOCATION = {
     "dire-maul": {"en": "Feralas", "fr": "Féralas"},
     "stratholme": {"en": "the Eastern Plaguelands", "fr": "Maleterres de l'Est"},
     "scholomance": {"en": "Caer Darrow, Western Plaguelands", "fr": "Caer Darrow, Maleterres de l'Ouest"},
+    # Forever-only dungeons added 2026-12-04: entrance from the Wowhead Forever dungeon guides (news 384055 / 384056), not a Classic location
+    "alcaz-prison": {"en": "Dustwallow Marsh", "fr": "marécage d'Âprefange"},
+    "blackmaw-hold": {"en": "Azshara", "fr": "Azshara"},
 }
+# entrances read from Wowhead's Forever guides (new dungeons): labelled as such instead of "WoW Classic location"
+DUNGEON_LOC_FOREVER = {"alcaz-prison", "blackmaw-hold"}
+# dungeons added after the 17 Oct data refresh: their page date is the day they were added
+DUNGEON_ADDED = {"alcaz-prison": "2026-12-05", "blackmaw-hold": "2026-12-05"}
 # Whose territory the entrance zone is (WoW Classic, flagged as such on the page; to check against the Territory field of the Wowhead Forever
 # zone pages at the post-launch collection). Only the zone's side, nothing about the travel time.
 DUNGEON_SIDE = {
@@ -845,6 +852,7 @@ DUNGEON_SIDE = {
     "stockade": "alliance", "gnomeregan": "alliance", "scarlet-monastery": "horde", "razorfen-kraul": "horde", "razorfen-downs": "horde",
     "uldaman": "contested", "zulfarrak": "contested", "maraudon": "contested", "sunken-temple": "contested", "blackrock-depths": "contested",
     "dire-maul": "contested", "stratholme": "contested", "scholomance": "contested",
+    "alcaz-prison": "contested", "blackmaw-hold": "contested",
 }
 DUNGEON_SIDE_TX = {
     "fr": {"alliance": " Cette zone est en territoire de l'Alliance dans WoW Classic : un groupe de la Horde doit traverser des terres ennemies pour s'y rendre.",
@@ -8805,7 +8813,8 @@ def main() -> None:
                     for it in _ditems:
                         for src in it.get("src") or []:
                             (_drops if it.get("kind") == "drop" else _quests_items).setdefault(src, []).append(it)
-                    _bosses = [{"name": b.get(lang) or b["en"], "en": b["en"], "items": _drops.get(b["en"], [])} for b in _boss_order]
+                    _bosses = [{"name": b.get(lang) or b["en"], "en": b["en"], "items": _drops.get(b["en"], []), "rare": bool(_rb.get("extra"))}
+                               for _rb in _art.get("bosses", []) for b in [_rb["name"]]]
                     _bosses, _has_wings = dgx.group_by_wing(_d["id"], _bosses, lang)
                     _others = sorted(((n, its) for n, its in _drops.items() if n not in _boss_names), key=lambda kv: (-len(kv[1]), kv[0]))
                     _qart = _art.get("quests", {})
@@ -8848,7 +8857,7 @@ def main() -> None:
                         _picks_by_class[-1]["specs"].append(_pk)
                     _loc = DUNGEON_LOCATION.get(_d["id"])
                     _reqs = [it["req"] for it in _ditems if it.get("req")]
-                    _updated = max(wow_dungeons.get("generated", "")[:10], WOW_DUNGEON_CONTENT_DATE)
+                    _updated = max(wow_dungeons.get("generated", "")[:10], WOW_DUNGEON_CONTENT_DATE, DUNGEON_ADDED.get(_d["id"], ""))
                     _ndrop = sum(1 for it in _ditems if it.get("kind") == "drop")
                     _nquest = len(_ditems) - _ndrop
                     _last = next((b for b in reversed(_bosses) if b["items"]), None)
@@ -8857,12 +8866,13 @@ def main() -> None:
                     _faq = []
                     if lang == "fr":
                         if _loc:
-                            _faq.append((f"Où se trouve {_dn} dans WoW: Forever ?", f"L'entrée de {_dn} est en {_loc['fr']} (emplacement de WoW Classic)." + DUNGEON_SIDE_TX["fr"].get(DUNGEON_SIDE.get(_d["id"]), "")))
+                            _faq.append((f"Où se trouve {_dn} dans WoW: Forever ?", f"L'entrée de {_dn} est en {_loc['fr']} ({'guide Wowhead Forever' if _d['id'] in DUNGEON_LOC_FOREVER else 'emplacement de WoW Classic'})." + DUNGEON_SIDE_TX["fr"].get(DUNGEON_SIDE.get(_d["id"]), "")))
                         _faq.append((f"Quel butin trouve-t-on dans {_dn} sur WoW: Forever ?",
                                      f"{len(_ditems)} objets équipables : {_ndrop} lâchés par les boss et créatures, et {_nquest} récompenses de quête."
                                      + (f" {_last['name']} lâche " + ", ".join(i["name"] for i in _last["items"][:5]) + "." if _last else "")))
                         if _bosses:
-                            _faq.append((f"Combien de boss y a-t-il dans {_dn} ?", f"{len(_bosses)} rencontres, dans cet ordre : " + ", ".join(b["name"] for b in _bosses) + "."))
+                            _faq.append((f"Combien de boss y a-t-il dans {_dn} ?", f"{sum(1 for b in _bosses if not b.get('rare'))} rencontres, dans cet ordre : " + ", ".join(b["name"] for b in _bosses if not b.get("rare")) + "."
+                                     + (" Boss rares possibles : " + ", ".join(b["name"] for b in _bosses if b.get("rare")) + "." if any(b.get("rare") for b in _bosses) else "")))
                         if _dlv:
                             _faq.append((f"À quel niveau faire {_dn} sur WoW: Forever ?", f"{_dn} est prévu pour les niveaux {_dlv} (fourchette de la base de données Wowhead Forever)."))
                             if _reqs and not _thin and _maxlvl < 60:      # not for the thin dungeons (a handful of items says nothing) nor the level-60 ones
@@ -8872,12 +8882,13 @@ def main() -> None:
                             _faq.append((f"Que veut dire {_abbr} dans WoW: Forever ?", f"{_abbr} est le nom court de {_dn}, celui qu'on tape pour chercher un groupe ou un guide."))
                     else:
                         if _loc:
-                            _faq.append((f"Where is {_dn} in WoW: Forever?", f"The {_dn} entrance is in {_loc['en']} (WoW Classic location)." + DUNGEON_SIDE_TX["en"].get(DUNGEON_SIDE.get(_d["id"]), "")))
+                            _faq.append((f"Where is {_dn} in WoW: Forever?", f"The {_dn} entrance is in {_loc['en']} ({'Wowhead Forever guide' if _d['id'] in DUNGEON_LOC_FOREVER else 'WoW Classic location'})." + DUNGEON_SIDE_TX["en"].get(DUNGEON_SIDE.get(_d["id"]), "")))
                         _faq.append((f"What loot drops in {_dn} in WoW: Forever?",
                                      f"{len(_ditems)} equippable items: {_ndrop} dropped by bosses and creatures, and {_nquest} quest rewards."
                                      + (f" {_last['name']} drops " + ", ".join(i["name"] for i in _last["items"][:5]) + "." if _last else "")))
                         if _bosses:
-                            _faq.append((f"How many bosses are in {_dn}?", f"{len(_bosses)} encounters, in this order: " + ", ".join(b["name"] for b in _bosses) + "."))
+                            _faq.append((f"How many bosses are in {_dn}?", f"{sum(1 for b in _bosses if not b.get('rare'))} encounters, in this order: " + ", ".join(b["name"] for b in _bosses if not b.get("rare")) + "."
+                                     + (" Possible rare bosses: " + ", ".join(b["name"] for b in _bosses if b.get("rare")) + "." if any(b.get("rare") for b in _bosses) else "")))
                         if _dlv:
                             _faq.append((f"What level is {_dn} in WoW: Forever?", f"{_dn} is meant for levels {_dlv} (range from the Wowhead Forever database)."))
                             if _reqs and not _thin and _maxlvl < 60:
@@ -8894,7 +8905,7 @@ def main() -> None:
                                       "specs": [(pk["guide"], f"{pk['class_name']} {pk['spec_name']}" if lang == "fr" else f"{pk['spec_name']} {pk['class_name']}") for pk in _picks]})
                     render("wow_dungeon.html", _dpath, lang, active_nav="wow", active_sub="wow-dungeons", tx=_gx, dd=wow_dungeons,
                            items=_ditems, g_title=_dt, g_desc=_dd_, g_h1=_dh1, g_intro=_di,
-                           dname=_dn, dlevels=_dlv, dloc=_loc, dabbr=_abbr, dg_prev=_dg_nb["prev"], dg_next=_dg_nb["next"], thin_note=(_dgtx["thin"].format(name=_dn) if _thin else None), has_wings=_has_wings, dgx=_dgtx, bosses=_bosses, others=_others, quests=_quests, picks=_picks, picks_by_class=_picks_by_class,
+                           dname=_dn, dlevels=_dlv, dloc=_loc, dloc_forever=_d["id"] in DUNGEON_LOC_FOREVER, dabbr=_abbr, dg_prev=_dg_nb["prev"], dg_next=_dg_nb["next"], thin_note=(_dgtx["thin"].format(name=_dn) if _thin else None), has_wings=_has_wings, dgx=_dgtx, bosses=_bosses, others=_others, quests=_quests, picks=_picks, picks_by_class=_picks_by_class,
                            updated=_updated, dg_faq=_faq,
                            faq_schema={"@context": "https://schema.org", "@type": "FAQPage",
                                        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a_}} for q, a_ in _faq]},
@@ -9094,7 +9105,8 @@ def main() -> None:
                     _tl["ws_credit"] = wow_tierlist_ws.CREDIT[lang]
                 _tl["date_txt"] = _news_date(_tl["generated"], lang)
                 if _ws_rank:
-                    wow_tierlist.freshness(_tl, lang, prev_rows=_wow_ranking_sim60, reason=_wtx["chg_reason"])
+                    _ws_prev = wow_tierlist_ws.load_prev()      # 2026-12-05: compare with the previous WoWSims run when there is one
+                    wow_tierlist.freshness(_tl, lang, prev_rows=wow_tierlist_ws.apply(_wow_ranking_sim60, _ws_prev) if _ws_prev else _wow_ranking_sim60, reason=_wtx["chg_reason"])
                 else:
                     wow_tierlist.freshness(_tl, lang)
                 _tx["desc"] = _tx["desc"].format(date=_tl["date_txt"], build=_tl["build"], hotfix=_tl["hotfix_txt"])

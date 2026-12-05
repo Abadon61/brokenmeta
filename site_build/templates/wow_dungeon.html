@@ -23,14 +23,14 @@
         {% if dlevels %}<span class="gh-chip is-gold">{{ 'Niveaux' if fr else 'Levels' }} <b class="nums">{{ dlevels }}</b></span>{% endif %}
         {% if dloc %}<span class="gh-chip">{{ dloc[lang][:1]|upper ~ dloc[lang][1:] }}</span>{% endif %}
         {% if dabbr %}<span class="gh-chip">{{ 'Aussi appelé' if fr else 'Also called' }} <b>{{ dabbr }}</b></span>{% endif %}
-        {% if bosses %}<span class="gh-chip"><b class="nums">{{ bosses|length }}</b> boss</span>{% endif %}
+        {% if bosses %}<span class="gh-chip"><b class="nums">{{ bosses|rejectattr('rare')|list|length }}</b> boss</span>{% endif %}
         <span class="gh-chip"><b class="nums">{{ items|length }}</b> {{ 'objets' if fr else 'items' }}</span>
         {% if quests %}<span class="gh-chip"><b class="nums">{{ quests|length }}</b> {{ 'quêtes' if fr else 'quests' }}</span>{% endif %}
       </div>
       {% endif %}
       <p class="gh-lede">{{ g_intro }}</p>
       {% if thin_note %}<p class="wow-note dg-thin">{{ thin_note }}</p>{% endif %}
-      {% if bosses is defined %}<p class="gh-updated">{{ 'Mis à jour le' if fr else 'Updated' }} <time datetime="{{ updated }}">{{ short_date(updated, lang) ~ ' ' ~ updated[:4] }}</time>{% if dloc %} · {{ "emplacement de WoW Classic" if fr else "WoW Classic location" }}{% endif %}</p>{% endif %}
+      {% if bosses is defined %}<p class="gh-updated">{{ 'Mis à jour le' if fr else 'Updated' }} <time datetime="{{ updated }}">{{ short_date(updated, lang) ~ ' ' ~ updated[:4] }}</time>{% if dloc %} · {% if dloc_forever %}{{ "emplacement : guide Wowhead Forever" if fr else "location: Wowhead Forever guide" }}{% else %}{{ "emplacement de WoW Classic" if fr else "WoW Classic location" }}{% endif %}{% endif %}</p>{% endif %}
     </div>
     {% if bosses is defined %}<div class="gh-cta">
       {% if picks %}<a class="gh-btn is-primary" href="#par-specialisation">{{ 'Meilleur butin par spé' if fr else 'Best loot per spec' }}</a>{% endif %}
@@ -74,12 +74,12 @@
 
 {% if bosses %}
 <section class="gs-tile" id="boss">
-  <div class="gs-th"><h2 class="gs-h2">{{ 'Les boss de ' ~ dname ~ ' et leur butin' if fr else dname ~ ' bosses and their loot' }}</h2><span class="gs-meta">{{ bosses|length }} BOSS · {% if has_wings %}{{ dgx.wings_meta }}{% else %}{{ "DANS L'ORDRE DES RENCONTRES" if fr else "IN ENCOUNTER ORDER" }}{% endif %}</span></div>
+  <div class="gs-th"><h2 class="gs-h2">{{ 'Les boss de ' ~ dname ~ ' et leur butin' if fr else dname ~ ' bosses and their loot' }}</h2><span class="gs-meta">{{ bosses|rejectattr('rare')|list|length }} BOSS{% set _nr = bosses|selectattr('rare')|list|length %}{% if _nr %} + {{ _nr }} {{ 'RARES' }}{% endif %} · {% if has_wings %}{{ dgx.wings_meta }}{% else %}{{ "DANS L'ORDRE DES RENCONTRES" if fr else "IN ENCOUNTER ORDER" }}{% endif %}</span></div>
   <div class="db-grid">
   {% for b in bosses %}
     {% if b.wing %}<h3 class="db-wing">{{ b.wing }}</h3>{% endif %}
     <div class="db-card">
-      <h3>{{ b.name }}<span class="nums">#{{ loop.index }}{% if b['items'] %} · {{ b['items']|length }}{% endif %}</span></h3>
+      <h3>{{ b.name }}{% if b.rare %} <small class="dg-rare">{{ 'rare' }}</small>{% endif %}<span class="nums">#{{ loop.index }}{% if b['items'] %} · {{ b['items']|length }}{% endif %}</span></h3>
       {% if b['items'] %}{% for it in b['items'] %}<div class="db-it">{{ dm.item_link(it, lang, 24) }}<small>{{ dd.slots[it.slot|string][lang] }}{% if it.type[lang] and it.type[lang] != dd.slots[it.slot|string][lang] %} · {{ it.type[lang] }}{% endif %}</small></div>{% endfor %}
       {% else %}<p class="gs-lede">{{ "Aucun objet équipable connu." if fr else "No known equippable drop." }}</p>{% endif %}
     </div>

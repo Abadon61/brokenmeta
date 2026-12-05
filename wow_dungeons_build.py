@@ -30,11 +30,16 @@ DUNGEONS = {
     491: ("Razorfen Kraul", "32-42"), 722: ("Razorfen Downs", "37-47"), 1337: ("Uldaman", "42-52"), 1176: ("Zul'Farrak", "46-56"),
     2100: ("Maraudon", "42-52"), 1477: ("Sunken Temple", "50-60"), 1584: ("Blackrock Depths", "52-60"), 2557: ("Dire Maul", "44-54"),
     2017: ("Stratholme", "48-58"), 2057: ("Scholomance", "55-60"), 16611: ("Ruins of Lordaeron", ""), 16919: ("The Hall of Thanes", ""),
+    # added 2026-12-05 (Wowhead Forever news 384055 / 384056): not in the 69913 client tables, names from NEW_NAMES
+    16620: ("Alcaz Prison", "48-53"), 16554: ("Blackmaw Hold", "55-60"),
 }
+# dungeons absent from the client's Map table: English / French names from the Wowhead Forever zone pages (en + fr)
+NEW_NAMES = {"Alcaz Prison": {"en": "Alcaz Prison", "fr": "Prison d'Alcaz"}, "Blackmaw Hold": {"en": "Blackmaw Hold", "fr": "Repaire des Noiregueules"}}
 SLUG = {2437: "ragefire-chasm", 1581: "deadmines", 718: "wailing-caverns", 209: "shadowfang-keep", 719: "blackfathom-deeps", 717: "stockade",
         721: "gnomeregan", 796: "scarlet-monastery", 491: "razorfen-kraul", 722: "razorfen-downs", 1337: "uldaman", 1176: "zulfarrak",
         2100: "maraudon", 1477: "sunken-temple", 1584: "blackrock-depths", 2557: "dire-maul", 2017: "stratholme", 2057: "scholomance",
-        16611: "ruins-of-lordaeron", 16919: "hall-of-thanes"}
+        16611: "ruins-of-lordaeron", 16919: "hall-of-thanes",
+        16620: "alcaz-prison", 16554: "blackmaw-hold"}
 
 ARMOR_SKILL = {1: 415, 2: 414, 3: 413, 4: 293, 6: 433}                                    # cloth, leather, mail, plate, shield
 WEAPON_SKILL = {0: 44, 1: 172, 2: 45, 3: 46, 4: 54, 5: 160, 6: 229, 7: 43, 8: 55, 10: 136, 13: 473, 15: 173, 16: 176, 18: 226, 19: 228}
@@ -86,8 +91,9 @@ def main():
             if not st and it["slot"] != 12:      # trinkets often carry an on-use effect instead of flat stats -- still real gear, just not filterable by stat
                 continue
             items.append({"id": it["id"], "name": it["name"], "q": it["q"], "slot": it["slot"], "type": type_label(it), "req": it["req"], "lvl": it["lvl"],
-                           "icon": it["icon"], "st": st, "src": it["src"][:3], "kind": it["kind"]})
-        dungeons.append({"id": SLUG[zone], "zone": zone, "name": {"en": maps_en[map_id[mapname]], "fr": maps_fr[map_id[mapname]]}, "levels": levels, "items": items})
+                           "icon": it["icon"], "st": st, "src": [x for x in it["src"] if x][:3], "kind": it["kind"]})
+        name = NEW_NAMES.get(mapname) or {"en": maps_en[map_id[mapname]], "fr": maps_fr[map_id[mapname]]}
+        dungeons.append({"id": SLUG[zone], "zone": zone, "name": name, "levels": levels, "items": items})
     OUT.mkdir(parents=True, exist_ok=True)
     data = {"build": BUILD, "generated": "2026-10-17", "slots": {str(k): {"en": v[0], "fr": v[1]} for k, v in SLOTS.items()}, "slot_order": SLOT_ORDER,
             "primary_stats": PRIMARY_STATS, "secondary_stats": SECONDARY_STATS, "dungeons": dungeons,
