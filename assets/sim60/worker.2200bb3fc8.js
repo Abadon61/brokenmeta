@@ -1,4 +1,4 @@
-importScripts('sim60.62463457f8.js');
+importScripts('sim60.07c3fb9f76.js');
 let data = null;
 self.onmessage = (ev) => {
   const m = ev.data, S = self.Sim60;

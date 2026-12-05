@@ -1,0 +1,1087 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6W1LN5BM4N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Google Consent Mode v2: everything denied until the visitor chooses (js/consent.js), the stored choice (6 months) is applied right away
+  gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
+  try {
+    var bmc = JSON.parse(localStorage.getItem('bm_consent'));
+    if (bmc && bmc.v === 1 && bmc.s && Date.now() - bmc.t < 15552000000) {
+      var bma = bmc.s.analytics ? 'granted' : 'denied', bmd = bmc.s.ads ? 'granted' : 'denied';
+      gtag('consent', 'update', {analytics_storage: bma, ad_storage: bmd, ad_user_data: bmd, ad_personalization: bmd});
+      window.bmConsent = {analytics: !!bmc.s.analytics, ads: !!bmc.s.ads};
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6W1LN5BM4N');
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TKTX2HNH');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- AdSense site connection (ownership only, no cookie, no ad script; the ads load later, behind the consent banner) -->
+<meta name="google-adsense-account" content="ca-pub-4788078780190427">
+<!-- Warm the connection to Google Fonts as early as possible -- the
+     stylesheet below is render-blocking and lives on a third-party origin,
+     so the DNS+TLS handshake it needs is pure dead time if it only starts
+     once the browser reaches that <link> (SEO/perf audit, 2026-09-16).
+     fonts.gstatic.com (the actual font FILES, fetched with CORS once the
+     CSS resolves them) needs crossorigin on its preconnect or the browser
+     opens a second, separate connection for the real font request. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<title>Alcaz Prison Loot Table, Bosses &amp; Quests - WoW: Forever</title>
+<meta name="description" content="Alcaz Prison guide for WoW: Forever: the best drop for each spec, all 34 items boss by boss, the quests and where to pick them up.">
+<link rel="canonical" href="https://brokenmeta.gg/en/wow-forever/dungeons/alcaz-prison/">
+<link rel="alternate" hreflang="en" href="https://brokenmeta.gg/en/wow-forever/dungeons/alcaz-prison/">
+<link rel="alternate" hreflang="fr" href="https://brokenmeta.gg/wow-forever/dungeons/alcaz-prison/">
+<link rel="alternate" hreflang="x-default" href="https://brokenmeta.gg/wow-forever/dungeons/alcaz-prison/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BrokenMeta.gg">
+<meta property="og:title" content="Alcaz Prison Loot Table, Bosses &amp; Quests - WoW: Forever">
+<meta property="og:description" content="Alcaz Prison guide for WoW: Forever: the best drop for each spec, all 34 items boss by boss, the quests and where to pick them up.">
+<meta property="og:url" content="https://brokenmeta.gg/en/wow-forever/dungeons/alcaz-prison/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://brokenmeta.gg/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Alcaz Prison Loot Table, Bosses &amp; Quests - WoW: Forever">
+<meta name="twitter:description" content="Alcaz Prison guide for WoW: Forever: the best drop for each spec, all 34 items boss by boss, the quests and where to pick them up.">
+<meta name="twitter:image" content="https://brokenmeta.gg/assets/img/og-image.png">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg?v=2dbe5391de">
+<link rel="icon" type="image/png" sizes="512x512" href="../../../../favicon-google.png?v=2dbe5391de">
+<!-- PWA: installable "Add to Home Screen" -- manifest.webmanifest + sw.js
+     live at the site root (see build_site.py) so one registration covers
+     both FR and /en/ pages. -->
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<meta name="theme-color" content="#100b26">
+<link rel="apple-touch-icon" href="../../../../assets/img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Afacad+Flux:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../../../assets/css/style.css?v=2dbe5391de">
+
+<!-- Wowhead's own tooltip widget (https://www.wowhead.com/tooltips): hovering any wowhead.com/forever/... link
+     on this page shows Wowhead's live tooltip (icon, real stats, quality colour) fetched straight from Wowhead
+     by the visitor's browser. Our own <img> icons stay as-is, so icons are not duplicated. -->
+<script>const whTooltips = {colorLinks: true, iconizeLinks: false};</script>
+<script src="https://wow.zamimg.com/js/tooltips.js"></script>
+
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "World of Warcraft: Forever", "item": "https://brokenmeta.gg/en/"}, {"@type": "ListItem", "position": 2, "name": "Dungeons", "item": "https://brokenmeta.gg/en/wow-forever/dungeons/"}, {"@type": "ListItem", "position": 3, "name": "Alcaz Prison", "item": "https://brokenmeta.gg/en/wow-forever/dungeons/alcaz-prison/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Alcaz Prison loot table, bosses and quests", "description": "Alcaz Prison guide for WoW: Forever: the best drop for each spec, all 34 items boss by boss, the quests and where to pick them up.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://brokenmeta.gg/en/wow-forever/dungeons/alcaz-prison/"}, "author": {"@type": "Organization", "name": "BrokenMeta.gg"}, "publisher": {"@type": "Organization", "name": "BrokenMeta.gg"}, "dateModified": "2026-12-05", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where is Alcaz Prison in WoW: Forever?", "acceptedAnswer": {"@type": "Answer", "text": "The Alcaz Prison entrance is in Dustwallow Marsh (Wowhead Forever guide). This zone is contested in WoW Classic: both factions can reach it."}}, {"@type": "Question", "name": "What loot drops in Alcaz Prison in WoW: Forever?", "acceptedAnswer": {"@type": "Answer", "text": "34 equippable items: 25 dropped by bosses and creatures, and 9 quest rewards. Blazeroar drops Beastbond Robe, Defias Enforcer's Legguards, Zarla's Snack Pouch."}}, {"@type": "Question", "name": "How many bosses are in Alcaz Prison?", "acceptedAnswer": {"@type": "Answer", "text": "5 encounters, in this order: Tidemistress Ca'zass, Overseer Wrex, The Questioner, Katerina the Cleaner, Blazeroar."}}, {"@type": "Question", "name": "What level is Alcaz Prison in WoW: Forever?", "acceptedAnswer": {"@type": "Answer", "text": "Alcaz Prison is meant for levels 48-53 (range from the Wowhead Forever database)."}}, {"@type": "Question", "name": "What level is too high for Alcaz Prison?", "acceptedAnswer": {"@type": "Answer", "text": "Alcaz Prison is meant for levels 48-53 and its loot requires levels 47 to 50 (from our 34 items). Past level 53 you are above the dungeon's range: the \"Dungeons by level\" page ranks every dungeon for your level."}}]}</script>
+
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKTX2HNH"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="topbar">
+  <a class="wordmark" href="../../../" style="text-decoration:none"><img class="wordmark-logo" src="../../../../assets/img/logo-mark.svg" alt="BrokenMeta.gg" width="30" height="30" loading="eager"><span class="broken">Broken</span><span class="meta">Meta</span><span class="gg">.gg</span></a>
+  <div class="game-toggle" role="group" aria-label="Games">
+    <a class="game-toggle-btn" href="../../../" data-active="true" title="WoW: Forever"><img class="game-toggle-icon game-toggle-icon--wow" src="../../../../assets/img/game-wow-forever.png" alt="WoW: Forever" width="37" height="30" loading="eager"><span class="game-toggle-label">WoW: Forever</span></a>
+    <a class="game-toggle-btn" href="../../../tft/" title="Teamfight Tactics"><img class="game-toggle-icon" src="../../../../assets/img/game-tft.png" alt="Teamfight Tactics" width="24" height="24" loading="eager"><span class="game-toggle-label">TFT</span></a>
+    <a class="game-toggle-btn" href="../../../league/" title="League of Legends"><img class="game-toggle-icon" src="../../../../assets/img/game-lol.png" alt="League of Legends" width="24" height="24" loading="eager"><span class="game-toggle-label">LoL</span></a>
+  </div>
+  <div class="topbar-right">
+    <a class="favorites-topbar-link" href="../../../favoris/" aria-label="My Favorites" title="My Favorites">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M12 2.5l2.97 6.28 6.93.7-5.13 4.75 1.4 6.87L12 17.9l-6.17 3.2 1.4-6.87-5.13-4.75 6.93-.7z"/></svg>
+    </a>
+    <div class="site-search-wrap">
+      <button type="button" class="site-search-toggle" id="siteSearchToggle" aria-label="Search a champion, item, comp…" aria-expanded="false" title="Search a champion, item, comp…">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+      </button>
+      <div id="siteSearchPanel" class="site-search-panel" hidden>
+        <div class="search-row">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+          <input type="search" id="siteSearchInput" class="search-input" placeholder="Search a champion, item, comp…" autocomplete="off">
+        </div>
+        <div id="siteSearchResults" class="site-search-results"></div>
+      </div>
+    </div>
+    <div class="social-links">
+      <a class="social-icon" href="https://x.com/BrokenMetagg" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a class="social-icon" href="https://www.instagram.com/brokenmeta.gg/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"></rect><circle cx="12" cy="12" r="4.4"></circle><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"></circle></svg>
+      </a>
+    </div>
+    <div class="lang-toggle">
+      <a class="lang-btn" href="https://brokenmeta.gg/wow-forever/dungeons/alcaz-prison/" data-active="false">FR</a>
+      <a class="lang-btn" href="https://brokenmeta.gg/en/wow-forever/dungeons/alcaz-prison/" data-active="true">EN</a>
+    </div>
+    <!-- Lives here (not inside .navbar below) so the pink nav bar can
+         collapse away entirely on mobile instead of showing empty --
+         see .navbar's max-width:780px rule and the site-audit note there. -->
+    <details class="mobile-nav">
+      <summary class="mobile-nav-toggle" aria-label="Menu"><span></span><span></span><span></span></summary>
+      <div class="mobile-nav-panel">
+        <nav class="mobile-nav-links">
+
+
+<div class="mobile-nav-group-title">Games</div>
+<a class="nav-link mobile-nav-sublink" href="../../../" data-active="true">World of Warcraft: Forever</a>
+<a class="nav-link mobile-nav-sublink" href="../../../tft/" >Teamfight Tactics</a>
+<a class="nav-link mobile-nav-sublink" href="../../../league/" >League of Legends</a>
+
+<div class="mobile-nav-group-title">Forever</div>
+<a class="nav-link mobile-nav-sublink" href="../../../" >Overview</a>
+<a class="nav-link mobile-nav-sublink" href="../../sortie/" >Release</a>
+<a class="nav-link mobile-nav-sublink" href="../../editions/" >Editions &amp; prices</a>
+<a class="nav-link mobile-nav-sublink" href="../../classes/" >Classes &amp; races</a>
+
+
+<div class="mobile-nav-group-title">Professions</div>
+<a class="nav-link mobile-nav-sublink" href="../../professions/alchemy/" >Alchemy</a>
+<a class="nav-link mobile-nav-sublink" href="../../professions/blacksmithing/" >Blacksmithing</a>
+<a class="nav-link mobile-nav-sublink" href="../../professions/enchanting/" >Enchanting</a>
+<a class="nav-link mobile-nav-sublink" href="../../professions/engineering/" >Engineering</a>
+<a class="nav-link mobile-nav-sublink" href="../../professions/leatherworking/" >Leatherworking</a>
+<a class="nav-link mobile-nav-sublink" href="../../professions/tailoring/" >Tailoring</a>
+<a class="nav-link mobile-nav-sublink" href="../../professions/cooking/" >Cooking</a>
+<a class="nav-link mobile-nav-sublink" href="../../professions/first-aid/" >First Aid</a>
+
+<div class="mobile-nav-group-title">Dungeons</div>
+<a class="nav-link mobile-nav-sublink" href="../" data-active="true">All dungeons</a>
+<a class="nav-link mobile-nav-sublink" href="../ragefire-chasm/">Ragefire Chasm</a>
+<a class="nav-link mobile-nav-sublink" href="../deadmines/">Deadmines</a>
+<a class="nav-link mobile-nav-sublink" href="../wailing-caverns/">Wailing Caverns</a>
+<a class="nav-link mobile-nav-sublink" href="../shadowfang-keep/">Shadowfang Keep</a>
+<a class="nav-link mobile-nav-sublink" href="../blackfathom-deeps/">Blackfathom Deeps</a>
+<a class="nav-link mobile-nav-sublink" href="../stockade/">Stormwind Stockade</a>
+<a class="nav-link mobile-nav-sublink" href="../gnomeregan/">Gnomeregan</a>
+<a class="nav-link mobile-nav-sublink" href="../scarlet-monastery/">Scarlet Monastery</a>
+<a class="nav-link mobile-nav-sublink" href="../razorfen-kraul/">Razorfen Kraul</a>
+<a class="nav-link mobile-nav-sublink" href="../razorfen-downs/">Razorfen Downs</a>
+<a class="nav-link mobile-nav-sublink" href="../uldaman/">Uldaman</a>
+<a class="nav-link mobile-nav-sublink" href="../zulfarrak/">Zul&#39;Farrak</a>
+<a class="nav-link mobile-nav-sublink" href="../maraudon/">Maraudon</a>
+<a class="nav-link mobile-nav-sublink" href="../sunken-temple/">Sunken Temple</a>
+<a class="nav-link mobile-nav-sublink" href="../blackrock-depths/">Blackrock Depths</a>
+<a class="nav-link mobile-nav-sublink" href="../dire-maul/">Dire Maul</a>
+<a class="nav-link mobile-nav-sublink" href="../stratholme/">Stratholme</a>
+<a class="nav-link mobile-nav-sublink" href="../scholomance/">Scholomance</a>
+<a class="nav-link mobile-nav-sublink" href="../ruins-of-lordaeron/">Ruins of Lordaeron</a>
+<a class="nav-link mobile-nav-sublink" href="../hall-of-thanes/">The Hall of Thanes</a>
+<a class="nav-link mobile-nav-sublink" href="./">Alcaz Prison</a>
+<a class="nav-link mobile-nav-sublink" href="../blackmaw-hold/">Blackmaw Hold</a>
+
+<div class="mobile-nav-group-title">Raids</div>
+<a class="nav-link mobile-nav-sublink" href="../../raids/" >All raids</a>
+<a class="nav-link mobile-nav-sublink" href="../../raids/molten-core/">Molten Core</a>
+
+<div class="mobile-nav-group-title">Theorycraft</div>
+<a class="nav-link mobile-nav-sublink" href="../../talents/" >Talent calculator</a>
+<a class="nav-link mobile-nav-sublink" href="../../optimisation/" >Item builder</a>
+<a class="nav-link mobile-nav-sublink" href="../../logs/" >BrokenLogs</a>
+<a class="nav-link mobile-nav-sublink" href="../../simulateur-dps/" >DPS simulator</a>
+
+<a class="nav-link" href="../../tier-list/" >Tier list</a>
+<a class="nav-link" href="../../leveling/" >Leveling 1-60</a>
+<a class="nav-link" href="../../races/" >Which race</a>
+<a class="nav-link" href="../../glossaire/" >Spell glossary</a>
+<a class="nav-link" href="../../transmogrification/" >Transmog</a>
+<a class="nav-link" href="../../faq/" >FAQ</a>
+<a class="nav-link" href="../../artisans/" >Crafters</a>
+
+
+
+</nav>
+        <div class="mobile-nav-actions">
+
+<a class="nav-cta-button" href="../../addon/" >
+  <svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+  BrokenMeta addon
+</a>
+
+</div>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="navbar navbar--center">
+  <a class="title" href="../../">World of Warcraft: Forever</a>
+  <div class="navbar-right">
+    <nav class="nav-menu">
+      
+
+<details class="nav-dropdown" >
+  <summary class="nav-link">Forever</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../">Overview</a>
+    <a href="../../sortie/">Release</a>
+    <a href="../../editions/">Editions &amp; prices</a>
+    <a href="../../classes/">Classes &amp; races</a>
+    
+  </div>
+</details>
+<a class="nav-link" href="../../actualites/" >News</a>
+
+<details class="nav-dropdown" >
+  <summary class="nav-link">Professions</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../professions/">All professions</a>
+    <a href="../../professions/alchemy/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_alchemy.jpg" alt="Alchemy" width="20" height="20" loading="lazy"><span>Alchemy</span></a><a href="../../professions/blacksmithing/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_blacksmithing.jpg" alt="Blacksmithing" width="20" height="20" loading="lazy"><span>Blacksmithing</span></a><a href="../../professions/enchanting/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engraving.jpg" alt="Enchanting" width="20" height="20" loading="lazy"><span>Enchanting</span></a><a href="../../professions/engineering/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engineering.jpg" alt="Engineering" width="20" height="20" loading="lazy"><span>Engineering</span></a><a href="../../professions/leatherworking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_leatherworking.jpg" alt="Leatherworking" width="20" height="20" loading="lazy"><span>Leatherworking</span></a><a href="../../professions/tailoring/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_tailoring.jpg" alt="Tailoring" width="20" height="20" loading="lazy"><span>Tailoring</span></a><a href="../../professions/cooking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_food_15.jpg" alt="Cooking" width="20" height="20" loading="lazy"><span>Cooking</span></a><a href="../../professions/first-aid/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_sealofsacrifice.jpg" alt="First Aid" width="20" height="20" loading="lazy"><span>First Aid</span></a>
+  </div>
+</details>
+<details class="nav-dropdown" data-active="true">
+  <summary class="nav-link">Dungeons</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../">All dungeons</a>
+    <a href="../ragefire-chasm/"><span>Ragefire Chasm</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../deadmines/"><span>Deadmines</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../wailing-caverns/"><span>Wailing Caverns</span><span class="nav-sub-lvl nums">17-27</span></a><a href="../shadowfang-keep/"><span>Shadowfang Keep</span><span class="nav-sub-lvl nums">22-30</span></a><a href="../blackfathom-deeps/"><span>Blackfathom Deeps</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../stockade/"><span>Stormwind Stockade</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../gnomeregan/"><span>Gnomeregan</span><span class="nav-sub-lvl nums">26-36</span></a><a href="../scarlet-monastery/"><span>Scarlet Monastery</span><span class="nav-sub-lvl nums">26-45</span></a><a href="../razorfen-kraul/"><span>Razorfen Kraul</span><span class="nav-sub-lvl nums">32-42</span></a><a href="../razorfen-downs/"><span>Razorfen Downs</span><span class="nav-sub-lvl nums">37-47</span></a><a href="../uldaman/"><span>Uldaman</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../zulfarrak/"><span>Zul&#39;Farrak</span><span class="nav-sub-lvl nums">46-56</span></a><a href="../maraudon/"><span>Maraudon</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../sunken-temple/"><span>Sunken Temple</span><span class="nav-sub-lvl nums">50-60</span></a><a href="../blackrock-depths/"><span>Blackrock Depths</span><span class="nav-sub-lvl nums">52-60</span></a><a href="../dire-maul/"><span>Dire Maul</span><span class="nav-sub-lvl nums">44-54</span></a><a href="../stratholme/"><span>Stratholme</span><span class="nav-sub-lvl nums">48-58</span></a><a href="../scholomance/"><span>Scholomance</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../ruins-of-lordaeron/"><span>Ruins of Lordaeron</span></a><a href="../hall-of-thanes/"><span>The Hall of Thanes</span></a><a href="./"><span>Alcaz Prison</span><span class="nav-sub-lvl nums">48-53</span></a><a href="../blackmaw-hold/"><span>Blackmaw Hold</span><span class="nav-sub-lvl nums">55-60</span></a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link">Raids</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../raids/">All raids</a>
+    <a href="../../raids/molten-core/">Molten Core</a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link">Theorycraft</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../talents/">Talent calculator</a>
+    <a href="../../optimisation/">Item builder</a>
+    <a href="../../logs/">BrokenLogs</a>
+    <a href="../../simulateur-dps/">DPS simulator</a>
+    
+  </div>
+</details>
+<a class="nav-link" href="../../tier-list/" >Tier list</a>
+<a class="nav-link" href="../../leveling/" >Leveling 1-60</a>
+<a class="nav-link" href="../../races/" >Which race</a>
+<a class="nav-link" href="../../glossaire/" >Spell glossary</a>
+<a class="nav-link" href="../../transmogrification/" >Transmog</a>
+<a class="nav-link" href="../../faq/" >FAQ</a>
+<a class="nav-link" href="../../artisans/" >Crafters</a>
+
+
+
+    </nav>
+    
+
+<a class="nav-cta-button" href="../../addon/" >
+  <svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+  BrokenMeta addon
+</a>
+
+
+  </div>
+</div>
+
+
+<nav class="wow-specbar" aria-label="Specialization guides">
+  <div class="wow-specbar-inner">
+  <div class="wow-specbar-group" style="--cc: #ff7c0a">
+    <a class="wow-spec-link" href="../../guides/druid/balance/" title="Druid — Balance"><img src="../../../../assets/img/spec/druid-balance.png" alt="Druid — Balance" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/druid/feral-combat/" title="Druid — Feral Combat"><img src="../../../../assets/img/spec/druid-feral-combat.png" alt="Druid — Feral Combat" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/druid/restoration/" title="Druid — Restoration"><img src="../../../../assets/img/spec/druid-restoration.png" alt="Druid — Restoration" width="32" height="32" loading="lazy"></a>
+  </div><div class="wow-specbar-group" style="--cc: #aad372">
+    <a class="wow-spec-link" href="../../guides/hunter/beast-mastery/" title="Hunter — Beast Mastery"><img src="../../../../assets/img/spec/hunter-beast-mastery.png" alt="Hunter — Beast Mastery" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/hunter/marksmanship/" title="Hunter — Marksmanship"><img src="../../../../assets/img/spec/hunter-marksmanship.png" alt="Hunter — Marksmanship" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/hunter/survival/" title="Hunter — Survival"><img src="../../../../assets/img/spec/hunter-survival.png" alt="Hunter — Survival" width="32" height="32" loading="lazy"></a>
+  </div><div class="wow-specbar-group" style="--cc: #3fc7eb">
+    <a class="wow-spec-link" href="../../guides/mage/arcane/" title="Mage — Arcane"><img src="../../../../assets/img/spec/mage-arcane.png" alt="Mage — Arcane" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/mage/fire/" title="Mage — Fire"><img src="../../../../assets/img/spec/mage-fire.png" alt="Mage — Fire" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/mage/frost/" title="Mage — Frost"><img src="../../../../assets/img/spec/mage-frost.png" alt="Mage — Frost" width="32" height="32" loading="lazy"></a>
+  </div><div class="wow-specbar-group" style="--cc: #f48cba">
+    <a class="wow-spec-link" href="../../guides/paladin/holy/" title="Paladin — Holy"><img src="../../../../assets/img/spec/paladin-holy.png" alt="Paladin — Holy" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/paladin/protection/" title="Paladin — Protection"><img src="../../../../assets/img/spec/paladin-protection.png" alt="Paladin — Protection" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/paladin/retribution/" title="Paladin — Retribution"><img src="../../../../assets/img/spec/paladin-retribution.png" alt="Paladin — Retribution" width="32" height="32" loading="lazy"></a>
+  </div><div class="wow-specbar-group" style="--cc: #ffffff">
+    <a class="wow-spec-link" href="../../guides/priest/discipline/" title="Priest — Discipline"><img src="../../../../assets/img/spec/priest-discipline.png" alt="Priest — Discipline" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/priest/holy/" title="Priest — Holy"><img src="../../../../assets/img/spec/priest-holy.png" alt="Priest — Holy" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/priest/shadow/" title="Priest — Shadow"><img src="../../../../assets/img/spec/priest-shadow.png" alt="Priest — Shadow" width="32" height="32" loading="lazy"></a>
+  </div><div class="wow-specbar-group" style="--cc: #fff468">
+    <a class="wow-spec-link" href="../../guides/rogue/assassination/" title="Rogue — Assassination"><img src="../../../../assets/img/spec/rogue-assassination.png" alt="Rogue — Assassination" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/rogue/combat/" title="Rogue — Combat"><img src="../../../../assets/img/spec/rogue-combat.png" alt="Rogue — Combat" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/rogue/subtlety/" title="Rogue — Subtlety"><img src="../../../../assets/img/spec/rogue-subtlety.png" alt="Rogue — Subtlety" width="32" height="32" loading="lazy"></a>
+  </div><div class="wow-specbar-group" style="--cc: #0070dd">
+    <a class="wow-spec-link" href="../../guides/shaman/elemental/" title="Shaman — Elemental"><img src="../../../../assets/img/spec/shaman-elemental.png" alt="Shaman — Elemental" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/shaman/enhancement/" title="Shaman — Enhancement"><img src="../../../../assets/img/spec/shaman-enhancement.png" alt="Shaman — Enhancement" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/shaman/restoration/" title="Shaman — Restoration"><img src="../../../../assets/img/spec/shaman-restoration.png" alt="Shaman — Restoration" width="32" height="32" loading="lazy"></a>
+  </div><div class="wow-specbar-group" style="--cc: #8788ee">
+    <a class="wow-spec-link" href="../../guides/warlock/affliction/" title="Warlock — Affliction"><img src="../../../../assets/img/spec/warlock-affliction.png" alt="Warlock — Affliction" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/warlock/demonology/" title="Warlock — Demonology"><img src="../../../../assets/img/spec/warlock-demonology.png" alt="Warlock — Demonology" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/warlock/destruction/" title="Warlock — Destruction"><img src="../../../../assets/img/spec/warlock-destruction.png" alt="Warlock — Destruction" width="32" height="32" loading="lazy"></a>
+  </div><div class="wow-specbar-group" style="--cc: #c69b6d">
+    <a class="wow-spec-link" href="../../guides/warrior/arms/" title="Warrior — Arms"><img src="../../../../assets/img/spec/warrior-arms.png" alt="Warrior — Arms" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/warrior/fury/" title="Warrior — Fury"><img src="../../../../assets/img/spec/warrior-fury.png" alt="Warrior — Fury" width="32" height="32" loading="lazy"></a><a class="wow-spec-link" href="../../guides/warrior/protection/" title="Warrior — Protection"><img src="../../../../assets/img/spec/warrior-protection.png" alt="Warrior — Protection" width="32" height="32" loading="lazy"></a>
+  </div>
+  </div>
+</nav>
+
+<div class="page">
+
+<nav class="crumbs" aria-label="Breadcrumb"><ol>
+<li><a href="../../../../en/">World of Warcraft: Forever</a></li><li><a href="../../../../en/wow-forever/dungeons/">Dungeons</a></li><li><span aria-current="page">Alcaz Prison</span></li>
+</ol></nav>
+
+
+
+
+<section class="gh-hero is-flat">
+  <div class="gh-in">
+    <div class="gh-main">
+      <div class="fiche-kicker">World of Warcraft: Forever · Dungeons</div>
+      <h1 class="gh-title">Alcaz Prison loot table, bosses and quests</h1>
+      
+      <div class="gh-chips">
+        <span class="gh-chip is-gold">Levels <b class="nums">48-53</b></span>
+        <span class="gh-chip">Dustwallow Marsh</span>
+        
+        <span class="gh-chip"><b class="nums">5</b> boss</span>
+        <span class="gh-chip"><b class="nums">34</b> items</span>
+        <span class="gh-chip"><b class="nums">3</b> quests</span>
+      </div>
+      
+      <p class="gh-lede">The equippable items of Alcaz Prison (48-53), with their real stats in Forever. Filter by item type, primary stat and secondary stats.</p>
+      
+      <p class="gh-updated">Updated <time datetime="2026-12-05">Dec 05 2026</time> · location: Wowhead Forever guide</p>
+    </div>
+    <div class="gh-cta">
+      <a class="gh-btn is-primary" href="#par-specialisation">Best loot per spec</a>
+      <a class="gh-btn" href="#tableau">All items</a>
+    </div>
+  </div>
+</section>
+
+
+<nav class="gs-toc" aria-label="Contents">
+  <a href="#par-specialisation">Best loot per spec</a>
+  <a href="#boss">Boss</a>
+  <a href="#quetes">Quests</a>
+  <a href="#tableau">All items</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+
+<div class="gs-grid">
+
+
+<section class="gs-tile" id="par-specialisation">
+  <div class="gs-th"><h2 class="gs-h2">Best Alcaz Prison loot for each spec</h2></div>
+  <p class="gs-lede">The 3 items of this dungeon that add the most damage to each spec, from our simulator&#39;s stat weights. An item is only advised when at least one of its stats is useful to the spec and none of its primary stats (Strength, Agility, Intellect) is useless to it: an Intellect staff is never advised to a warrior (method and limits at the bottom of the page).</p>
+  <div class="dp-grid">
+    
+    <div class="dp-card" style="--c: #c69b6d">
+      <h3>Warrior</h3>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/warrior/fury/"><img src="../../../../assets/img/spec/warrior-fury.png" alt="Fury Warrior" width="20" height="20" loading="lazy">Fury</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=279474" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_sword_13.jpg" alt="Dustwallow Dirk" width="18" height="18" loading="lazy">Dustwallow Dirk</a></span><span><em>2</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=276738" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_weapon_shortblade_19.jpg" alt="Katerina&#39;s Shanker" width="18" height="18" loading="lazy">Katerina&#39;s Shanker</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=276739" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_plate12.jpg" alt="Cutthroat Chestguard" width="18" height="18" loading="lazy">Cutthroat Chestguard</a></span></div>
+        
+      </div>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/warrior/arms/"><img src="../../../../assets/img/spec/warrior-arms.png" alt="Arms Warrior" width="20" height="20" loading="lazy">Arms</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=276732" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_mace_04.jpg" alt="Alcaz Willcrusher" width="18" height="18" loading="lazy">Alcaz Willcrusher</a></span><span><em>2</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287020" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_leather_08.jpg" alt="Defias Enforcer&#39;s Chest" width="18" height="18" loading="lazy">Defias Enforcer&#39;s Chest</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=276739" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_plate12.jpg" alt="Cutthroat Chestguard" width="18" height="18" loading="lazy">Cutthroat Chestguard</a></span></div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="dp-card" style="--c: #fff468">
+      <h3>Rogue</h3>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/rogue/combat/"><img src="../../../../assets/img/spec/rogue-combat.png" alt="Combat Rogue" width="20" height="20" loading="lazy">Combat</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=279474" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_sword_13.jpg" alt="Dustwallow Dirk" width="18" height="18" loading="lazy">Dustwallow Dirk</a></span><span><em>2</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=276738" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_weapon_shortblade_19.jpg" alt="Katerina&#39;s Shanker" width="18" height="18" loading="lazy">Katerina&#39;s Shanker</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287020" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_leather_08.jpg" alt="Defias Enforcer&#39;s Chest" width="18" height="18" loading="lazy">Defias Enforcer&#39;s Chest</a></span></div>
+        
+      </div>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/rogue/assassination/"><img src="../../../../assets/img/spec/rogue-assassination.png" alt="Assassination Rogue" width="20" height="20" loading="lazy">Assassination</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=279474" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_sword_13.jpg" alt="Dustwallow Dirk" width="18" height="18" loading="lazy">Dustwallow Dirk</a></span><span><em>2</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=276738" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_weapon_shortblade_19.jpg" alt="Katerina&#39;s Shanker" width="18" height="18" loading="lazy">Katerina&#39;s Shanker</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287020" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_leather_08.jpg" alt="Defias Enforcer&#39;s Chest" width="18" height="18" loading="lazy">Defias Enforcer&#39;s Chest</a></span></div>
+        
+      </div>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/rogue/subtlety/"><img src="../../../../assets/img/spec/rogue-subtlety.png" alt="Subtlety Rogue" width="20" height="20" loading="lazy">Subtlety</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=279474" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_sword_13.jpg" alt="Dustwallow Dirk" width="18" height="18" loading="lazy">Dustwallow Dirk</a></span><span><em>2</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=276738" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_weapon_shortblade_19.jpg" alt="Katerina&#39;s Shanker" width="18" height="18" loading="lazy">Katerina&#39;s Shanker</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287020" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_leather_08.jpg" alt="Defias Enforcer&#39;s Chest" width="18" height="18" loading="lazy">Defias Enforcer&#39;s Chest</a></span></div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="dp-card" style="--c: #f48cba">
+      <h3>Paladin</h3>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/paladin/retribution/"><img src="../../../../assets/img/spec/paladin-retribution.png" alt="Retribution Paladin" width="20" height="20" loading="lazy">Retribution</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=276732" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_mace_04.jpg" alt="Alcaz Willcrusher" width="18" height="18" loading="lazy">Alcaz Willcrusher</a></span><span><em>2</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=276739" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_plate12.jpg" alt="Cutthroat Chestguard" width="18" height="18" loading="lazy">Cutthroat Chestguard</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287020" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_leather_08.jpg" alt="Defias Enforcer&#39;s Chest" width="18" height="18" loading="lazy">Defias Enforcer&#39;s Chest</a></span></div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="dp-card" style="--c: #0070dd">
+      <h3>Shaman</h3>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/shaman/enhancement/"><img src="../../../../assets/img/spec/shaman-enhancement.png" alt="Enhancement Shaman" width="20" height="20" loading="lazy">Enhancement</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=279474" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_sword_13.jpg" alt="Dustwallow Dirk" width="18" height="18" loading="lazy">Dustwallow Dirk</a></span><span><em>2</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=276738" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_weapon_shortblade_19.jpg" alt="Katerina&#39;s Shanker" width="18" height="18" loading="lazy">Katerina&#39;s Shanker</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287020" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_leather_08.jpg" alt="Defias Enforcer&#39;s Chest" width="18" height="18" loading="lazy">Defias Enforcer&#39;s Chest</a></span></div>
+        
+      </div>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/shaman/elemental/"><img src="../../../../assets/img/spec/shaman-elemental.png" alt="Elemental Shaman" width="20" height="20" loading="lazy">Elemental</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287025" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_staff_03.jpg" alt="Enchantresses&#39; Spire" width="18" height="18" loading="lazy">Enchantresses&#39; Spire</a></span><span><em>2</em><a class="dg-q2" href="https://www.wowhead.com/forever/item=279826" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_pants_10.jpg" alt="Marshdweller&#39;s Pants" width="18" height="18" loading="lazy">Marshdweller&#39;s Pants</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287018" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_17.jpg" alt="Compound Gloves" width="18" height="18" loading="lazy">Compound Gloves</a></span></div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="dp-card" style="--c: #3fc7eb">
+      <h3>Mage</h3>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/mage/fire/"><img src="../../../../assets/img/spec/mage-fire.png" alt="Fire Mage" width="20" height="20" loading="lazy">Fire</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287025" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_staff_03.jpg" alt="Enchantresses&#39; Spire" width="18" height="18" loading="lazy">Enchantresses&#39; Spire</a></span><span><em>2</em><a class="dg-q2" href="https://www.wowhead.com/forever/item=279826" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_pants_10.jpg" alt="Marshdweller&#39;s Pants" width="18" height="18" loading="lazy">Marshdweller&#39;s Pants</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287018" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_17.jpg" alt="Compound Gloves" width="18" height="18" loading="lazy">Compound Gloves</a></span></div>
+        
+      </div>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/mage/arcane/"><img src="../../../../assets/img/spec/mage-arcane.png" alt="Arcane Mage" width="20" height="20" loading="lazy">Arcane</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287025" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_staff_03.jpg" alt="Enchantresses&#39; Spire" width="18" height="18" loading="lazy">Enchantresses&#39; Spire</a></span><span><em>2</em><a class="dg-q2" href="https://www.wowhead.com/forever/item=279826" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_pants_10.jpg" alt="Marshdweller&#39;s Pants" width="18" height="18" loading="lazy">Marshdweller&#39;s Pants</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287018" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_17.jpg" alt="Compound Gloves" width="18" height="18" loading="lazy">Compound Gloves</a></span></div>
+        
+      </div>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/mage/frost/"><img src="../../../../assets/img/spec/mage-frost.png" alt="Frost Mage" width="20" height="20" loading="lazy">Frost</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287025" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_staff_03.jpg" alt="Enchantresses&#39; Spire" width="18" height="18" loading="lazy">Enchantresses&#39; Spire</a></span><span><em>2</em><a class="dg-q2" href="https://www.wowhead.com/forever/item=279826" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_pants_10.jpg" alt="Marshdweller&#39;s Pants" width="18" height="18" loading="lazy">Marshdweller&#39;s Pants</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287018" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_17.jpg" alt="Compound Gloves" width="18" height="18" loading="lazy">Compound Gloves</a></span></div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="dp-card" style="--c: #ffffff">
+      <h3>Priest</h3>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/priest/shadow/"><img src="../../../../assets/img/spec/priest-shadow.png" alt="Shadow Priest" width="20" height="20" loading="lazy">Shadow</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287025" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_staff_03.jpg" alt="Enchantresses&#39; Spire" width="18" height="18" loading="lazy">Enchantresses&#39; Spire</a></span><span><em>2</em><a class="dg-q2" href="https://www.wowhead.com/forever/item=279826" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_pants_10.jpg" alt="Marshdweller&#39;s Pants" width="18" height="18" loading="lazy">Marshdweller&#39;s Pants</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287018" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_17.jpg" alt="Compound Gloves" width="18" height="18" loading="lazy">Compound Gloves</a></span></div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="dp-card" style="--c: #ff7c0a">
+      <h3>Druid</h3>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/druid/balance/"><img src="../../../../assets/img/spec/druid-balance.png" alt="Balance Druid" width="20" height="20" loading="lazy">Balance</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287025" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_staff_03.jpg" alt="Enchantresses&#39; Spire" width="18" height="18" loading="lazy">Enchantresses&#39; Spire</a></span><span><em>2</em><a class="dg-q2" href="https://www.wowhead.com/forever/item=279826" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_pants_10.jpg" alt="Marshdweller&#39;s Pants" width="18" height="18" loading="lazy">Marshdweller&#39;s Pants</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287018" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_17.jpg" alt="Compound Gloves" width="18" height="18" loading="lazy">Compound Gloves</a></span></div>
+        
+      </div>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/druid/feral-combat/"><img src="../../../../assets/img/spec/druid-feral-combat.png" alt="Feral Combat Druid" width="20" height="20" loading="lazy">Feral Combat</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287020" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_leather_08.jpg" alt="Defias Enforcer&#39;s Chest" width="18" height="18" loading="lazy">Defias Enforcer&#39;s Chest</a></span><span><em>2</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287019" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_bandana_03.jpg" alt="Defias Enforcer&#39;s Mask" width="18" height="18" loading="lazy">Defias Enforcer&#39;s Mask</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=276741" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_08.jpg" alt="Defias Enforcer&#39;s Shoulderpads" width="18" height="18" loading="lazy">Defias Enforcer&#39;s Shoulderpads</a></span></div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="dp-card" style="--c: #8788ee">
+      <h3>Warlock</h3>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/warlock/affliction/"><img src="../../../../assets/img/spec/warlock-affliction.png" alt="Affliction Warlock" width="20" height="20" loading="lazy">Affliction</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287025" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_staff_03.jpg" alt="Enchantresses&#39; Spire" width="18" height="18" loading="lazy">Enchantresses&#39; Spire</a></span><span><em>2</em><a class="dg-q2" href="https://www.wowhead.com/forever/item=279826" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_pants_10.jpg" alt="Marshdweller&#39;s Pants" width="18" height="18" loading="lazy">Marshdweller&#39;s Pants</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287018" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_17.jpg" alt="Compound Gloves" width="18" height="18" loading="lazy">Compound Gloves</a></span></div>
+        
+      </div>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/warlock/demonology/"><img src="../../../../assets/img/spec/warlock-demonology.png" alt="Demonology Warlock" width="20" height="20" loading="lazy">Demonology</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287025" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_staff_03.jpg" alt="Enchantresses&#39; Spire" width="18" height="18" loading="lazy">Enchantresses&#39; Spire</a></span><span><em>2</em><a class="dg-q2" href="https://www.wowhead.com/forever/item=279826" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_pants_10.jpg" alt="Marshdweller&#39;s Pants" width="18" height="18" loading="lazy">Marshdweller&#39;s Pants</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287018" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_17.jpg" alt="Compound Gloves" width="18" height="18" loading="lazy">Compound Gloves</a></span></div>
+        
+      </div>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/warlock/destruction/"><img src="../../../../assets/img/spec/warlock-destruction.png" alt="Destruction Warlock" width="20" height="20" loading="lazy">Destruction</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287025" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_staff_03.jpg" alt="Enchantresses&#39; Spire" width="18" height="18" loading="lazy">Enchantresses&#39; Spire</a></span><span><em>2</em><a class="dg-q2" href="https://www.wowhead.com/forever/item=279826" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_pants_10.jpg" alt="Marshdweller&#39;s Pants" width="18" height="18" loading="lazy">Marshdweller&#39;s Pants</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287018" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_17.jpg" alt="Compound Gloves" width="18" height="18" loading="lazy">Compound Gloves</a></span></div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="dp-card" style="--c: #aad372">
+      <h3>Hunter</h3>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/hunter/marksmanship/"><img src="../../../../assets/img/spec/hunter-marksmanship.png" alt="Marksmanship Hunter" width="20" height="20" loading="lazy">Marksmanship</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287026" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_musket_02.jpg" alt="Escape Plan" width="18" height="18" loading="lazy">Escape Plan</a></span><span><em>2</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=276746" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_pants_06.jpg" alt="Defias Enforcer&#39;s Legguards" width="18" height="18" loading="lazy">Defias Enforcer&#39;s Legguards</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=276739" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_plate12.jpg" alt="Cutthroat Chestguard" width="18" height="18" loading="lazy">Cutthroat Chestguard</a></span></div>
+        
+      </div>
+      
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="../../guides/hunter/beast-mastery/"><img src="../../../../assets/img/spec/hunter-beast-mastery.png" alt="Beast Mastery Hunter" width="20" height="20" loading="lazy">Beast Mastery</a>
+        <div class="dp-items"><span><em>1</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=287026" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_musket_02.jpg" alt="Escape Plan" width="18" height="18" loading="lazy">Escape Plan</a></span><span><em>2</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=276746" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_pants_06.jpg" alt="Defias Enforcer&#39;s Legguards" width="18" height="18" loading="lazy">Defias Enforcer&#39;s Legguards</a></span><span><em>3</em><a class="dg-q3" href="https://www.wowhead.com/forever/item=276739" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_plate12.jpg" alt="Cutthroat Chestguard" width="18" height="18" loading="lazy">Cutthroat Chestguard</a></span></div>
+        
+      </div>
+      
+    </div>
+    
+  </div>
+</section>
+
+
+
+<section class="gs-tile" id="boss">
+  <div class="gs-th"><h2 class="gs-h2">Alcaz Prison bosses and their loot</h2><span class="gs-meta">5 BOSS · IN ENCOUNTER ORDER</span></div>
+  <div class="db-grid">
+  
+    
+    <div class="db-card">
+      <h3>Tidemistress Ca&#39;zass<span class="nums">#1 · 3</span></h3>
+      <div class="db-it"><a class="dg-q3" href="https://www.wowhead.com/forever/item=276737" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_cape_05.jpg" alt="Cloak of the Tidemistress" width="24" height="24" loading="lazy">Cloak of the Tidemistress</a><small>Back</small></div><div class="db-it"><a class="dg-q3" href="https://www.wowhead.com/forever/item=276736" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_bracer_07.jpg" alt="Seascale Bracers" width="24" height="24" loading="lazy">Seascale Bracers</a><small>Wrists · Mail</small></div><div class="db-it"><a class="dg-q3" href="https://www.wowhead.com/forever/item=276735" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_wand_01.jpg" alt="Tidesong Wand" width="24" height="24" loading="lazy">Tidesong Wand</a><small>Ranged · Wands</small></div>
+      
+    </div>
+  
+    
+    <div class="db-card">
+      <h3>Overseer Wrex<span class="nums">#2 · 3</span></h3>
+      <div class="db-it"><a class="dg-q3" href="https://www.wowhead.com/forever/item=276733" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_26.jpg" alt="Grips of Control" width="24" height="24" loading="lazy">Grips of Control</a><small>Hands · Plate Mail</small></div><div class="db-it"><a class="dg-q3" href="https://www.wowhead.com/forever/item=276734" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_ring_64.jpg" alt="Wrex&#39;s Pinky Ring" width="24" height="24" loading="lazy">Wrex&#39;s Pinky Ring</a><small>Finger</small></div><div class="db-it"><a class="dg-q3" href="https://www.wowhead.com/forever/item=276732" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_mace_04.jpg" alt="Alcaz Willcrusher" width="24" height="24" loading="lazy">Alcaz Willcrusher</a><small>Two-hand · Two-Handed Maces</small></div>
+      
+    </div>
+  
+    
+    <div class="db-card">
+      <h3>The Questioner<span class="nums">#3 · 3</span></h3>
+      <div class="db-it"><a class="dg-q3" href="https://www.wowhead.com/forever/item=276741" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_08.jpg" alt="Defias Enforcer&#39;s Shoulderpads" width="24" height="24" loading="lazy">Defias Enforcer&#39;s Shoulderpads</a><small>Shoulders · Leather</small></div><div class="db-it"><a class="dg-q3" href="https://www.wowhead.com/forever/item=276742" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_belt_12.jpg" alt="Girdle of Extracted Answers" width="24" height="24" loading="lazy">Girdle of Extracted Answers</a><small>Waist · Plate Mail</small></div><div class="db-it"><a class="dg-q3" href="https://www.wowhead.com/forever/item=276743" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_armorkit_02.jpg" alt="Fingerbreaker Stamp" width="24" height="24" loading="lazy">Fingerbreaker Stamp</a><small>Trinket</small></div>
+      
+    </div>
+  
+    
+    <div class="db-card">
+      <h3>Katerina the Cleaner<span class="nums">#4 · 3</span></h3>
+      <div class="db-it"><a class="dg-q3" href="https://www.wowhead.com/forever/item=276740" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_necklace_13.jpg" alt="Sentimental Locket" width="24" height="24" loading="lazy">Sentimental Locket</a><small>Neck</small></div><div class="db-it"><a class="dg-q3" href="https://www.wowhead.com/forever/item=276739" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_plate12.jpg" alt="Cutthroat Chestguard" width="24" height="24" loading="lazy">Cutthroat Chestguard</a><small>Chest · Mail</small></div><div class="db-it"><a class="dg-q3" href="https://www.wowhead.com/forever/item=276738" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_weapon_shortblade_19.jpg" alt="Katerina&#39;s Shanker" width="24" height="24" loading="lazy">Katerina&#39;s Shanker</a><small>One-hand · Daggers</small></div>
+      
+    </div>
+  
+    
+    <div class="db-card">
+      <h3>Blazeroar<span class="nums">#5 · 3</span></h3>
+      <div class="db-it"><a class="dg-q3" href="https://www.wowhead.com/forever/item=276745" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_cloth_20.jpg" alt="Beastbond Robe" width="24" height="24" loading="lazy">Beastbond Robe</a><small>Chest · Cloth</small></div><div class="db-it"><a class="dg-q3" href="https://www.wowhead.com/forever/item=276746" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_pants_06.jpg" alt="Defias Enforcer&#39;s Legguards" width="24" height="24" loading="lazy">Defias Enforcer&#39;s Legguards</a><small>Legs · Leather</small></div><div class="db-it"><a class="dg-q3" href="https://www.wowhead.com/forever/item=276744" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_bag_06.jpg" alt="Zarla&#39;s Snack Pouch" width="24" height="24" loading="lazy">Zarla&#39;s Snack Pouch</a><small>Trinket</small></div>
+      
+    </div>
+  
+  </div>
+  
+  
+  <div class="db-others"><b>Other creatures</b>
+    <div class="db-ot"><span>Strashaz Enchantress</span><div><a class="dg-q3" href="https://www.wowhead.com/forever/item=287025" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_staff_03.jpg" alt="Enchantresses&#39; Spire" width="20" height="20" loading="lazy">Enchantresses&#39; Spire</a></div></div>
+  </div>
+  
+</section>
+
+
+
+<section class="gs-tile" id="quetes">
+  <div class="gs-th"><h2 class="gs-h2">Alcaz Prison quests</h2><span class="gs-meta">3 QUESTS</span></div>
+  <div class="dq-grid">
+  
+    <div class="dq-card">
+      <h3>A Bit of Wet Work</h3>
+      
+      <div class="db-it"><a class="dg-q2" href="https://www.wowhead.com/forever/item=279825" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_03.jpg" alt="Theramore Defender&#39;s Gauntlets" width="24" height="24" loading="lazy">Theramore Defender&#39;s Gauntlets</a><small>Hands</small></div>
+    </div>
+  
+    <div class="dq-card">
+      <h3>A Little Payback</h3>
+      
+      <div class="db-it"><a class="dg-q2" href="https://www.wowhead.com/forever/item=279824" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_03.jpg" alt="Kor&#39;kron Battle Gauntlets" width="24" height="24" loading="lazy">Kor&#39;kron Battle Gauntlets</a><small>Hands</small></div>
+    </div>
+  
+    <div class="dq-card">
+      <h3>Blood Red Bandanas</h3>
+      
+      <div class="db-it"><a class="dg-q2" href="https://www.wowhead.com/forever/item=279448" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_bandana_03.jpg" alt="Bloodsplattered Bandana" width="24" height="24" loading="lazy">Bloodsplattered Bandana</a><small>Head</small></div><div class="db-it"><a class="dg-q2" href="https://www.wowhead.com/forever/item=279473" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_clothscrap_02.jpg" alt="Makeshift Belt" width="24" height="24" loading="lazy">Makeshift Belt</a><small>Waist</small></div>
+    </div>
+  
+  </div>
+</section>
+
+
+
+
+<section class="gs-tile" id="tableau">
+  <div class="gs-th"><h2 class="gs-h2">All Alcaz Prison items</h2><span class="gs-meta">34 ITEMS</span></div>
+  <details class="gs-more rb-filt"><summary>Filter (type, stats, level)</summary>
+  <div class="dg-filters" id="dgFilters">
+    <fieldset class="dg-facet">
+      <legend>Item type</legend>
+      <div class="dg-facet-grid">
+      <label class="dg-check"><input type="checkbox" data-facet="type" value="Leather">Leather</label>
+      <label class="dg-check"><input type="checkbox" data-facet="type" value="Cloth">Cloth</label>
+      <label class="dg-check"><input type="checkbox" data-facet="type" value="Mail">Mail</label>
+      <label class="dg-check"><input type="checkbox" data-facet="type" value="Plate Mail">Plate Mail</label>
+      <label class="dg-check"><input type="checkbox" data-facet="type" value="Two-Handed Maces">Two-Handed Maces</label>
+      <label class="dg-check"><input type="checkbox" data-facet="type" value="Staves">Staves</label>
+      <label class="dg-check"><input type="checkbox" data-facet="type" value="Daggers">Daggers</label>
+      <label class="dg-check"><input type="checkbox" data-facet="type" value="Shield">Shield</label>
+      <label class="dg-check"><input type="checkbox" data-facet="type" value="Guns">Guns</label>
+      <label class="dg-check"><input type="checkbox" data-facet="type" value="Wands">Wands</label></div>
+    </fieldset>
+    <fieldset class="dg-facet">
+      <legend>Primary stat</legend>
+      <div class="dg-facet-grid"><label class="dg-check"><input type="checkbox" data-facet="primary" value="str">Strength</label><label class="dg-check"><input type="checkbox" data-facet="primary" value="agi">Agility</label><label class="dg-check"><input type="checkbox" data-facet="primary" value="int">Intellect</label></div>
+    </fieldset>
+    <fieldset class="dg-facet">
+      <legend>Secondary stats (the item must have all checked ones)</legend>
+      <div class="dg-facet-grid"><label class="dg-check"><input type="checkbox" data-facet="secondary" value="sta">Stamina</label><label class="dg-check"><input type="checkbox" data-facet="secondary" value="spi">Spirit</label><label class="dg-check"><input type="checkbox" data-facet="secondary" value="armor">Armor</label><label class="dg-check"><input type="checkbox" data-facet="secondary" value="critstrkrtng">Critical Strike</label><label class="dg-check"><input type="checkbox" data-facet="secondary" value="hastertng">Haste</label><label class="dg-check"><input type="checkbox" data-facet="secondary" value="hitrtng">Hit</label><label class="dg-check"><input type="checkbox" data-facet="secondary" value="defrtng">Defense</label><label class="dg-check"><input type="checkbox" data-facet="secondary" value="manargn">Mp5</label><label class="dg-check"><input type="checkbox" data-facet="secondary" value="atkpwr">Attack Power</label><label class="dg-check"><input type="checkbox" data-facet="secondary" value="splpwr">Spell Power</label><label class="dg-check"><input type="checkbox" data-facet="secondary" value="spldmg">Spell damage</label></div>
+    </fieldset>
+    <fieldset class="dg-facet dg-facet-level">
+      <legend>Required level</legend>
+      <div class="dg-level-range">
+        <input type="number" id="dgLevelMin" min="0" placeholder="Min">
+        <span>–</span>
+        <input type="number" id="dgLevelMax" min="0" placeholder="Max">
+      </div>
+    </fieldset>
+    <button type="button" id="dgReset" class="dg-reset">Reset</button>
+  </div>
+  </details>
+  <p class="gs-meta nums" id="dgCount" style="margin:10px 0 6px"></p>
+  <div class="gs-scroll"><table class="pf-table dg-table" id="dgTable">
+    <thead><tr><th>Slot</th><th>Item</th><th class="rb-hm">Type</th><th id="dgSortReq" class="dg-sortable" tabindex="0" role="button">Required level<span class="dg-sort-arrow" aria-hidden="true"></span></th><th>Stats</th><th>Drops from</th></tr></thead>
+    <tbody>
+    <tr data-type="Leather" data-stats='{"armor": 117, "critstrkrtng": 14, "sta": 17}' data-req="48">
+      <td data-first>Head</td>
+      <td><a class="dg-q2" href="https://www.wowhead.com/forever/item=279448" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_bandana_03.jpg" alt="Bloodsplattered Bandana" width="24" height="24" loading="lazy">Bloodsplattered Bandana</a></td>
+      <td class="rb-hm">Leather</td>
+      <td class="nums" style="text-align:left">48</td>
+      <td>+17 Stamina · +14 Critical Strike · +117 Armor</td>
+      <td><span class="rb-src is-quest">Quest reward</span></td>
+      
+    </tr>
+    <tr data-type="Cloth" data-stats='{"armor": 62, "spi": 10, "sta": 22}' data-req="48">
+      <td data-first>Head</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=287017" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_helmet_12.jpg" alt="Chaplain&#39;s Mitre" width="24" height="24" loading="lazy">Chaplain&#39;s Mitre</a></td>
+      <td class="rb-hm">Cloth</td>
+      <td class="nums" style="text-align:left">48</td>
+      <td>+10 Spirit · +22 Stamina · +62 Armor</td>
+      <td><span class="rb-src">Boss not confirmed</span></td>
+      
+    </tr>
+    <tr data-type="Leather" data-stats='{"armor": 124, "atkpwr": 30, "sta": 20}' data-req="48">
+      <td data-first>Head</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=287019" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_bandana_03.jpg" alt="Defias Enforcer&#39;s Mask" width="24" height="24" loading="lazy">Defias Enforcer&#39;s Mask</a></td>
+      <td class="rb-hm">Leather</td>
+      <td class="nums" style="text-align:left">48</td>
+      <td>+20 Stamina · +30 Attack Power · +124 Armor</td>
+      <td><span class="rb-src">Boss not confirmed</span></td>
+      
+    </tr>
+    <tr data-type="" data-stats='{"int": 10, "spi": 7, "splpwr": 8}' data-req="48">
+      <td data-first>Neck</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=279833" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_necklace_15.jpg" alt="Courier&#39;s Clasp" width="24" height="24" loading="lazy">Courier&#39;s Clasp</a></td>
+      <td class="rb-hm"></td>
+      <td class="nums" style="text-align:left">48</td>
+      <td>+10 Intellect · +7 Spirit · +8 Spell Power</td>
+      <td><span class="rb-src is-quest">Quest reward</span></td>
+      
+    </tr>
+    <tr data-type="" data-stats='{"atkpwr": 15, "defrtng": 5, "sta": 11}' data-req="47">
+      <td data-first>Neck</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=287024" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_talisman_05.jpg" alt="Mark of Captivity" width="24" height="24" loading="lazy">Mark of Captivity</a></td>
+      <td class="rb-hm"></td>
+      <td class="nums" style="text-align:left">47</td>
+      <td>+11 Stamina · +15 Attack Power · +5 Defense</td>
+      <td><span class="rb-src">Boss not confirmed</span></td>
+      
+    </tr>
+    <tr data-type="" data-stats='{"hitrtng": 10, "shares": 9, "str": 7}' data-req="49">
+      <td data-first>Neck</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=276740" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_necklace_13.jpg" alt="Sentimental Locket" width="24" height="24" loading="lazy">Sentimental Locket</a></td>
+      <td class="rb-hm"></td>
+      <td class="nums" style="text-align:left">49</td>
+      <td>+7 Strength · +10 Hit</td>
+      <td><span class="rb-src is-ok">Katerina the Cleaner</span></td>
+      
+    </tr>
+    <tr data-type="Leather" data-stats='{"armor": 115, "atkpwr": 28, "critstrkrtng": 7, "sta": 13}' data-req="48">
+      <td data-first>Shoulders</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=276741" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_08.jpg" alt="Defias Enforcer&#39;s Shoulderpads" width="24" height="24" loading="lazy">Defias Enforcer&#39;s Shoulderpads</a></td>
+      <td class="rb-hm">Leather</td>
+      <td class="nums" style="text-align:left">48</td>
+      <td>+13 Stamina · +28 Attack Power · +7 Critical Strike · +115 Armor</td>
+      <td><span class="rb-src is-ok">The Questioner</span></td>
+      
+    </tr>
+    <tr data-type="Mail" data-stats='{"armor": 223, "hitrtng": 8, "spi": 3, "sta": 14}' data-req="48">
+      <td data-first>Shoulders</td>
+      <td><a class="dg-q2" href="https://www.wowhead.com/forever/item=279829" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_07.jpg" alt="Naga Scale Spaulders" width="24" height="24" loading="lazy">Naga Scale Spaulders</a></td>
+      <td class="rb-hm">Mail</td>
+      <td class="nums" style="text-align:left">48</td>
+      <td>+3 Spirit · +14 Stamina · +8 Hit · +223 Armor</td>
+      <td><span class="rb-src is-quest">Quest reward</span></td>
+      
+    </tr>
+    <tr data-type="Mail" data-stats='{"armor": 233, "sta": 15, "str": 10}' data-req="47">
+      <td data-first>Shoulders</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=287022" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_22.jpg" alt="Spaulders of Containment" width="24" height="24" loading="lazy">Spaulders of Containment</a></td>
+      <td class="rb-hm">Mail</td>
+      <td class="nums" style="text-align:left">47</td>
+      <td>+10 Strength · +15 Stamina · +233 Armor</td>
+      <td><span class="rb-src">Boss not confirmed</span></td>
+      
+    </tr>
+    <tr data-type="" data-stats='{"armor": 37, "hitrtng": 5, "sta": 13}' data-req="47">
+      <td data-first>Back</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=276737" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_cape_05.jpg" alt="Cloak of the Tidemistress" width="24" height="24" loading="lazy">Cloak of the Tidemistress</a></td>
+      <td class="rb-hm"></td>
+      <td class="nums" style="text-align:left">47</td>
+      <td>+13 Stamina · +5 Hit · +37 Armor</td>
+      <td><span class="rb-src is-ok">Tidemistress Ca&#39;zass</span></td>
+      
+    </tr>
+    <tr data-type="Cloth" data-stats='{"armor": 78, "int": 16, "spi": 16}' data-req="50">
+      <td data-first>Chest</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=276745" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_cloth_20.jpg" alt="Beastbond Robe" width="24" height="24" loading="lazy">Beastbond Robe</a></td>
+      <td class="rb-hm">Cloth</td>
+      <td class="nums" style="text-align:left">50</td>
+      <td>+16 Intellect · +16 Spirit · +78 Armor</td>
+      <td><span class="rb-src is-ok">Blazeroar</span></td>
+      
+    </tr>
+    <tr data-type="Mail" data-stats='{"armor": 322, "atkpwr": 32, "hitrtng": 10, "sta": 20}' data-req="49">
+      <td data-first>Chest</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=276739" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_plate12.jpg" alt="Cutthroat Chestguard" width="24" height="24" loading="lazy">Cutthroat Chestguard</a></td>
+      <td class="rb-hm">Mail</td>
+      <td class="nums" style="text-align:left">49</td>
+      <td>+20 Stamina · +32 Attack Power · +10 Hit · +322 Armor</td>
+      <td><span class="rb-src is-ok">Katerina the Cleaner</span></td>
+      
+    </tr>
+    <tr data-type="Leather" data-stats='{"agi": 22, "armor": 156, "sta": 11, "str": 14}' data-req="49">
+      <td data-first>Chest</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=287020" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_leather_08.jpg" alt="Defias Enforcer&#39;s Chest" width="24" height="24" loading="lazy">Defias Enforcer&#39;s Chest</a></td>
+      <td class="rb-hm">Leather</td>
+      <td class="nums" style="text-align:left">49</td>
+      <td>+14 Strength · +22 Agility · +11 Stamina · +156 Armor</td>
+      <td><span class="rb-src">Boss not confirmed</span></td>
+      
+    </tr>
+    <tr data-type="Plate Mail" data-stats='{"armor": 244, "defrtng": 8, "spi": 7, "sta": 8}' data-req="48">
+      <td data-first>Wrists</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=287023" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_bracer_16.jpg" alt="Iron-Wrought Cuffs" width="24" height="24" loading="lazy">Iron-Wrought Cuffs</a></td>
+      <td class="rb-hm">Plate Mail</td>
+      <td class="nums" style="text-align:left">48</td>
+      <td>+7 Spirit · +8 Stamina · +8 Defense · +244 Armor</td>
+      <td><span class="rb-src">Boss not confirmed</span></td>
+      
+    </tr>
+    <tr data-type="Mail" data-stats='{"armor": 136, "spldmg": 10, "sta": 8}' data-req="47">
+      <td data-first>Wrists</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=276736" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_bracer_07.jpg" alt="Seascale Bracers" width="24" height="24" loading="lazy">Seascale Bracers</a></td>
+      <td class="rb-hm">Mail</td>
+      <td class="nums" style="text-align:left">47</td>
+      <td>+8 Stamina · +10 Spell damage · +136 Armor</td>
+      <td><span class="rb-src is-ok">Tidemistress Ca&#39;zass</span></td>
+      
+    </tr>
+    <tr data-type="Cloth" data-stats='{"armor": 47, "hitrtng": 10, "splpwr": 11, "sta": 15}' data-req="47">
+      <td data-first>Hands</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=287018" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_17.jpg" alt="Compound Gloves" width="24" height="24" loading="lazy">Compound Gloves</a></td>
+      <td class="rb-hm">Cloth</td>
+      <td class="nums" style="text-align:left">47</td>
+      <td>+15 Stamina · +11 Spell Power · +10 Hit · +47 Armor</td>
+      <td><span class="rb-src">Boss not confirmed</span></td>
+      
+    </tr>
+    <tr data-type="Plate Mail" data-stats='{"armor": 342, "int": 12, "manargn": 5, "sta": 12}' data-req="47">
+      <td data-first>Hands</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=276733" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_26.jpg" alt="Grips of Control" width="24" height="24" loading="lazy">Grips of Control</a></td>
+      <td class="rb-hm">Plate Mail</td>
+      <td class="nums" style="text-align:left">47</td>
+      <td>+12 Intellect · +12 Stamina · +5 Mp5 · +342 Armor</td>
+      <td><span class="rb-src is-ok">Overseer Wrex</span></td>
+      
+    </tr>
+    <tr data-type="Plate Mail" data-stats='{"armor": 328, "critstrkrtng": 7, "int": 8, "sta": 9, "str": 6}' data-req="48">
+      <td data-first>Hands</td>
+      <td><a class="dg-q2" href="https://www.wowhead.com/forever/item=279824" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_03.jpg" alt="Kor&#39;kron Battle Gauntlets" width="24" height="24" loading="lazy">Kor&#39;kron Battle Gauntlets</a></td>
+      <td class="rb-hm">Plate Mail</td>
+      <td class="nums" style="text-align:left">48</td>
+      <td>+6 Strength · +8 Intellect · +9 Stamina · +7 Critical Strike · +328 Armor</td>
+      <td><span class="rb-src is-quest">Quest reward</span></td>
+      
+    </tr>
+    <tr data-type="Plate Mail" data-stats='{"armor": 328, "critstrkrtng": 7, "int": 8, "sta": 9, "str": 6}' data-req="48">
+      <td data-first>Hands</td>
+      <td><a class="dg-q2" href="https://www.wowhead.com/forever/item=279825" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_03.jpg" alt="Theramore Defender&#39;s Gauntlets" width="24" height="24" loading="lazy">Theramore Defender&#39;s Gauntlets</a></td>
+      <td class="rb-hm">Plate Mail</td>
+      <td class="nums" style="text-align:left">48</td>
+      <td>+6 Strength · +8 Intellect · +9 Stamina · +7 Critical Strike · +328 Armor</td>
+      <td><span class="rb-src is-quest">Quest reward</span></td>
+      
+    </tr>
+    <tr data-type="Plate Mail" data-stats='{"armor": 313, "sta": 15, "str": 12}' data-req="48">
+      <td data-first>Waist</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=276742" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_belt_12.jpg" alt="Girdle of Extracted Answers" width="24" height="24" loading="lazy">Girdle of Extracted Answers</a></td>
+      <td class="rb-hm">Plate Mail</td>
+      <td class="nums" style="text-align:left">48</td>
+      <td>+12 Strength · +15 Stamina · +313 Armor</td>
+      <td><span class="rb-src is-ok">The Questioner</span></td>
+      
+    </tr>
+    <tr data-type="Cloth" data-stats='{"armor": 40, "int": 12, "spi": 10, "splpwr": 6}' data-req="48">
+      <td data-first>Waist</td>
+      <td><a class="dg-q2" href="https://www.wowhead.com/forever/item=279473" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_clothscrap_02.jpg" alt="Makeshift Belt" width="24" height="24" loading="lazy">Makeshift Belt</a></td>
+      <td class="rb-hm">Cloth</td>
+      <td class="nums" style="text-align:left">48</td>
+      <td>+12 Intellect · +10 Spirit · +6 Spell Power · +40 Armor</td>
+      <td><span class="rb-src is-quest">Quest reward</span></td>
+      
+    </tr>
+    <tr data-type="Leather" data-stats='{"agi": 20, "armor": 138, "firres": 16, "hitrtng": 10}' data-req="50">
+      <td data-first>Legs</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=276746" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_pants_06.jpg" alt="Defias Enforcer&#39;s Legguards" width="24" height="24" loading="lazy">Defias Enforcer&#39;s Legguards</a></td>
+      <td class="rb-hm">Leather</td>
+      <td class="nums" style="text-align:left">50</td>
+      <td>+20 Agility · +10 Hit · +138 Armor</td>
+      <td><span class="rb-src is-ok">Blazeroar</span></td>
+      
+    </tr>
+    <tr data-type="Cloth" data-stats='{"armor": 62, "int": 8, "spi": 10, "splpwr": 11, "sta": 13}' data-req="48">
+      <td data-first>Legs</td>
+      <td><a class="dg-q2" href="https://www.wowhead.com/forever/item=279826" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_pants_10.jpg" alt="Marshdweller&#39;s Pants" width="24" height="24" loading="lazy">Marshdweller&#39;s Pants</a></td>
+      <td class="rb-hm">Cloth</td>
+      <td class="nums" style="text-align:left">48</td>
+      <td>+8 Intellect · +10 Spirit · +13 Stamina · +11 Spell Power · +62 Armor</td>
+      <td><span class="rb-src is-quest">Quest reward</span></td>
+      
+    </tr>
+    <tr data-type="Leather" data-stats='{"armor": 105, "atkpwr": 28, "sta": 16}' data-req="48">
+      <td data-first>Feet</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=287021" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_boots_05.jpg" alt="Defias Enforcer&#39;s Prowlers" width="24" height="24" loading="lazy">Defias Enforcer&#39;s Prowlers</a></td>
+      <td class="rb-hm">Leather</td>
+      <td class="nums" style="text-align:left">48</td>
+      <td>+16 Stamina · +28 Attack Power · +105 Armor</td>
+      <td><span class="rb-src">Boss not confirmed</span></td>
+      
+    </tr>
+    <tr data-type="" data-stats='{"agi": 11, "sta": 9}' data-req="47">
+      <td data-first>Finger</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=276734" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_ring_64.jpg" alt="Wrex&#39;s Pinky Ring" width="24" height="24" loading="lazy">Wrex&#39;s Pinky Ring</a></td>
+      <td class="rb-hm"></td>
+      <td class="nums" style="text-align:left">47</td>
+      <td>+11 Agility · +9 Stamina</td>
+      <td><span class="rb-src is-ok">Overseer Wrex</span></td>
+      
+    </tr>
+    <tr data-type="" data-stats='{"defrtng": 6}' data-req="48">
+      <td data-first>Trinket</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=276743" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_armorkit_02.jpg" alt="Fingerbreaker Stamp" width="24" height="24" loading="lazy">Fingerbreaker Stamp</a></td>
+      <td class="rb-hm"></td>
+      <td class="nums" style="text-align:left">48</td>
+      <td>+6 Defense</td>
+      <td><span class="rb-src is-ok">The Questioner</span></td>
+      
+    </tr>
+    <tr data-type="" data-stats='{"natres": 13, "splpwr": 11}' data-req="50">
+      <td data-first>Trinket</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=276744" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_bag_06.jpg" alt="Zarla&#39;s Snack Pouch" width="24" height="24" loading="lazy">Zarla&#39;s Snack Pouch</a></td>
+      <td class="rb-hm"></td>
+      <td class="nums" style="text-align:left">50</td>
+      <td>+11 Spell Power</td>
+      <td><span class="rb-src is-ok">Blazeroar</span></td>
+      
+    </tr>
+    <tr data-type="Two-Handed Maces" data-stats='{"critstrkrtng": 14, "dps": 45, "speed": 3.2, "str": 20}' data-req="47">
+      <td data-first>Two-hand</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=276732" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_mace_04.jpg" alt="Alcaz Willcrusher" width="24" height="24" loading="lazy">Alcaz Willcrusher</a></td>
+      <td class="rb-hm">Two-Handed Maces</td>
+      <td class="nums" style="text-align:left">47</td>
+      <td>+20 Strength · +14 Critical Strike · 45 DPS (3.2 s)</td>
+      <td><span class="rb-src is-ok">Overseer Wrex</span></td>
+      
+    </tr>
+    <tr data-type="Staves" data-stats='{"dps": 34.58, "int": 21, "speed": 2.4, "spldmg": 62, "sta": 21}' data-req="49">
+      <td data-first>Two-hand</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=287025" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_staff_03.jpg" alt="Enchantresses&#39; Spire" width="24" height="24" loading="lazy">Enchantresses&#39; Spire</a></td>
+      <td class="rb-hm">Staves</td>
+      <td class="nums" style="text-align:left">49</td>
+      <td>+21 Intellect · +21 Stamina · +62 Spell damage · 34.58 DPS (2.4 s)</td>
+      <td><span class="rb-src is-ok">Strashaz Enchantress</span></td>
+      
+    </tr>
+    <tr data-type="Daggers" data-stats='{"agi": 6, "dps": 36.47, "speed": 1.7, "sta": 10}' data-req="48">
+      <td data-first>One-hand</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=279474" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_sword_13.jpg" alt="Dustwallow Dirk" width="24" height="24" loading="lazy">Dustwallow Dirk</a></td>
+      <td class="rb-hm">Daggers</td>
+      <td class="nums" style="text-align:left">48</td>
+      <td>+6 Agility · +10 Stamina · 36.47 DPS (1.7 s)</td>
+      <td><span class="rb-src is-quest">Quest reward</span></td>
+      
+    </tr>
+    <tr data-type="Daggers" data-stats='{"agi": 7, "dps": 35.59, "speed": 1.7}' data-req="49">
+      <td data-first>One-hand</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=276738" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_weapon_shortblade_19.jpg" alt="Katerina&#39;s Shanker" width="24" height="24" loading="lazy">Katerina&#39;s Shanker</a></td>
+      <td class="rb-hm">Daggers</td>
+      <td class="nums" style="text-align:left">49</td>
+      <td>+7 Agility · 35.59 DPS (1.7 s)</td>
+      <td><span class="rb-src is-ok">Katerina the Cleaner</span></td>
+      
+    </tr>
+    <tr data-type="Shield" data-stats='{"agi": 5, "armor": 1898, "sta": 9, "str": 8}' data-req="48">
+      <td data-first>Shield</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=279831" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_shield_02.jpg" alt="Fatebound Buckler" width="24" height="24" loading="lazy">Fatebound Buckler</a></td>
+      <td class="rb-hm">Shield</td>
+      <td class="nums" style="text-align:left">48</td>
+      <td>+8 Strength · +5 Agility · +9 Stamina · +1898 Armor</td>
+      <td><span class="rb-src is-quest">Quest reward</span></td>
+      
+    </tr>
+    <tr data-type="Guns" data-stats='{"agi": 11, "dps": 27.86, "rgddps": 27.86, "speed": 2.8}' data-req="49">
+      <td data-first>Ranged</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=287026" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_musket_02.jpg" alt="Escape Plan" width="24" height="24" loading="lazy">Escape Plan</a></td>
+      <td class="rb-hm">Guns</td>
+      <td class="nums" style="text-align:left">49</td>
+      <td>+11 Agility · 27.86 DPS (2.8 s)</td>
+      <td><span class="rb-src">Boss not confirmed</span></td>
+      
+    </tr>
+    <tr data-type="Wands" data-stats='{"critstrkrtng": 7, "dps": 51, "int": 4, "speed": 2, "sta": 3}' data-req="47">
+      <td data-first>Ranged</td>
+      <td><a class="dg-q3" href="https://www.wowhead.com/forever/item=276735" rel="noopener nofollow" target="_blank"><img class="dg-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_wand_01.jpg" alt="Tidesong Wand" width="24" height="24" loading="lazy">Tidesong Wand</a></td>
+      <td class="rb-hm">Wands</td>
+      <td class="nums" style="text-align:left">47</td>
+      <td>+4 Intellect · +3 Stamina · +7 Critical Strike · 51 DPS (2 s)</td>
+      <td><span class="rb-src is-ok">Tidemistress Ca&#39;zass</span></td>
+      
+    </tr></tbody>
+  </table></div>
+  <p class="wow-note" id="dgNone" hidden>No item matches the chosen filters.</p>
+</section>
+
+
+<section class="gs-tile dq-faq" id="faq">
+  <div class="gs-th"><h2 class="gs-h2">Frequently asked questions</h2></div>
+  <details class="gs-more" open><summary>Where is Alcaz Prison in WoW: Forever?</summary><p class="gs-lede">The Alcaz Prison entrance is in Dustwallow Marsh (Wowhead Forever guide). This zone is contested in WoW Classic: both factions can reach it.</p></details><details class="gs-more"><summary>What loot drops in Alcaz Prison in WoW: Forever?</summary><p class="gs-lede">34 equippable items: 25 dropped by bosses and creatures, and 9 quest rewards. Blazeroar drops Beastbond Robe, Defias Enforcer&#39;s Legguards, Zarla&#39;s Snack Pouch.</p></details><details class="gs-more"><summary>How many bosses are in Alcaz Prison?</summary><p class="gs-lede">5 encounters, in this order: Tidemistress Ca&#39;zass, Overseer Wrex, The Questioner, Katerina the Cleaner, Blazeroar.</p></details><details class="gs-more"><summary>What level is Alcaz Prison in WoW: Forever?</summary><p class="gs-lede">Alcaz Prison is meant for levels 48-53 (range from the Wowhead Forever database).</p></details><details class="gs-more"><summary>What level is too high for Alcaz Prison?</summary><p class="gs-lede">Alcaz Prison is meant for levels 48-53 and its loot requires levels 47 to 50 (from our 34 items). Past level 53 you are above the dungeon&#39;s range: the &#34;Dungeons by level&#34; page ranks every dungeon for your level.</p></details>
+</section>
+
+
+
+<section class="gs-tile dg-order" id="ordre">
+  <div class="gs-th"><h2 class="gs-h2">Which dungeon next?</h2></div>
+  <p class="gs-lede">The WoW: Forever dungeons in level order.</p>
+  <div class="gh-chips">
+    <a class="gh-chip" href="../zulfarrak/">← Before: Zul&#39;Farrak · 46-56</a>
+    <a class="gh-chip is-gold" href="../stratholme/">Next: Stratholme · 48-58 →</a>
+    <a class="gh-chip" href="../">Dungeons by level</a>
+  </div>
+</section>
+
+
+</div>
+
+<details class="gs-more gs-sources">
+  <summary>How to use this page</summary>
+  <ul class="gd-list"><li>The &#34;Best loot for each spec&#34; table ranks the items with the stat weights our simulator computes for every DPS spec: damage gained per point of attack power, spell power, hit and crit, plus weapon DPS for melee and hunters. Tanks and healers are not in it: the simulator only measures damage.</li><li>Check the item type(s) your class can equip (e.g. Mail), a primary stat (Strength, Agility or Intellect), and the secondary stats you&#39;re after.</li><li>This ranking has limits: it ignores set bonuses, special effects of trinkets and weapons, Stamina and Spirit, and its weights are computed on a level-30 character. The full table is still there to check for yourself.</li><li>Item names are in English: their French translation is not in the data we retrieved.</li></ul>
+</details>
+<details class="gs-more">
+  <summary>Sources</summary>
+  <ul class="gd-list wow-sources">
+    <li>Loot and item stats: <a href="https://www.wowhead.com/forever/zones/dungeons" rel="noopener nofollow" target="_blank">Wowhead — Forever zone pages (drops and quest rewards)</a></li>
+  </ul>
+</details>
+<script>window.dgCountTpl = "{shown} item(s) shown out of {total}";</script>
+<script src="../../../../assets/js/wow-dungeons.js?v=2dbe5391de" defer></script>
+<script>
+(function () {
+  var links = document.querySelectorAll('.gs-toc a');
+  if (links.length && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (l) { l.classList.toggle('is-on', l.getAttribute('href') === '#' + e.target.id); }); });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.gs-tile[id]').forEach(function (t) { io.observe(t); });
+  }
+})();
+</script>
+
+<section class="gs-tile wrel"><div class="gs-th"><h2 class="gs-h2">Go further</h2></div>
+<div class="gh-chips">
+
+<a class="gh-chip" href="../">All dungeons</a>
+
+
+<a class="gh-chip" href="../../leveling/">1-60 leveling guide</a>
+
+
+<a class="gh-chip" href="../../tier-list/">Level 60 tier list</a>
+
+
+<a class="gh-chip" href="../../races/">Which race to pick</a>
+
+
+</div>
+</section>
+
+
+</div>
+<footer>
+  <div class="footer-top">
+    <nav class="footer-nav">
+      <a href="../../../tft/">Comp List</a>
+      <a href="../../../champions/">Champion List</a>
+      <a href="../../../glossaire/">Glossary</a>
+      <a href="../../../patch-notes/">Patch Notes</a>
+      <a href="../../../leaderboard/">Leaderboard</a>
+      <a href="../../../metascope/">Analyze your profile</a>
+      <a href="../../../team-builder/">Team Builder</a>
+      <a href="../../../discord/">Discord Alerts</a>
+      <a href="../../../methodologie/">Methodology</a>
+      <a href="../../../confidentialite/">Privacy</a>
+      <a href="../../../cgu/">Terms</a>
+      <a href="../../../confidentialite/#cookies" data-bm-consent>Manage cookies</a>
+      <a href="../../../../sitemap.xml">sitemap</a>
+    </nav>
+    <span class="footer-generated">Generated on 2026-10-10 · Set TFTSet18</span>
+  </div>
+  <p class="footer-disclaimer"></p>
+</footer>
+<div id="tooltip" data-visible="false"></div>
+
+
+<script>
+/* Menus déroulants (<details class="nav-dropdown">) : un seul ouvert à la fois, fermeture au clic ailleurs et à Échap. */
+(function () {
+  var menus = document.querySelectorAll('.nav-dropdown');
+  if (!menus.length) return;
+  function closeAll(except) { menus.forEach(function (m) { if (m !== except) m.removeAttribute('open'); }); }
+  menus.forEach(function (m) {
+    m.addEventListener('toggle', function () { if (m.open) closeAll(m); });
+  });
+  document.addEventListener('click', function (e) {
+    var inside = e.target.closest && e.target.closest('.nav-dropdown');
+    closeAll(inside);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var open = document.querySelector('.nav-dropdown[open] summary');
+      closeAll(null);
+      if (open) open.focus();
+    }
+  });
+})();
+</script>
+<script>window.BM_ROOT = "../../../../";</script>
+<script src="../../../../assets/js/copy-comp.js?v=2dbe5391de" defer></script>
+<script src="../../../../assets/js/champ-icons.js?v=2dbe5391de" defer></script>
+<script src="../../../../assets/js/site-search.js?v=2dbe5391de" defer></script>
+<script src="../../../../assets/js/favorites.js?v=2dbe5391de" defer></script>
+<script src="../../../../assets/js/consent.js?v=bd19999519" defer></script>
+
+<script>
+  // sw.js sits at the site root (see build_site.py) regardless of the
+  // current page's own depth, so it's registered with an absolute path
+  // rather than the relative "root" prefix every other asset link uses.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+</script>
+</body>
+</html>

@@ -512,8 +512,8 @@ const BUFFS = {
   // Mage
   arcane_intellect: { name: 'Arcane Brilliance (Mage)', int: 31 },
   // Hunter
-  hunters_mark: { name: "Hunter's Mark (Hunter)", ap: 110 },                // ranged attack power on the target (ranged Hunters only)
-  trueshot_aura: { name: 'Trueshot Aura (Hunter)', ap: 50 },
+  hunters_mark: { name: "Hunter's Mark (Hunter)", ap: 90 },      // hotfix 4 Dec 2026: 90 at max rank (Wowhead 384100)                // ranged attack power on the target (ranged Hunters only)
+  trueshot_aura: { name: 'Trueshot Aura (Hunter)', ap: 90 },      // hotfix 4 Dec 2026: 90 (Wowhead 384100; we had the Classic 50)
 };
 
 // Consumables: the stat scrolls, flasks, elixirs, juju and foods that exist in the Forever client (level-60 ranks). Weapon oils are Classic numbers (ASSUMED).
@@ -806,7 +806,8 @@ function buildCharacter0(spec) {
   armor = Math.max(0, armor);
 
   const tank = rules.tank ? {
-    armor: gear.armor, health: rules.tank.baseHealth + 10 * prim.sta, defense: 300 + Math.floor(gear.defRating / RATING_PER_PCT.defense),
+    armor: gear.armor, health: rules.tank.baseHealth + Math.min(20, prim.sta) + 15 * Math.max(0, prim.sta - 20),      // hotfix 1 Dec 2026 (Wowhead 384039): 15 health per Stamina above 20 (10)
+    defense: 300 + Math.floor(gear.defRating / RATING_PER_PCT.defense),
     dodge: rules.tank.dodgeBase + prim.agi / rules.tank.agiPerDodge / 100 + gear.dodgePct / 100, parry: rules.tank.parry, block: rules.tank.block,
     blockValue: gear.shield ? rules.tank.bvBase + prim.str / 20 + (gear.bv || 0) : 0, shield: gear.shield, stamina: prim.sta,
   } : undefined;
@@ -1581,6 +1582,17 @@ function rogueKit(build = {}, data = null) {
     const et = ev && ev.effects.find((e) => e.table); if (et) { R.eviscerate.table = et.table; R.eviscerate.cost = ev.resource_cost.energy; }
     const st = sd && sd.effects.find((e) => e.base !== undefined); if (st) { R.sliceAndDice.base = st.base; R.sliceAndDice.perPoint = st.per_point; R.sliceAndDice.cost = sd.resource_cost.energy; }
     const mu = (data.rogue.future || []).find((f) => f.name === 'Mutilate'); if (mu) R.mutilate.cost = mu.rank.cost.amount;
+  }
+  // Class tuning live Mon 7 Dec 2026 (Wowhead news 384100, "Rogue Buffs and Tank Threat Changes"): all specs Eviscerate +11 %, Deadly Poison +35 %, Instant Poison +20 %, Rupture +18 % (Garrote too, not in this kit);
+  // Mutilate 100 % weapon damage (90 %) and +50 % vs poisoned targets (20 %); Aggression 10/20/30 % (5/10/15); Hemorrhage 145 % weapon damage (100), 210 % with a dagger (145), and +40 % to Rupture (15 %);
+  // Death Mark stored-damage cap +50 %. Not simulated: Boot Knife's -10 energy on the next finisher.
+  {
+    R.eviscerate.table = Object.fromEntries(Object.entries(R.eviscerate.table).map(([k, v]) => [k, v.map((x) => x * 1.11)]));      // a new object: the table may be the shared client data
+    R.deadlyPoison.total *= 1.35; R.deadlyPoison.apTotal *= 1.35; R.instantPoison.min *= 1.2; R.instantPoison.max *= 1.2; R.instantPoison.apCoeff *= 1.2;
+    R.rupture.base *= 1.18; R.rupture.perPoint *= 1.18; R.rupture.apByPoint = R.rupture.apByPoint.map((v) => v * 1.18);
+    R.mutilate.pct = 1.0; R.poison.mutilateBonus = 1.5; R.aggression.perRank = 0.10;
+    R.hemorrhage.pct = 1.45; R.hemorrhage.pctDagger = 2.10; R.hemorrhageDebuff.taken = 1.40;
+    R.deathMark.capBase *= 1.5; R.deathMark.capPerPoint *= 1.5; R.deathMark.capAp *= 1.5;
   }
   return {
     name: 'rogue', build: b, R,
@@ -2925,6 +2937,9 @@ function hunterKit(build = {}, data = null) {
     const ss = fut('Sniper Shot'); if (ss) { H.sniper.cost = ss.rank.cost.amount; H.sniper.cast = ss.rank.cast_ms / 1000; H.sniper.cd = ss.rank.cooldown_ms / 1000; const e = ss.rank.effects.find((x) => x.effect === 121); if (e) H.sniper.flat = e.base; }
     if (H.announced) H.sniper.flat *= 2.0;
   }
+  // Hotfix 4 Dec 2026 (Wowhead news 384100 / 384110): Arcane Shot damage about -30 % on all ranks, Lone Wolf 15 % (20 %), Summon Hawk damage about -25 %,
+  // Hunter's Mark 90 ranged attack power (143) and Trueshot Aura 90 (100) in presets.js. Not simulated: Volley 30 s cooldown, Strider Kick sharing the Aimed / Multi-Shot cooldown (the melee kit casts neither).
+  H.arcane.flat *= 0.7; H.loneWolf.dmg = 0.15; H.hawk.flat *= 0.75; H.hawk.rapFrac *= 0.75;
 
   return {
     name: 'hunter', build: b, H,
@@ -3261,8 +3276,9 @@ function hunterMeleeKit(build = {}, data = null) {
 // Silence, the Holy and Discipline spells other than the ones listed.
 
 const PRIEST = {
-  shadowFocus: { hit: 0.01 }, improvedSwp: { ticks: 1 }, improvedMindBlast: { cd: 0.5 }, improvedMindFlay: { ramp: 0.10 },   // build 1.60.1.70425: each Mind Flay tick deals 10% / 20% more than the previous tick (was +10% / +20% on the whole channel)
-   shadowWeaving: { dmg: 0.02, max: 5, dur: 15 },
+  shadowFocus: { hit: 0.01 }, improvedSwp: { ticks: 1 }, improvedMindBlast: { cd: 0.5 }, improvedMindFlay: { ramp: 0.10, byRank: [0, 0.18, 0.25] },      // 7 Dec 2026 (Wowhead 384100): 18 / 25 % per subsequent tick (10 / 20)
+    // build 1.60.1.70425: each Mind Flay tick deals 10% / 20% more than the previous tick (was +10% / +20% on the whole channel)
+   shadowWeaving: { dmg: 0.03, max: 5, dur: 15 },      // 7 Dec 2026 (Wowhead 384100): 3 % a stack (2 %)
   darkness: { dmg: 0.02 }, shadowform: { dmg: 0.10, cost: 0.5, critBonus: 1 }, devouringContagion: { cost: 0.25 }, twinDisciplines: { dmg: 0.01 }, mentalAgility: { cost: 1 / 30 },
   mentalStrength: { int: 0.02 },     // build 70425: +2% Intellect per rank (was 3%)
   meditation: { keep: 1 / 6 }, powerInfusion: { dmg: 1.2, dur: 15, cd: 180 }, innerFocus: { crit: 0.25, cd: 180 },   // cooldowns ASSUMED
@@ -3316,7 +3332,7 @@ function priestKit(build = {}, data = null) {
       if (sim.innerFocus && s.direct) crit += P.innerFocus.crit;
       return { hit, crit, dmg, critBonus };
     },
-    tickMult: (sim, s, i) => (s === def.S.mf && b.improvedMindFlay ? Math.pow(1 + P.improvedMindFlay.ramp * b.improvedMindFlay, i - 1) : 1),
+    tickMult: (sim, s, i) => (s === def.S.mf && b.improvedMindFlay ? Math.pow(1 + P.improvedMindFlay.byRank[Math.min(2, b.improvedMindFlay)], i - 1) : 1),
     castTime: (sim, s) => s.cast,
     cost(sim, s) {
       if (sim.innerFocus) return 0;
@@ -3401,7 +3417,8 @@ const SHAMAN = {
   improvedFireNova: { dmg: 0.1, cd: 2 }, mentalQuickness: { sp: 0.15 }, manaPotion: { cd: 120, min: 1350, max: 2250 }, manaGem: { cd: 120, min: 1073, max: 1127 },
   // build 1.60.1.70425: Elemental Mastery (31 points, 3 min cooldown): Lightning Bolt and Lava Burst cast 0.5 s faster and Chain Lightning has no cooldown for 15 s;
   // Call of Flame also lengthens Flame Shock by 3 s per rank
-  elementalMastery: { cd: 180, dur: 15, cast: 0.5 }, callOfFlameShock: { sec: 3 },
+  elementalMastery: { cd: 120, dur: 15, cast: 0.5 },      // Lightning Mastery: 2 min cooldown from Mon 7 Dec 2026 (3 min before, Wowhead 384100)
+  callOfFlameShock: { sec: 3 },
 };
 
 const SHAMAN_ELE_DEFAULT_BUILD = {
@@ -3459,7 +3476,8 @@ function shamanElementalKit(build = {}, data = null) {
     cost(sim, s) {
       if (s.totem) return Math.round(s.cost * (1 - 0.05 * b.totemicFocus));
       if (sim.aClear.active) return 0;
-      return Math.round(s.cost * (s.bolt || s.shock ? 1 - H.convection.cost * b.convection : 1));
+      // Call of Thunder (7 Dec 2026, Wowhead 384100) also halves the mana cost of Lightning Bolt and Chain Lightning (ASSUMED: at any rank of the talent)
+      return Math.round(s.cost * (s.bolt || s.shock ? 1 - H.convection.cost * b.convection : 1) * ((s === S.lb || s === S.cl) && b.callOfThunder ? 0.5 : 1));
     },
     beforeCast(sim, s) { if (s.totem) return; if (sim.aClear.active) sim.aClear.expire(); if (s.shock) sim.cdAt.shock = sim.now + Math.max(1.5, 6 - H.reverberation.cd * b.reverberation * 5); },
     afterHit(sim, s, outcome) {
@@ -3511,7 +3529,8 @@ const SHAMAN_ENH = {
   // notes 3 Nov 2026: Stormstrike 150% normalized weapon damage (100%), 6 s cooldown (8 s)
   // hotfix 10 Nov 2026: Stormstrike 100% weapon damage (was 150%), cooldown 8 s (was 6 s)
   stormstrike: { cost: 125, cd: 8, wpn: 1.0, nature: 1.2, dur: 12 }, rockbiter: { ap: 118 }, windfury: { chance: 0.20, ap: 333, extra: 2 },
-  flurry: { perRank: 0.06, charges: 3, expire: 15 }, maelstrom: { perStack: 0.20, perMin: [6, 7, 8, 9, 10], max: 5, dur: 30 }, improvedStormstrike: { keep: 0.5, dur: 15 }, convection: { cost: 0.02 }, elementalFocus: { chance: 0.10 }, elementalAlacrity: { cast: 1 / 6 }, farseer: { haste: 1.3, dur: 25, cd: 180 },
+  // Maelstrom hit / dmg: 7 Dec 2026 (Wowhead 384100), with 1..5 stacks also +1/3/5/7/9 % spell hit and +3/6/9/12/15 % Lightning Bolt damage
+  flurry: { perRank: 0.06, charges: 3, expire: 15 }, maelstrom: { perStack: 0.20, perMin: [6, 7, 8, 9, 10], max: 5, dur: 30, hit: [0.01, 0.03, 0.05, 0.07, 0.09], dmg: [0.03, 0.06, 0.09, 0.12, 0.15] }, improvedStormstrike: { keep: 0.5, dur: 15 }, convection: { cost: 0.02 }, elementalFocus: { chance: 0.10 }, elementalAlacrity: { cast: 1 / 6 }, farseer: { haste: 1.3, dur: 25, cd: 180 },
   thunderingStrikes: { crit: 0.01 }, ancestralKnowledge: { int: 0.02 }, mentalDexterity: { ap: 1 / 3 }, mentalQuickness: { sp: 0.15 }, elementalWeapons: { rock: 0.2 / 3, wf: 0.4 / 3 },
   shamanisticFocus: { cost: 0.45 }, concussion: { dmg: 0.01 }, callOfFlame: { dmg: 0.05 }, improvedFireNova: { dmg: 0.1, cd: 2 }, manaPotion: { cd: 120, min: 1350, max: 2250 }, manaGem: { cd: 120, min: 1073, max: 1127 },
 };
@@ -3657,7 +3676,8 @@ function shamanEnhancementKit(build = {}, data = null) {
           if (mwStacks) sim.aMW.expire(); spendMana(sim, lbCost); sim.lastCastAt = now; sim.gcdReadyAt = now + castT; sim.entry('Lightning Bolt').casts++;
           const ssBonus = sim.aSS.active ? E.stormstrike.nature : 1; if (sim.aSS.active) sim.aSS.expire();
           const raw = L.direct.min + (L.direct.max - L.direct.min) * sim.rng() + spPow * L.direct.coeff;
-          resolveSpell(sim, 'Lightning Bolt', raw, { hit: 0, crit: sim.mods.critBonus, dmg: ssBonus * conc, critBonus: 0 });
+          const mwI = Math.min(E.maelstrom.max, mwStacks) - 1;
+          resolveSpell(sim, 'Lightning Bolt', raw, { hit: mwI >= 0 ? E.maelstrom.hit[mwI] : 0, crit: sim.mods.critBonus, dmg: ssBonus * conc * (mwI >= 0 ? 1 + E.maelstrom.dmg[mwI] : 1), critBonus: 0 });
           afterSpell(lbCost);
           return castT;
         }
@@ -4219,6 +4239,9 @@ function paladinProtKit(build = {}, data = null) {
   if (hst) { P.holyStrike.cost = hst.cost.amount; P.holyStrike.cd = hst.cooldown_ms / 1000; const e = hst.effects.find((x) => x.effect === 121); if (e) { P.holyStrike.flat = e.base; P.holyStrike.spCoeff = e.sp_coeff; } }
   if (jor) { const e = jor.effects.find((x) => x.effect === 2); P.judgement.dmg = e.base + e.per_level * Math.max(0, 60 - jor.spell_level); P.judgement.spCoeff = e.sp_coeff; }
   if (rf) P.rf.threat = 1 + rf.effects.find((e) => e.aura === 10).base / 100;
+  // Class tuning live Mon 7 Dec 2026 (Wowhead news 384100): Righteous Fury +80 % threat on everything (33 %; the +90 % on Holy stays additive), Holy Shield damage about -18 %,
+  // Improved Righteous Fury -4/8/12 % damage taken (3/6/9). Seal / Judgement of Fury (-18 %, 100 % absorb) are not in this kit: it uses Seal of Righteousness.
+  P.rf.threat = 1.80; P.rf.holy = P.rf.threat + 0.90; P.holyShield.dmg *= 0.82; P.improvedRf.taken = 0.04;
   return {
     name: 'paladin_protection', build: b, P,
     setup(sim) {
@@ -4315,6 +4338,9 @@ function druidBearKit(build = {}, data = null) {
   if (sw) { B.swipe.cost = sw.cost.amount / 10; B.swipe.dmg = sw.effects.find((e) => e.effect === 2).base; }
   if (la) { B.lacerate.cost = la.cost.amount / 10; const d = la.effects.find((e) => e.aura === 3); B.lacerate.tick = d.base; B.lacerate.interval = d.period_ms / 1000; B.lacerate.ticks = Math.round(la.duration_ms / d.period_ms); B.lacerate.hit = la.effects.find((e) => e.effect === 3).base; }
   if (en) { B.enrage.cd = en.cooldown_ms / 1000; B.enrage.rage = en.effects.find((e) => e.effect === 30).base / 10; }
+  // Class tuning live Mon 7 Dec 2026 (Wowhead news 384100): Natural Reaction 2 % dodge a rank (1 %), Lacerate 20 % weapon damage a stack (10 %), threat multipliers
+  // Maul 1.2 (1.75), Lacerate hit 1.5 (3.33), Lacerate bleed 2.3 (3.33), Primal Bite 2.1 (3), Swipe 1.75 unchanged. Thick Hide 1/2/3 armor per level = 60 a rank at 60, as we already had.
+  B.naturalReaction.dodge = 0.02; B.lacerate.hit = 20; B.abilityThreat = { Swipe: B.swipe.threat, Maul: 1.2, Lacerate: 1.5, 'Lacerate (bleed)': 2.3, 'Primal Bite': 2.1 };
   return {
     name: 'druid_bear', build: b, B,
     setup(sim) {
@@ -4322,9 +4348,9 @@ function druidBearKit(build = {}, data = null) {
       const t = sim.tank, mods = sim.mods;
       sim.player = Object.assign({}, sim.player, { weapons: [{ min: sim.stats.catMax ? sim.stats.catMin * B.natural.speed : B.natural.min, max: sim.stats.catMax ? sim.stats.catMax * B.natural.speed : B.natural.max, speed: B.natural.speed, type: '' }], dualWield: false });      // the paw swings the equipped weapon's damage per second at the form's speed
       t.armor = t.armor * B.armorMult + B.thickHide.armor * b.thickHide; t.dodge += B.naturalReaction.dodge * b.naturalReaction + B.feralSwiftness.dodge * b.feralSwiftness;
-      t.health += 10 * Math.floor((t.stamina || 0) * B.heartOfTheWild.sta * b.heartOfTheWild);
+      t.health += 15 * Math.floor((t.stamina || 0) * B.heartOfTheWild.sta * b.heartOfTheWild);      // hotfix 1 Dec 2026: 15 health per Stamina point above 20
       mods.apBonus += B.predatoryStrikes.ap * b.predatoryStrikes; mods.critBonus += B.sharpenedClaws.crit * b.sharpenedClaws + B.leaderOfThePack.crit * b.leaderOfThePack;
-      sim.threatMult = (name) => B.threat * (name === 'Swipe' ? B.swipe.threat : 1);      // Swipe x1.75 (WoWSims Forever swipe.go)
+      sim.threatMult = (name) => B.threat * (B.abilityThreat[name] || 1);      // per-ability multipliers (Swipe x1.75 as WoWSims swipe.go; the rest from the 7 Dec 2026 tuning)
       sim.rageThreat = (x) => { sim.gainRage(x); sim.threatSplit(5 * x * B.threat); };      // rage not made by hitting or being hit: 5 threat each (Forever), shared by the mobs
       sim.demoUntil = -1;
       sim.rageCap = 100;
@@ -4374,7 +4400,8 @@ function druidBearKit(build = {}, data = null) {
       if (!b.alwaysLacerate && rage >= lacCost && (now >= sim.lacerateUntil - 2 || sim.lacerateStacks < 5) && rem > 4) {
         return castGcd(sim, spell('Lacerate'), () => {
           sim.spendRage(lacCost);
-          const o = yellowAttack(sim, 'Lacerate', () => B.lacerate.hit * (1 + 0));
+          const w1 = sim.player.weapons[0], nx = Math.min(5, sim.lacerateStacks + 1);      // WoWSims lacerate.go: the hit deals hit % of weapon damage x the stacks after the cast (1:2:3:4:5)
+          const o = yellowAttack(sim, 'Lacerate', () => (w1 ? sim.weaponRoll(w1) + sim.ap() / 14 * w1.speed : 0) * (B.lacerate.hit / 100) * nx * sim.rt());
           if (o === 'miss' || o === 'dodge') return;
           sim.lacerateStacks = Math.min(5, sim.lacerateStacks + 1); sim.lacerateUntil = now + B.lacerate.ticks * B.lacerate.interval;
           const my = (sim.lacToken = (sim.lacToken || 0) + 1); let n = 0;
