@@ -30,7 +30,7 @@
       {% endif %}
       <p class="gh-lede">{{ g_intro }}</p>
       {% if thin_note %}<p class="wow-note dg-thin">{{ thin_note }}</p>{% endif %}
-      {% if bosses is defined %}<p class="gh-updated">{{ 'Mis à jour le' if fr else 'Updated' }} <time datetime="{{ updated }}">{{ short_date(updated, lang) ~ ' ' ~ updated[:4] }}</time>{% if dloc %} · {% if dloc_forever %}{{ "emplacement : guide Wowhead Forever" if fr else "location: Wowhead Forever guide" }}{% else %}{{ "emplacement de WoW Classic" if fr else "WoW Classic location" }}{% endif %}{% endif %}</p>{% endif %}
+      {% if bosses is defined %}<p class="gh-updated">{{ 'Mis à jour le' if fr else 'Updated' }} <time datetime="{{ updated }}">{{ short_date(updated, lang) ~ ' ' ~ updated[:4] }}</time>{% if dloc %} · {% if dloc_forever %}{{ ("emplacement : " ~ dloc_forever.fr) if fr else ("location: " ~ dloc_forever.en) }}{% else %}{{ "emplacement de WoW Classic" if fr else "WoW Classic location" }}{% endif %}{% endif %}</p>{% endif %}
     </div>
     {% if bosses is defined %}<div class="gh-cta">
       {% if picks %}<a class="gh-btn is-primary" href="#par-specialisation">{{ 'Meilleur butin par spé' if fr else 'Best loot per spec' }}</a>{% endif %}
@@ -74,7 +74,7 @@
 
 {% if bosses %}
 <section class="gs-tile" id="boss">
-  <div class="gs-th"><h2 class="gs-h2">{{ 'Les boss de ' ~ dname ~ ' et leur butin' if fr else dname ~ ' bosses and their loot' }}</h2><span class="gs-meta">{{ bosses|rejectattr('rare')|list|length }} BOSS{% set _nr = bosses|selectattr('rare')|list|length %}{% if _nr %} + {{ _nr }} {{ 'RARES' }}{% endif %} · {% if has_wings %}{{ dgx.wings_meta }}{% else %}{{ "DANS L'ORDRE DES RENCONTRES" if fr else "IN ENCOUNTER ORDER" }}{% endif %}</span></div>
+  <div class="gs-th"><h2 class="gs-h2">{{ 'Les boss de ' ~ dname ~ ' et leur butin' if fr else dname ~ ' bosses and their loot' }}</h2><span class="gs-meta">{{ bosses|rejectattr('rare')|list|length }} BOSS{% set _nr = bosses|selectattr('rare')|list|length %}{% if _nr %} + {{ _nr }} {{ 'RARE' if _nr == 1 else 'RARES' }}{% endif %} · {% if has_wings %}{{ dgx.wings_meta }}{% else %}{{ "DANS L'ORDRE DES RENCONTRES" if fr else "IN ENCOUNTER ORDER" }}{% endif %}</span></div>
   <div class="db-grid">
   {% for b in bosses %}
     {% if b.wing %}<h3 class="db-wing">{{ b.wing }}</h3>{% endif %}

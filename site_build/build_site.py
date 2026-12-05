@@ -840,11 +840,17 @@ DUNGEON_LOCATION = {
     # Forever-only dungeons added 2026-12-04: entrance from the Wowhead Forever dungeon guides (news 384055 / 384056), not a Classic location
     "alcaz-prison": {"en": "Dustwallow Marsh", "fr": "marécage d'Âprefange"},
     "blackmaw-hold": {"en": "Azshara", "fr": "Azshara"},
+    # added 2026-12-05 from the Warcraft Wiki dungeon pages (Forever-only, entrance coordinates given there)
+    "excavation-site-wetlands": {"en": "the Wetlands, through Whelgar's Excavation Site", "fr": "les Paluns, par le site d'excavation de Whelgar"},
+    "city-of-dalaran": {"en": "Dalaran, Alterac Mountains (western sewer grate, Dalaran Sewer Key required)", "fr": "Dalaran, montagnes d'Alterac (grille des égouts à l'ouest, Clé des égouts de Dalaran requise)"},
+    "drowned-city": {"en": "Stranglethorn Vale, underwater west of Grom'gol", "fr": "vallée de Strangleronce, sous l'eau à l'ouest de Grom'gol"},
+    "kroldok-stronghold": {"en": "the Riverglades, north of Sunnyglade", "fr": "Riverglades, au nord de Sunnyglade"},
 }
 # entrances read from Wowhead's Forever guides (new dungeons): labelled as such instead of "WoW Classic location"
-DUNGEON_LOC_FOREVER = {"alcaz-prison", "blackmaw-hold"}
+DUNGEON_LOC_FOREVER = {"alcaz-prison": "Wowhead", "blackmaw-hold": "Wowhead", "excavation-site-wetlands": "Warcraft Wiki", "city-of-dalaran": "Warcraft Wiki", "drowned-city": "Warcraft Wiki", "kroldok-stronghold": "Warcraft Wiki"}      # id -> source of the entrance
+DUNGEON_LOC_LABEL = {"Wowhead": {"fr": "guide Wowhead Forever", "en": "Wowhead Forever guide"}, "Warcraft Wiki": {"fr": "page Warcraft Wiki", "en": "Warcraft Wiki page"}}
 # dungeons added after the 17 Oct data refresh: their page date is the day they were added
-DUNGEON_ADDED = {"alcaz-prison": "2026-12-05", "blackmaw-hold": "2026-12-05"}
+DUNGEON_ADDED = {"alcaz-prison": "2026-12-05", "blackmaw-hold": "2026-12-05", "excavation-site-wetlands": "2026-12-05", "city-of-dalaran": "2026-12-05", "drowned-city": "2026-12-05", "kroldok-stronghold": "2026-12-05"}
 # Whose territory the entrance zone is (WoW Classic, flagged as such on the page; to check against the Territory field of the Wowhead Forever
 # zone pages at the post-launch collection). Only the zone's side, nothing about the travel time.
 DUNGEON_SIDE = {
@@ -853,6 +859,7 @@ DUNGEON_SIDE = {
     "uldaman": "contested", "zulfarrak": "contested", "maraudon": "contested", "sunken-temple": "contested", "blackrock-depths": "contested",
     "dire-maul": "contested", "stratholme": "contested", "scholomance": "contested",
     "alcaz-prison": "contested", "blackmaw-hold": "contested",
+    "excavation-site-wetlands": "contested", "city-of-dalaran": "contested", "drowned-city": "contested",      # kroldok-stronghold: Riverglades is not a Classic zone, no side given
 }
 DUNGEON_SIDE_TX = {
     "fr": {"alliance": " Cette zone est en territoire de l'Alliance dans WoW Classic : un groupe de la Horde doit traverser des terres ennemies pour s'y rendre.",
@@ -8866,7 +8873,7 @@ def main() -> None:
                     _faq = []
                     if lang == "fr":
                         if _loc:
-                            _faq.append((f"Où se trouve {_dn} dans WoW: Forever ?", f"L'entrée de {_dn} est en {_loc['fr']} ({'guide Wowhead Forever' if _d['id'] in DUNGEON_LOC_FOREVER else 'emplacement de WoW Classic'})." + DUNGEON_SIDE_TX["fr"].get(DUNGEON_SIDE.get(_d["id"]), "")))
+                            _faq.append((f"Où se trouve {_dn} dans WoW: Forever ?", f"Entrée de {_dn} : {_loc['fr']} ({DUNGEON_LOC_LABEL[DUNGEON_LOC_FOREVER[_d['id']]]['fr'] if _d['id'] in DUNGEON_LOC_FOREVER else 'emplacement de WoW Classic'})." + DUNGEON_SIDE_TX["fr"].get(DUNGEON_SIDE.get(_d["id"]), "")))
                         _faq.append((f"Quel butin trouve-t-on dans {_dn} sur WoW: Forever ?",
                                      f"{len(_ditems)} objets équipables : {_ndrop} lâchés par les boss et créatures, et {_nquest} récompenses de quête."
                                      + (f" {_last['name']} lâche " + ", ".join(i["name"] for i in _last["items"][:5]) + "." if _last else "")))
@@ -8882,7 +8889,7 @@ def main() -> None:
                             _faq.append((f"Que veut dire {_abbr} dans WoW: Forever ?", f"{_abbr} est le nom court de {_dn}, celui qu'on tape pour chercher un groupe ou un guide."))
                     else:
                         if _loc:
-                            _faq.append((f"Where is {_dn} in WoW: Forever?", f"The {_dn} entrance is in {_loc['en']} ({'Wowhead Forever guide' if _d['id'] in DUNGEON_LOC_FOREVER else 'WoW Classic location'})." + DUNGEON_SIDE_TX["en"].get(DUNGEON_SIDE.get(_d["id"]), "")))
+                            _faq.append((f"Where is {_dn} in WoW: Forever?", f"The {_dn} entrance is in {_loc['en']} ({DUNGEON_LOC_LABEL[DUNGEON_LOC_FOREVER[_d['id']]]['en'] if _d['id'] in DUNGEON_LOC_FOREVER else 'WoW Classic location'})." + DUNGEON_SIDE_TX["en"].get(DUNGEON_SIDE.get(_d["id"]), "")))
                         _faq.append((f"What loot drops in {_dn} in WoW: Forever?",
                                      f"{len(_ditems)} equippable items: {_ndrop} dropped by bosses and creatures, and {_nquest} quest rewards."
                                      + (f" {_last['name']} drops " + ", ".join(i["name"] for i in _last["items"][:5]) + "." if _last else "")))
@@ -8905,7 +8912,7 @@ def main() -> None:
                                       "specs": [(pk["guide"], f"{pk['class_name']} {pk['spec_name']}" if lang == "fr" else f"{pk['spec_name']} {pk['class_name']}") for pk in _picks]})
                     render("wow_dungeon.html", _dpath, lang, active_nav="wow", active_sub="wow-dungeons", tx=_gx, dd=wow_dungeons,
                            items=_ditems, g_title=_dt, g_desc=_dd_, g_h1=_dh1, g_intro=_di,
-                           dname=_dn, dlevels=_dlv, dloc=_loc, dloc_forever=_d["id"] in DUNGEON_LOC_FOREVER, dabbr=_abbr, dg_prev=_dg_nb["prev"], dg_next=_dg_nb["next"], thin_note=(_dgtx["thin"].format(name=_dn) if _thin else None), has_wings=_has_wings, dgx=_dgtx, bosses=_bosses, others=_others, quests=_quests, picks=_picks, picks_by_class=_picks_by_class,
+                           dname=_dn, dlevels=_dlv, dloc=_loc, dloc_forever=DUNGEON_LOC_LABEL.get(DUNGEON_LOC_FOREVER.get(_d["id"])), dabbr=_abbr, dg_prev=_dg_nb["prev"], dg_next=_dg_nb["next"], thin_note=(_dgtx["thin"].format(name=_dn) if _thin else None), has_wings=_has_wings, dgx=_dgtx, bosses=_bosses, others=_others, quests=_quests, picks=_picks, picks_by_class=_picks_by_class,
                            updated=_updated, dg_faq=_faq,
                            faq_schema={"@context": "https://schema.org", "@type": "FAQPage",
                                        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a_}} for q, a_ in _faq]},
