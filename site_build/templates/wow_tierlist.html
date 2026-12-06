@@ -17,8 +17,8 @@
     {% for r in g.rows %}
     <a class="tlw-row" href="{{ root }}{{ r.page_path }}" style="--rc: {{ r.class_color or '#8a6cff' }}">
       {% if r.spec_icon %}<img src="{{ root }}{{ r.spec_icon }}" alt="" width="32" height="32" loading="lazy">{% endif %}
-      <span class="tlw-name"><b>{{ r.spec_name }}</b><small>{{ r.class_name }}</small></span>
-      <span class="tlw-val nums">{{ num(r.value) }} {{ unit }}<small>{{ r.pct|string|replace('.', ',' if lang == 'fr' else '.') }} % {{ tx.of_top }} · ± {{ '%.1f'|format(r.sem or 0)|replace('.', ',' if lang == 'fr' else '.') }}</small></span>
+      <span class="tlw-name"><b>{{ r.spec_name }}</b><small>{{ r.class_name }} · {{ r.pct|string|replace('.', ',' if lang == 'fr' else '.') }} % {{ tx.of_top }}</small></span>
+      <span class="tlw-val nums">{{ num(r.value) }} {{ unit }}<small>± {{ '%.1f'|format(r.sem or 0)|replace('.', ',' if lang == 'fr' else '.') }}</small></span>
     </a>
     {% endfor %}
   </div>
@@ -70,8 +70,8 @@
   {% for r in tl.tank %}
   <a class="tlw-row" href="{{ root }}{{ r.page_path }}" style="--rc: {{ r.class_color or '#8a6cff' }}">
     {% if r.spec_icon %}<img src="{{ root }}{{ r.spec_icon }}" alt="" width="32" height="32" loading="lazy">{% endif %}
-    <span class="tlw-name"><b>{{ r.spec_name }}</b><small>{{ r.class_name }}</small></span>
-    <span class="tlw-val nums">{{ num(r.value) }} {{ tx.unit_tps }}<small>{{ r.pct|string|replace('.', ',' if lang == 'fr' else '.') }} % {{ tx.of_top }} · ± {{ '%.1f'|format(r.sem or 0)|replace('.', ',' if lang == 'fr' else '.') }}</small></span>
+    <span class="tlw-name"><b>{{ r.spec_name }}</b><small>{{ r.class_name }} · {{ r.pct|string|replace('.', ',' if lang == 'fr' else '.') }} % {{ tx.of_top }}</small></span>
+    <span class="tlw-val nums">{{ num(r.value) }} {{ tx.unit_tps }}<small>± {{ '%.1f'|format(r.sem or 0)|replace('.', ',' if lang == 'fr' else '.') }}</small></span>
   </a>
   {% endfor %}
 </div>

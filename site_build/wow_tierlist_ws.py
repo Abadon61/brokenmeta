@@ -68,7 +68,7 @@ TX = {
         "faq0": ("Quelle est la meilleure classe de WoW Forever au niveau 60 ?", "Avec le moteur WoWSims et les builds Pre-BiS, la spécialisation DPS la plus haute est {name} ({dps} DPS). Le palier S compte : {s_list}. Le classement complet des {n} spécialisations DPS est sur cette page, avec la méthode."),
         "chg_h": "Ce qui a changé avec le moteur WoWSims",
         "chg_p": "{reason}. Les écarts ci-dessous comparent les chiffres WoWSims à ceux de notre ancien simulateur, qui incluait des objets de raid.",
-        "chg_reason": "réglages de classes de Blizzard (Chasseur en ligne le 4 décembre ; Voleur, Prêtre Ombre, Chaman, Druide et Paladin annoncés pour le 7 décembre 2026) pris en compte par le moteur WoWSims Forever",
+        "chg_reason": "Réglages de classes de Blizzard (Chasseur en ligne le 4 décembre ; Voleur, Prêtre Ombre, Chaman, Druide et Paladin annoncés pour le 7 décembre 2026) pris en compte par le moteur WoWSims Forever",
         "chg_note": "Les tanks restent sur notre simulateur pour le moment.",
         "cond_h": "Conditions de simulation et marge d'erreur",
         "cond_p": "Chaque chiffre DPS de cette page est la moyenne de {iters} combats simulés de {fight} secondes contre un boss de niveau 63, avec le moteur WoWSims et le build Pre-BiS de chaque spécialisation.",

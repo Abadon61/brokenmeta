@@ -32,12 +32,27 @@
 {% block content %}
 {% if wow_slug == '' and wt_classes %}
 {# Accueil (maquette validée 2026-10-10) : À la une (titre + date, sans image), classement au centre, addon, professions, outils. #}
+{# 2026-12-06 redesign: illustrated banner on top of the hub (generic WoW: Forever art, the same one as the news tiles). Not a heading: the page h1 stays the ranking title below. #}
+<section class="wx-hero">
+  <div class="wx-hero-in">
+    <p class="wx-kicker">World of Warcraft: Forever</p>
+    <p class="wx-title">{{ 'Guides, tier list et outils, calculés par simulation' if fr else 'Guides, tier list and tools, backed by simulation' }}</p>
+    <p class="wx-sub">{{ 'Classement des spécialisations, guides des 27 spés, donjons, raids et métiers : tout est mis à jour à chaque patch.' if fr else 'Specialization ranking, guides for all 27 specs, dungeons, raids and professions: updated with every patch.' }}</p>
+    <div class="wx-ctas">
+      <a class="wx-btn" href="{{ root }}wow-forever/tier-list/">{{ 'Voir la tier list' if fr else 'See the tier list' }} <span aria-hidden="true">→</span></a>
+      <a class="wx-btn wx-btn-ghost" href="{{ root }}wow-forever/simulateur-dps/">{{ 'Simuler mon DPS' if fr else 'Simulate my DPS' }}</a>
+      <a class="wx-btn wx-btn-ghost" href="{{ root }}wow-forever/leveling/">{{ 'Leveling 1-60' if fr else 'Leveling 1-60' }}</a>
+    </div>
+  </div>
+  <span class="gh-credit">{{ 'Illustration : © Blizzard Entertainment' if fr else 'Artwork: © Blizzard Entertainment' }}</span>
+</section>
 {% if wow_featured %}
 <section class="hn" aria-labelledby="hn-h">
   <div class="hn-head"><h2 class="hn-title" id="hn-h"><i></i>{{ 'À la une' if fr else 'Featured' }}</h2><a class="hn-all" href="{{ root }}wow-forever/actualites/">{{ 'Toutes les actualités' if fr else 'All news' }} →</a></div>
   <div class="hn-grid">
   {% for c in wow_featured[:6] %}
     <a class="hn-item" href="{{ c.href if c.external else root ~ c.href }}"{% if c.external %} rel="noopener nofollow" target="_blank"{% endif %} style="--ac: {{ c.color or '#8a6cff' }}">
+      {% if c.banner %}<span class="hn-thumb" style="background-image: url('{{ root }}{{ c.banner }}')" aria-hidden="true"></span>{% endif %}
       <span class="wf-tags">{% if c.kind %}<span class="chg chg-{{ c.kind }}">{{ ('{' ~ c.kind ~ '}')|artfmt(lang)|striptags }}</span>{% endif %}<span class="news-tag" data-tag="{{ c.tag }}">{{ c.tag_label }}</span></span>
       <b class="hn-t">{{ c.title }}</b>
       <span class="hn-d nums">{{ c.date_label }}</span>
@@ -114,26 +129,26 @@
 <section class="hp" aria-labelledby="hl-h">
   <div class="hn-head"><div><h2 class="lh-h2" id="hl-h" style="margin:0">{{ 'Leveling 1-60' if fr else 'Leveling 1-60' }}</h2><p class="hp-sub">{{ 'Zones, donjons, métiers et ordre des talents de chaque spécialisation, pour monter de 1 à 60.' if fr else 'Zones, dungeons, professions and the talent order of every specialization, to level from 1 to 60.' }}</p></div><a class="hn-all" href="{{ root }}wow-forever/leveling/">{{ 'Guide de leveling' if fr else 'Leveling guide' }} →</a></div>
   <div class="ht-grid">
-    <a class="ht-card" href="{{ root }}wow-forever/leveling/"><b>{{ 'Guide de leveling 1-60' if fr else '1-60 leveling guide' }}</b><span>{{ 'Zones, donjons, métiers, nouveautés de Forever' if fr else "Zones, dungeons, professions, Forever's changes" }}</span></a>
-    <a class="ht-card" href="{{ root }}wow-forever/leveling/#lvg-classes"><b>{{ 'Leveling par classe' if fr else 'Leveling by class' }}</b><span>{{ 'Talents et donjons pour chacune des 27 spécialisations' if fr else 'Talents and dungeons for each of the 27 specializations' }}</span></a>
-    <a class="ht-card" href="{{ root }}wow-forever/leveling/meilleure-classe/"><b>{{ 'Quelle classe pour leveler ?' if fr else 'Which class to level?' }}</b><span>{{ 'Ce que nous mesurons et ce qui est un avis' if fr else 'What we measure and what is an opinion' }}</span></a>
+    <a class="ht-card" href="{{ root }}wow-forever/leveling/"><img class="ht-ico" src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_map_01.jpg" alt="" width="36" height="36" loading="lazy"><b>{{ 'Guide de leveling 1-60' if fr else '1-60 leveling guide' }}</b><span>{{ 'Zones, donjons, métiers, nouveautés de Forever' if fr else "Zones, dungeons, professions, Forever's changes" }}</span></a>
+    <a class="ht-card" href="{{ root }}wow-forever/leveling/#lvg-classes"><img class="ht-ico" src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_book_09.jpg" alt="" width="36" height="36" loading="lazy"><b>{{ 'Leveling par classe' if fr else 'Leveling by class' }}</b><span>{{ 'Talents et donjons pour chacune des 27 spécialisations' if fr else 'Talents and dungeons for each of the 27 specializations' }}</span></a>
+    <a class="ht-card" href="{{ root }}wow-forever/leveling/meilleure-classe/"><img class="ht-ico" src="https://wow.zamimg.com/images/wow/icons/medium/achievement_arena_2v2_7.jpg" alt="" width="36" height="36" loading="lazy"><b>{{ 'Quelle classe pour leveler ?' if fr else 'Which class to level?' }}</b><span>{{ 'Ce que nous mesurons et ce qui est un avis' if fr else 'What we measure and what is an opinion' }}</span></a>
   </div>
 </section>
 <section class="hp" aria-labelledby="hd-h">
   <div class="hn-head"><div><h2 class="lh-h2" id="hd-h" style="margin:0">{{ 'Donjons par niveau' if fr else 'Dungeons by level' }}</h2><p class="hp-sub">{{ 'Quel donjon faire à ton niveau, avec le meilleur objet à y chercher pour ta spécialisation.' if fr else 'Which dungeon to run at your level, with the best item to look for there for your spec.' }}</p></div><a class="hn-all" href="{{ root }}wow-forever/dungeons/">{{ 'Tous les donjons' if fr else 'All dungeons' }} →</a></div>
   <div class="ht-grid">
-    <a class="ht-card" href="{{ root }}wow-forever/dungeons/"><b>{{ 'Donjons par niveau' if fr else 'Dungeons by level' }}</b><span>{{ 'Indique ton niveau et ta spé' if fr else 'Enter your level and spec' }}</span></a>
-    <a class="ht-card" href="{{ root }}wow-forever/dungeons/tous-les-objets/"><b>{{ 'Tous les objets de donjon' if fr else 'All dungeon items' }}</b><span>{{ 'Filtre par type, stats et niveau' if fr else 'Filter by type, stats and level' }}</span></a>
+    <a class="ht-card" href="{{ root }}wow-forever/dungeons/"><img class="ht-ico" src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_key_03.jpg" alt="" width="36" height="36" loading="lazy"><b>{{ 'Donjons par niveau' if fr else 'Dungeons by level' }}</b><span>{{ 'Indique ton niveau et ta spé' if fr else 'Enter your level and spec' }}</span></a>
+    <a class="ht-card" href="{{ root }}wow-forever/dungeons/tous-les-objets/"><img class="ht-ico" src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_bag_10.jpg" alt="" width="36" height="36" loading="lazy"><b>{{ 'Tous les objets de donjon' if fr else 'All dungeon items' }}</b><span>{{ 'Filtre par type, stats et niveau' if fr else 'Filter by type, stats and level' }}</span></a>
   </div>
 </section>
 <section class="hp" aria-labelledby="ht-h">
   <div class="hn-head"><div><h2 class="lh-h2" id="ht-h" style="margin:0">{{ 'Outils' if fr else 'Tools' }}</h2><p class="hp-sub">{{ 'Pour régler ton personnage avant la sortie.' if fr else 'To set up your character before launch.' }}</p></div></div>
   <div class="ht-grid">
-    <a class="ht-card" href="{{ root }}wow-forever/simulateur-dps/"><b>{{ 'Simulateur DPS' if fr else 'DPS simulator' }}</b><span>{{ "Colle ton personnage, obtiens ton DPS" if fr else "Paste your character, get your DPS" }}</span></a>
-    <a class="ht-card" href="{{ root }}wow-forever/talents/"><b>{{ wow_ui.cta_calc }}</b><span>{{ '51 points par arbre, partage de build' if fr else '51 points per tree, share your build' }}</span></a>
-    <a class="ht-card" href="{{ root }}wow-forever/glossaire/"><b>{{ 'Glossaire des sorts' if fr else 'Spell glossary' }}</b><span>{{ 'Rangs, coûts et valeurs' if fr else 'Ranks, costs and values' }}</span></a>
-    <a class="ht-card" href="{{ root }}wow-forever/artisans/"><b>{{ 'Artisans' if fr else 'Crafters' }}</b><span>{{ 'Trouve un artisan connecté' if fr else 'Find a connected crafter' }}</span></a>
-    <a class="ht-card" href="{{ root }}wow-forever/addon/"><b>{{ 'Addon BrokenMeta' if fr else 'BrokenMeta addon' }}</b><span>{{ 'Valeur DPS des objets en infobulle' if fr else 'Item DPS value in tooltips' }}</span></a>
+    <a class="ht-card" href="{{ root }}wow-forever/simulateur-dps/"><img class="ht-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_warrior_battleshout.jpg" alt="" width="36" height="36" loading="lazy"><b>{{ 'Simulateur DPS' if fr else 'DPS simulator' }}</b><span>{{ "Colle ton personnage, obtiens ton DPS" if fr else "Paste your character, get your DPS" }}</span></a>
+    <a class="ht-card" href="{{ root }}wow-forever/talents/"><img class="ht-ico" src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_book_11.jpg" alt="" width="36" height="36" loading="lazy"><b>{{ wow_ui.cta_calc }}</b><span>{{ '51 points par arbre, partage de build' if fr else '51 points per tree, share your build' }}</span></a>
+    <a class="ht-card" href="{{ root }}wow-forever/glossaire/"><img class="ht-ico" src="https://wow.zamimg.com/images/wow/icons/medium/inv_scroll_03.jpg" alt="" width="36" height="36" loading="lazy"><b>{{ 'Glossaire des sorts' if fr else 'Spell glossary' }}</b><span>{{ 'Rangs, coûts et valeurs' if fr else 'Ranks, costs and values' }}</span></a>
+    <a class="ht-card" href="{{ root }}wow-forever/artisans/"><img class="ht-ico" src="https://wow.zamimg.com/images/wow/icons/medium/inv_hammer_20.jpg" alt="" width="36" height="36" loading="lazy"><b>{{ 'Artisans' if fr else 'Crafters' }}</b><span>{{ 'Trouve un artisan connecté' if fr else 'Find a connected crafter' }}</span></a>
+    <a class="ht-card" href="{{ root }}wow-forever/addon/"><img class="ht-ico" src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_gear_01.jpg" alt="" width="36" height="36" loading="lazy"><b>{{ 'Addon BrokenMeta' if fr else 'BrokenMeta addon' }}</b><span>{{ 'Valeur DPS des objets en infobulle' if fr else 'Item DPS value in tooltips' }}</span></a>
   </div>
 </section>
 <script>

@@ -42,7 +42,7 @@
 <div class="mobile-nav-group-title">Theorycraft</div>
 {% for want in wow_theorycraft_group %}{% for slug, fr_label, en_label in wow_nav if slug == want %}<a class="nav-link mobile-nav-sublink" href="{{ root }}wow-forever/{{ slug }}/" {% if active_sub == 'wow-' ~ slug %}data-active="true"{% endif %}>{{ fr_label if lang == 'fr' else en_label }}</a>
 {% endfor %}{% endfor %}
-{% for slug, fr_label, en_label in wow_nav if slug not in wow_beta_group and slug not in wow_theorycraft_group %}<a class="nav-link" href="{{ root }}{{ 'wow-forever/' ~ slug ~ '/' if slug else ('' if root else './') }}" {% if active_sub == 'wow-' ~ (slug or 'index') %}data-active="true"{% endif %}>{{ fr_label if lang == 'fr' else en_label }}</a>
+{% for slug, fr_label, en_label in wow_nav if slug not in wow_beta_group and slug not in wow_theorycraft_group %}<a class="nav-link" data-ico="{{ slug }}" href="{{ root }}{{ 'wow-forever/' ~ slug ~ '/' if slug else ('' if root else './') }}" {% if active_sub == 'wow-' ~ (slug or 'index') %}data-active="true"{% endif %}>{{ fr_label if lang == 'fr' else en_label }}</a>
 {% endfor %}
 {% elif active_nav == 'league' %}
 <a class="nav-link" href="{{ root }}league/tier-list/" {% if active_sub == 'lol-tier-list' %}data-active="true"{% endif %}>{{ t(lang, 'nav_lol_tier_list') }}</a>
@@ -82,43 +82,43 @@
 {% endif %}
 {% elif active_nav == 'wow' %}
 <details class="nav-dropdown" {% if active_sub in ('wow-index', 'wow-sortie', 'wow-editions', 'wow-classes') %}data-active="true"{% endif %}>
-  <summary class="nav-link">Forever</summary>
+  <summary class="nav-link" data-ico="forever">Forever</summary>
   <div class="nav-dropdown-menu">
     {% for want in wow_beta_group %}{% for slug, fr_label, en_label in wow_nav if slug == want %}<a href="{{ root }}{{ 'wow-forever/' ~ slug ~ '/' if slug else ('' if root else './') }}">{{ fr_label if lang == 'fr' else en_label }}</a>
     {% endfor %}{% endfor %}
   </div>
 </details>
-{% if wow_news_on %}<a class="nav-link" href="{{ root }}wow-forever/actualites/" {% if active_sub == 'wow-news' %}data-active="true"{% endif %}>{{ 'Actualités' if lang == 'fr' else 'News' }}</a>{% endif %}
+{% if wow_news_on %}<a class="nav-link" data-ico="news" href="{{ root }}wow-forever/actualites/" {% if active_sub == 'wow-news' %}data-active="true"{% endif %}>{{ 'Actualités' if lang == 'fr' else 'News' }}</a>{% endif %}
 {# "Guides de classe" dropdown removed 2026-10-02: replaced by the spec banner under this bar (base.html .wow-specbar). #}
 {% if wow_profs_nav %}<details class="nav-dropdown" {% if active_sub == 'wow-professions' %}data-active="true"{% endif %}>
-  <summary class="nav-link">Professions</summary>
+  <summary class="nav-link" data-ico="professions">Professions</summary>
   <div class="nav-dropdown-menu">
     <a href="{{ root }}wow-forever/professions/">{{ 'Toutes les professions' if lang == 'fr' else 'All professions' }}</a>
     {% for p in wow_profs_nav %}<a href="{{ root }}wow-forever/professions/{{ p.id }}/">{% if p.icon %}<img class="nav-sub-icon" src="{{ p.icon }}" alt="{{ p.name[lang] }}" width="20" height="20" loading="lazy">{% endif %}<span>{{ p.name[lang] }}</span></a>{% endfor %}
   </div>
 </details>{% endif %}
 {% if wow_dungeons_nav %}<details class="nav-dropdown" {% if active_sub == 'wow-dungeons' %}data-active="true"{% endif %}>
-  <summary class="nav-link">{{ 'Donjons' if lang == 'fr' else 'Dungeons' }}</summary>
+  <summary class="nav-link" data-ico="dungeons">{{ 'Donjons' if lang == 'fr' else 'Dungeons' }}</summary>
   <div class="nav-dropdown-menu">
     <a href="{{ root }}wow-forever/dungeons/">{{ 'Tous les donjons' if lang == 'fr' else 'All dungeons' }}</a>
     {% for d in wow_dungeons_nav %}<a href="{{ root }}wow-forever/dungeons/{{ d.id }}/"><span>{{ d.name[lang] }}</span>{% if d.levels %}<span class="nav-sub-lvl nums">{{ d.levels }}</span>{% endif %}</a>{% endfor %}
   </div>
 </details>{% endif %}
 {% if wow_raids_nav %}<details class="nav-dropdown" {% if active_sub == 'wow-raids' %}data-active="true"{% endif %}>
-  <summary class="nav-link">{{ 'Raids' if lang == 'fr' else 'Raids' }}</summary>
+  <summary class="nav-link" data-ico="raids">{{ 'Raids' if lang == 'fr' else 'Raids' }}</summary>
   <div class="nav-dropdown-menu">
     <a href="{{ root }}wow-forever/raids/">{{ 'Tous les raids' if lang == 'fr' else 'All raids' }}</a>
     {% for r in wow_raids_nav %}<a href="{{ root }}wow-forever/raids/{{ r.id }}/">{{ r.name[lang] }}</a>{% endfor %}
   </div>
 </details>{% endif %}
 <details class="nav-dropdown" {% if active_sub in ('wow-talents', 'wow-optimisation', 'wow-simulateur-dps') %}data-active="true"{% endif %}>
-  <summary class="nav-link">Theorycraft</summary>
+  <summary class="nav-link" data-ico="theorycraft">Theorycraft</summary>
   <div class="nav-dropdown-menu">
     {% for want in wow_theorycraft_group %}{% for slug, fr_label, en_label in wow_nav if slug == want %}<a href="{{ root }}wow-forever/{{ slug }}/">{{ fr_label if lang == 'fr' else en_label }}</a>
     {% endfor %}{% endfor %}
   </div>
 </details>
-{% for slug, fr_label, en_label in wow_nav if slug not in wow_beta_group and slug not in wow_theorycraft_group %}<a class="nav-link" href="{{ root }}{{ 'wow-forever/' ~ slug ~ '/' if slug else ('' if root else './') }}" {% if active_sub == 'wow-' ~ (slug or 'index') %}data-active="true"{% endif %}>{{ fr_label if lang == 'fr' else en_label }}</a>
+{% for slug, fr_label, en_label in wow_nav if slug not in wow_beta_group and slug not in wow_theorycraft_group %}<a class="nav-link" data-ico="{{ slug }}" href="{{ root }}{{ 'wow-forever/' ~ slug ~ '/' if slug else ('' if root else './') }}" {% if active_sub == 'wow-' ~ (slug or 'index') %}data-active="true"{% endif %}>{{ fr_label if lang == 'fr' else en_label }}</a>
 {% endfor %}
 {% elif active_nav == 'league' %}
 {# Menu rose du jeu actif. 5 entrées (au lieu de 9) : Tier list, Guides, puis 3 menus déroulants. #}

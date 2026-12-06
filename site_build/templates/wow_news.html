@@ -20,6 +20,7 @@
 {% if articles %}
 <section class="hn dash-panel nw-feat"><div class="hn-head"><h2 class="hn-title"><i></i>{{ 'Sur BrokenMeta' if lang == 'fr' else 'On BrokenMeta' }}</h2></div>
 <div class="hn-grid">{% for c in articles[:6] %}<a class="hn-item" href="{{ root }}{{ c.href }}" style="--ac: {{ c.color or '#8a6cff' }}">
+  {% if c.banner %}<span class="hn-thumb" style="background-image: url('{{ root }}{{ c.banner }}')" aria-hidden="true"></span>{% endif %}
   <span class="wf-tags">{% if c.format_label %}<span class="fmt-tag">{{ c.format_label }}</span>{% endif %}{% if c.kind %}<span class="chg chg-{{ c.kind }}">{{ ('{' ~ c.kind ~ '}')|artfmt(lang)|striptags }}</span>{% endif %}<span class="news-tag" data-tag="{{ c.tag }}">{{ c.tag_label }}</span></span>
   <b class="hn-t">{{ c.title }}</b><span class="hn-d nums">{{ c.date_label }} · BrokenMeta.gg</span>
 </a>{% endfor %}</div></section>

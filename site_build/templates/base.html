@@ -82,7 +82,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 {% endif %}
 {% block extra_head %}{% endblock %}
 </head>
-<body>
+<body{% if active_nav == 'wow' %} class="g-wow"{% endif %}>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKTX2HNH"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
