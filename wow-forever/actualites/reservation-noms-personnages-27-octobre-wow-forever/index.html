@@ -61,8 +61,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:title" content="WoW Forever : réserver ton nom le 27 octobre, mode d&#39;emploi">
 <meta name="twitter:description" content="WoW Forever : réservation anticipée des noms du 27 octobre au 3 novembre, horaires par région, 3 personnages maximum et conditions d&#39;accès.">
 <meta name="twitter:image" content="https://brokenmeta.gg/assets/img/wow-class/forever.jpg">
-<link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=a798cf936e">
-<link rel="icon" type="image/png" sizes="512x512" href="../../../favicon-google.png?v=a798cf936e">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=492bf7e294">
+<link rel="icon" type="image/png" sizes="512x512" href="../../../favicon-google.png?v=492bf7e294">
 <!-- PWA: installable "Add to Home Screen" -- manifest.webmanifest + sw.js
      live at the site root (see build_site.py) so one registration covers
      both FR and /en/ pages. -->
@@ -72,7 +72,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Afacad+Flux:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="../../../assets/css/style.css?v=a798cf936e">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=492bf7e294">
 
 <!-- Wowhead's own tooltip widget (https://www.wowhead.com/tooltips): hovering any wowhead.com/forever/... link
      on this page shows Wowhead's live tooltip (icon, real stats, quality colour) fetched straight from Wowhead
@@ -89,7 +89,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
 </head>
-<body>
+<body class="g-wow">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKTX2HNH"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -199,13 +199,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="nav-link mobile-nav-sublink" href="../../../wow-forever/logs/" >BrokenLogs</a>
 <a class="nav-link mobile-nav-sublink" href="../../../wow-forever/simulateur-dps/" >Simulateur DPS</a>
 
-<a class="nav-link" href="../../../wow-forever/tier-list/" >Tier list</a>
-<a class="nav-link" href="../../../wow-forever/leveling/" >Leveling 1-60</a>
-<a class="nav-link" href="../../../wow-forever/races/" >Quelle race</a>
-<a class="nav-link" href="../../../wow-forever/glossaire/" >Glossaire des sorts</a>
-<a class="nav-link" href="../../../wow-forever/transmogrification/" >Transmogrification</a>
-<a class="nav-link" href="../../../wow-forever/faq/" >FAQ</a>
-<a class="nav-link" href="../../../wow-forever/artisans/" >Artisans</a>
+<a class="nav-link" data-ico="tier-list" href="../../../wow-forever/tier-list/" >Tier list</a>
+<a class="nav-link" data-ico="leveling" href="../../../wow-forever/leveling/" >Leveling 1-60</a>
+<a class="nav-link" data-ico="races" href="../../../wow-forever/races/" >Quelle race</a>
+<a class="nav-link" data-ico="glossaire" href="../../../wow-forever/glossaire/" >Glossaire des sorts</a>
+<a class="nav-link" data-ico="transmogrification" href="../../../wow-forever/transmogrification/" >Transmogrification</a>
+<a class="nav-link" data-ico="faq" href="../../../wow-forever/faq/" >FAQ</a>
+<a class="nav-link" data-ico="artisans" href="../../../wow-forever/artisans/" >Artisans</a>
 
 
 
@@ -229,7 +229,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       
 
 <details class="nav-dropdown" >
-  <summary class="nav-link">Forever</summary>
+  <summary class="nav-link" data-ico="forever">Forever</summary>
   <div class="nav-dropdown-menu">
     <a href="../../../">Aperçu</a>
     <a href="../../../wow-forever/sortie/">Sortie</a>
@@ -238,31 +238,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
   </div>
 </details>
-<a class="nav-link" href="../../../wow-forever/actualites/" data-active="true">Actualités</a>
+<a class="nav-link" data-ico="news" href="../../../wow-forever/actualites/" data-active="true">Actualités</a>
 
 <details class="nav-dropdown" >
-  <summary class="nav-link">Professions</summary>
+  <summary class="nav-link" data-ico="professions">Professions</summary>
   <div class="nav-dropdown-menu">
     <a href="../../../wow-forever/professions/">Toutes les professions</a>
     <a href="../../../wow-forever/professions/alchemy/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_alchemy.jpg" alt="Alchimie" width="20" height="20" loading="lazy"><span>Alchimie</span></a><a href="../../../wow-forever/professions/blacksmithing/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_blacksmithing.jpg" alt="Forge" width="20" height="20" loading="lazy"><span>Forge</span></a><a href="../../../wow-forever/professions/enchanting/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engraving.jpg" alt="Enchantement" width="20" height="20" loading="lazy"><span>Enchantement</span></a><a href="../../../wow-forever/professions/engineering/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engineering.jpg" alt="Ingénierie" width="20" height="20" loading="lazy"><span>Ingénierie</span></a><a href="../../../wow-forever/professions/leatherworking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_leatherworking.jpg" alt="Travail du cuir" width="20" height="20" loading="lazy"><span>Travail du cuir</span></a><a href="../../../wow-forever/professions/tailoring/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_tailoring.jpg" alt="Couture" width="20" height="20" loading="lazy"><span>Couture</span></a><a href="../../../wow-forever/professions/cooking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_food_15.jpg" alt="Cuisine" width="20" height="20" loading="lazy"><span>Cuisine</span></a><a href="../../../wow-forever/professions/first-aid/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_sealofsacrifice.jpg" alt="Secourisme" width="20" height="20" loading="lazy"><span>Secourisme</span></a>
   </div>
 </details>
 <details class="nav-dropdown" >
-  <summary class="nav-link">Donjons</summary>
+  <summary class="nav-link" data-ico="dungeons">Donjons</summary>
   <div class="nav-dropdown-menu">
     <a href="../../../wow-forever/dungeons/">Tous les donjons</a>
     <a href="../../../wow-forever/dungeons/ragefire-chasm/"><span>Gouffre de Ragefeu</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../../../wow-forever/dungeons/deadmines/"><span>Mortemines</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../../../wow-forever/dungeons/wailing-caverns/"><span>Cavernes des Lamentations</span><span class="nav-sub-lvl nums">17-27</span></a><a href="../../../wow-forever/dungeons/shadowfang-keep/"><span>Donjon d&#39;Ombrecroc</span><span class="nav-sub-lvl nums">22-30</span></a><a href="../../../wow-forever/dungeons/blackfathom-deeps/"><span>Profondeurs de Brassenoire</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../../../wow-forever/dungeons/stockade/"><span>Prison de Stormwind</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../../../wow-forever/dungeons/gnomeregan/"><span>Gnomeregan</span><span class="nav-sub-lvl nums">26-36</span></a><a href="../../../wow-forever/dungeons/scarlet-monastery/"><span>Monastère écarlate</span><span class="nav-sub-lvl nums">26-45</span></a><a href="../../../wow-forever/dungeons/razorfen-kraul/"><span>Kraal de Tranchebauge</span><span class="nav-sub-lvl nums">32-42</span></a><a href="../../../wow-forever/dungeons/razorfen-downs/"><span>Souilles de Tranchebauge</span><span class="nav-sub-lvl nums">37-47</span></a><a href="../../../wow-forever/dungeons/uldaman/"><span>Uldaman</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../../../wow-forever/dungeons/zulfarrak/"><span>Zul&#39;Farrak</span><span class="nav-sub-lvl nums">46-56</span></a><a href="../../../wow-forever/dungeons/maraudon/"><span>Maraudon</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../../../wow-forever/dungeons/sunken-temple/"><span>Temple englouti</span><span class="nav-sub-lvl nums">50-60</span></a><a href="../../../wow-forever/dungeons/blackrock-depths/"><span>Profondeurs de Blackrock</span><span class="nav-sub-lvl nums">52-60</span></a><a href="../../../wow-forever/dungeons/dire-maul/"><span>Hache-tripes</span><span class="nav-sub-lvl nums">44-54</span></a><a href="../../../wow-forever/dungeons/stratholme/"><span>Stratholme</span><span class="nav-sub-lvl nums">48-58</span></a><a href="../../../wow-forever/dungeons/scholomance/"><span>Scholomance</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../../../wow-forever/dungeons/ruins-of-lordaeron/"><span>Ruines de Lordaeron</span></a><a href="../../../wow-forever/dungeons/hall-of-thanes/"><span>La salle des Thanes</span></a><a href="../../../wow-forever/dungeons/alcaz-prison/"><span>Prison d&#39;Alcaz</span><span class="nav-sub-lvl nums">48-53</span></a><a href="../../../wow-forever/dungeons/blackmaw-hold/"><span>Repaire des Noiregueules</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../../../wow-forever/dungeons/excavation-site-wetlands/"><span>Excavations : les Paluns</span><span class="nav-sub-lvl nums">26-32</span></a><a href="../../../wow-forever/dungeons/city-of-dalaran/"><span>Cité de Dalaran</span><span class="nav-sub-lvl nums">28-34</span></a><a href="../../../wow-forever/dungeons/drowned-city/"><span>La cité Submergée</span><span class="nav-sub-lvl nums">35-42</span></a><a href="../../../wow-forever/dungeons/kroldok-stronghold/"><span>Bastion Krol&#39;dok</span><span class="nav-sub-lvl nums">40-45</span></a>
   </div>
 </details>
 <details class="nav-dropdown" >
-  <summary class="nav-link">Raids</summary>
+  <summary class="nav-link" data-ico="raids">Raids</summary>
   <div class="nav-dropdown-menu">
     <a href="../../../wow-forever/raids/">Tous les raids</a>
     <a href="../../../wow-forever/raids/molten-core/">Cœur du Magma</a>
   </div>
 </details>
 <details class="nav-dropdown" >
-  <summary class="nav-link">Theorycraft</summary>
+  <summary class="nav-link" data-ico="theorycraft">Theorycraft</summary>
   <div class="nav-dropdown-menu">
     <a href="../../../wow-forever/talents/">Calculateur de talents</a>
     <a href="../../../wow-forever/optimisation/">Item builder</a>
@@ -271,13 +271,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
   </div>
 </details>
-<a class="nav-link" href="../../../wow-forever/tier-list/" >Tier list</a>
-<a class="nav-link" href="../../../wow-forever/leveling/" >Leveling 1-60</a>
-<a class="nav-link" href="../../../wow-forever/races/" >Quelle race</a>
-<a class="nav-link" href="../../../wow-forever/glossaire/" >Glossaire des sorts</a>
-<a class="nav-link" href="../../../wow-forever/transmogrification/" >Transmogrification</a>
-<a class="nav-link" href="../../../wow-forever/faq/" >FAQ</a>
-<a class="nav-link" href="../../../wow-forever/artisans/" >Artisans</a>
+<a class="nav-link" data-ico="tier-list" href="../../../wow-forever/tier-list/" >Tier list</a>
+<a class="nav-link" data-ico="leveling" href="../../../wow-forever/leveling/" >Leveling 1-60</a>
+<a class="nav-link" data-ico="races" href="../../../wow-forever/races/" >Quelle race</a>
+<a class="nav-link" data-ico="glossaire" href="../../../wow-forever/glossaire/" >Glossaire des sorts</a>
+<a class="nav-link" data-ico="transmogrification" href="../../../wow-forever/transmogrification/" >Transmogrification</a>
+<a class="nav-link" data-ico="faq" href="../../../wow-forever/faq/" >FAQ</a>
+<a class="nav-link" data-ico="artisans" href="../../../wow-forever/artisans/" >Artisans</a>
 
 
 
@@ -418,10 +418,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script>window.BM_ROOT = "../../../";</script>
-<script src="../../../assets/js/copy-comp.js?v=a798cf936e" defer></script>
-<script src="../../../assets/js/champ-icons.js?v=a798cf936e" defer></script>
-<script src="../../../assets/js/site-search.js?v=a798cf936e" defer></script>
-<script src="../../../assets/js/favorites.js?v=a798cf936e" defer></script>
+<script src="../../../assets/js/copy-comp.js?v=492bf7e294" defer></script>
+<script src="../../../assets/js/champ-icons.js?v=492bf7e294" defer></script>
+<script src="../../../assets/js/site-search.js?v=492bf7e294" defer></script>
+<script src="../../../assets/js/favorites.js?v=492bf7e294" defer></script>
 <script src="../../../assets/js/consent.js?v=bd19999519" defer></script>
 
 <script>

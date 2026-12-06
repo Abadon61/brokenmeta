@@ -61,8 +61,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:title" content="WoW Forever DPS Tier List (Level 60), updated Dec 5">
 <meta name="twitter:description" content="WoW Forever level 60 DPS tier list, simulated with the WoWSims engine on December 5, 2026: every spec ranked, tanks and method shown.">
 <meta name="twitter:image" content="https://brokenmeta.gg/assets/img/wow-class/forever.jpg">
-<link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=a798cf936e">
-<link rel="icon" type="image/png" sizes="512x512" href="../../../favicon-google.png?v=a798cf936e">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=492bf7e294">
+<link rel="icon" type="image/png" sizes="512x512" href="../../../favicon-google.png?v=492bf7e294">
 <!-- PWA: installable "Add to Home Screen" -- manifest.webmanifest + sw.js
      live at the site root (see build_site.py) so one registration covers
      both FR and /en/ pages. -->
@@ -72,7 +72,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Afacad+Flux:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="../../../assets/css/style.css?v=a798cf936e">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=492bf7e294">
 
 <!-- Wowhead's own tooltip widget (https://www.wowhead.com/tooltips): hovering any wowhead.com/forever/... link
      on this page shows Wowhead's live tooltip (icon, real stats, quality colour) fetched straight from Wowhead
@@ -86,7 +86,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best class in WoW: Forever at level 60?", "acceptedAnswer": {"@type": "Answer", "text": "With the WoWSims engine and Pre-BiS builds, the highest DPS spec is Rogue Subtlety (1 126 DPS). The full ranking of the 20 DPS specs is on this page, with the method."}}, {"@type": "Question", "name": "How are the tiers of this tier list built?", "acceptedAnswer": {"@type": "Answer", "text": "Each spec is compared with the best one of its role: S from 95% of its DPS, A from 88%, B from 80%, C from 72%, D below. Nothing is placed by hand."}}, {"@type": "Question", "name": "Will the tier list change?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: the ranking only counts items that have already been datamined, many items are still undiscovered, and values move with patches. The update date and the game build are shown at the top of the page, and the simulator is rerun after every major change."}}, {"@type": "Question", "name": "Why are healers not ranked?", "acceptedAnswer": {"@type": "Answer", "text": "The simulator does not model healing over a full fight yet. Rather than show an invented number, we leave them out for now."}}]}</script>
 
 </head>
-<body>
+<body class="g-wow">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKTX2HNH"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -196,13 +196,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="nav-link mobile-nav-sublink" href="../logs/" >BrokenLogs</a>
 <a class="nav-link mobile-nav-sublink" href="../simulateur-dps/" >DPS simulator</a>
 
-<a class="nav-link" href="./" data-active="true">Tier list</a>
-<a class="nav-link" href="../leveling/" >Leveling 1-60</a>
-<a class="nav-link" href="../races/" >Which race</a>
-<a class="nav-link" href="../glossaire/" >Spell glossary</a>
-<a class="nav-link" href="../transmogrification/" >Transmog</a>
-<a class="nav-link" href="../faq/" >FAQ</a>
-<a class="nav-link" href="../artisans/" >Crafters</a>
+<a class="nav-link" data-ico="tier-list" href="./" data-active="true">Tier list</a>
+<a class="nav-link" data-ico="leveling" href="../leveling/" >Leveling 1-60</a>
+<a class="nav-link" data-ico="races" href="../races/" >Which race</a>
+<a class="nav-link" data-ico="glossaire" href="../glossaire/" >Spell glossary</a>
+<a class="nav-link" data-ico="transmogrification" href="../transmogrification/" >Transmog</a>
+<a class="nav-link" data-ico="faq" href="../faq/" >FAQ</a>
+<a class="nav-link" data-ico="artisans" href="../artisans/" >Crafters</a>
 
 
 
@@ -226,7 +226,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       
 
 <details class="nav-dropdown" >
-  <summary class="nav-link">Forever</summary>
+  <summary class="nav-link" data-ico="forever">Forever</summary>
   <div class="nav-dropdown-menu">
     <a href="../../">Overview</a>
     <a href="../sortie/">Release</a>
@@ -235,31 +235,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
   </div>
 </details>
-<a class="nav-link" href="../actualites/" >News</a>
+<a class="nav-link" data-ico="news" href="../actualites/" >News</a>
 
 <details class="nav-dropdown" >
-  <summary class="nav-link">Professions</summary>
+  <summary class="nav-link" data-ico="professions">Professions</summary>
   <div class="nav-dropdown-menu">
     <a href="../professions/">All professions</a>
     <a href="../professions/alchemy/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_alchemy.jpg" alt="Alchemy" width="20" height="20" loading="lazy"><span>Alchemy</span></a><a href="../professions/blacksmithing/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_blacksmithing.jpg" alt="Blacksmithing" width="20" height="20" loading="lazy"><span>Blacksmithing</span></a><a href="../professions/enchanting/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engraving.jpg" alt="Enchanting" width="20" height="20" loading="lazy"><span>Enchanting</span></a><a href="../professions/engineering/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engineering.jpg" alt="Engineering" width="20" height="20" loading="lazy"><span>Engineering</span></a><a href="../professions/leatherworking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_leatherworking.jpg" alt="Leatherworking" width="20" height="20" loading="lazy"><span>Leatherworking</span></a><a href="../professions/tailoring/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_tailoring.jpg" alt="Tailoring" width="20" height="20" loading="lazy"><span>Tailoring</span></a><a href="../professions/cooking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_food_15.jpg" alt="Cooking" width="20" height="20" loading="lazy"><span>Cooking</span></a><a href="../professions/first-aid/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_sealofsacrifice.jpg" alt="First Aid" width="20" height="20" loading="lazy"><span>First Aid</span></a>
   </div>
 </details>
 <details class="nav-dropdown" >
-  <summary class="nav-link">Dungeons</summary>
+  <summary class="nav-link" data-ico="dungeons">Dungeons</summary>
   <div class="nav-dropdown-menu">
     <a href="../dungeons/">All dungeons</a>
     <a href="../dungeons/ragefire-chasm/"><span>Ragefire Chasm</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../dungeons/deadmines/"><span>Deadmines</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../dungeons/wailing-caverns/"><span>Wailing Caverns</span><span class="nav-sub-lvl nums">17-27</span></a><a href="../dungeons/shadowfang-keep/"><span>Shadowfang Keep</span><span class="nav-sub-lvl nums">22-30</span></a><a href="../dungeons/blackfathom-deeps/"><span>Blackfathom Deeps</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../dungeons/stockade/"><span>Stormwind Stockade</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../dungeons/gnomeregan/"><span>Gnomeregan</span><span class="nav-sub-lvl nums">26-36</span></a><a href="../dungeons/scarlet-monastery/"><span>Scarlet Monastery</span><span class="nav-sub-lvl nums">26-45</span></a><a href="../dungeons/razorfen-kraul/"><span>Razorfen Kraul</span><span class="nav-sub-lvl nums">32-42</span></a><a href="../dungeons/razorfen-downs/"><span>Razorfen Downs</span><span class="nav-sub-lvl nums">37-47</span></a><a href="../dungeons/uldaman/"><span>Uldaman</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../dungeons/zulfarrak/"><span>Zul&#39;Farrak</span><span class="nav-sub-lvl nums">46-56</span></a><a href="../dungeons/maraudon/"><span>Maraudon</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../dungeons/sunken-temple/"><span>Sunken Temple</span><span class="nav-sub-lvl nums">50-60</span></a><a href="../dungeons/blackrock-depths/"><span>Blackrock Depths</span><span class="nav-sub-lvl nums">52-60</span></a><a href="../dungeons/dire-maul/"><span>Dire Maul</span><span class="nav-sub-lvl nums">44-54</span></a><a href="../dungeons/stratholme/"><span>Stratholme</span><span class="nav-sub-lvl nums">48-58</span></a><a href="../dungeons/scholomance/"><span>Scholomance</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../dungeons/ruins-of-lordaeron/"><span>Ruins of Lordaeron</span></a><a href="../dungeons/hall-of-thanes/"><span>The Hall of Thanes</span></a><a href="../dungeons/alcaz-prison/"><span>Alcaz Prison</span><span class="nav-sub-lvl nums">48-53</span></a><a href="../dungeons/blackmaw-hold/"><span>Blackmaw Hold</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../dungeons/excavation-site-wetlands/"><span>Excavation Site: Wetlands</span><span class="nav-sub-lvl nums">26-32</span></a><a href="../dungeons/city-of-dalaran/"><span>City of Dalaran</span><span class="nav-sub-lvl nums">28-34</span></a><a href="../dungeons/drowned-city/"><span>The Drowned City</span><span class="nav-sub-lvl nums">35-42</span></a><a href="../dungeons/kroldok-stronghold/"><span>Krol&#39;dok Stronghold</span><span class="nav-sub-lvl nums">40-45</span></a>
   </div>
 </details>
 <details class="nav-dropdown" >
-  <summary class="nav-link">Raids</summary>
+  <summary class="nav-link" data-ico="raids">Raids</summary>
   <div class="nav-dropdown-menu">
     <a href="../raids/">All raids</a>
     <a href="../raids/molten-core/">Molten Core</a>
   </div>
 </details>
 <details class="nav-dropdown" >
-  <summary class="nav-link">Theorycraft</summary>
+  <summary class="nav-link" data-ico="theorycraft">Theorycraft</summary>
   <div class="nav-dropdown-menu">
     <a href="../talents/">Talent calculator</a>
     <a href="../optimisation/">Item builder</a>
@@ -268,13 +268,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
   </div>
 </details>
-<a class="nav-link" href="./" data-active="true">Tier list</a>
-<a class="nav-link" href="../leveling/" >Leveling 1-60</a>
-<a class="nav-link" href="../races/" >Which race</a>
-<a class="nav-link" href="../glossaire/" >Spell glossary</a>
-<a class="nav-link" href="../transmogrification/" >Transmog</a>
-<a class="nav-link" href="../faq/" >FAQ</a>
-<a class="nav-link" href="../artisans/" >Crafters</a>
+<a class="nav-link" data-ico="tier-list" href="./" data-active="true">Tier list</a>
+<a class="nav-link" data-ico="leveling" href="../leveling/" >Leveling 1-60</a>
+<a class="nav-link" data-ico="races" href="../races/" >Which race</a>
+<a class="nav-link" data-ico="glossaire" href="../glossaire/" >Spell glossary</a>
+<a class="nav-link" data-ico="transmogrification" href="../transmogrification/" >Transmog</a>
+<a class="nav-link" data-ico="faq" href="../faq/" >FAQ</a>
+<a class="nav-link" data-ico="artisans" href="../artisans/" >Crafters</a>
 
 
 
@@ -455,14 +455,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
     <a class="tlw-row" href="../classement/rogue-subtlety/" style="--rc: #fff468">
       <img src="../../../assets/img/spec/rogue-subtlety.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Subtlety</b><small>Rogue</small></span>
-      <span class="tlw-val nums">1,126 DPS<small>100.0 % of the best · ± 0.3</small></span>
+      <span class="tlw-name"><b>Subtlety</b><small>Rogue · 100.0 % of the best</small></span>
+      <span class="tlw-val nums">1,126 DPS<small>± 0.3</small></span>
     </a>
     
     <a class="tlw-row" href="../classement/hunter-melee/" style="--rc: #aad372">
       <img src="../../../assets/img/spec/hunter-survival.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Survival</b><small>Hunter</small></span>
-      <span class="tlw-val nums">1,075 DPS<small>95.5 % of the best · ± 0.4</small></span>
+      <span class="tlw-name"><b>Survival</b><small>Hunter · 95.5 % of the best</small></span>
+      <span class="tlw-val nums">1,075 DPS<small>± 0.4</small></span>
     </a>
     
   </div>
@@ -474,26 +474,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
     <a class="tlw-row" href="../classement/rogue-assassination/" style="--rc: #fff468">
       <img src="../../../assets/img/spec/rogue-assassination.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Assassination</b><small>Rogue</small></span>
-      <span class="tlw-val nums">1,062 DPS<small>94.4 % of the best · ± 0.4</small></span>
+      <span class="tlw-name"><b>Assassination</b><small>Rogue · 94.4 % of the best</small></span>
+      <span class="tlw-val nums">1,062 DPS<small>± 0.4</small></span>
     </a>
     
     <a class="tlw-row" href="../classement/druid-feral/" style="--rc: #ff7c0a">
       <img src="../../../assets/img/spec/druid-feral-combat.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Feral Combat</b><small>Druid</small></span>
-      <span class="tlw-val nums">1,025 DPS<small>91.1 % of the best · ± 0.3</small></span>
+      <span class="tlw-name"><b>Feral Combat</b><small>Druid · 91.1 % of the best</small></span>
+      <span class="tlw-val nums">1,025 DPS<small>± 0.3</small></span>
     </a>
     
     <a class="tlw-row" href="../classement/rogue-combat/" style="--rc: #fff468">
       <img src="../../../assets/img/spec/rogue-combat.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Combat</b><small>Rogue</small></span>
-      <span class="tlw-val nums">1,023 DPS<small>90.9 % of the best · ± 0.3</small></span>
+      <span class="tlw-name"><b>Combat</b><small>Rogue · 90.9 % of the best</small></span>
+      <span class="tlw-val nums">1,023 DPS<small>± 0.3</small></span>
     </a>
     
     <a class="tlw-row" href="../classement/shaman-enhancement/" style="--rc: #0070dd">
       <img src="../../../assets/img/spec/shaman-enhancement.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Enhancement</b><small>Shaman</small></span>
-      <span class="tlw-val nums">1,007 DPS<small>89.5 % of the best · ± 0.6</small></span>
+      <span class="tlw-name"><b>Enhancement</b><small>Shaman · 89.5 % of the best</small></span>
+      <span class="tlw-val nums">1,007 DPS<small>± 0.6</small></span>
     </a>
     
   </div>
@@ -505,68 +505,68 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
     <a class="tlw-row" href="../classement/hunter-marksmanship/" style="--rc: #aad372">
       <img src="../../../assets/img/spec/hunter-marksmanship.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Marksmanship</b><small>Hunter</small></span>
-      <span class="tlw-val nums">986 DPS<small>87.6 % of the best · ± 0.3</small></span>
+      <span class="tlw-name"><b>Marksmanship</b><small>Hunter · 87.6 % of the best</small></span>
+      <span class="tlw-val nums">986 DPS<small>± 0.3</small></span>
     </a>
     
     <a class="tlw-row" href="../classement/warrior-fury/" style="--rc: #c69b6d">
       <img src="../../../assets/img/spec/warrior-fury.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Fury</b><small>Warrior</small></span>
-      <span class="tlw-val nums">973 DPS<small>86.4 % of the best · ± 0.5</small></span>
+      <span class="tlw-name"><b>Fury</b><small>Warrior · 86.4 % of the best</small></span>
+      <span class="tlw-val nums">973 DPS<small>± 0.5</small></span>
     </a>
     
     <a class="tlw-row" href="../classement/paladin-retribution/" style="--rc: #f48cba">
       <img src="../../../assets/img/spec/paladin-retribution.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Retribution</b><small>Paladin</small></span>
-      <span class="tlw-val nums">972 DPS<small>86.3 % of the best · ± 0.5</small></span>
+      <span class="tlw-name"><b>Retribution</b><small>Paladin · 86.3 % of the best</small></span>
+      <span class="tlw-val nums">972 DPS<small>± 0.5</small></span>
     </a>
     
     <a class="tlw-row" href="../classement/hunter-beastmastery/" style="--rc: #aad372">
       <img src="../../../assets/img/spec/hunter-beast-mastery.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Beast Mastery</b><small>Hunter</small></span>
-      <span class="tlw-val nums">968 DPS<small>86.0 % of the best · ± 0.3</small></span>
+      <span class="tlw-name"><b>Beast Mastery</b><small>Hunter · 86.0 % of the best</small></span>
+      <span class="tlw-val nums">968 DPS<small>± 0.3</small></span>
     </a>
     
     <a class="tlw-row" href="../classement/warlock-demonology/" style="--rc: #8788ee">
       <img src="../../../assets/img/spec/warlock-demonology.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Demonology</b><small>Warlock</small></span>
-      <span class="tlw-val nums">960 DPS<small>85.3 % of the best · ± 0.5</small></span>
+      <span class="tlw-name"><b>Demonology</b><small>Warlock · 85.3 % of the best</small></span>
+      <span class="tlw-val nums">960 DPS<small>± 0.5</small></span>
     </a>
     
     <a class="tlw-row" href="../classement/warlock-affliction/" style="--rc: #8788ee">
       <img src="../../../assets/img/spec/warlock-affliction.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Affliction</b><small>Warlock</small></span>
-      <span class="tlw-val nums">958 DPS<small>85.1 % of the best · ± 0.3</small></span>
+      <span class="tlw-name"><b>Affliction</b><small>Warlock · 85.1 % of the best</small></span>
+      <span class="tlw-val nums">958 DPS<small>± 0.3</small></span>
     </a>
     
     <a class="tlw-row" href="../classement/mage-fire/" style="--rc: #3fc7eb">
       <img src="../../../assets/img/spec/mage-fire.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Fire</b><small>Mage</small></span>
-      <span class="tlw-val nums">946 DPS<small>84.0 % of the best · ± 0.4</small></span>
+      <span class="tlw-name"><b>Fire</b><small>Mage · 84.0 % of the best</small></span>
+      <span class="tlw-val nums">946 DPS<small>± 0.4</small></span>
     </a>
     
     <a class="tlw-row" href="../classement/mage-arcane/" style="--rc: #3fc7eb">
       <img src="../../../assets/img/spec/mage-arcane.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Arcane</b><small>Mage</small></span>
-      <span class="tlw-val nums">933 DPS<small>82.9 % of the best · ± 0.4</small></span>
+      <span class="tlw-name"><b>Arcane</b><small>Mage · 82.9 % of the best</small></span>
+      <span class="tlw-val nums">933 DPS<small>± 0.4</small></span>
     </a>
     
     <a class="tlw-row" href="../classement/warrior-arms/" style="--rc: #c69b6d">
       <img src="../../../assets/img/spec/warrior-arms.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Arms</b><small>Warrior</small></span>
-      <span class="tlw-val nums">914 DPS<small>81.2 % of the best · ± 0.5</small></span>
+      <span class="tlw-name"><b>Arms</b><small>Warrior · 81.2 % of the best</small></span>
+      <span class="tlw-val nums">914 DPS<small>± 0.5</small></span>
     </a>
     
     <a class="tlw-row" href="../classement/warlock-destruction/" style="--rc: #8788ee">
       <img src="../../../assets/img/spec/warlock-destruction.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Destruction</b><small>Warlock</small></span>
-      <span class="tlw-val nums">909 DPS<small>80.7 % of the best · ± 0.3</small></span>
+      <span class="tlw-name"><b>Destruction</b><small>Warlock · 80.7 % of the best</small></span>
+      <span class="tlw-val nums">909 DPS<small>± 0.3</small></span>
     </a>
     
     <a class="tlw-row" href="../classement/priest-shadow/" style="--rc: #ffffff">
       <img src="../../../assets/img/spec/priest-shadow.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Shadow</b><small>Priest</small></span>
-      <span class="tlw-val nums">906 DPS<small>80.5 % of the best · ± 0.3</small></span>
+      <span class="tlw-name"><b>Shadow</b><small>Priest · 80.5 % of the best</small></span>
+      <span class="tlw-val nums">906 DPS<small>± 0.3</small></span>
     </a>
     
   </div>
@@ -578,20 +578,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
     <a class="tlw-row" href="../classement/druid-balance/" style="--rc: #ff7c0a">
       <img src="../../../assets/img/spec/druid-balance.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Balance</b><small>Druid</small></span>
-      <span class="tlw-val nums">890 DPS<small>79.1 % of the best · ± 0.4</small></span>
+      <span class="tlw-name"><b>Balance</b><small>Druid · 79.1 % of the best</small></span>
+      <span class="tlw-val nums">890 DPS<small>± 0.4</small></span>
     </a>
     
     <a class="tlw-row" href="../classement/mage-frost/" style="--rc: #3fc7eb">
       <img src="../../../assets/img/spec/mage-frost.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Frost</b><small>Mage</small></span>
-      <span class="tlw-val nums">876 DPS<small>77.8 % of the best · ± 0.5</small></span>
+      <span class="tlw-name"><b>Frost</b><small>Mage · 77.8 % of the best</small></span>
+      <span class="tlw-val nums">876 DPS<small>± 0.5</small></span>
     </a>
     
     <a class="tlw-row" href="../classement/shaman-elemental/" style="--rc: #0070dd">
       <img src="../../../assets/img/spec/shaman-elemental.png" alt="" width="32" height="32" loading="lazy">
-      <span class="tlw-name"><b>Elemental</b><small>Shaman</small></span>
-      <span class="tlw-val nums">873 DPS<small>77.6 % of the best · ± 0.3</small></span>
+      <span class="tlw-name"><b>Elemental</b><small>Shaman · 77.6 % of the best</small></span>
+      <span class="tlw-val nums">873 DPS<small>± 0.3</small></span>
     </a>
     
   </div>
@@ -606,20 +606,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   
   <a class="tlw-row" href="../classement/warrior-protection/" style="--rc: #c69b6d">
     <img src="../../../assets/img/spec/warrior-protection.png" alt="" width="32" height="32" loading="lazy">
-    <span class="tlw-name"><b>Protection</b><small>Warrior</small></span>
-    <span class="tlw-val nums">2,375 TPS<small>100.0 % of the best · ± 0.3</small></span>
+    <span class="tlw-name"><b>Protection</b><small>Warrior · 100.0 % of the best</small></span>
+    <span class="tlw-val nums">2,375 TPS<small>± 0.3</small></span>
   </a>
   
   <a class="tlw-row" href="../classement/druid-bear/" style="--rc: #ff7c0a">
     <img src="../../../assets/img/spec/druid-feral-combat.png" alt="" width="32" height="32" loading="lazy">
-    <span class="tlw-name"><b>Feral Combat (bear)</b><small>Druid</small></span>
-    <span class="tlw-val nums">1,503 TPS<small>63.3 % of the best · ± 0.2</small></span>
+    <span class="tlw-name"><b>Feral Combat (bear)</b><small>Druid · 63.3 % of the best</small></span>
+    <span class="tlw-val nums">1,503 TPS<small>± 0.2</small></span>
   </a>
   
   <a class="tlw-row" href="../classement/paladin-protection/" style="--rc: #f48cba">
     <img src="../../../assets/img/spec/paladin-protection.png" alt="" width="32" height="32" loading="lazy">
-    <span class="tlw-name"><b>Protection</b><small>Paladin</small></span>
-    <span class="tlw-val nums">927 TPS<small>39.0 % of the best · ± 0.3</small></span>
+    <span class="tlw-name"><b>Protection</b><small>Paladin · 39.0 % of the best</small></span>
+    <span class="tlw-val nums">927 TPS<small>± 0.3</small></span>
   </a>
   
 </div>
@@ -876,10 +876,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script>window.BM_ROOT = "../../../";</script>
-<script src="../../../assets/js/copy-comp.js?v=a798cf936e" defer></script>
-<script src="../../../assets/js/champ-icons.js?v=a798cf936e" defer></script>
-<script src="../../../assets/js/site-search.js?v=a798cf936e" defer></script>
-<script src="../../../assets/js/favorites.js?v=a798cf936e" defer></script>
+<script src="../../../assets/js/copy-comp.js?v=492bf7e294" defer></script>
+<script src="../../../assets/js/champ-icons.js?v=492bf7e294" defer></script>
+<script src="../../../assets/js/site-search.js?v=492bf7e294" defer></script>
+<script src="../../../assets/js/favorites.js?v=492bf7e294" defer></script>
 <script src="../../../assets/js/consent.js?v=bd19999519" defer></script>
 
 <script>

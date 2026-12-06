@@ -3734,6 +3734,126 @@ footer { border-top: 1px solid var(--border); background: transparent; }
 /* rare-spawn bosses on the dungeon pages (art.json "extra") */
 .dg-rare { font-size: .62em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #c9a227; border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px; margin-left: 6px; vertical-align: middle; }
 
+/* =====================================================================================================
+   WoW: Forever redesign (2026-12-06, audit "visually dated"): scoped to body.g-wow (base.html), TFT/LoL untouched.
+   1 real game icons in the sidebar  2 illustrated heroes  3 sentence-case titles and buttons  4 one accent (blue)
+   5 three radii (6 / 12 / 18)  6 tier list tiers tinted  7 touch targets >= 36 px on mobile
+   ===================================================================================================== */
+.g-wow { --r-s: 6px; --r-m: 12px; --r-l: 18px; --accent: #1f5bff; --accent-hi: #3b73ff; }
+
+/* 1. sidebar: game icons instead of empty squares, sentence case */
+.g-wow :where(.nav-link, .nav-dropdown > summary)[data-ico] { --ico: url(https://wow.zamimg.com/images/wow/icons/medium/inv_scroll_03.jpg); }
+.g-wow [data-ico="forever"] { --ico: url(https://wow.zamimg.com/images/wow/icons/medium/achievement_level_60.jpg); }
+.g-wow [data-ico="news"] { --ico: url(https://wow.zamimg.com/images/wow/icons/medium/inv_letter_02.jpg); }
+.g-wow [data-ico="professions"] { --ico: url(https://wow.zamimg.com/images/wow/icons/medium/trade_alchemy.jpg); }
+.g-wow [data-ico="dungeons"] { --ico: url(https://wow.zamimg.com/images/wow/icons/medium/achievement_dungeon_classicdungeonmaster.jpg); }
+.g-wow [data-ico="raids"] { --ico: url(https://wow.zamimg.com/images/wow/icons/medium/achievement_boss_onyxia.jpg); }
+.g-wow [data-ico="theorycraft"] { --ico: url(https://wow.zamimg.com/images/wow/icons/medium/inv_gizmo_02.jpg); }
+.g-wow [data-ico="tier-list"] { --ico: url(https://wow.zamimg.com/images/wow/icons/medium/achievement_arena_2v2_7.jpg); }
+.g-wow [data-ico="leveling"] { --ico: url(https://wow.zamimg.com/images/wow/icons/medium/ability_hunter_pathfinding.jpg); }
+.g-wow [data-ico="races"] { --ico: url(https://wow.zamimg.com/images/wow/icons/medium/achievement_character_human_male.jpg); }
+.g-wow [data-ico="glossaire"] { --ico: url(https://wow.zamimg.com/images/wow/icons/medium/spell_nature_lightning.jpg); }
+.g-wow [data-ico="transmogrification"] { --ico: url(https://wow.zamimg.com/images/wow/icons/medium/inv_chest_cloth_47.jpg); }
+.g-wow [data-ico="faq"] { --ico: url(https://wow.zamimg.com/images/wow/icons/medium/inv_misc_questionmark.jpg); }
+.g-wow [data-ico="artisans"] { --ico: url(https://wow.zamimg.com/images/wow/icons/medium/trade_engineering.jpg); }
+@media (min-width: 1100px) {
+  .g-wow .navbar .nav-link, .g-wow .navbar .nav-dropdown > summary { text-transform: none; letter-spacing: 0; font: 500 14.5px 'Afacad Flux', sans-serif; padding: 8px 12px; }
+  .g-wow .nav-link[data-ico]::before, .g-wow .nav-dropdown > summary[data-ico]::before {
+    width: 28px; height: 28px; border-radius: var(--r-s); border: 1px solid rgba(160, 180, 255, .3); opacity: 1;
+    background: #0b0f3d var(--ico) center / cover no-repeat; box-shadow: 0 2px 6px rgba(2, 4, 30, .5);
+  }
+  .g-wow .nav-link[data-ico]:hover::before, .g-wow .nav-dropdown > summary[data-ico]:hover::before { opacity: 1; }
+  .g-wow .nav-link[data-ico][data-active="true"]::before, .g-wow .nav-dropdown[data-active="true"] > summary[data-ico]::before {
+    opacity: 1; background: #0b0f3d var(--ico) center / cover no-repeat; border-color: rgba(255, 255, 255, .85);
+  }
+}
+
+/* 2. heroes: the generic WoW: Forever art behind every page header that had none */
+.g-wow .gh-hero.is-flat {
+  background:
+    linear-gradient(90deg, #0a0f3a 34%, rgba(10, 15, 58, .86) 56%, rgba(10, 15, 58, .45) 100%),
+    url(../img/wow-class/forever-plain.jpg) 92% 30% / cover no-repeat, #0a0f3a;
+}
+@media (max-width: 700px) {
+  .g-wow .gh-hero.is-flat { background: linear-gradient(180deg, rgba(10, 15, 58, .5) 0, rgba(10, 15, 58, .8) 150px, #0a0f3a 240px), url(../img/wow-class/forever-plain.jpg) 50% -110px / auto 340px no-repeat, #0a0f3a; }
+}
+.wx-hero {
+  position: relative; overflow: hidden; display: flex; align-items: flex-end; min-height: 320px; margin: 0 0 18px;
+  border: 1px solid var(--border-bright); border-radius: var(--r-l); box-shadow: var(--dash-glow);
+  background: linear-gradient(90deg, #070a2b 6%, rgba(7, 10, 43, .82) 40%, rgba(7, 10, 43, .12) 78%),
+              linear-gradient(0deg, rgba(7, 10, 43, .85), transparent 40%), url(../img/wow-class/forever-plain.jpg) 72% 38% / cover no-repeat, #0a0f3a;
+}
+.wx-hero-in { position: relative; z-index: 1; max-width: 660px; padding: 36px clamp(20px, 3vw, 42px); }
+.wx-kicker { margin: 0; font: 700 11px 'Space Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: #8fb0ff; }
+.wx-title { margin: 10px 0 0; font: 700 clamp(28px, 3.4vw, 46px)/1.04 'Cal Sans', sans-serif; letter-spacing: -.015em; color: #fff; text-wrap: balance; }
+.wx-sub { margin: 12px 0 0; max-width: 56ch; font-size: 16.5px; line-height: 1.5; color: var(--text-dim); text-wrap: pretty; }
+.wx-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.wx-btn, .g-wow .wh-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 10px;
+  background: var(--accent, #1f5bff); border: 1px solid var(--accent, #1f5bff); color: #fff; font: 600 15px 'Afacad Flux', sans-serif;
+  text-transform: none; letter-spacing: 0; text-decoration: none; box-shadow: 0 8px 22px rgba(31, 91, 255, .38);
+  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.wx-btn:hover, .g-wow .wh-btn:hover { background: var(--accent-hi, #3b73ff); border-color: var(--accent-hi, #3b73ff); transform: translateY(-1px); filter: none; }
+.wx-btn:active, .g-wow .wh-btn:active { transform: translateY(1px); }
+.wx-btn:focus-visible, .g-wow .wh-btn:focus-visible { outline: 2px solid #cfe0ff; outline-offset: 2px; }
+.wx-btn-ghost, .g-wow .wh-btn-ghost { background: rgba(255, 255, 255, .05) !important; border: 1px solid rgba(207, 224, 255, .3); color: var(--cream) !important; box-shadow: none; }
+.wx-btn-ghost:hover, .g-wow .wh-btn-ghost:hover { background: rgba(255, 255, 255, .11) !important; border-color: rgba(207, 224, 255, .5); }
+@media (max-width: 700px) {
+  .wx-hero { min-height: 0; background: linear-gradient(180deg, rgba(7, 10, 43, 0) 0, rgba(7, 10, 43, .35) 110px, rgba(7, 10, 43, .92) 210px, #070a2b 270px), url(../img/wow-class/forever-plain.jpg) 50% -95px / auto 330px no-repeat, #070a2b; }
+  .wx-hero-in { padding: 150px 18px 22px; }
+  .wx-btn { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .wx-btn, .g-wow .wh-btn { transition: none; } .wx-btn:hover, .g-wow .wh-btn:hover { transform: none; } }
+
+/* news tiles (hub "À la une", news page "Sur BrokenMeta"): a picture on top */
+.hn-thumb { display: block; aspect-ratio: 16 / 7; margin: -16px -22px 6px; background-size: cover; background-position: 70% 30%; background-repeat: no-repeat; border-bottom: 1px solid var(--border); transition: transform .3s ease; }
+.hn-item { overflow: hidden; }
+.hn-item:hover .hn-thumb { transform: scale(1.03); }
+
+/* 3. sentence-case titles (labels and kickers keep their small caps) */
+.g-wow .gh-title, .g-wow .hr-h1, .g-wow .hn-title, .g-wow .gs-h2, .g-wow .lh-h2, .g-wow .fiche-section-title, .g-wow .tlw-class h3 {
+  text-transform: none; letter-spacing: -.01em; text-wrap: balance;
+}
+.g-wow .gh-title { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.04; }
+.g-wow .gs-h2, .g-wow .lh-h2, .g-wow .fiche-section-title { font-size: 20px; }
+.g-wow .crumbs ol { font: 500 13px 'Afacad Flux', sans-serif; text-transform: none; letter-spacing: 0; }
+
+/* 4 + 5. one accent, three radii */
+.g-wow .gh-hero, .g-wow .hn, .g-wow .dash-panel, .g-wow .gs-tile, .g-wow .wx-hero { border-radius: var(--r-l); }
+.g-wow .tlw-row, .g-wow .tlw-badge, .g-wow .tlw-class, .g-wow .news-item, .g-wow .ht-card, .g-wow .hp-card, .g-wow .nw-grid .news-item, .g-wow .wow-rank-row { border-radius: var(--r-m); }
+.g-wow .tlw-row img, .g-wow .hp-card img, .g-wow .tlw-t, .g-wow .chg, .g-wow .fmt-tag { border-radius: var(--r-s); }
+
+/* link cards with an icon (hub) */
+.g-wow .ht-card { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; align-items: center; border-left: 1px solid var(--border); transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+.g-wow .ht-card:hover { border-left-color: var(--border-bright); transform: translateY(-1px); }
+.g-wow .ht-card .ht-ico { grid-row: 1 / span 2; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border-bright); }
+.g-wow .ht-card b, .g-wow .ht-card span { grid-column: 2; }
+
+/* 6. tier list: each tier gets its colour */
+.g-wow .tlw-tier { --tc: #8a6cff; }
+.g-wow .tlw-tier[data-tier="S"] { --tc: #ffc23c; } .g-wow .tlw-tier[data-tier="A"] { --tc: #5ee08a; } .g-wow .tlw-tier[data-tier="B"] { --tc: #4dc8ff; }
+.g-wow .tlw-tier[data-tier="C"] { --tc: #b9a7ff; } .g-wow .tlw-tier[data-tier="D"] { --tc: #ff7b7b; }
+.g-wow .tlw-badge { border-color: color-mix(in srgb, var(--tc) 45%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--tc) 18%, #0d1245), #0d1245 85%); }
+.g-wow .tlw-badge b { font-size: 46px; text-shadow: 0 0 24px color-mix(in srgb, var(--tc) 55%, transparent); }
+.g-wow .tlw-rows { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+.g-wow .tlw-name b { line-height: 1.2; }
+.g-wow .tlw-row { transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+.g-wow .tlw-row:hover { transform: translateY(-1px); }
+.g-wow .tlw-quick { border-left: 3px solid var(--accent); }
+
+/* 7. touch targets on mobile */
+@media (max-width: 700px) {
+  .g-wow .gh-chip { display: inline-flex; align-items: center; gap: .3em; min-height: 36px; }
+  .g-wow .wrel .gh-chip, .g-wow .gh-chips a.gh-chip { padding: 0 14px; }
+  .g-wow .news-chip, .g-wow .hr-tabs button { min-height: 36px; }
+}
+
+@media (max-width: 760px) {
+  .g-wow .gh-hero .gh-credit, .g-wow .wx-hero .gh-credit { top: auto; bottom: 8px; right: 14px; }
+  .g-wow .gh-hero, .g-wow .wx-hero { padding-bottom: 30px; }
+}
+
   .page-h1 { font-family: 'Cal Sans', sans-serif; font-size: 26px; text-transform: uppercase; letter-spacing: 0.01em; margin: 6px 0 10px; }
   .page-intro { font-size: 13.5px; color: var(--text-dim); line-height: 1.6; max-width: 720px; margin: 0 0 22px; }
   a.comp-row, a.champ-comp-row { text-decoration: none; color: inherit; }
