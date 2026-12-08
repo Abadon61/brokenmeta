@@ -490,6 +490,7 @@
     setMutator = data.setMutator || '';
     champions.forEach(function (c) { champBySlug[c.slug] = c; });
     items.forEach(function (it) { itemBySlug[it.slug] = it; });
+    if (copyGameBtn && !champions.some(function (c) { return c.planner_code; })) copyGameBtn.style.display = "none";
     buildPicker();
     buildItemPicker();
     buildBoard();
