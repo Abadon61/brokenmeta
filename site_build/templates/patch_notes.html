@@ -7,11 +7,11 @@
 </li>
 {% endmacro %}
 {% block title %}BrokenMeta.gg | {{ t(lang, 'patch_notes_title_dynamic', patches[0].version) }}{% endblock %}
-{% block description %}{% if lang == 'fr' %}Patch TFT {{ patches[0].version }} : buffs, nerfs et changements du Set 18 résumés champion par champion, plus les patchs précédents et les notes officielles.{% else %}TFT patch {{ patches[0].version }} notes: every Set 18 buff, nerf and change summarized champion by champion, plus previous patches and the official notes.{% endif %}{% endblock %}
+{% block description %}{% if lang == 'fr' %}Patch TFT {{ patches[0].version }} : buffs, nerfs et changements du Set 19 résumés champion par champion, plus les patchs précédents et les notes officielles.{% else %}TFT patch {{ patches[0].version }} notes: every Set 19 buff, nerf and change summarized champion by champion, plus previous patches and the official notes.{% endif %}{% endblock %}
 {% import "macros.html" as m %}
 {% block content %}
 {% set fr = lang == 'fr' %}
-{{ m.page_hero('Teamfight Tactics · Set 18', t(lang, 'patch_notes_title_dynamic', patches[0].version), t(lang, 'patch_last_updated', patches[0].version, patches[0].date),
+{{ m.page_hero('Teamfight Tactics · Set 19', t(lang, 'patch_notes_title_dynamic', patches[0].version), t(lang, 'patch_last_updated', patches[0].version, patches[0].date),
    [(patches[0].version, 'dernier patch' if fr else 'latest patch'), (patches|length, 'patchs résumés' if fr else 'patches summarised')]) }}
 <div class="patch-note-banner">{{ t(lang, 'patch_banner')|safe }}</div>
 <div class="patch-list">

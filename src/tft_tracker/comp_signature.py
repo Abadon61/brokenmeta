@@ -56,6 +56,24 @@ def display_name(clean_champ_id: str, name_map: dict[str, str] | None) -> str:
     return (name_map or {}).get(clean_champ_id, clean_champ_id)
 
 
+# Trait api name (cleaned) -> real display name, for sets whose internal
+# trait ids aren't the in-game names (Set 19: "DemonVision" is "Rock",
+# "Mosher" is "Slayer", "OceanSong" is "Beach Pop"...). Filled by the
+# pipeline from the set's game data (set_trait_display_map); empty = the
+# cleaned id is used unchanged, as before.
+TRAIT_DISPLAY: dict[str, str] = {}
+
+
+def set_trait_display_map(mapping: dict[str, str] | None) -> None:
+    TRAIT_DISPLAY.clear()
+    TRAIT_DISPLAY.update(mapping or {})
+
+
+def trait_display(raw_trait_name: str) -> str:
+    cid = clean_id(raw_trait_name)
+    return TRAIT_DISPLAY.get(cid, cid)
+
+
 @dataclass
 class CompSignature:
     key: str
@@ -82,7 +100,9 @@ def _active_traits(traits: list[dict]) -> list[dict]:
 # identity trait and the display tags, so a genuine shared trait takes that
 # slot when one is active, and "Generic" (see trait_part below) when none is.
 def _is_personal_unique_trait(trait_name: str) -> bool:
-    return "unique" in trait_name.lower()
+    # Set 19 also names a champion's evolving form traits this way
+    # ("DA_Seraphine19_IndieTrait", "..._SuperstarTrait"): personal too.
+    return "unique" in trait_name.lower() or trait_name.endswith("Trait")
 
 
 def derive_comp(participant: dict, identity_trait_count: int = 1, display_trait_count: int = 3,
@@ -94,8 +114,8 @@ def derive_comp(participant: dict, identity_trait_count: int = 1, display_trait_
     # first, then how many breakpoints it has cleared, then unit count.
     active.sort(key=lambda t: (t.get("style", 0), t.get("tier_current", 0), t.get("num_units", 0)),
                 reverse=True)
-    identity_traits = [clean_id(t["name"]) for t in active[:identity_trait_count]]
-    display_traits = [clean_id(t["name"]) for t in active[:display_trait_count]]
+    identity_traits = [trait_display(t["name"]) for t in active[:identity_trait_count]]
+    display_traits = [trait_display(t["name"]) for t in active[:display_trait_count]]
 
     units = participant.get("units") or []
     carry = None

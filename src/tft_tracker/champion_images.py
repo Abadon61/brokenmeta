@@ -108,14 +108,49 @@ def _asset_url(tex_path: str | None) -> str:
     # placeholder for some missing assets -- observed live on a few units.
     if not tex_path or tex_path == "None":
         return ""
+    # Supplement records (see _merge_supplements) already carry a full Data
+    # Dragon image URL instead of a game texture path.
+    if tex_path.startswith(("http://", "https://")):
+        return tex_path
     return CDRAGON_ASSET_BASE + _TEX_RE.sub(".png", tex_path)
+
+
+# Sets Community Dragon hasn't extracted yet (Set 19, December 2026) get a
+# same-shaped stand-in built by tft_set_supplement_build.py from Riot's Data
+# Dragon + real match data. Merged in only for a mutator CDragon doesn't
+# have, so the real CDragon data wins the day it ships.
+# Absolute: site_build/build_site.py runs from site_build/, not the repo root.
+SUPPLEMENT_DIR = Path(__file__).resolve().parents[2] / "data" / "tft_supplement"
+
+
+def _merge_supplements(data: dict, locale: str) -> dict:
+    files = sorted(SUPPLEMENT_DIR.glob(f"*_{locale}.json")) if SUPPLEMENT_DIR.exists() else []
+    if not files:
+        return data
+    have_sets = {s.get("mutator") for s in data.get("setData", [])}
+    have_items = {it.get("apiName") for it in data.get("items", [])}
+    for f in files:
+        try:
+            sup = json.loads(f.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        new_sets = [s for s in sup.get("setData", []) if s.get("mutator") not in have_sets]
+        if not new_sets:
+            continue
+        data.setdefault("setData", []).extend(new_sets)
+        have_sets.update(s.get("mutator") for s in new_sets)
+        for it in sup.get("items", []):
+            if it.get("apiName") not in have_items:
+                data.setdefault("items", []).append(it)
+                have_items.add(it.get("apiName"))
+    return data
 
 
 def _load_cdragon_data(refresh: bool = False, locale: str = "en_us") -> dict:
     cache_path = _cdragon_cache_path(locale)
     if not refresh and cache_path.exists():
         try:
-            return json.loads(cache_path.read_text(encoding="utf-8"))
+            return _merge_supplements(json.loads(cache_path.read_text(encoding="utf-8")), locale)
         except (json.JSONDecodeError, OSError):
             pass
     resp = requests.get(_cdragon_url(locale), timeout=60)
@@ -123,7 +158,7 @@ def _load_cdragon_data(refresh: bool = False, locale: str = "en_us") -> dict:
     data = resp.json()
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(json.dumps(data), encoding="utf-8")
-    return data
+    return _merge_supplements(data, locale)
 
 
 def build_locale_champion_text_map(set_mutator: str, locale: str, refresh: bool = False) -> dict[str, dict]:
@@ -217,6 +252,16 @@ def build_champion_image_map(set_mutator: str, refresh: bool = False) -> dict[st
             "traits": champ.get("traits") or [],
         }
     return images
+
+
+def build_trait_display_map(set_mutator: str, refresh: bool = False) -> dict[str, str]:
+    """{clean trait id: English display name} for one set -- see
+    comp_signature.TRAIT_DISPLAY."""
+    data = _load_cdragon_data(refresh=refresh)
+    set_entry = next((s for s in data.get("setData", []) if s.get("mutator") == set_mutator), None)
+    if not set_entry:
+        return {}
+    return {clean_id(t["apiName"]): t["name"] for t in set_entry.get("traits", []) if t.get("apiName") and t.get("name")}
 
 
 def build_trait_data(set_mutator: str, refresh: bool = False) -> list[dict]:
@@ -443,6 +488,16 @@ def build_item_image_map(needed_names: set[str], id_prefix: str = "DA_", refresh
         if cid in remaining:
             images[cid] = _asset_url(item.get("icon"))
             remaining.discard(cid)
+    # Riot sometimes ships a set item under a generic id instead of the set
+    # prefix (Set 19's Prodigy Emblem is "TFT_Emblem_CHANGEME"): resolve
+    # what is still missing from any prefix rather than leave a broken icon.
+    for item in data.get("items", []):
+        if not remaining:
+            break
+        cid = clean_id(item.get("apiName") or "")
+        if cid in remaining and item.get("icon"):
+            images[cid] = _asset_url(item.get("icon"))
+            remaining.discard(cid)
     return images
 
 
@@ -470,6 +525,10 @@ def build_full_item_catalog(set_mutator: str, id_prefix: str = "DA_", refresh: b
     data = _load_cdragon_data(refresh=refresh)
     all_items = data.get("items", [])
     component_by_api = {it["apiName"]: it for it in all_items if it.get("apiName")}
+    # A supplemented set lists its real item pool (Data Dragon): "DA_" is
+    # shared with Set 18, so the prefix alone would keep Set 18's emblems.
+    set_entry = next((s for s in data.get("setData", []) if s.get("mutator") == set_mutator), None)
+    current = set((set_entry or {}).get("currentItems") or [])
 
     desc_candidates: dict[str, list[dict]] = {}
     for it in all_items:
@@ -480,6 +539,8 @@ def build_full_item_catalog(set_mutator: str, id_prefix: str = "DA_", refresh: b
     for it in all_items:
         api_name = it.get("apiName") or ""
         if not api_name.startswith(id_prefix) or it.get("isAugment"):
+            continue
+        if current and api_name not in current:
             continue
         composition = it.get("composition") or []
         if len(composition) < 2:
@@ -530,7 +591,7 @@ _SILVER_TAG_HASH = "{d11fd6d5}"
 _GOLD_TAG_HASH = "{ce1fd21c}"
 _PRISMATIC_TAG_HASH = "{cf1fd3af}"
 _AUGMENT_TIER_BY_HASH = {_SILVER_TAG_HASH: "Silver", _GOLD_TAG_HASH: "Gold", _PRISMATIC_TAG_HASH: "Prismatic"}
-_AUGMENT_TIER_SORT = {"Silver": 0, "Gold": 1, "Prismatic": 2}
+_AUGMENT_TIER_SORT = {"Silver": 0, "Gold": 1, "Prismatic": 2, "Unknown": 3}
 
 
 def build_augment_data(set_mutator: str, refresh: bool = False) -> list[dict]:
@@ -576,7 +637,11 @@ def build_augment_data(set_mutator: str, refresh: bool = False) -> list[dict]:
         tags = set(it.get("tags") or [])
         tier = next((label for h, label in _AUGMENT_TIER_BY_HASH.items() if h in tags), None)
         if not tier:
-            continue  # unrecognized tag combo -- skipped, not guessed
+            if not set_entry.get("currentItems"):
+                continue  # unrecognized tag combo -- skipped, not guessed
+            # Supplemented set (Data Dragon carries no rarity): listed under
+            # "rarity not published" rather than dropped or guessed.
+            tier = "Unknown"
         augments.append({
             "api_name": it["apiName"], "clean_id": clean_id(it["apiName"]), "name": name,
             "icon": _asset_url(it.get("icon")), "desc": _clean_item_desc(it.get("desc")),

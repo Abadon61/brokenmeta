@@ -221,7 +221,7 @@
    copy-comp.js wires the click (preventDefault + stopPropagation, since
    this button sits inside a clickable <a class="comp-row">/.fiche-header
    card in the DOM). #}
-{% macro copy_comp_button(code, lang) %}<button class="copy-icon-btn copy-comp-btn" data-code="{{ code }}" data-copied-title="{{ t(lang, 'copied_title') }}" data-failed-title="{{ t(lang, 'copy_failed_title') }}" title="{{ t(lang, 'copy_comp_title') }}" aria-label="{{ t(lang, 'copy_comp_aria') }}">{{ copy_svg|safe }}</button>{% endmacro %}
+{% macro copy_comp_button(code, lang) %}{% if code %}<button class="copy-icon-btn copy-comp-btn" data-code="{{ code }}" data-copied-title="{{ t(lang, 'copied_title') }}" data-failed-title="{{ t(lang, 'copy_failed_title') }}" title="{{ t(lang, 'copy_comp_title') }}" aria-label="{{ t(lang, 'copy_comp_aria') }}">{{ copy_svg|safe }}</button>{% endif %}{% endmacro %}
 
 {# Favorites: pure client-side (localStorage, see assets/js/favorites.js) --
    no account system on this site, so "saved comps" can only ever live in
@@ -231,7 +231,7 @@
    as the fiche board's 3-star indicator -- one star = "saved", not a rating. #}
 {% macro favorite_button(c, lang) %}<button type="button" class="fav-btn" data-fav-key="{{ c.key }}" data-fav-slug="{{ c.slug }}" data-fav-label="{{ c.display_label }}" data-fav-tier="{{ c.tier }}" data-fav-carry-slug="{{ c.carry_slug or '' }}" data-add-title="{{ t(lang, 'fav_add_title') }}" data-remove-title="{{ t(lang, 'fav_remove_title') }}" title="{{ t(lang, 'fav_add_title') }}" aria-label="{{ t(lang, 'fav_add_title') }}" aria-pressed="false">{{ star_svg|safe }}</button>{% endmacro %}
 
-{% macro unit_cell(unit, is_top, root) %}
+{% macro unit_cell(unit, is_top, root, lang=None) %}
 <div class="unit-cell">
   <div class="unit-icon-wrap">
     {% if is_top %}<span class="unit-corner tl"></span><span class="unit-corner tr"></span><span class="unit-corner bl"></span><span class="unit-corner br"></span>{% endif %}
@@ -239,14 +239,14 @@
     {% if unit.three_star %}<span class="star-row">{{ star_svg|safe }}{{ star_svg|safe }}{{ star_svg|safe }}</span>{% endif %}
   </div>
   <div class="unit-items">
-    {% for item in unit.shown_items %}<img class="item-icon" src="{{ root }}assets/items/{{ item.slug }}.png" alt="{{ item.name }}" title="{{ item.name }}" loading="lazy">{% endfor %}
+    {% for item in unit.shown_items %}<img class="item-icon" src="{{ root }}assets/items/{{ item.slug }}.png" {% set iname = item.name_fr if lang == 'fr' and item.name_fr else item.name %}alt="{{ iname }}" title="{{ iname }}" loading="lazy">{% endfor %}
   </div>
 </div>
 {% endmacro %}
 
-{% macro units_row(units, root) %}
+{% macro units_row(units, root, lang=None) %}
 <div class="units-row">
-  {% for u in units %}{{ unit_cell(u, u.is_top, root) }}{% endfor %}
+  {% for u in units %}{{ unit_cell(u, u.is_top, root, lang) }}{% endfor %}
 </div>
 {% endmacro %}
 
@@ -283,7 +283,7 @@
        to be shown, then removes the attribute so it only ever runs once. #}
     <div class="units-row" data-units-lazy="{{ c.core_units_display|tojson_attr }}"></div>
     {% else %}
-    {{ units_row(c.core_units_display, root) }}
+    {{ units_row(c.core_units_display, root, lang) }}
     {% endif %}
   </div>
   {{ favorite_button(c, lang) }}

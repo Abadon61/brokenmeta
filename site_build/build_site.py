@@ -769,9 +769,9 @@ def build_wow_featured(news_items, wt_classes, lang, n=12):
 
 GAME_NEWS_TX = {
     "tft": {
-        "fr": {"title": "Actualités TFT : patchs, méta et set 18", "desc": "Les dernières actualités de Teamfight Tactics : notes de patch, changements d'équilibrage, méta et compos, mises à jour en continu.",
+        "fr": {"title": "Actualités TFT : patchs, méta et set 19", "desc": "Les dernières actualités de Teamfight Tactics : notes de patch, changements d'équilibrage, méta et compos, mises à jour en continu.",
                "kicker": "TEAMFIGHT TACTICS", "h1": "Actualités TFT"},
-        "en": {"title": "TFT News: patches, meta and Set 18", "desc": "The latest Teamfight Tactics news: patch notes, balance changes, meta and comps, kept up to date.",
+        "en": {"title": "TFT News: patches, meta and Set 19", "desc": "The latest Teamfight Tactics news: patch notes, balance changes, meta and comps, kept up to date.",
                "kicker": "TEAMFIGHT TACTICS", "h1": "TFT News"},
     },
     "lol": {
@@ -808,14 +808,14 @@ DIST = ROOT / "dist"
 # sample isn't necessarily a dead comp, just an unlucky sample, and shouldn't
 # silently 404 an already-published/indexed URL.
 COMP_ARCHIVE_PATH = PROJECT / "data" / "comp_archive.json"
-SET_MUTATOR = "TFTSet18"
+SET_MUTATOR = "TFTSet19"
 # Single source of truth for the human-facing set name used in SEO-critical
 # spots (titles, on-page kickers, intro copy): "TFT" is what players actually
 # type into Google (confirmed via Google Trends: "tft" outweighs "comp tft"
 # ~15:1 in France), so this is deliberately the abbreviation, not "Teamfight
 # Tactics Set 18". Same string in FR and EN -- real players use it unchanged
 # in both languages. Bump this (and SET_MUTATOR) together when Set 19 ships.
-SET_LABEL = "TFT Set 18"
+SET_LABEL = "TFT Set 19"
 # Where each dungeon's entrance is (WoW Classic locations, shown as such on the page: Forever is a
 # Classic-based branch; the two Forever-only dungeons are left out rather than guessed).
 DUNGEON_LOCATION = {
@@ -4042,6 +4042,9 @@ TEAM_BUILDER_JS = """
     setMutator = data.setMutator || '';
     champions.forEach(function (c) { champBySlug[c.slug] = c; });
     items.forEach(function (it) { itemBySlug[it.slug] = it; });
+    // No Team Planner codes published for this set yet: the copy would
+    // only paste an empty board in game, so the button stays hidden.
+    if (copyGameBtn && !champions.some(function (c) { return c.planner_code; })) copyGameBtn.style.display = "none";
     buildPicker();
     buildItemPicker();
     buildBoard();
@@ -4376,8 +4379,8 @@ I18N: dict[str, dict] = {
         "discord_error_generic": "Une erreur est survenue -- vérifie l'URL et réessaie.",
         "discord_privacy_note": "On stocke uniquement l'URL de ton webhook et les jeux que tu as cochés, rien d'autre (pas d'IP, pas de cookie, pas de compte). Pour changer ton choix, recolle la même URL et abonne-toi à nouveau ; pour te désabonner, recolle-la et clique sur « Se désabonner ».",
         "discord_see_alerts": "Recevoir ces alertes sur Discord →",
-        "builder_title": "Team Builder — Teamfight Tactics Set 18",
-        "builder_desc": "Compose librement ta comp TFT Set 18 sur un vrai plateau hexagonal : place tes champions, suis tes synergies de familles en direct, et partage le résultat par lien.",
+        "builder_title": "Team Builder — Teamfight Tactics Set 19",
+        "builder_desc": "Compose librement ta comp TFT Set 19 sur un vrai plateau hexagonal : place tes champions, suis tes synergies de familles en direct, et partage le résultat par lien.",
         "builder_h1": "Team Builder",
         "builder_intro": "Place des champions sur le plateau pour voir tes synergies de familles se calculer en direct.",
         "builder_search_placeholder": "Rechercher un champion…",
@@ -4434,7 +4437,7 @@ I18N: dict[str, dict] = {
         "copy_comp_aria": "Copier la compo", "copied_title": "Copié ! (champions seulement, pas les objets)", "copy_failed_title": "Échec de la copie",
         "fav_add_title": "Ajouter aux favoris", "fav_remove_title": "Retirer des favoris",
         "nav_favorites": "Mes favoris",
-        "favorites_title": "Mes favoris — Teamfight Tactics Set 18",
+        "favorites_title": "Mes favoris — Teamfight Tactics Set 19",
         "favorites_intro": "Les comps que tu as sauvegardées, gardées uniquement dans ce navigateur (aucun compte, aucun serveur).",
         "favorites_empty": "Aucune comp sauvegardée pour l'instant. Clique sur l'étoile ★ d'une comp pour l'ajouter ici.",
         "favorites_promo_hint": "Ajoute des comps à tes favoris avec l'étoile",
@@ -4476,19 +4479,19 @@ I18N: dict[str, dict] = {
         "similar_variants_note": "Ces compos partagent un sous-ensemble strict des unités ci-dessus (jamais d'unité en plus) — des tentatives probables de cette même comp, arrêtées en cours de route plutôt que des archétypes distincts.",
         "augments_title": "Chemin d'augments",
         "augments_note": '<b>Donnée indisponible.</b> L\'API Riot ne renseigne pas le champ des augments pour ce set — vérifié directement sur l\'échantillon collecté (le champ "augments" n\'apparaît même pas dans la réponse, sur 23 000+ participants réels examinés). Le champ existe bien dans le schéma officiel et fonctionnait sur d\'anciens sets, donc ce n\'est probablement pas définitif — cette section s\'activera automatiquement dès qu\'il se remplit à nouveau.',
-        "champions_title": "Champions — Teamfight Tactics Set 18",
+        "champions_title": "Champions — Teamfight Tactics Set 19",
         "champ_list_title": "Liste des champions", "th_rank": "Rang", "th_champion": "Champion",
         "th_playrate": "Popularité", "th_avgplacement": "Placement moyen", "th_top4": "Top 4",
         "th_avgstar": "Étoile moyenne", "th_commonitems": "Objets fréquents",
         "tt_common_items": lambda items: f"Objets fréquents : {items}",
         "champ_unranked_note": 'Les champions marqués <b style="color:var(--cream)">?</b> n\'ont pas encore assez de parties observées dans cet échantillon pour un rang fiable — ils restent affichés avec leurs stats brutes.',
         "nav_items": "Item List",
-        "items_title": "Tier List Objets — Teamfight Tactics Set 18",
-        "items_intro": "Tous les objets finis de TFT Set 18, classés S/A/B/C par placement moyen réel sur toutes les parties où ils ont été portés — toutes compositions confondues, pas juste une combo précise.",
+        "items_title": "Tier List Objets — Teamfight Tactics Set 19",
+        "items_intro": "Tous les objets finis de TFT Set 19, classés S/A/B/C par placement moyen réel sur toutes les parties où ils ont été portés — toutes compositions confondues, pas juste une combo précise.",
         "th_item": "Objet", "th_winrate": "Winrate", "th_bestchampions": "Meilleurs champions",
         "items_unranked_note": "Seuls les objets finis (2 composants ou emblème) avec au moins 100 parties observées sont classés ici ; les consommables (potions) et objets trop rares ne sont pas inclus.",
         "nav_trends": "Tendances",
-        "trends_title": "Tendances — Teamfight Tactics Set 18",
+        "trends_title": "Tendances — Teamfight Tactics Set 19",
         "trends_intro": lambda prev, latest: f"Écarts de placement moyen entre le calcul du {prev} et celui du {latest} — comps déjà classées dans les deux, données réelles.",
         "trends_risers": "▲ Plus fortes progressions",
         "trends_fallers": "▼ Plus grosses chutes",
@@ -4503,7 +4506,7 @@ I18N: dict[str, dict] = {
         "lol_trends_none": "Aucun mouvement significatif sur cette période.",
         "lol_trends_no_history": "Pas encore assez d'historique pour calculer des tendances — reviens après la prochaine collecte de parties.",
         "nav_changelog": "Changements de tier",
-        "changelog_title": "Changements de tier — Teamfight Tactics Set 18",
+        "changelog_title": "Changements de tier — Teamfight Tactics Set 19",
         "changelog_intro": lambda prev, latest: f"Chaque comp dont la lettre de tier a changé entre le calcul du {prev} et celui du {latest} — un changement de tier visible sur toutes les pages du site, pas juste un écart de placement.",
         "changelog_promotions": "▲ Montées de tier",
         "changelog_demotions": "▼ Descentes de tier",
@@ -4512,7 +4515,7 @@ I18N: dict[str, dict] = {
         "nav_counters": "Contres",
         "nav_tools": "Outils",
         "nav_meta": "Méta",
-        "counters_title": "Chercheur de contres — Teamfight Tactics Set 18",
+        "counters_title": "Chercheur de contres — Teamfight Tactics Set 19",
         "counters_intro": "Cherche une comp pour voir, sur données réelles de rencontres en jeu, quelles compositions la contrent et lesquelles elle contre.",
         "counters_search_placeholder": "Rechercher une comp…",
         "counters_empty_state": "Tape le nom d'une comp ci-dessus pour voir ses contres.",
@@ -4523,12 +4526,12 @@ I18N: dict[str, dict] = {
         "methodology_link_text": "Voir comment c'est calculé →",
         "sparkline_tooltip": "Placement moyen dans le temps",
         "nav_sleepers": "Pépites cachées",
-        "sleepers_title": "Pépites cachées — Teamfight Tactics Set 18",
+        "sleepers_title": "Pépites cachées — Teamfight Tactics Set 19",
         "sleepers_intro": "Les champions et compos les plus performants malgré un faible taux de sélection ce cycle-ci -- de vraies pépites que peu de joueurs exploitent encore. Seuil basé sur la médiane réelle du cycle, pas un pourcentage fixe.",
         "sleepers_champions_title": "Champions sous-cotés",
         "sleepers_comps_title": "Compos sous-cotées",
         "nav_combos": "Combos d'objets",
-        "combos_title": "Tier List Combos d'Objets — Teamfight Tactics Set 18",
+        "combos_title": "Tier List Combos d'Objets — Teamfight Tactics Set 19",
         "combos_intro": "Les meilleures combinaisons de 3 objets finis, tous champions confondus, classées S/A/B/C par placement moyen réel.",
         "th_combo": "Combo", "th_games": "Parties",
         "combos_note": "Top 60 combos sur au moins 100 parties observées. Une combinaison peut apparaître sur plusieurs champions différents ; les chiffres cumulent toutes les parties où elle a été construite, peu importe qui la portait.",
@@ -4540,11 +4543,11 @@ I18N: dict[str, dict] = {
         "champ_not_in_comp": "Ce champion n'apparaît dans aucune comp classée de cet échantillon.",
         "balance_history_title": "Historique d'équilibrage",
         "back_to_leaderboard": "← Retour au leaderboard",
-        "leaderboard_title": "Leaderboard — Teamfight Tactics Set 18",
+        "leaderboard_title": "Leaderboard — Teamfight Tactics Set 19",
         "th_player": "Joueur", "th_tier": "Palier", "th_form": "Forme (5 dernières)", "th_record": "Bilan",
         "hot_streak_title": "Série en cours",
         "lb_note": 'Classement réel (League-v1, Challenger complété par Grandmaster/Master si le serveur en a moins de 100), trié par LP. TFT n\'a pas de victoire/défaite au sens strict : <b style="color:var(--good)">W</b> = top 4 sur la partie, <b style="color:var(--warn)">L</b> = 5ᵉ-8ᵉ — une convention d\'affichage, pas une donnée Riot.',
-        "player_page_desc": lambda riot_id, region: f"Profil réel de {riot_id} sur le leaderboard {region} de Teamfight Tactics Set 18 : LP, palier, winrate et 10 dernières parties classées, via l'API officielle de Riot.",
+        "player_page_desc": lambda riot_id, region: f"Profil réel de {riot_id} sur le leaderboard {region} de Teamfight Tactics Set 19 : LP, palier, winrate et 10 dernières parties classées, via l'API officielle de Riot.",
         "region_rank_of": lambda region, rank: f"{region} · Rang #{rank}",
         "record_label": "Bilan", "record_wl": lambda w, l: f"{w}W / {l}L", "winrate_label": "Winrate",
         "last10_games_title": "10 dernières parties classées",
@@ -4581,7 +4584,7 @@ I18N: dict[str, dict] = {
         "ms_back_button": "← Retour au profil",
         "ms_winrate_unavailable": "Palier non classé pour l'instant.",
         "ms_profile_of": lambda riot_id: f"Profil de {riot_id}",
-        "worldstat_title": "World Stat — Teamfight Tactics Set 18",
+        "worldstat_title": "World Stat — Teamfight Tactics Set 19",
         "worldstat_elo_title": "Élo moyen du top 100 par région",
         "no_leaderboard_chart": "Pas encore de relevé de classement pour construire la courbe.",
         "no_lp_data": "Pas encore de donnée de LP moyen.",
@@ -4590,8 +4593,8 @@ I18N: dict[str, dict] = {
         "not_enough_ranked_players": "Pas assez de joueurs classés.",
         "worldstat_topcomps_title": "Compos les plus jouées par le top 10",
         "not_enough_recent_top10": "Pas assez de parties récentes chez le top 10.",
-        "patch_notes_title": "Patch Notes — Teamfight Tactics Set 18",
-        "patch_notes_title_dynamic": lambda v: f"Patch TFT {v} : notes de patch Set 18 résumées",
+        "patch_notes_title": "Patch Notes — Teamfight Tactics Set 19",
+        "patch_notes_title_dynamic": lambda v: f"Patch TFT {v} : notes de patch Set 19 résumées",
         "patch_last_updated": lambda v, d: f"Dernier patch couvert : {v} ({d}).",
         "patch_banner": 'Riot ne publie pas les patch notes TFT via une API — seulement en articles sur son site officiel, et pas toujours pour les petits correctifs d\'équilibrage entre deux patchs. Voici une sélection résumée à la main des derniers patchs ; chaque carte renvoie vers l\'article complet, sur <a href="https://teamfighttactics.leagueoflegends.com/en-us/news/" target="_blank" rel="noopener">teamfighttactics.leagueoflegends.com</a> quand Riot en a publié un, sinon vers une source communautaire de référence.',
         "patch_word": "Patch", "read_full_article": "Lire l'article complet →",
@@ -4623,7 +4626,7 @@ I18N: dict[str, dict] = {
         "glossary_augments_title": f"Augments — Glossaire {SET_LABEL}",
         "glossary_augments_desc": f"Tous les augments {SET_LABEL}, triés par rareté (Argent, Or, Prismatique), avec leur effet réel.",
         "glossary_augments_intro": 'Riot ne publie pas quel augment un joueur a pris via l\'API Match-V1 pour ce set (voir la note sur les fiches de comp) — cette liste est donc une référence statique, sans statistique de pick rate ou de winrate.',
-        "augment_tier_silver": "Argent", "augment_tier_gold": "Or", "augment_tier_prismatic": "Prismatique",
+        "augment_tier_silver": "Argent", "augment_tier_gold": "Or", "augment_tier_prismatic": "Prismatique", "augment_tier_unknown": "Rareté pas encore publiée",
         "glossary_items_title": f"Objets — Glossaire {SET_LABEL}",
         "glossary_items_desc": f"Tous les objets complets {SET_LABEL}, leurs composants et les champions qui en tirent le meilleur winrate.",
         "glossary_items_intro": "Survole une icône pour voir ses composants. Clique un objet pour voir sa fiche complète.",
@@ -4758,8 +4761,8 @@ I18N: dict[str, dict] = {
         "discord_error_generic": "Something went wrong -- check the URL and try again.",
         "discord_privacy_note": "We only store your webhook URL and the games you ticked, nothing else (no IP, no cookie, no account). To change your choice, paste the same URL and subscribe again; to leave, paste it and click \"Unsubscribe\".",
         "discord_see_alerts": "Get these alerts on Discord →",
-        "builder_title": "Team Builder — Teamfight Tactics Set 18",
-        "builder_desc": "Freely build your TFT Set 18 comp on a real hex board: place champions, track trait synergies live, and share the result with a link.",
+        "builder_title": "Team Builder — Teamfight Tactics Set 19",
+        "builder_desc": "Freely build your TFT Set 19 comp on a real hex board: place champions, track trait synergies live, and share the result with a link.",
         "builder_h1": "Team Builder",
         "builder_intro": "Place champions on the board to see your trait synergies calculated live.",
         "builder_search_placeholder": "Search a champion…",
@@ -4812,7 +4815,7 @@ I18N: dict[str, dict] = {
         "copy_comp_aria": "Copy comp", "copied_title": "Copied! (champions only, no items)", "copy_failed_title": "Copy failed",
         "fav_add_title": "Add to favorites", "fav_remove_title": "Remove from favorites",
         "nav_favorites": "My Favorites",
-        "favorites_title": "My Favorites — Teamfight Tactics Set 18",
+        "favorites_title": "My Favorites — Teamfight Tactics Set 19",
         "favorites_intro": "The comps you've saved, kept only in this browser (no account, no server).",
         "favorites_empty": "No saved comps yet. Click a comp's ★ star to add it here.",
         "favorites_promo_hint": "Add comps to your favorites with the star",
@@ -4854,19 +4857,19 @@ I18N: dict[str, dict] = {
         "similar_variants_note": "These comps share a strict subset of the units above (never an extra one) — likely attempts at this same comp, stopped partway rather than distinct archetypes.",
         "augments_title": "Augment path",
         "augments_note": '<b>Data unavailable.</b> Riot\'s API doesn\'t populate the augments field for this set — verified directly on the collected sample (the "augments" field doesn\'t even appear in the response, across 23,000+ real participants checked). The field does exist in the official schema and worked on older sets, so this probably isn\'t permanent — this section will activate automatically as soon as it fills in again.',
-        "champions_title": "Champions — Teamfight Tactics Set 18",
+        "champions_title": "Champions — Teamfight Tactics Set 19",
         "champ_list_title": "Champion list", "th_rank": "Rank", "th_champion": "Champion",
         "th_playrate": "Play rate", "th_avgplacement": "Avg placement", "th_top4": "Top 4",
         "th_avgstar": "Avg star", "th_commonitems": "Common items",
         "tt_common_items": lambda items: f"Common items: {items}",
         "champ_unranked_note": 'Champions marked <b style="color:var(--cream)">?</b> don\'t have enough observed games in this sample yet for a reliable rank — they\'re still shown with their raw stats.',
         "nav_items": "Item List",
-        "items_title": "Item Tier List — Teamfight Tactics Set 18",
-        "items_intro": "Every finished TFT Set 18 item, ranked S/A/B/C by real average placement across every game it was held in — across all comps, not one specific combo.",
+        "items_title": "Item Tier List — Teamfight Tactics Set 19",
+        "items_intro": "Every finished TFT Set 19 item, ranked S/A/B/C by real average placement across every game it was held in — across all comps, not one specific combo.",
         "th_item": "Item", "th_winrate": "Win rate", "th_bestchampions": "Best champions",
         "items_unranked_note": "Only finished items (2-component combines or emblems) with at least 100 observed games are ranked here; consumables (potions) and items too rare to trust aren't included.",
         "nav_trends": "Trends",
-        "trends_title": "Trends — Teamfight Tactics Set 18",
+        "trends_title": "Trends — Teamfight Tactics Set 19",
         "trends_intro": lambda prev, latest: f"Average-placement swings between the {prev} and {latest} refreshes -- comps already ranked in both, real data.",
         "trends_risers": "▲ Biggest gains",
         "trends_fallers": "▼ Biggest drops",
@@ -4881,7 +4884,7 @@ I18N: dict[str, dict] = {
         "lol_trends_none": "No significant movement over this period.",
         "lol_trends_no_history": "Not enough history yet to compute trends -- check back after the next match collection.",
         "nav_changelog": "Tier Changes",
-        "changelog_title": "Tier Changes — Teamfight Tactics Set 18",
+        "changelog_title": "Tier Changes — Teamfight Tactics Set 19",
         "changelog_intro": lambda prev, latest: f"Every comp whose letter tier changed between the {prev} and {latest} refreshes -- a change visible everywhere on the site, not just a placement swing.",
         "changelog_promotions": "▲ Tier promotions",
         "changelog_demotions": "▼ Tier demotions",
@@ -4890,7 +4893,7 @@ I18N: dict[str, dict] = {
         "nav_counters": "Counters",
         "nav_tools": "Tools",
         "nav_meta": "Meta",
-        "counters_title": "Counter Finder — Teamfight Tactics Set 18",
+        "counters_title": "Counter Finder — Teamfight Tactics Set 19",
         "counters_intro": "Search any comp to see, from real in-game encounter data, which comps counter it and which ones it beats.",
         "counters_search_placeholder": "Search a comp…",
         "counters_empty_state": "Type a comp name above to see its counters.",
@@ -4901,12 +4904,12 @@ I18N: dict[str, dict] = {
         "methodology_link_text": "See how this is calculated →",
         "sparkline_tooltip": "Average placement over time",
         "nav_sleepers": "Sleeper Picks",
-        "sleepers_title": "Sleeper Picks — Teamfight Tactics Set 18",
+        "sleepers_title": "Sleeper Picks — Teamfight Tactics Set 19",
         "sleepers_intro": "The best-performing champions and comps despite a low pick/play rate this cycle -- real hidden gems few players use yet. Threshold is the real median for this cycle, not a fixed percentage.",
         "sleepers_champions_title": "Underrated champions",
         "sleepers_comps_title": "Underrated comps",
         "nav_combos": "Item Combos",
-        "combos_title": "Item Combo Tier List — Teamfight Tactics Set 18",
+        "combos_title": "Item Combo Tier List — Teamfight Tactics Set 19",
         "combos_intro": "The best 3-finished-item combos, across every champion, ranked S/A/B/C by real average placement.",
         "th_combo": "Combo", "th_games": "Games",
         "combos_note": "Top 60 combos with at least 100 observed games. A combo can appear on several different champions; the numbers pool every game it was built in, regardless of who carried it.",
@@ -4918,11 +4921,11 @@ I18N: dict[str, dict] = {
         "champ_not_in_comp": "This champion doesn't appear in any ranked comp in this sample.",
         "balance_history_title": "Balance history",
         "back_to_leaderboard": "← Back to leaderboard",
-        "leaderboard_title": "Leaderboard — Teamfight Tactics Set 18",
+        "leaderboard_title": "Leaderboard — Teamfight Tactics Set 19",
         "th_player": "Player", "th_tier": "Tier", "th_form": "Form (last 5)", "th_record": "Record",
         "hot_streak_title": "On a streak",
         "lb_note": 'Real standings (League-v1, Challenger topped up with Grandmaster/Master if the server has fewer than 100), sorted by LP. TFT doesn\'t have a strict win/loss: <b style="color:var(--good)">W</b> = top 4 that game, <b style="color:var(--warn)">L</b> = 5th-8th — a display convention, not a Riot-provided stat.',
-        "player_page_desc": lambda riot_id, region: f"Real profile for {riot_id} on the {region} Teamfight Tactics Set 18 leaderboard: LP, tier, winrate and the last 10 ranked games, via Riot's official API.",
+        "player_page_desc": lambda riot_id, region: f"Real profile for {riot_id} on the {region} Teamfight Tactics Set 19 leaderboard: LP, tier, winrate and the last 10 ranked games, via Riot's official API.",
         "region_rank_of": lambda region, rank: f"{region} · Rank #{rank}",
         "record_label": "Record", "record_wl": lambda w, l: f"{w}W / {l}L", "winrate_label": "Winrate",
         "last10_games_title": "Last 10 ranked games",
@@ -4954,7 +4957,7 @@ I18N: dict[str, dict] = {
         "ms_back_button": "← Back to profile",
         "ms_winrate_unavailable": "Not ranked yet.",
         "ms_profile_of": lambda riot_id: f"{riot_id}'s profile",
-        "worldstat_title": "World Stat — Teamfight Tactics Set 18",
+        "worldstat_title": "World Stat — Teamfight Tactics Set 19",
         "worldstat_elo_title": "Average Elo of the top 100 by region",
         "no_leaderboard_chart": "Not enough leaderboard data yet to build the chart.",
         "no_lp_data": "Not enough average LP data yet.",
@@ -4963,8 +4966,8 @@ I18N: dict[str, dict] = {
         "not_enough_ranked_players": "Not enough ranked players.",
         "worldstat_topcomps_title": "Most played comps by the top 10",
         "not_enough_recent_top10": "Not enough recent games from the top 10.",
-        "patch_notes_title": "Patch Notes — Teamfight Tactics Set 18",
-        "patch_notes_title_dynamic": lambda v: f"TFT Patch Notes {v}: Set 18 changes summarized",
+        "patch_notes_title": "Patch Notes — Teamfight Tactics Set 19",
+        "patch_notes_title_dynamic": lambda v: f"TFT Patch Notes {v}: Set 19 changes summarized",
         "patch_last_updated": lambda v, d: f"Latest patch covered: {v} ({d}).",
         "patch_banner": 'Riot doesn\'t publish TFT patch notes through an API — only as articles on its official site, and not always for smaller mid-patch balance hotfixes. Here\'s a hand-written summary of the latest patches; each card links to the full article, on <a href="https://teamfighttactics.leagueoflegends.com/en-us/news/" target="_blank" rel="noopener">teamfighttactics.leagueoflegends.com</a> when Riot published one, otherwise to a reliable community source.',
         "patch_word": "Patch", "read_full_article": "Read full article →",
@@ -4996,7 +4999,7 @@ I18N: dict[str, dict] = {
         "glossary_augments_title": f"Augments — {SET_LABEL} Glossary",
         "glossary_augments_desc": f"Every {SET_LABEL} augment, sorted by rarity (Silver, Gold, Prismatic), with its real effect.",
         "glossary_augments_intro": "Riot's Match-V1 API doesn't expose which augment a player took for this set (see the note on comp sheets) — this list is a static reference, with no pick rate or win rate stat.",
-        "augment_tier_silver": "Silver", "augment_tier_gold": "Gold", "augment_tier_prismatic": "Prismatic",
+        "augment_tier_silver": "Silver", "augment_tier_gold": "Gold", "augment_tier_prismatic": "Prismatic", "augment_tier_unknown": "Rarity not published yet",
         "glossary_items_title": f"Items — {SET_LABEL} Glossary",
         "glossary_items_desc": f"Every finished {SET_LABEL} item, its components, and the champions with the best win rate holding it.",
         "glossary_items_intro": "Hover an icon to see its components. Click an item to see its full sheet.",
@@ -5280,22 +5283,45 @@ class ImageCache:
         self.trait_dir.mkdir(parents=True, exist_ok=True)
         self.augment_dir.mkdir(parents=True, exist_ok=True)
         self._done: set[str] = set()
+        # Which source URL each file came from. Saved next to the images and
+        # deployed with them, so the next build only reuses a deployed copy
+        # when it came from the SAME url: a TFT set rotation keeps slugs
+        # ("ahri", "lux"...) but changes the art, and the old rule ("same
+        # slug = same image") kept Set 18 portraits on Set 19 pages.
+        self._root = dist
+        self._sources: dict[str, str] = {}
+        kept_manifest = Path(r"D:/Site internet/brokenmeta-deploy") / "assets" / "_image_sources.json"
+        try:
+            self._kept_sources = json.loads(kept_manifest.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            self._kept_sources = {}
+        import atexit
+        atexit.register(self._save_sources)
+
+    def _save_sources(self) -> None:
+        out = self._root / "assets" / "_image_sources.json"
+        if out.parent.exists():
+            out.write_text(json.dumps(self._sources, sort_keys=True), encoding="utf-8")
 
     def _fetch(self, url: str, dest: Path) -> None:
         key = str(dest)
+        rel = dest.relative_to(self._root).as_posix()
         if key in self._done or dest.exists():
             self._done.add(key)
+            self._sources.setdefault(rel, url)
             return
-        # images are named by slug and never change: reuse the copy of the last deployment (no network, and no build failure when the image host is down)
-        kept = Path(r"D:/Site internet/brokenmeta-deploy") / dest.relative_to(self.champ_dir.parent.parent)
-        if kept.exists():
+        # reuse the copy of the last deployment when it came from the same url (no network, and no build failure when the image host is down)
+        kept = Path(r"D:/Site internet/brokenmeta-deploy") / rel
+        if kept.exists() and self._kept_sources.get(rel) == url:
             dest.write_bytes(kept.read_bytes())
             self._done.add(key)
+            self._sources[rel] = url
             return
         try:
             resp = requests.get(url, timeout=15)
             resp.raise_for_status()
             dest.write_bytes(resp.content)
+            self._sources[rel] = url
         except requests.RequestException as e:
             print(f"[images] {url}: {e} -> image skipped")
         self._done.add(key)
@@ -5984,6 +6010,21 @@ def main() -> None:
                        if (fr := _trait_api_to_fr.get(api)) and fr in _family_docs_fr_by_fr_name}
     item_text_fr_by_api = build_locale_item_text_map(locale="fr_fr", refresh=False)
 
+    # Real item names for icon tooltips: match data only gives internal ids
+    # ("Mosher_Emblem" is the Slayer Emblem, "Emblem_CHANGEME" the Prodigy
+    # Emblem in Set 19). Keyed by the same clean id the comps use; the set's
+    # own "DA_" record wins over older records that clean to the same id.
+    from tft_tracker.comp_signature import clean_id as _clean_item_id
+
+    def _item_names(locale: str) -> dict[str, str]:
+        out: dict[str, str] = {}
+        for api, rec in sorted(build_locale_item_text_map(locale=locale, refresh=False).items(),
+                               key=lambda kv: kv[0].startswith("DA_")):
+            if rec.get("name"):
+                out[_clean_item_id(api)] = rec["name"]
+        return out
+    ITEM_NAME = {"fr": _item_names("fr_fr"), "en": _item_names("en_us")}
+
     def trait_label(name: str, lang: str) -> str:
         return TRAIT_NAME_FR.get(name, name) if lang == "fr" else name
 
@@ -6151,6 +6192,8 @@ def main() -> None:
     item_offense = classify_item_offense(SET_MUTATOR)
 
     def team_planner_code(core_units: list[dict]) -> str:
+        if not planner_codes:
+            return ""  # no Team Planner codes published for this set yet: no copy button rather than an empty code
         slots = []
         for u in (core_units or [])[:10]:
             code = planner_codes.get(u["champion"])
@@ -6252,7 +6295,8 @@ def main() -> None:
             out.append({
                 "champion": u["champion"], "slug": champ_slug_and_download(u["champion"]),
                 "cost": u.get("cost"), "three_star": (u.get("threeStarRate") or 0) >= 0.5, "is_top": is_top,
-                "shown_items": [{"name": n, "slug": item_slug_and_download(n)} for n in shown],
+                "shown_items": [{"name": ITEM_NAME["en"].get(n, n), "name_fr": ITEM_NAME["fr"].get(n),
+                                 "slug": item_slug_and_download(n)} for n in shown],
             })
         return out
 
@@ -6711,7 +6755,7 @@ def main() -> None:
     # ordering build_augment_data() already sorted for.
     glossary_augment_groups = [
         {"tier": tier, "augments": [a for a in glossary_augments_flat if a["tier"] == tier]}
-        for tier in ("Silver", "Gold", "Prismatic")
+        for tier in ("Silver", "Gold", "Prismatic", "Unknown")
     ]
 
     # ---- Objets: every FINISHED item in the set (not just ones seen in real
@@ -6790,8 +6834,9 @@ def main() -> None:
         icons = []
         for clean in row["items"]:
             meta = catalog_item_by_clean_id.get(clean)
-            icons.append({"name": meta["name"] if meta else clean, "api_name": meta["api_name"] if meta else None,
-                           "slug": meta["slug"] if meta else slugify(clean)})
+            icons.append({"name": meta["name"] if meta else ITEM_NAME["en"].get(clean, clean),
+                           "api_name": meta["api_name"] if meta else None, "clean": clean,
+                           "slug": meta["slug"] if meta else item_slug_and_download(clean)})
         return {
             "icons": icons, "tier": row["tier"], "tier_var": TIER_VAR.get(row["tier"], "var(--gray)"),
             "avg_placement": row["avg_placement"], "top4_pct": pct(row["top4_rate"]), "win_rate_pct": pct(row["win_rate"]),
@@ -6803,7 +6848,8 @@ def main() -> None:
             return combo
         out = dict(combo)
         out["icons"] = [
-            {**icon, "name": (item_text_fr_by_api.get(icon["api_name"]) or {}).get("name") or icon["name"]}
+            {**icon, "name": (item_text_fr_by_api.get(icon["api_name"]) or {}).get("name")
+                             or ITEM_NAME["fr"].get(icon.get("clean")) or icon["name"]}
             for icon in combo["icons"]
         ]
         return out
@@ -7311,6 +7357,19 @@ def main() -> None:
     # dict -- real hand-translated English, not machine-translated) ----
     PATCHES = {
         "fr": [
+            {"version": "19.1", "tag": "Set 19", "date": "2 décembre 2026", "title": "Prismatic Tour arrive sur le jeu en direct",
+             "summary": "Lancement du Set 19 « Prismatic Tour » : 94 champions répartis sur plus de 20 genres musicaux, et retour des champions à débloquer. Le patch ramène aussi les pings, de nouveaux écrans de fin de partie et des missions de remerciement (500 jetons Trésor pour une partie jouée, un Chibi mythique aléatoire pour 20 parties). Un premier ajustement d'équilibrage a suivi dès le 2 décembre : récompenses Collab réduites aux étapes 3 à 5, Seraphine, Ahri et Sona affaiblies, Kayle et Yone renforcés.",
+             "buffs": [
+                 {"champion": "Kayle", "text": "Dégâts du sort par épée : 42/63 PA → 45/68 PA"},
+                 {"champion": "Yone", "text": "Frappes sur la cible principale : 50 % → 60 % · Petites frappes : 40/60 → 42/63 VA/PA · Cible principale : 185/280 → 200/300 VA/PA"},
+             ],
+             "nerfs": [
+                 {"champion": "Seraphine", "text": "Dégâts du sort à 3 étoiles : 1240 PA → 1160 PA"},
+                 {"champion": "Ahri", "text": "Dégâts de Tir de renard : 28/42 PA → 27/40"},
+                 {"champion": "Sona", "text": "Régénération de mana K/DA toutes les 3 s : 30 → 22 · Mana totale : 220 → 240"},
+                 {"trait": "Collab", "text": "Valeur des récompenses réduite aux étapes 3, 4 et 5 · Chance de récompense à 3 PO réduite aux étapes 3 et 4"},
+             ],
+             "url": "https://teamfighttactics.leagueoflegends.com/fr-fr/news/game-updates/teamfight-tactics-patch-19-1/"},
             {"version": "18.2", "tag": "Équilibrage", "date": "10 septembre 2026", "title": "Premier grand patch d'équilibrage d'Enchanted Wilds",
              "summary": "Après les correctifs mineurs de 18.1d, ce patch bouge vraiment la méta : grosse baisse du coût des Wisps de combat, de boutique et d'économie, et de l'XP nécessaire pour monter niveau 8 à 10 — pour faciliter le reroll et la montée de niveau. Rengar, Master Yi et Sentinel affaiblis ; Akali, Varus, Warwick, Yunara, Leona, Kha'Zix et Ivern renforcés. Le trait Solar est nerfé (bonus à 3 étoiles réduit), tout comme Chasseur (durée de ciblage du bonus de dégâts réduite) et Tir Rapide.",
              "buffs": [
@@ -7366,6 +7425,19 @@ def main() -> None:
              "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-17-8/"},
         ],
         "en": [
+            {"version": "19.1", "tag": "Set 19", "date": "December 2, 2026", "title": "Prismatic Tour goes live",
+             "summary": "Set 19 “Prismatic Tour” launches: 94 champions across more than 20 music genres, and the Unlockable mechanic returns. The patch also brings back pings, upgraded end-of-game screens and Player Appreciation Missions (500 Treasure Tokens for one game, a random Mythic Chibi for 20 games). A first balance pass followed on December 2: Collab rewards lowered on Stages 3 to 5, Seraphine, Ahri and Sona weaker, Kayle and Yone stronger.",
+             "buffs": [
+                 {"champion": "Kayle", "text": "Bonus ability damage per sword: 42/63 AP → 45/68 AP"},
+                 {"champion": "Yone", "text": "Strikes on primary target: 50% → 60% · Small strikes: 40/60 → 42/63 AD/AP · Primary target damage: 185/280 → 200/300 AD/AP"},
+             ],
+             "nerfs": [
+                 {"champion": "Seraphine", "text": "3-star ability damage: 1240 AP → 1160 AP"},
+                 {"champion": "Ahri", "text": "Foxfire damage: 28/42 AP → 27/40"},
+                 {"champion": "Sona", "text": "K/DA mana regen per 3 s: 30 → 22 · Total mana: 220 → 240"},
+                 {"trait": "Collab", "text": "Reward value lowered on Stages 3/4/5 · Lower chance of 3-cost rewards on Stages 3/4"},
+             ],
+             "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/"},
             {"version": "18.2", "tag": "Balance", "date": "September 10, 2026", "title": "First big Enchanted Wilds balance patch",
              "summary": "After 18.1d's minor fixes, this patch really shifts the meta: a big cut to combat, shop, and economy Wisp costs, and to the XP needed to hit level 8 through 10 -- making rerolling and leveling easier. Rengar, Master Yi, and Sentinel got weaker; Akali, Varus, Warwick, Yunara, Leona, Kha'Zix, and Ivern got stronger. The Solar trait got nerfed (lower 3-star bonus), along with Hunter (shorter damage-amp targeting window) and Rapidfire.",
              "buffs": [
@@ -7428,23 +7500,9 @@ def main() -> None:
     # the auto-generated stats/table don't answer on their own. Rendered in
     # champion.html only when a champion's name has an entry here -- every
     # other champion page is untouched. SEO fix pass, 2026-09-10.
-    CHAMPION_NOTES = {
-        "fr": {
-            # Answers "elise reroll": she genuinely isn't one right now --
-            # every Elise-carry board (Slayer_Elise, Vanguard_Elise, ...)
-            # stays under MIN_PLAY_COUNT, so none gets a real page. Emerald
-            # Caitlyn is the highest-tier real reroll comp she still shows
-            # up in (Tier A, 142 games).
-            "Elise": {"after_comps": "Elise n'est pas un reroll viable dans la méta actuelle : à 5,30 de placement moyen et seulement 35 % de top 4 sur TFT Set 18, aucune composition centrée sur elle n'atteint assez de vraies parties pour être classée sur ce site. Pour une vraie stratégie de reroll où elle apparaît en soutien, voir <a href=\"/compo/emerald-caitlyn/\">Emerald Caitlyn</a> (Tier A)."},
-            # Answers "defender rengar" / "defender rengar tft": a real
-            # combo already in the table above, just never named in text.
-            "Rengar": {"after_items": "La combinaison Emblème de Défenseur + Lame de Guinsoo + Résolution du Titan (« Rengar Defender ») est une vraie synergie observée en jeu classé : 65 % de top 4 sur 156 parties, la meilleure combinaison à trois objets sur ce champion en dehors de Bord de la Nuit."},
-        },
-        "en": {
-            "Elise": {"after_comps": "Elise isn't a viable reroll right now: at a 5.30 average placement and only 35% top 4 rate on TFT Set 18, no comp built around her reaches enough real games to get ranked on this site. For a real reroll strategy where she shows up as a support piece, see <a href=\"/en/compo/emerald-caitlyn/\">Emerald Caitlyn</a> (Tier A)."},
-            "Rengar": {"after_items": "The Emblem of the Defender + Guinsoo's Rageblade + Titan's Resolve combo (a real \"Rengar Defender\" build) is a genuine synergy seen in ranked games: 65% top 4 over 156 games, the best three-item combo on this champion outside of Edge of Night."},
-        },
-    }
+    # Set 18's hand-written notes were removed at the Set 19 rotation (their numbers and
+    # comps no longer exist). Add new entries here, checked against the current data.
+    CHAMPION_NOTES = {"fr": {}, "en": {}}
 
     # ---- Same idea as CHAMPION_NOTES, one level down: a hand-written intro
     # paragraph for a specific comp page, keyed by comp key. `meta` overrides
@@ -7455,28 +7513,9 @@ def main() -> None:
     # name, not something to duplicate both ways. `intro` renders as the
     # page's first paragraph, right under the header. SEO fix pass,
     # 2026-09-10.
-    COMP_NOTES = {
-        "fr": {
-            "Elderwood_Aphelios": {
-                "meta": "Elderwood Aphelios — la comp Aphelios en Elderwood la plus jouée du set : Tier A, TFT Set 18, 4,48 placement moyen, 49 % top 4 sur 1923 parties réelles.",
-                "intro": "Elderwood Aphelios est la comp Aphelios en Elderwood de référence sur TFT Set 18 : Aphelios comme carry principal, porté par le palier Elderwood.",
-            },
-            # "akali camille reroll" / "camille akali reroll": pas de vraie
-            # comp combinée dans les données (aucun board classé n'a Akali
-            # ET Camille comme carry en même temps) -- ce sont deux rerolls
-            # Solar distincts partageant le même socle de traits.
-            "Solar_Akali": {"intro": "Tu cherchais une comp combinant Akali et Camille ? Ce sont deux rerolls Solar distincts, avec le même socle de traits mais un carry différent : voir <a href=\"/compo/solar-camille/\">Solar Camille</a>."},
-            "Solar_Camille": {"intro": "Tu cherchais une comp combinant Akali et Camille ? Ce sont deux rerolls Solar distincts, avec le même socle de traits mais un carry différent : voir <a href=\"/compo/solar-akali/\">Solar Akali</a>."},
-        },
-        "en": {
-            "Elderwood_Aphelios": {
-                "meta": "Elderwood Aphelios — the set's most-played Aphelios Elderwood comp: Tier A, TFT Set 18, 4.48 avg placement, 49% top 4 over 1923 real games.",
-                "intro": "Elderwood Aphelios is the reference Aphelios Elderwood comp on TFT Set 18: Aphelios as the main carry, powered by the Elderwood tier.",
-            },
-            "Solar_Akali": {"intro": "Looking for a comp combining Akali and Camille? These are two separate Solar rerolls sharing the same trait shell with a different carry: see <a href=\"/en/compo/solar-camille/\">Solar Camille</a>."},
-            "Solar_Camille": {"intro": "Looking for a comp combining Akali and Camille? These are two separate Solar rerolls sharing the same trait shell with a different carry: see <a href=\"/en/compo/solar-akali/\">Solar Akali</a>."},
-        },
-    }
+    # Set 18's hand-written notes were removed at the Set 19 rotation (their numbers and
+    # comps no longer exist). Add new entries here, checked against the current data.
+    COMP_NOTES = {"fr": {}, "en": {}}
 
     # ---- Resolve a champion icon for every buff/nerf line item (trait-only
     # entries like Riftbeast have no icon), and build a per-champion balance
@@ -7512,8 +7551,14 @@ def main() -> None:
                     # which one a given slug belongs to.
                     entry["item_slug"] = item_slug_and_download(tft_item) if tft_item else None
                     entry["item_name"] = ITEM_DISPLAY_NAMES[lang].get(tft_item, tft_item) if tft_item else None
-                    entry["icon_kind"] = "champion" if champ else ("item" if tft_item else None)
-                    if champ:
+                    # Older sets' patches stay listed, but their champions/items
+                    # may not exist anymore: no icon rather than a broken one.
+                    has_champ_icon = bool(champ and (info_by_name.get(champ) or {}).get("icon"))
+                    has_item_icon = bool(tft_item and item_image_map.get(tft_item))
+                    entry["icon_kind"] = "champion" if has_champ_icon else ("item" if has_item_icon else None)
+                    # A champion's sheet only shows its CURRENT set's balance history:
+                    # Set 19 Ahri is not Set 18 Ahri.
+                    if champ and p["version"].split(".")[0] == SET_MUTATOR.removeprefix("TFTSet"):
                         balance_history_by_lang[lang].setdefault(champ, []).append({
                             "version": p["version"], "date": p["date"], "kind": kind[:-1], "text": entry["text"],
                         })
@@ -9323,10 +9368,10 @@ def main() -> None:
             _dv = localize_champion_vm(d, lang)
             _champ_url = canonical_for(f"/champions/{d['slug']}/", lang)
             _champ_desc = (
-                f"{_dv['name']} sur TFT Set 18 : Tier {_dv['tier']}, {_dv['pick_rate_pct']} de pick rate, "
+                f"{_dv['name']} sur TFT Set 19 : Tier {_dv['tier']}, {_dv['pick_rate_pct']} de pick rate, "
                 f"{_dv['avg_placement']:.2f} placement moyen, {_dv['top4_pct']} de top 4. Meilleurs objets et compositions réelles."
                 if lang == "fr" else
-                f"{_dv['name']} on TFT Set 18: Tier {_dv['tier']}, {_dv['pick_rate_pct']} pick rate, "
+                f"{_dv['name']} on TFT Set 19: Tier {_dv['tier']}, {_dv['pick_rate_pct']} pick rate, "
                 f"{_dv['avg_placement']:.2f} avg placement, {_dv['top4_pct']} top 4. Real best items and comps."
             )
             render("champion.html", f"/champions/{d['slug']}/", lang, active_nav="champions",
@@ -9338,7 +9383,7 @@ def main() -> None:
                        (translate(lang, "nav_champions"), canonical_for("/champions/", lang)),
                        (_dv["name"], _champ_url),
                    ]),
-                   article_schema=build_article_schema(f"{_dv['name']} — TFT Set 18", _champ_url, _champ_desc,
+                   article_schema=build_article_schema(f"{_dv['name']} — TFT Set 19", _champ_url, _champ_desc,
                                                   image=f"{BASE_URL}assets/champions/{d['slug']}.png"))
 
         # ---- Région / Rang: real pages per slice (not a JS data blob) ----
@@ -9423,9 +9468,9 @@ def main() -> None:
                    active_nav="comps",
                    page_title=f"BrokenMeta.gg | {SET_LABEL} Tier List{title_suffix} — {len(rows)} compositions" if _lang == "fr"
                               else f"BrokenMeta.gg | {SET_LABEL} Tier List{title_suffix} — {len(rows)} comps",
-                   page_description=f"Meilleure comp TFT Set 18{title_suffix} : tier list S/A/B/C avec winrate et placement moyen. {len(rows)} compos, données Riot réelles." if _lang == "fr"
-                                     else f"Best TFT Set 18 comps{title_suffix}: tier list S/A/B/C with win rate and average placement. {len(rows)} comps, real Riot data.",
-                   h1=f"Tier List{title_suffix} — Teamfight Tactics Set 18",
+                   page_description=f"Meilleure comp TFT Set 19{title_suffix} : tier list S/A/B/C avec winrate et placement moyen. {len(rows)} compos, données Riot réelles." if _lang == "fr"
+                                     else f"Best TFT Set 19 comps{title_suffix}: tier list S/A/B/C with win rate and average placement. {len(rows)} comps, real Riot data.",
+                   h1=f"Tier List{title_suffix} — Teamfight Tactics Set 19",
                    intro=translate(_lang, "home_intro", len(rows), f"{total_matches:,}" if _lang == "en" else f"{total_matches:,}".replace(",", " ")) if kind == "all"
                          else translate(_lang, "scope_intro", len(rows), suffix),
                    tier_groups=tier_groups, region_chips=region_chips, rank_chips=rank_chips,
@@ -9459,21 +9504,21 @@ def main() -> None:
                 tier_url = root_path + f"tier/{tier.lower()}/"
                 if is_hm:
                     page_description = (
-                        f"Compositions TFT Set 18 Hors Meta{title_suffix} : anciennement fortes, plus assez jouées récemment pour être classées activement. {len(tier_rows)} compos archivées, données Riot réelles."
+                        f"Compositions TFT Set 19 Hors Meta{title_suffix} : anciennement fortes, plus assez jouées récemment pour être classées activement. {len(tier_rows)} compos archivées, données Riot réelles."
                         if _lang == "fr" else
-                        f"Off-Meta TFT Set 18 comps{title_suffix}: previously strong, not played enough recently to stay actively ranked. {len(tier_rows)} archived comps, real Riot data.")
+                        f"Off-Meta TFT Set 19 comps{title_suffix}: previously strong, not played enough recently to stay actively ranked. {len(tier_rows)} archived comps, real Riot data.")
                     intro = translate(_lang, "hors_meta_scope_intro", len(tier_rows), suffix)
                 else:
                     page_description = (
-                        f"Tier {tier} TFT Set 18{title_suffix} : meilleures compositions, winrate et placement moyen. {len(tier_rows)} compos, données Riot réelles." if _lang == "fr"
-                        else f"Tier {tier} TFT Set 18{title_suffix}: best comps, win rate and average placement. {len(tier_rows)} comps, real Riot data.")
+                        f"Tier {tier} TFT Set 19{title_suffix} : meilleures compositions, winrate et placement moyen. {len(tier_rows)} compos, données Riot réelles." if _lang == "fr"
+                        else f"Tier {tier} TFT Set 19{title_suffix}: best comps, win rate and average placement. {len(tier_rows)} comps, real Riot data.")
                     intro = translate(_lang, "tier_scope_intro", len(tier_rows), tier, suffix)
                 render("list_page.html", tier_url, _lang,
                        active_nav="comps",
-                       page_title=f"BrokenMeta.gg | {tier_title}{title_suffix} — {len(tier_rows)} compositions | TFT Set 18" if _lang == "fr"
-                                  else f"BrokenMeta.gg | {tier_title}{title_suffix} — {len(tier_rows)} comps | TFT Set 18",
+                       page_title=f"BrokenMeta.gg | {tier_title}{title_suffix} — {len(tier_rows)} compositions | TFT Set 19" if _lang == "fr"
+                                  else f"BrokenMeta.gg | {tier_title}{title_suffix} — {len(tier_rows)} comps | TFT Set 19",
                        page_description=page_description,
-                       h1=f"{tier_title}{title_suffix} — Teamfight Tactics Set 18",
+                       h1=f"{tier_title}{title_suffix} — Teamfight Tactics Set 19",
                        intro=intro,
                        comps=tier_rows, type_cats=cats,
                        region_chips=region_chips_t, rank_chips=rank_chips_t)

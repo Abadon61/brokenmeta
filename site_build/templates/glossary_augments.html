@@ -4,7 +4,7 @@
 {% import "macros.html" as m %}
 {% block content %}
 {% set fr = lang == 'fr' %}
-{{ m.page_hero(('Glossaire · Teamfight Tactics Set 18' if fr else 'Glossary · Teamfight Tactics Set 18'), t(lang, 'glossary_augments_title'), t(lang, 'glossary_augments_intro'),
+{{ m.page_hero(('Glossaire · Teamfight Tactics Set 19' if fr else 'Glossary · Teamfight Tactics Set 19'), t(lang, 'glossary_augments_title'), t(lang, 'glossary_augments_intro'),
    [(augment_groups|map(attribute='augments')|map('length')|sum, 'augments')]) }}
 {% for group in augment_groups %}
 {% if group.augments %}

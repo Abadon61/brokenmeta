@@ -8,7 +8,7 @@
 {% set top = hero.top[0] %}
 <section class="th-hero" id="thHero"{% if hero.art %} style="--th-art: url('{{ hero.art }}')"{% endif %}>
   <div class="th-hero-text">
-    <div class="fiche-kicker">Teamfight Tactics · Set 18</div>
+    <div class="fiche-kicker">Teamfight Tactics · Set 19</div>
     <h1 class="th-title">{{ h1 }}</h1>
     <p class="th-lede">{{ intro }}</p>
     <div class="th-stats">
@@ -29,7 +29,7 @@
       <span><em>{{ t(lang, 'top4_label') }}</em><b class="nums">{{ top.top4_pct }}</b></span>
       <span><em>{{ t(lang, 'contest_label') }}</em><b class="nums">{{ top.contestation_index|round|int }}</b></span>
     </span>
-    {{ m.units_row(top.core_units_display, root) }}
+    {{ m.units_row(top.core_units_display, root, lang) }}
   </a>
 </section>
 <div class="th-runners">

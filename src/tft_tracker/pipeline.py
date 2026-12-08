@@ -23,7 +23,8 @@ import requests
 
 from . import config
 from .analysis import build_report, load_benchmarks, load_matchups
-from .champion_images import build_champion_image_map, classify_item_offense
+from .champion_images import build_champion_image_map, build_trait_display_map, classify_item_offense
+from .comp_signature import set_trait_display_map
 from .champion_stats import build_champion_stats
 from .collector import BracketSample, collect_bracket
 from .comp_signature import derive_comp
@@ -298,6 +299,7 @@ def _run_leaderboard(client: RiotClient, regions: list[str], size: int, out_path
         try:
             raw_image_map = build_champion_image_map(detected_set)
             name_map = {cid: info["name"] for cid, info in raw_image_map.items()}
+            set_trait_display_map(build_trait_display_map(detected_set))
             item_offense = classify_item_offense(detected_set)
         except requests.RequestException as e:
             print(f"[warn] couldn't fetch champion images for leaderboard comp names: {e}")
@@ -561,6 +563,7 @@ def main(argv=None) -> None:
             # units, champions[].id), which all get translated the same way.
             name_map = {cid: info["name"] for cid, info in raw_image_map.items()}
             image_map = {info["name"]: info for info in raw_image_map.values()}
+            set_trait_display_map(build_trait_display_map(set_name, refresh=args.refresh_images))
             item_offense = classify_item_offense(set_name, refresh=args.refresh_images)
         except requests.RequestException as e:
             print(f"[warn] couldn't fetch champion images from Community Dragon: {e}")
