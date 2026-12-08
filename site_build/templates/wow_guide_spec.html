@@ -21,25 +21,58 @@
 {% endmacro %}
 {% block content %}
 {% set fr = lang == 'fr' %}
-{# Guide layout (maquette validée 2026-10-10): compact hero, sticky summary, one tile per part, long texts folded in <details>. #}
-<section class="gh-hero" style="--cc: {{ cls.color or '#8a6cff' }}">
-  {% if banner %}<div class="gh-art" style="background-image: url('{{ root }}{{ banner }}')"></div><span class="gh-credit">{{ 'Illustration : © Blizzard Entertainment' if fr else 'Artwork: © Blizzard Entertainment' }}</span>{% endif %}
-  <div class="gh-in">
-    <div class="gh-main">
-      <div class="fiche-kicker">{{ tx.kicker }}</div>
-      <h1 class="gh-title">{{ g_h1 }}</h1>
-      <div class="gh-chips">
-        <span class="gh-chip is-role">{{ role.role[lang] }}</span>
-        {% if rank_info %}<span class="gh-chip">{{ ('N°' if fr else '#') ~ rank_info.pos }} {{ 'du classement' if fr else 'in the ranking' }} · <b class="nums">{{ '{:,.0f}'.format(rank_info.val).replace(',', ' ' if fr else ',') }} {{ rank_info.unit }}</b></span>{% endif %}
-      </div>
-      <p class="gh-lede">{{ g_intro }}</p>
+{# Guide layout, "arcane" design (2026-12-08): class-tinted hero with the ranking dial, side contents, one tile per part. #}
+<div class="axg" style="--cc: {{ cls.color or '#8a6cff' }}">
+<div class="ax-progress" id="axProgress" aria-hidden="true"></div>
+<section class="axg-hero">
+  <div>
+    <div class="axg-id">
+      <img src="{{ root }}assets/img/spec/{{ cls.id }}-{{ spec.id }}.png" alt="" width="88" height="88">
+      <div><p class="ax-mono">{{ role.role[lang] }}</p><p class="ax-mono">{{ tx.kicker }}</p></div>
     </div>
-    <div class="gh-cta">
-      <a class="gh-btn is-primary" href="{{ root }}wow-forever/talents/{{ cls.id }}/">{{ tx.cta.format(cls=cls.name[lang]) }} <span aria-hidden="true">→</span></a>
-      {% if rank_links %}<a class="gh-btn" href="{{ root }}{{ rank_links[0].path }}">{{ 'Voir le classement' if fr else 'See the ranking' }}</a>{% endif %}
+    <h1>{{ g_h1 }}</h1>
+    <p class="axg-lede">{{ g_intro }}</p>
+    {% if wsb %}<div class="axg-chips"><span>{{ wstx.race }} <b>{{ wsb.race }}</b></span><span>Talents <b>{{ wsb.split }}</b></span><span>Build <b>Pre-BiS</b></span></div>{% endif %}
+    <div class="ax-btns">
+      <a class="ax-btn is-primary" href="{{ root }}wow-forever/talents/{{ cls.id }}/">{{ tx.cta.format(cls=cls.name[lang]) }} →</a>
+      {% if rank_links %}<a class="ax-btn" href="{{ root }}{{ rank_links[0].path }}">{{ 'Voir le classement' if fr else 'See the ranking' }}</a>{% endif %}
     </div>
   </div>
+  <div class="axg-dial" id="axDial">
+    <canvas id="axSparks" aria-hidden="true"></canvas>
+    <svg viewBox="0 0 600 600" aria-hidden="true"><circle class="axg-ring" cx="300" cy="300" r="290"/><g id="axSegs"></g></svg>
+    <div class="axg-center">
+      {% if rank_info %}
+      <span class="ax-mono">{{ 'Classement' if fr else 'Ranking' }} {{ rank_info.unit }}</span>
+      <span class="rk">{{ 'N°' if fr else '#' }}<span id="axRk">{{ rank_info.pos }}</span><small>/{{ dial_values|length }}</small></span>
+      <span class="val"><span id="axVal">{{ '{:,.0f}'.format(rank_info.val).replace(',', ' ' if fr else ',') }}</span> {{ rank_info.unit }}</span>
+      {% else %}
+      <img src="{{ root }}assets/img/spec/{{ cls.id }}-{{ spec.id }}.png" alt="" width="120" height="120">
+      <span class="ax-mono">{{ role.role[lang] }}</span>
+      {% endif %}
+    </div>
+    {% if rank_info %}<div class="ax-tele t1">{{ 'Combat' if fr else 'Fight' }} <b>180 s</b><br>{{ 'Cible' if fr else 'Target' }} <b>Boss</b></div>
+    <div class="ax-tele t2">{{ 'Écart n°1' if fr else 'Gap to #1' }} <b>{{ '−' ~ '{:,.0f}'.format(dial_values[0] - dial_values[rank_info.pos - 1]).replace(',', ' ' if fr else ',') if rank_info.pos > 1 else ('en tête' if fr else 'leader') }}</b></div>{% endif %}
+  </div>
+  <script type="application/json" id="axDialData">{{ {"color": cls.color or "#8a6cff", "pos": (rank_info.pos if rank_info else 0), "values": dial_values}|tojson }}</script>
 </section>
+<div class="axg-layout">
+<aside class="axg-side">
+{% if content %}
+<nav class="gs-toc" aria-label="{{ 'Sommaire' if fr else 'Contents' }}">
+  {% if wsb %}<a href="#gs-wsbuild">{{ 'Build simulé' if fr else 'Simulated build' }}</a>{% else %}<a href="#gs-talents">Talents</a>{% endif %}
+  {% if leveling %}<a href="#gs-leveling">Leveling</a>{% endif %}
+  {% if launch and not wsb %}<a href="#gs-launch">{{ 'Au lancement' if fr else 'At launch' }}</a>{% endif %}
+  <a href="#gs-stats">{{ 'Statistiques' if fr else 'Stats' }}</a>
+  {% if lvl60.rot %}<a href="#gs-rotation">Rotation</a>{% endif %}
+  {% if duo_tank %}<a href="#gs-duo-tank">{{ '1 ou 5 ennemis' if fr else '1 or 5 enemies' }}</a>{% elif lvl60.heal_table and lvl60.heal_table.duo %}<a href="#gs-duo">{{ '1 ou 5 alliés' if fr else '1 or 5 allies' }}</a>{% endif %}
+  {% if content.professions %}<a href="#gs-prof">{{ 'Métiers' if fr else 'Professions' }}</a>{% endif %}
+  <a href="#gs-gear">{{ 'Équipement' if fr else 'Gear' }}</a>
+  <a href="#gs-cons">{{ 'Consommables' if fr else 'Consumables' }}</a>
+</nav>
+{% endif %}
+</aside>
+<div class="axg-content">
 
 {% if quick %}
 {# "En bref" (2026-10-25): the questions players type, answered with the guide's own figures; same wording in the FAQPage data. First answer open, the others fold so the talent tree stays close to the top. #}
@@ -50,24 +83,14 @@
 {% endif %}
 
 {% if content %}
-<nav class="gs-toc" aria-label="{{ 'Sommaire' if fr else 'Contents' }}">
-  <a href="#gs-talents">Talents</a>
-  {% if leveling %}<a href="#gs-leveling">Leveling</a>{% endif %}
-  {% if wsb %}<a href="#gs-wsbuild">{{ 'Build simulé' if fr else 'Simulated build' }}</a>{% endif %}
-  {% if launch and not wsb %}<a href="#gs-launch">{{ 'Au lancement' if fr else 'At launch' }}</a>{% endif %}
-  <a href="#gs-stats">{{ 'Statistiques' if fr else 'Stats' }}</a>
-  {% if lvl60.rot %}<a href="#gs-rotation">Rotation</a>{% endif %}
-  {% if duo_tank %}<a href="#gs-duo-tank">{{ '1 ou 5 ennemis' if fr else '1 or 5 enemies' }}</a>{% elif lvl60.heal_table and lvl60.heal_table.duo %}<a href="#gs-duo">{{ '1 ou 5 alliés' if fr else '1 or 5 allies' }}</a>{% endif %}
-  {% if content.professions %}<a href="#gs-prof">{{ 'Métiers' if fr else 'Professions' }}</a>{% endif %}
-  <a href="#gs-gear">{{ 'Équipement' if fr else 'Gear' }}</a>
-  <a href="#gs-cons">{{ 'Consommables' if fr else 'Consumables' }}</a>
-</nav>
+
 
 {# Talent tree first (2026-10-18): the page was read by visitors looking for the build, and the tree sat 2.6 screens down (GA4 bounce 72 %). #}
 <div class="gs-grid gs-first">
 {% if wsb %}{% import "wow_talent_macros.html" as wtm %}
 {# The spec's simulated build (2026-11-28): the same build, numbers and trees as its ranking page (wow_rank_ws), which this block links to. #}
 <section class="gs-tile wsr" id="gs-wsbuild" style="--cc: {{ wsr.class_color or '#8a6cff' }}">
+  <span id="gs-talents"></span>
   <div class="gs-th"><h2 class="gs-h2">{{ wstx.g_h2 }}</h2><a class="wsr-ext" href="{{ root }}{{ wsr.page_path }}">{{ wstx.g_fiche }} →</a></div>
   <p class="gs-lede">{{ wsb.g_p }}</p>
   <div class="gh-chips">
@@ -93,7 +116,8 @@
   </div>
 </section>
 {% endif %}
-{# ---------------------------------------------------------------- Talents #}
+{# ---------------------------------------------------------------- Talents: only for the specs without a simulated build (healers, protection tanks). A guide shows ONE build (2026-12-08). #}
+{% if not wsb %}
 <section class="gs-tile" id="gs-talents">
   <div class="gs-th"><h2 class="gs-h2">{{ tx.tpl_h2.format(level=content.build.level) }}</h2></div>
   {% if content.build.note %}<p class="gs-lede">{{ content.build.note[lang] }}</p>{% endif %}
@@ -125,6 +149,7 @@
   {% for lab, a in lvl60.alts %}{% if a %}{% if lab %}<h3 class="rs-sub">{{ lab }}</h3>{% endif %}{{ tm.variant(a, lang) }}{% endif %}{% endfor %}
   {% endif %}
 </section>
+{% endif %}
 </div>
 
 {% if leveling %}
@@ -136,7 +161,7 @@
   <p class="gs-lede">{{ leveling.tx.none }}</p>
   {% for st in leveling.steps %}
   <h3 class="gs-sub">{% if st.level == 60 %}{{ leveling.tx.step_h60.format(pts=st.points) }}{% else %}{{ leveling.tx.step_h.format(lv=st.level, pts=st.points, s=('s' if st.points > 1 else '')) }} {{ leveling.tx.step_levels.format(lo=st.level, hi=st.hi) }}{% endif %}</h3>
-  <p class="gs-lede">{{ leveling.tx.take.format(list=st.take_txt) }} <a class="wg-link" href="{{ root }}wow-forever/talents/{{ leveling.cls }}/{{ st.hash }}">{{ leveling.tx.tree }} →</a></p>
+  <p class="gs-lede">{{ leveling.tx.take.format(list=st.take_txt) }} {% if st.hash %}<a class="wg-link" href="{{ root }}wow-forever/talents/{{ leveling.cls }}/{{ st.hash }}">{{ leveling.tx.tree }} →</a>{% endif %}</p>
   {% if st.level < 60 %}
   {% set dl = leveling.bands.get(st.level) %}
   {% if dl %}<details class="gs-more"><summary>{{ leveling.tx.dung }} ({{ dl[:6]|length }})</summary>
@@ -201,28 +226,44 @@
   {% for wb in lvl60.weights %}
   <div class="gs-wb">
     {% if wb.label %}<h3 class="rs-sub" style="margin-top:0">{{ wb.label }}</h3>{% endif %}
-    <div class="gs-sc{{ ' has-chart' if wb.chart }}">
-      <div class="gs-sc-l">
-        <div class="rs-table-wrap"><table class="rs-table">
-          <thead><tr><th>{{ g60.w_stat }}</th><th class="rs-bar-col"></th><th class="nums">{{ g60.w_per }}</th><th class="nums">{{ g60.w_rel }}</th></tr></thead>
-          <tbody>{% for x in wb.rows %}<tr class="cvu-row" data-stat="{{ x.stat }}" style="--c: {{ x.color }}"><td><span class="cvu-swatch"></span>{{ x.label }} <span class="rs-hint">{{ x.unit }}</span></td>
-            <td class="rs-bar-col">{% if not x.none %}<span class="rs-bar-wrap"><span class="rs-bar" style="width: {{ ((100 * x.per / wb.max) if x.per > 0 else 0)|round(1) }}%; background: {{ x.color }}"></span></span>{% endif %}</td>
-            <td class="nums">{{ x.per }}</td><td class="nums">{{ g60.w_none if x.none else x.rel }}</td></tr>{% endfor %}</tbody>
-        </table></div>
+    {# A. reactor: one ring per stat, length = value of one point (2026-12-08) #}
+    <div class="rx">
+      <div class="rx-core">
+        <svg viewBox="0 0 320 320" aria-hidden="true">
+          {% for x in wb.rows %}{% set r = 150 - loop.index0 * (13 if wb.rows|length < 9 else 11) %}{% set len = 0.75 * 6.28318 * r %}
+          <circle class="rx-track" cx="160" cy="160" r="{{ r }}" stroke-dasharray="3 3"/>
+          {% if not x.none and x.per > 0 %}<circle class="rx-arc" data-i="{{ loop.index0 }}" cx="160" cy="160" r="{{ r }}" style="stroke: {{ x.color }}; color: {{ x.color }}" stroke-dasharray="{{ (len * x.per / wb.max)|round(1) }} 2000" transform="rotate(-90 160 160)"/>{% endif %}
+          {% endfor %}
+        </svg>
+        <div class="rx-read" aria-hidden="true"><b>{{ wb.rows[0].rel }}</b><span>{{ wb.rows[0].label }}</span></div>
       </div>
-      {% if wb.chart %}
-      <div class="gs-sc-r">
-        <h3 class="gs-sub">{{ g60.w_chart_h }}</h3>
-        <div class="cvu">
-          <div class="cvu-legend">{% for k in wb.chart.legend %}<button type="button" class="cvu-key" data-stat="{{ k.stat }}" style="--c: {{ k.color }}"><span class="cvu-swatch"></span>{{ k.label }}</button>{% endfor %}</div>
-          {{ wb.chart.svg|safe }}
-        </div>
-      </div>
-      {% endif %}
+      <ol class="rx-list">{% for x in wb.rows %}<li><button type="button" data-i="{{ loop.index0 }}" data-v="{{ g60.w_none if x.none else x.rel }}" data-n="{{ x.label }}" style="--c: {{ x.color }}"><i></i><span>{{ x.label }}</span><b class="nums">{{ g60.w_none if x.none else x.rel }}</b></button></li>{% endfor %}</ol>
     </div>
+    <details class="gs-more"><summary>{{ 'Tableau détaillé' if fr else 'Detailed table' }}</summary>
+      <div class="rs-table-wrap"><table class="rs-table">
+        <thead><tr><th>{{ g60.w_stat }}</th><th class="nums">{{ g60.w_per }}</th><th class="nums">{{ g60.w_rel }}</th></tr></thead>
+        <tbody>{% for x in wb.rows %}<tr><td>{{ x.label }} <span class="rs-hint">{{ x.unit }}</span></td><td class="nums">{{ x.per }}</td><td class="nums">{{ g60.w_none if x.none else x.rel }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </details>
+    {% if wb.bench %}
+    {# B. injection bench: add points of a stat, read the DPS gained and see the cap #}
+    <h3 class="gs-sub">{{ g60.w_chart_h }}</h3>
+    <div class="bn" data-ymax="{{ wb.bench.ymax }}" data-cap="{{ 'plafond' if fr else 'cap' }}">
+      <label class="bn-ctl"><span>{{ 'Points ajoutés' if fr else 'Points added' }}</span><input type="range" min="0" max="{{ wb.bench.xmax }}" step="5" value="{{ wb.bench.start }}"><output>+{{ wb.bench.start }}</output></label>
+      <ul class="bn-cols">{% for k in wb.bench.series %}
+        <li class="bn-col{{ ' is-cap' if k.capped }}{{ ' is-over' if k.over }}" style="--c: {{ k.color }}; --v: {{ k.fill }}" data-points="{{ k.points|tojson|forceescape }}"{% if k.cap is not none %} data-capat="{{ k.cap }}"{% endif %}>
+          <span class="bn-name">{{ k.label }}</span>
+          <span class="bn-tube"><i></i></span>
+          <span class="bn-val"><b class="nums">+{{ k.value }}</b> DPS</span>
+          <span class="bn-flag">{{ 'plafond' if fr else 'cap' }}</span>
+        </li>{% endfor %}
+      </ul>
+      <p class="bn-note">{{ '* au-delà des points mesurés pour cette statistique : la valeur reste à la dernière mesure.' if fr else '* past the points measured for this stat: the value stays at the last measure.' }}</p>
+    </div>
+    {% endif %}
     <details class="gs-more"><summary>{{ 'Comment lire ces mesures' if fr else 'How to read these measures' }}</summary>
       <p class="gs-lede">{{ g60.w_p.format(main=wb.main) }}</p>
-      {% if wb.chart %}<p class="gs-lede">{{ g60.w_chart_p }}</p>{% endif %}
+      {% if wb.bench %}<p class="gs-lede">{{ g60.w_chart_p }}</p>{% endif %}
     </details>
   </div>
   {% endfor %}
@@ -302,6 +343,12 @@
   {% if wsb %}
   <div class="wsr" style="--cc: {{ wsr.class_color or '#8a6cff' }}">
   <p class="rs-hint">{{ wstx.g_gear_p }}</p>
+  {% set slot_fr = {'head': 'Tête', 'neck': 'Cou', 'shoulder': 'Épaules', 'back': 'Dos', 'chest': 'Torse', 'wrist': 'Poignets', 'hands': 'Mains', 'waist': 'Taille', 'legs': 'Jambes', 'feet': 'Pieds', 'ring1': 'Anneau 1', 'ring2': 'Anneau 2', 'trinket1': 'Bijou 1', 'trinket2': 'Bijou 2', 'mh': 'Main droite', 'th': 'Main droite', 'oh': 'Main gauche', 'shield': 'Main gauche', 'held': 'Main gauche', 'rng': 'Distance'} %}
+  <div class="axg-armory" id="axArmory"></div>
+  <script type="application/json" id="axArmoryData">{"race": {{ wsb.race_key|tojson }}, "sex": 0,
+    "t": {{ ({'set': 'Ensemble', 'aria': 'Aperçu 3D du personnage équipé : faites-le tourner en glissant', 'drag': 'Glisser pour tourner', 'tour': 'Visite auto', 'nogl': 'Aperçu 3D indisponible. La liste des pièces reste disponible.', 'pieces': 'pièces', 'model': 'Modèle du jeu'} if fr else {'set': 'Set', 'aria': '3D preview of the equipped character: drag to rotate', 'drag': 'Drag to rotate', 'tour': 'Auto tour', 'nogl': '3D preview unavailable. The item list is still there.', 'pieces': 'items', 'model': 'In-game model'})|tojson }},
+    "items": [{% for g in wsb.gear %}{{ {'slot': slot_fr.get(g.slot_key, g.slot), 'label': g.slot, 'itemId': g.id, 'name': g.name, 'quality': g.q, 'icon': g.icon_name, 'source': (g.src ~ (' — ' if g.src and g.extra else '') ~ (g.extra or '')), 'enchant': (g.ench.name if g.ench else '')}|tojson }}{{ ',' if not loop.last }}{% endfor %}]}</script>
+  <details class="gs-more"><summary>{{ 'Liste détaillée et sources' if fr else 'Detailed list and sources' }}</summary>
   <div class="wsr-gear">
     {% for g in wsb.gear %}
     <div class="wsr-it q{{ g.q }}">
@@ -314,6 +361,7 @@
       </span>
     </div>{% endfor %}
   </div>
+  </details>
   {% if wsb.sets %}<div class="wsr-sets"><span class="wsr-k">{{ wstx.sets }}</span>{% for x in wsb.sets %}<span class="wsr-chip">{{ x }}</span>{% endfor %}</div>{% endif %}
   </div>
   {% elif lvl60.gear %}
@@ -402,20 +450,6 @@
 </details>
 <script>
 (function () {
-  document.querySelectorAll('.cvu').forEach(function (box) {
-    var sec = box.closest('.gs-wb') || box.parentElement, focus = null;
-    function apply() {
-      box.querySelectorAll('.cvu-curve').forEach(function (g) {
-        var on = !focus || g.dataset.stat === focus;
-        g.classList.toggle('is-dim', !on); g.classList.toggle('is-on', !!focus && on);
-      });
-      box.querySelectorAll('.cvu-key').forEach(function (b) { b.classList.toggle('is-on', b.dataset.stat === focus); });
-      sec.querySelectorAll('.cvu-row').forEach(function (r) { r.classList.toggle('is-on', r.dataset.stat === focus); });
-    }
-    function pick(stat) { focus = (focus === stat) ? null : stat; apply(); }
-    box.addEventListener('click', function (e) { var k = e.target.closest('.cvu-key, .cvu-curve'); if (k) pick(k.dataset.stat); else if (focus) pick(focus); });
-    sec.querySelectorAll('.cvu-row').forEach(function (r) { r.addEventListener('click', function () { pick(r.dataset.stat); }); });
-  });
   var links = document.querySelectorAll('.gs-toc a');
   if (links.length && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
@@ -434,4 +468,8 @@
 </section>
 {% endif %}
 {{ rel.related(root, lang == 'fr', ['tier', 'races', 'sets', 'leveling'] + (['sim_spec'] if sim_id else ['sim']) + ['dungeons_spec', 'dungeons'], cls.id, cls.name[lang], dg_spec_key, (cls.name[lang] ~ ' ' ~ spec.name[lang]) if lang == 'fr' else (spec.name[lang] ~ ' ' ~ cls.name[lang]), sim_id) }}
+</div>
+</div>
+</div>
 {% endblock %}
+{% block extra_body %}{% if wsb %}<script src="{{ root }}assets/js/bm-armory.js?v={{ js_v('bm-armory.js') }}" defer></script>{% endif %}{% endblock %}

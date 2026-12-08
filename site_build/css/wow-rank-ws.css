@@ -8,7 +8,7 @@
 
 /* ---- proof strip: the Wowhead cross-check, readable at a glance */
 .wsr-proof { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); margin: 16px 0 6px; border: 1px solid var(--border);
-  border-radius: var(--dash-radius); overflow: hidden; background: linear-gradient(180deg, #0f1550, #0b0f3d); box-shadow: var(--dash-glow); }
+  border-radius: var(--dash-radius); overflow: hidden; background: linear-gradient(180deg, #0f1550, #140f2d); box-shadow: var(--dash-glow); }
 .wsr-proof > div { padding: 14px 18px; min-width: 0; }
 .wsr-proof > div + div { border-left: 1px solid var(--border); }
 .wsr-proof-h { display: flex; gap: 12px; align-items: center; }
@@ -29,8 +29,8 @@
 .gs-th .wsr-ext:hover { border-color: currentColor; }
 
 /* ---- damage: one stacked bar for the whole fight, then the table (bars relative to the biggest source) */
-.wsr { --s0: var(--acc); --s1: color-mix(in srgb, var(--acc) 80%, #0b0f3d); --s2: color-mix(in srgb, var(--acc) 64%, #0b0f3d); --s3: color-mix(in srgb, var(--acc) 50%, #0b0f3d);
-  --s4: color-mix(in srgb, var(--acc) 38%, #0b0f3d); --s5: color-mix(in srgb, var(--acc) 28%, #0b0f3d); --s6: #2a3070; }
+.wsr { --s0: var(--acc); --s1: color-mix(in srgb, var(--acc) 80%, #140f2d); --s2: color-mix(in srgb, var(--acc) 64%, #140f2d); --s3: color-mix(in srgb, var(--acc) 50%, #140f2d);
+  --s4: color-mix(in srgb, var(--acc) 38%, #140f2d); --s5: color-mix(in srgb, var(--acc) 28%, #140f2d); --s6: #2a3070; }
 .wsr-comp { display: flex; gap: 2px; height: 14px; margin: 12px 0 10px; border-radius: 7px; overflow: hidden; }
 .wsr-seg { min-width: 3px; background: var(--s0); transition: filter .2s; }
 .wsr-seg:hover { filter: brightness(1.25); }

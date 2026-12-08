@@ -1,0 +1,27 @@
+{# Class menu (2026-12-08, replaces the 2026-10-02 strip of 27 unlabelled icons): the nine classes by name; one drawer per
+   class with its specs, their role and ranking place. Every link is in the HTML; bm-arcane.js only opens and closes. #}
+{% set fr = lang == 'fr' %}
+<nav class="axc" id="axc" aria-label="{{ 'Guides de classe' if fr else 'Class guides' }}">
+  <div class="axc-in">
+    <ul class="axc-list">
+    {% for g in wow_guides_nav %}
+      {% set current = active_sub == 'wow-guides' and cls is defined and cls.id == g.cls.id %}
+      <li class="axc-cls{{ ' is-current' if current }}" style="--cc: {{ g.cls.color or '#8a6cff' }}">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-{{ g.cls.id }}"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_{{ g.cls.id }}.jpg" alt="" width="30" height="30" loading="lazy"><span>{{ g.cls.name[lang] }}</span></button>
+        <div class="axc-panel" id="axc-{{ g.cls.id }}">
+          <p class="axc-head"><span class="ax-mono">{{ g.cls.name[lang] }} · {{ 'guides de spécialisation' if fr else 'specialization guides' }}</span><a href="{{ root }}wow-forever/talents/{{ g.cls.id }}/">{{ 'Calculateur de talents' if fr else 'Talent calculator' }} →</a></p>
+          <div class="axc-specs">
+          {% for s in g.cls.specs %}{% set rk = wow_spec_rank.get(g.cls.id ~ '/' ~ s.id) %}
+            <a class="axc-spec" href="{{ root }}wow-forever/guides/{{ g.cls.id }}/{{ s.id }}/"{% if current and spec is defined and spec.id == s.id %} aria-current="page"{% endif %}>
+              <img src="{{ root }}assets/img/spec/{{ g.cls.id }}-{{ s.id }}.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>{{ s.name[lang] }}</b>{% if g.roles.get(s.id) %}<small>{{ g.roles[s.id].role[lang] }}</small>{% endif %}</span>
+              {% if rk %}<em{% if rk.pos == 1 %} class="is-top"{% endif %}>{{ 'N°' if fr else '#' }}{{ rk.pos }}<small>{{ '{:,.0f}'.format(rk.val).replace(',', ' ' if fr else ',') }} {{ rk.unit }}</small></em>{% endif %}
+            </a>
+          {% endfor %}
+          </div>
+        </div>
+      </li>
+    {% endfor %}
+    </ul>
+  </div>
+</nav>

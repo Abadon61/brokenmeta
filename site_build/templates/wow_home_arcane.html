@@ -1,0 +1,134 @@
+{# Home page, "arcane" design (2026-12-08). Included by wow_page.html for the hub only. Everything is server-rendered
+   (ranking, news, links); bm-arcane.js only animates and filters. The page h1 stays the ranking title. #}
+{% set fr = lang == 'fr' %}
+{% set sp = ' ' if fr else ',' %}
+<section class="ax-hero">
+  <div>
+    <p class="ax-eyebrow ax-mono"><span class="ax-dot"></span><span>{{ 'Moteur' if fr else 'Engine' }} <b>WoWSims Forever</b></span><span>//</span><span>{{ 'Niveau 60' if fr else 'Level 60' }}</span></p>
+    <p class="ax-title">World of Warcraft: Forever <span>{{ 'calculé, pas deviné.' if fr else 'computed, not guessed.' }}</span></p>
+    <p class="ax-lead">{{ 'Guides, tier list et outils calculés par simulation. Classement des spécialisations, guides des 27 spés, donjons, raids et métiers, mis à jour à chaque patch.' if fr else 'Guides, tier list and tools backed by simulation. Specialization ranking, guides for all 27 specs, dungeons, raids and professions, updated with every patch.' }}</p>
+    <div class="ax-btns">
+      <a class="ax-btn is-primary" href="{{ root }}wow-forever/tier-list/">{{ 'Voir la tier list' if fr else 'See the tier list' }} →</a>
+      <a class="ax-btn" href="{{ root }}wow-forever/simulateur-dps/">{{ 'Simuler mon DPS' if fr else 'Simulate my DPS' }}</a>
+      <a class="ax-btn" href="{{ root }}wow-forever/leveling/">Leveling 1-60</a>
+    </div>
+    <div class="ax-credit ax-mono"><span>27 {{ 'spécialisations' if fr else 'specializations' }}</span><span>180 s / {{ 'combat' if fr else 'fight' }}</span><span>{{ 'Données réelles' if fr else 'Real data' }}</span></div>
+  </div>
+  {% if wow_ranking %}
+  <div class="ax-core">
+    <canvas id="axOrb" aria-hidden="true"></canvas>
+    <svg viewBox="0 0 600 600" aria-hidden="true">
+      <defs><path id="axRp" d="M300,300 m-262,0 a262,262 0 1,1 524,0 a262,262 0 1,1 -524,0"/></defs>
+      <g class="ax-spin-s"><circle cx="300" cy="300" r="286" fill="none" stroke="var(--line)" stroke-dasharray="1 6"/></g>
+      <g class="ax-spin"><text><textPath href="#axRp" textLength="1640">SIM · PRE-BIS · 180S · BOSS · {{ 'NIVEAU 60 · SANS OBJET DE RAID' if fr else 'LEVEL 60 · NO RAID ITEM' }} · 27 SPECS · WOWSIMS FOREVER · MIT ·</textPath></text></g>
+      <g class="ax-spin-r"><circle cx="300" cy="300" r="236" fill="none" class="ax-arc" stroke-dasharray="140 30 6 30 60 40"/></g>
+      <g class="ax-spin"><circle cx="300" cy="300" r="214" fill="none" stroke="var(--line-strong)" stroke-dasharray="2 12"/></g>
+    </svg>
+    <div class="ax-read">
+      <b id="axLiveDps">{{ '{:,.0f}'.format(wow_ranking[0].dps).replace(',', sp) }}</b>
+      <div class="ax-mono" id="axLiveSpec">{{ wow_ranking[0].class_name }} · {{ wow_ranking[0].spec_name }}</div>
+      <div class="ax-time"><i id="axTimeBar"></i></div>
+    </div>
+    <div class="ax-tele t1">Simulation <b><span id="axIter">1</span>/{{ wow_ranking|length }}</b><br>{{ 'Cible' if fr else 'Target' }} <b>Boss</b></div>
+    <div class="ax-tele t2">{{ 'Temps' if fr else 'Time' }} <b id="axSimT">180</b> s<br>DPS <b>{{ 'moyen' if fr else 'average' }}</b></div>
+    <div class="ax-tele t3">Build <b>Pre-BiS</b><br>Raid <b>{{ 'aucun objet' if fr else 'no item' }}</b></div>
+    <div class="ax-tele t4">{{ 'Meilleur' if fr else 'Best' }} <b style="color:var(--gold)">{{ '{:,.0f}'.format(wow_ranking[0].dps).replace(',', sp) }}</b> DPS<br>{{ 'Écart haut/bas' if fr else 'Top/bottom gap' }} <b>{{ '{:,.0f}'.format(wow_ranking[0].dps - wow_ranking[-1].dps).replace(',', sp) }}</b></div>
+  </div>
+  <script type="application/json" id="axSpecs">[{% for r in wow_ranking %}[{{ (r.class_name ~ ' · ' ~ r.spec_name)|tojson }},{{ r.dps|round(1) }},{{ (r.class_color or "#5ef2ff")|tojson }}]{{ ',' if not loop.last }}{% endfor %}]</script>
+  {% endif %}
+</section>
+
+{% if wow_featured %}
+<section class="ax-block" aria-labelledby="hn-h">
+  <div class="ax-head"><h2 class="ax-h2" id="hn-h">{{ 'À la une' if fr else 'Featured' }}</h2><a class="ax-more" href="{{ root }}wow-forever/actualites/">{{ 'Toutes les actualités' if fr else 'All news' }} →</a></div>
+  <div class="ax-news">
+  {% for c in wow_featured[:7] %}
+    <a class="ax-card{{ ' is-big' if loop.first }}" data-reveal href="{{ c.href if c.external else root ~ c.href }}"{% if c.external %} rel="noopener nofollow" target="_blank"{% endif %}>
+      {% if loop.first and c.banner %}<span class="ax-art" style="position:absolute;background-image: url('{{ root }}{{ c.banner }}')" aria-hidden="true"></span>{% endif %}
+      <span class="ax-tags">{% if c.kind %}<span class="chg chg-{{ c.kind }}">{{ ('{' ~ c.kind ~ '}')|artfmt(lang)|striptags }}</span>{% endif %}<span class="news-tag" data-tag="{{ c.tag }}">{{ c.tag_label }}</span><span class="ax-mono">{{ c.date_label }}</span></span>
+      <b>{{ c.title }}</b>
+    </a>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if wow_ranking %}
+{% set lo = (((wow_ranking|map(attribute='dps')|min) * 0.92 / 50)|int) * 50 %}
+<section class="ax-block ax-rank" id="axRank" aria-labelledby="hr-h">
+  <div class="ax-head">
+    <div>
+      <p class="ax-mono" style="margin:0">Simulation · {{ 'niveau 60' if fr else 'level 60' }}</p>
+      <h1 class="ax-rank-h1" id="hr-h">{{ 'Classement des spécialisations WoW: Forever' if fr else 'WoW: Forever specialization ranking' }}</h1>
+    </div>
+    <div class="ax-filters" role="group" aria-label="{{ 'Filtrer le classement' if fr else 'Filter the ranking' }}">
+      <button type="button" data-f="all" aria-pressed="true">{{ 'DPS' }}</button>
+      <button type="button" data-f="melee" aria-pressed="false">{{ 'Mêlée' if fr else 'Melee' }}</button>
+      <button type="button" data-f="ranged" aria-pressed="false">{{ 'Distance' if fr else 'Ranged' }}</button>
+      {% if wow_ranking_tanks %}<button type="button" data-f="tank" aria-pressed="false">Tanks</button>{% endif %}
+    </div>
+  </div>
+  {# DPS numbers from the WoWSims Forever engine since 2026-11-26 (wow_tierlist_ws.py); tanks stay on our simulator #}
+  <p class="ax-note">{% if fr %}Chaque spécialisation DPS est simulée avec le moteur open source <a href="https://github.com/wowsims/forever" rel="noopener" target="_blank">WoWSims Forever</a> (licence MIT), sur le build Pre-BiS que WoWSims propose pour elle : combat de 180 secondes contre un boss, sans objet de raid (les raids ouvrent le 9 décembre). Les tanks restent classés par notre propre simulateur.{% else %}Each DPS specialization is simulated with the open-source <a href="https://github.com/wowsims/forever" rel="noopener" target="_blank">WoWSims Forever</a> engine (MIT license), on the Pre-BiS build WoWSims offers for it: a 180-second fight against a boss, with no raid items (raids open on December 9). Tanks are still ranked by our own simulator.{% endif %}</p>
+  {% for panel, rows, unit in [('dps', wow_ranking, 'DPS'), ('tank', wow_ranking_tanks, 'TPS')] %}{% if rows %}
+  {% set top = rows[0].tps if panel == 'tank' else rows[0].dps %}
+  <ol class="ax-lb" data-panel="{{ panel }}"{% if panel == 'tank' %} hidden{% endif %}>
+    {% for r in rows %}
+    {% set v = r.tps if panel == 'tank' else r.dps %}
+    {% set ranged = r.spec_id.startswith(('mage_', 'warlock_')) or r.spec_id in ('hunter_marksmanship', 'hunter_beastmastery', 'priest_shadow', 'shaman_elemental') or 'balance' in r.spec_id %}
+    <li class="ax-it {{ 'p' ~ loop.index if loop.index <= 3 else 'is-row' }}" data-range="{{ 'ranged' if ranged else 'melee' }}" data-v="{{ v|round(1) }}" style="--cc: {{ r.class_color or '#8a6cff' }}">
+      <a href="{{ root }}{{ r.page_path }}">
+        <span class="ax-rk">{{ loop.index }}</span>
+        <img class="ax-ico" src="{{ root }}{{ r.spec_icon }}" alt="" width="40" height="40" loading="lazy">
+        <span class="ax-nm"><i>{{ r.class_name }}</i> {{ r.spec_name }}</span>
+        <span class="ax-bar"><i style="--w: {{ (100 * (v - (lo if panel == 'dps' else 0)) / (top - (lo if panel == 'dps' else 0)))|round(1) }}%"></i></span>
+        <span class="ax-num"><span data-to="{{ v|round|int }}">{{ '{:,.0f}'.format(v).replace(',', sp) }}</span><em>{{ unit }}</em><small class="ax-gap">{% if loop.first %}{{ 'Référence' if fr else 'Reference' }}{% else %}−{{ '{:,.0f}'.format(top - v).replace(',', sp) }}{% endif %}</small></span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}{% endfor %}
+</section>
+{% endif %}
+
+<section class="ax-block" aria-labelledby="ht-h">
+  <div class="ax-head"><h2 class="ax-h2" id="ht-h">{{ 'Outils de theorycraft' if fr else 'Theorycraft tools' }}</h2><p>{{ 'Tout ce qu’il faut pour régler un personnage, du talent à l’objet.' if fr else 'Everything to set up a character, from talent to item.' }}</p></div>
+  <div class="ax-tools">
+    {% for href, name_fr, name_en, desc_fr, desc_en, icon in [
+      ('wow-forever/simulateur-dps/', 'Simulateur DPS', 'DPS simulator', 'Colle ton personnage, obtiens ton DPS', 'Paste your character, get your DPS', '<path d="M3 22 9 14l5 4 5-9 6 5"/><path d="M3 25h22"/>'),
+      ('wow-forever/talents/', 'Calculateur de talents', 'Talent calculator', '51 points par arbre, partage de build', '51 points per tree, share your build', '<circle cx="14" cy="5" r="2.5"/><circle cx="6" cy="14" r="2.5"/><circle cx="22" cy="14" r="2.5"/><circle cx="14" cy="23" r="2.5"/><path d="M14 7.5v13M8 14h12"/>'),
+      ('wow-forever/tier-list/', 'Tier list', 'Tier list', 'Le classement complet au niveau 60', 'The full level-60 ranking', '<path d="M4 6h20M4 12h16M4 18h11M4 24h6"/>'),
+      ('wow-forever/glossaire/', 'Glossaire des sorts', 'Spell glossary', 'Rangs, coûts et valeurs', 'Ranks, costs and values', '<path d="M6 4h13l3 3v17H6z"/><path d="M10 11h8M10 15h8M10 19h5"/>'),
+      ('wow-forever/artisans/', 'Artisans', 'Crafters', 'Trouve un artisan connecté', 'Find a connected crafter', '<circle cx="11" cy="11" r="6"/><path d="m16 16 8 8"/>'),
+      ('wow-forever/dungeons/', 'Donjons par niveau', 'Dungeons by level', 'Indique ton niveau et ta spé', 'Enter your level and spec', '<path d="M5 25V12a9 9 0 0 1 18 0v13"/><path d="M11 25v-9a3 3 0 0 1 6 0v9M3 25h22"/>'),
+      ('wow-forever/dungeons/tous-les-objets/', 'Tous les objets de donjon', 'All dungeon items', 'Filtre par type, stats et niveau', 'Filter by type, stats and level', '<rect x="5" y="4" width="18" height="20" rx="2"/><path d="M9 10h10M9 14h10M9 18h6"/>'),
+      ('wow-forever/addon/', 'Addon BrokenMeta', 'BrokenMeta addon', 'Valeur DPS des objets en infobulle', 'Item DPS value in tooltips', '<path d="M14 4v14M8 13l6 6 6-6M5 24h18"/>')] %}
+    <a class="ax-tool" data-reveal href="{{ root }}{{ href }}"><svg viewBox="0 0 28 28" aria-hidden="true">{{ icon|safe }}</svg><div><b>{{ name_fr if fr else name_en }}</b><span>{{ desc_fr if fr else desc_en }}</span></div></a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="ax-block">
+  <div class="ax-addon" data-reveal>
+    <div>
+      <p class="ax-mono">{{ 'Gratuit · CurseForge' if fr else 'Free · CurseForge' }}</p>
+      <h2 class="ax-h2">{{ wow_ui.share_hook }}</h2>
+      <p>{{ wow_ui.share_sub }}</p>
+      <div class="ax-btns">
+        <a class="ax-btn is-primary" href="{{ addon_url }}" target="_blank" rel="noopener">{{ wow_ui.addon_cta }} ↗</a>
+        <a class="ax-btn" href="{{ root }}wow-forever/addon/">{{ wow_ui.addon_more }}</a>
+        <a class="ax-btn" href="{{ root }}wow-forever/partager-mes-donnees/">{{ wow_ui.share_cta }}</a>
+      </div>
+    </div>
+    <div class="ax-tip" aria-hidden="true"><b>{{ 'Lame d’exemple' if fr else 'Example blade' }}</b>{{ 'Main droite · Dague' if fr else 'Main hand · Dagger' }}<br>{{ '+9 Agilité · +6 Endurance' if fr else '+9 Agility · +6 Stamina' }}<div>BrokenMeta · {{ 'exemple' if fr else 'example' }}<br>{{ 'Valeur' if fr else 'Value' }} <em>+18,4 DPS</em></div></div>
+  </div>
+</section>
+
+<section class="ax-block" aria-labelledby="hg-h">
+  <div class="ax-head"><h2 class="ax-h2" id="hg-h">Guides</h2></div>
+  <div class="ax-guides">
+    {% if wow_profs_nav %}<div class="ax-guide" data-reveal><span class="ax-mono">{{ 'Métiers · 1 à 300' if fr else 'Professions · 1 to 300' }}</span><h3><a href="{{ root }}wow-forever/professions/" style="text-decoration:none">Professions →</a></h3><div class="ax-links">{% for p in wow_profs_nav %}<a href="{{ root }}wow-forever/professions/{{ p.id }}/">{% if p.icon %}<img src="{{ p.icon }}" alt="" width="18" height="18" loading="lazy">{% endif %}{{ p.name[lang] }}</a>{% endfor %}</div></div>{% endif %}
+    <div class="ax-guide" data-reveal><span class="ax-mono">Progression</span><h3>Leveling 1-60</h3><div class="ax-links"><a href="{{ root }}wow-forever/leveling/">{{ 'Guide de leveling 1-60' if fr else '1-60 leveling guide' }}</a><a href="{{ root }}wow-forever/leveling/#lvg-classes">{{ 'Leveling par classe' if fr else 'Leveling by class' }}</a><a href="{{ root }}wow-forever/leveling/meilleure-classe/">{{ 'Quelle classe pour leveler ?' if fr else 'Which class to level?' }}</a></div></div>
+    <div class="ax-guide" data-reveal><span class="ax-mono">{{ 'Contenu' if fr else 'Content' }}</span><h3>{{ 'Donjons et raids' if fr else 'Dungeons and raids' }}</h3><div class="ax-links"><a href="{{ root }}wow-forever/dungeons/">{{ 'Donjons par niveau' if fr else 'Dungeons by level' }}</a><a href="{{ root }}wow-forever/dungeons/tous-les-objets/">{{ 'Tous les objets de donjon' if fr else 'All dungeon items' }}</a><a href="{{ root }}wow-forever/raids/">Raids</a><a href="{{ root }}wow-forever/sortie/">{{ 'Lancement et serveurs' if fr else 'Launch and servers' }}</a></div></div>
+  </div>
+</section>

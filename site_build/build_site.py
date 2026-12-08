@@ -643,43 +643,32 @@ def _gear_items(lang, d, labels, order):
     return items
 
 
-def _stat_chart(lang, gx, curves):
-    """One chart for every stat curve of a spec: DPS gained against the amount of the stat added, a colour per stat, the cap marked with a ring."""
+def _stat_bench(gx, curves):
+    """The guides' "injection bench": for every stat with a measured curve, the DPS gained at each amount added, the estimated cap, and the value at
+    the starting position of the slider (server-rendered, so the figures are in the page without the script)."""
     cs = [c for c in curves if len(c["points"]) > 2 and len(c["points"][0]) > 2]
     if not cs:
         return None
-    W, H, L, R, T, B = 760, 330, 52, 18, 16, 46
-    xmax = max(p[2] for c in cs for p in c["points"]) or 1
     gain = lambda c, p: p[1] - c["points"][0][1]
+    xmax = max(p[2] for c in cs for p in c["points"]) or 1
     ymax = max(gain(c, p) for c in cs for p in c["points"]) or 1
-    ymax *= 1.08
-    sx = lambda v: L + v / xmax * (W - L - R)
-    sy = lambda v: T + (1 - v / ymax) * (H - T - B)
-    parts = [f'<svg class="cvu-svg" viewBox="0 0 {W} {H}" role="img" aria-label="{gx["w_chart_h"]}" xmlns="http://www.w3.org/2000/svg">']
-    for k in range(5):
-        v = ymax * k / 4
-        parts.append(f'<line class="cv-grid" x1="{L}" x2="{W - R}" y1="{sy(v):.1f}" y2="{sy(v):.1f}"/><text class="cv-t" x="{L - 6}" y="{sy(v) + 3:.1f}" text-anchor="end">{v:.0f}</text>')
-    for k in range(6):
-        v = xmax * k / 5
-        parts.append(f'<text class="cv-t" x="{sx(v):.1f}" y="{H - B + 15}" text-anchor="middle">{v:.0f}</text>')
-    parts.append(f'<text class="cv-t cv-axis" x="{(L + W - R) / 2:.0f}" y="{H - 6}" text-anchor="middle">{gx["w_chart_x"]}</text>')
-    parts.append(f'<text class="cv-t cv-axis" transform="translate(13 {(T + H - B) / 2:.0f}) rotate(-90)" text-anchor="middle">{gx["w_chart_y"]}</text>')
-    legend = []
+    start = 100 if xmax >= 100 else int(xmax // 10 * 5)
+
+    def at(pts, x):
+        prev = pts[0]
+        for p in pts:
+            if p[0] >= x:
+                return p[1] if p[0] == prev[0] else prev[1] + (p[1] - prev[1]) * (x - prev[0]) / (p[0] - prev[0])
+            prev = p
+        return pts[-1][1]
+    series = []
     for c in cs:
-        col = STAT_COLORS.get(c["stat"], "#bdb4cf")
-        pts = " ".join(f"{sx(p[2]):.1f},{sy(gain(c, p)):.1f}" for p in c["points"])
-        g = [f'<g class="cvu-curve" data-stat="{c["stat"]}" style="--c: {col}">', f'<polyline class="cvu-line" points="{pts}"/>']
-        for p in c["points"]:
-            g.append(f'<circle class="cvu-dot" cx="{sx(p[2]):.1f}" cy="{sy(gain(c, p)):.1f}" r="2.6"><title>{gx["stats"][c["stat"]]}: +{p[2]} → +{gain(c, p):.0f} DPS</title></circle>')
-        if c.get("capAdd") is not None:
-            cp = next((p for p in c["points"] if p[2] == c["capAdd"]), None)
-            if cp:
-                g.append(f'<circle class="cvu-cap" cx="{sx(cp[2]):.1f}" cy="{sy(gain(c, cp)):.1f}" r="7"><title>{gx["stats"][c["stat"]]}: cap</title></circle>')
-        g.append("</g>")
-        parts.append("".join(g))
-        legend.append({"stat": c["stat"], "label": gx["stats"][c["stat"]], "color": col})
-    parts.append("</svg>")
-    return {"svg": "".join(parts), "legend": legend}
+        pts = [[p[2], round(gain(c, p), 1)] for p in c["points"]]
+        v, cap = at(pts, start), c.get("capAdd")
+        series.append({"stat": c["stat"], "label": gx["stats"][c["stat"]], "color": STAT_COLORS.get(c["stat"], "#bdb4cf"), "points": pts, "cap": cap,
+                       "value": round(v), "fill": round(max(0, v) / ymax, 4), "capped": cap is not None and start >= cap, "over": start > pts[-1][0]})
+    series.sort(key=lambda x: -x["points"][-1][1])
+    return {"series": series, "xmax": int(xmax), "ymax": round(ymax, 1), "start": start}
 
 
 def _guide_level60(lang, cls_id, spec_id, rows, cls=None):
@@ -720,7 +709,7 @@ def _guide_level60(lang, cls_id, spec_id, rows, cls=None):
                 k = rating.get(x["stat"], 1)
                 rows_w.append({"stat": x["stat"], "color": STAT_COLORS.get(x["stat"], "#bdb4cf"), "label": gx["stats"][x["stat"]], "per": round(x["per"] / k, 3), "rel": round(x["rel"] / k, 2), "unit": gx["w_unit_rating"] if k > 1 else gx["w_unit_pt"], "none": abs(x["rel"] / k) < 0.02})
             rows_w.sort(key=lambda y: -y["per"])
-            out["weights"].append({"label": r["spec_name"] if len(sim_rows) > 1 else None, "rows": rows_w, "main": gx["w_main_sp"] if main == "splpwr" else gx["w_main_ap"], "max": max(abs(y["per"]) for y in rows_w) or 1, "chart": _stat_chart(lang, gx, d.get("curves") or [])})
+            out["weights"].append({"label": r["spec_name"] if len(sim_rows) > 1 else None, "rows": rows_w, "main": gx["w_main_sp"] if main == "splpwr" else gx["w_main_ap"], "max": max(abs(y["per"]) for y in rows_w) or 1, "bench": _stat_bench(gx, d.get("curves") or [])})
     out["has_weights"] = bool(out["weights"])
     return out
 
@@ -7589,6 +7578,16 @@ def main() -> None:
     for _p in wow_profs:
         wow_ah.price_profession(_p, _ah_market)
     env.globals["wow_guides_nav"] = wow_guide_list
+    # Class menu (templates/wow_class_menu.html): each spec's place in the DPS / tank ranking, same numbers in both languages
+    _menu_dps, _menu_tanks = build_wow_ranking60(wt_classes, "fr") if wt_classes else ([], [])
+    _menu_ws = wow_tierlist_ws.load()
+    if _menu_ws and _menu_dps:
+        _menu_dps = wow_tierlist_ws.apply(_menu_dps, _menu_ws)
+    _menu_rank = {}
+    for _rows, _unit in ((_menu_dps, "DPS"), (_menu_tanks, "TPS")):
+        for _pos, _r in enumerate(_rows):
+            _menu_rank.setdefault(f"{_r['class_id']}/{_r['guide_spec']}", {"pos": _pos + 1, "val": _r["tps"] if _unit == "TPS" else _r["dps"], "unit": _unit})
+    env.globals["wow_spec_rank"] = _menu_rank
     env.globals["wow_profs_nav"] = wow_profs
     wow_dungeons = wow_guides.load_dungeons()
     _art_path = PROJECT / "data" / "wow_dungeons" / "art.json"
@@ -7667,7 +7666,7 @@ def main() -> None:
     env.globals["addon_urls"] = ADDON_CURSEFORGE_URLS
     env.globals["js_v"] = lambda name: hashlib.sha256((ROOT / "js" / name).read_bytes()).hexdigest()[:10]
     env.globals["page_css_v"] = lambda name: hashlib.sha256((ROOT / "css" / name).read_bytes()).hexdigest()[:10]   # per-page stylesheets (css/), own cache-buster
-    env.globals["css_v"] = hashlib.sha256(Path(__file__).read_bytes() + (ROOT / "style_base.css").read_bytes() + (ROOT / "vendor" / "bm-charts.js").read_bytes()).hexdigest()[:10]
+    env.globals["css_v"] = hashlib.sha256(Path(__file__).read_bytes() + (ROOT / "style_base.css").read_bytes() + (ROOT / "theme_arcane.css").read_bytes() + (ROOT / "vendor" / "bm-charts.js").read_bytes()).hexdigest()[:10]
     # Ads (2026-10-28): off by default. BM_ADS=1 turns the placements on, and a placement only renders when it has an AdSense ad-unit id here (create the units in AdSense, paste the ids).
     env.globals["ads_enabled"] = os.environ.get("BM_ADS") == "1"
     env.globals["ads_client"] = "ca-pub-4788078780190427"
@@ -8794,6 +8793,21 @@ def main() -> None:
                     # the spec's simulated build (WoWSims, 2026-11-28): the guide shows the spec page's build and links to it; its old "at launch" block (sim60) is hidden
                     _wsr = next((r for r in _own_rows if r.get("ws")), None)
                     _wsb = wow_rank_ws.guide_block(lang, _wsr, _wow_ranking, zone_path, _prof_info, zone_fr) if _wsr else None
+                    if _wsb and _leveling:          # the leveling order follows the same (simulated) build as the rest of the guide
+                        _gt = wow_rank_ws.guide_talents(_wsr["spec_id"], _plc, _pen)
+                        if _gt:
+                            _wpl, _wpts, _linkable = _gt
+                            _val_by_name = {_en_name.get(t): v for t, v in _tvals.items()}
+                            _en_of = {t["id"]: e["name"] for sp, spe in zip(_wpl["specs"], _pen["specs"]) for t, e in zip(sp["talents"], spe["talents"])} if _linkable else {}
+                            _wvals = {t: _val_by_name[_en_of[t]] for t in _wpts if _en_of.get(t) in _val_by_name}
+                            _wsteps = wow_guide_leveling.steps(lang, _wpl, _wpts, _wvals)
+                            if _wsteps:
+                                for _st_, _old in zip(_wsteps, _leveling["steps"]):
+                                    _st_["take_txt"] = ", ".join(f"{n} ×{c}" if c > 1 else n for n, c in _st_["added"])
+                                    _st_["hub"] = _old["hub"]
+                                    if not _linkable:
+                                        _st_["hash"] = None
+                                _leveling.update(steps=_wsteps, note=_leveling["tx"]["note_sim" if _wvals else "note_ws"])
                     if _wsb and _quick:
                         _quick = wow_rank_ws.guide_quick(lang, _quick, _wsb, _wsr, _leader, len(_qlist), _rk_data.get("fightLen", 180), _cn, _sn)
                     _tkf = PROJECT / "data" / "wow_tanks_wowsims.json"          # tanks: WoWSims' threat next to ours in the "is it a good spec" answer (run_tanks.py)
@@ -8808,6 +8822,7 @@ def main() -> None:
                            faq_schema=({"@context": "https://schema.org", "@type": "FAQPage",
                                         "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in _quick]} if _quick else None),
                            rank_info=_rank_info, rotation_steps=_rotation_steps,
+                           dial_values=[round(r["tps"] if _rank_info["unit"] == "TPS" else r["dps"], 1) for r in (_wow_ranking_tanks if _rank_info["unit"] == "TPS" else _wow_ranking)] if _rank_info else None,
                            role=_role, roles=_roles, facts=wow_guides.spec_facts(_s),
                            banner=class_banner(_cls["id"]), lvl60=_lvl60,
                            rot_tx=wow_guide_rotation.TX[lang], g60=wow_guide_rotation.G60[lang],
@@ -10118,6 +10133,7 @@ def main() -> None:
     .match-kda, .match-cs, .match-meta { width: auto; }
   }
 """
+    css += "\n" + (ROOT / "theme_arcane.css").read_text(encoding="utf-8")   # "arcane" theme, last so it wins; remove this line for the previous look
     (DIST / "assets" / "css" / "style.css").write_text(css, encoding="utf-8")
     if (ROOT / "wowsims_web").exists():      # WoWSims Forever engine for the browser (site_build/wowsims_rank/package_web.py): lib.wasm.gz, wasm_exec.js, presets
         shutil.copytree(ROOT / "wowsims_web", DIST / "assets" / "wowsims", dirs_exist_ok=True)
@@ -10224,7 +10240,7 @@ def main() -> None:
     (DIST / "assets" / "js" / "list-filters.js").write_text(LIST_FILTERS_JS, encoding="utf-8")
     if wt_classes:
         shutil.copy(ROOT / "js" / "wow-talents.js", DIST / "assets" / "js" / "wow-talents.js")
-    for _js in ("consent.js", "ads.js"):
+    for _js in ("consent.js", "ads.js", "bm-arcane.js", "bm-armory.js"):
         shutil.copy(ROOT / "js" / _js, DIST / "assets" / "js" / _js)
     if (ROOT / "js" / "wow-dungeons.js").exists():
         shutil.copy(ROOT / "js" / "wow-dungeons.js", DIST / "assets" / "js" / "wow-dungeons.js")

@@ -234,7 +234,7 @@ def page(lang, r, i, rlist, zone_path, prof_info, zone_fr):
         elif it["from"] in ("rep", "pvp"):
             src = t["src_" + it["from"]]
         e = d["enchants"].get(it["slot"])
-        gear.append({"slot": labels.get(it["slot"], it["slot"]), "id": it["id"], "name": it["name"][lang], "q": it.get("q") or 1, "icon": ICON.format(it["icon"]) if it.get("icon") else None, "src": src, "path": path, "extra": extra,
+        gear.append({"slot": labels.get(it["slot"], it["slot"]), "slot_key": it["slot"], "icon_name": it.get("icon"), "id": it["id"], "name": it["name"][lang], "q": it.get("q") or 1, "icon": ICON.format(it["icon"]) if it.get("icon") else None, "src": src, "path": path, "extra": extra,
                      "ench": {"name": cap(e["name"][lang]), "href": f"https://www.wowhead.com/forever/spell={e['id']}"} if e else None})
     # setup
     nm = lambda x: x["name"][lang] if isinstance(x["name"], dict) else x["name"]
@@ -266,7 +266,7 @@ def page(lang, r, i, rlist, zone_path, prof_info, zone_fr):
         "title": t["title"].format(cls=cls, spec=spec), "desc": t["desc"].format(cls=cls, spec=spec, dps=num(dps_rank, lang)),
         "h1": t["h1"].format(cls=cls, spec=spec), "intro": t["intro"].format(cls=cls, spec=spec, iters=num(iters_rank, lang, 0), fight=d["duration"]),
         "dps": num(dps_rank, lang), "sem": num(r.get("sem") or 0, lang), "rank": i + 1, "of": t["of"].format(n=len(rlist)),
-        "race": RACES.get(d["race"], (d["race"], d["race"]))[L], "preset": _CACHE["names"].get(d["label"]) or ws.get("preset") or d.get("preset") or "Pre-BiS",
+        "race": RACES.get(d["race"], (d["race"], d["race"]))[L], "race_key": "skyborne" if "Skyborne" in d["race"] else d["race"].lower(), "preset": _CACHE["names"].get(d["label"]) or ws.get("preset") or d.get("preset") or "Pre-BiS",
         "sim_href": f"wow-forever/simulateur-dps/?ws={d['label']}#wsSim", "calc_href": f"https://www.wowhead.com/forever/talent-calc/{WH_CLASS[cid]}/v2{d['talents_string']}",
         "tl": talent_view(lang, d, cls), "dmg": rows, "dmg_p": t["dmg_p"].format(iters=num(iters, lang, 0)), "ups": ups, "sheet": sheet, "gear": gear,
         "sets": sets_view(d.get("sets") or [], lang), "cons": cons, "buffs": buffs, "debuffs": debuffs, "profs": profs, "checks": checks, "proof": proof, "prim": prim, "comp": comp,
@@ -297,6 +297,29 @@ def guide_block(lang, r, rlist, zone_path, prof_info, zone_fr):
     pg["trees_txt"] = ", ".join(pts.keys())
     pg["g_p"] = t["g_p"].format(cls=r["class_name"], spec=r["spec_name"])
     return pg
+
+
+def guide_talents(spec_id, pl, pl_en):
+    """The simulated build as (talent payload, {talent id: points}, linkable). The site's own trees are used when every talent of the build is in them
+    (the leveling steps then link the calculator); otherwise WoWSims' trees are used and the steps carry no link."""
+    d = load()[0].get(spec_id)
+    if not d:
+        return None
+    cells = [(i, c) for i, tr in enumerate(d["talents"]) for c in tr["cells"]]
+    ids = {pt["name"]: t for sp, spt in zip(pl_en["specs"], pl["specs"]) for pt, t in zip(sp["talents"], spt["talents"])}
+    taken = [c for _, c in cells if c["points"]]
+    if all(c["name"]["en"] in ids and c["points"] <= ids[c["name"]["en"]]["max_rank"] for c in taken):
+        return pl, {ids[c["name"]["en"]]["id"]: c["points"] for c in taken}, True
+    key = lambda i, row, col: f"s{i}r{row}c{col}"
+    by = {key(i, c["row"], c["col"]): c for i, c in cells}
+    specs = [{"talents": []} for _ in d["talents"]]
+    for i, c in cells:
+        t = {"id": key(i, c["row"], c["col"]), "name": c["name"][pl["lang"]], "row": c["row"] + 1, "col": c["col"] + 1}
+        if c.get("pre"):
+            p = key(i, *c["pre"])
+            t["requires"] = {"id": p, "rank": by[p]["max"]}
+        specs[i]["talents"].append(t)
+    return {"rev": "", "lang": pl["lang"], "specs": specs}, {key(i, c["row"], c["col"]): c["points"] for i, c in cells if c["points"]}, False
 
 
 def guide_quick(lang, quick, pg, r, leader, n, fight, cls_name, spec_name):

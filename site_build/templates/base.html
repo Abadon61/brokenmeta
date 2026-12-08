@@ -143,16 +143,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     {{ m.nav_cta(lang, root, active_nav, active_sub) }}
   </div>
 </div>
-{% if active_nav == 'wow' and wow_guides_nav %}
-{# 2026-10-02: WoW-only banner under the menu bar -- one specialization icon per guide, straight to the spec guide (replaces the "Guides de classe" dropdown and the intermediate class pages). #}
-<nav class="wow-specbar" aria-label="{{ 'Guides de spécialisation' if lang == 'fr' else 'Specialization guides' }}">
-  <div class="wow-specbar-inner">
-  {% for g in wow_guides_nav %}<div class="wow-specbar-group" style="--cc: {{ g.cls.color or '#8a6cff' }}">
-    {% for s in g.cls.specs %}<a class="wow-spec-link" href="{{ root }}wow-forever/guides/{{ g.cls.id }}/{{ s.id }}/" title="{{ g.cls.name[lang] }} — {{ s.name[lang] }}"{% if active_sub == 'wow-guides' and cls is defined and spec is defined and cls.id == g.cls.id and spec.id == s.id %} data-active="true" aria-current="page"{% endif %}><img src="{{ root }}assets/img/spec/{{ g.cls.id }}-{{ s.id }}.png" alt="{{ g.cls.name[lang] }} — {{ s.name[lang] }}" width="32" height="32" loading="lazy"></a>{% endfor %}
-  </div>{% endfor %}
-  </div>
-</nav>
-{% endif %}
+{% if active_nav == 'wow' and wow_guides_nav %}{% include "wow_class_menu.html" %}{% endif %}
 <div class="page">
 {% if breadcrumb_schema and active_nav in ('league', 'wow') %}
 <nav class="crumbs" aria-label="{{ 'Fil d\'Ariane' if lang == 'fr' else 'Breadcrumb' }}"><ol>
@@ -185,6 +176,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="tooltip" data-visible="false"></div>
 {% if active_nav not in ('wow', 'league') %}<script src="{{ root }}assets/js/tft-page-tools.js?v={{ js_v('tft-page-tools.js') }}" defer></script>{% endif %}
 {% block extra_body %}{% endblock %}
+<script src="{{ root }}assets/js/bm-arcane.js?v={{ js_v('bm-arcane.js') }}" defer></script>
 <script>
 /* Menus déroulants (<details class="nav-dropdown">) : un seul ouvert à la fois, fermeture au clic ailleurs et à Échap. */
 (function () {
