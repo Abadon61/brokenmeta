@@ -490,6 +490,8 @@
     setMutator = data.setMutator || '';
     champions.forEach(function (c) { champBySlug[c.slug] = c; });
     items.forEach(function (it) { itemBySlug[it.slug] = it; });
+    // No Team Planner codes published for this set yet: the copy would
+    // only paste an empty board in game, so the button stays hidden.
     if (copyGameBtn && !champions.some(function (c) { return c.planner_code; })) copyGameBtn.style.display = "none";
     buildPicker();
     buildItemPicker();
