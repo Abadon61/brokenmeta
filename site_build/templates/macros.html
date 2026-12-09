@@ -233,7 +233,7 @@
 
 {% macro unit_cell(unit, is_top, root, lang=None) %}
 <div class="unit-cell">
-  <div class="unit-icon-wrap">
+  <div class="unit-icon-wrap" style="--cc:var(--cost-{{ unit.cost or 1 }})">
     {% if is_top %}<span class="unit-corner tl"></span><span class="unit-corner tr"></span><span class="unit-corner bl"></span><span class="unit-corner br"></span>{% endif %}
     <img class="unit-icon champ-link-icon" src="{{ root }}assets/champions/{{ unit.slug }}.png" alt="{{ unit.champion }}" loading="lazy" style="border-color:var(--cost-{{ unit.cost or 1 }})" data-champ-slug="{{ unit.slug }}" data-champ-href="{{ root }}champions/{{ unit.slug }}/">
     {% if unit.three_star %}<span class="star-row">{{ star_svg|safe }}{{ star_svg|safe }}{{ star_svg|safe }}</span>{% endif %}
@@ -243,6 +243,9 @@
   </div>
 </div>
 {% endmacro %}
+
+{# Round dial (SVG ring) used on comp / champion headers: frac 0..1 drives the arc; animated in by bm-tft.js. #}
+{% macro dial(label, value, frac, level=None) %}{% set f = [[frac, 0]|max, 1]|min %}<div class="tx-dial"{% if level %} data-level="{{ level }}"{% endif %} style="--f:{{ '%.3f'|format(f) }}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="tx-trk" cx="32" cy="32" r="26"/><circle class="tx-arc" cx="32" cy="32" r="26" pathLength="100"/></svg><b class="nums">{{ value }}</b><span>{{ label }}</span></div>{% endmacro %}
 
 {% macro units_row(units, root, lang=None) %}
 <div class="units-row">

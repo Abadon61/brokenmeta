@@ -2,8 +2,8 @@
 {% block title %}BrokenMeta.gg | {% if lang == 'fr' %}{{ d.name }} TFT Set 19 : meilleurs objets et compos{% else %}{{ d.name }} TFT Set 19: best items and comps{% endif %}{% endblock %}
 {% block description %}{% if lang == 'fr' %}{{ d.name }} sur TFT Set 19 : Tier {{ d.tier }}, {{ d.pick_rate_pct }} de pick rate, {{ '%.2f'|format(d.avg_placement) }} placement moyen, {{ d.top4_pct }} de top 4. Meilleurs objets et compositions réelles.{% else %}{{ d.name }} on TFT Set 19: Tier {{ d.tier }}, {{ d.pick_rate_pct }} pick rate, {{ '%.2f'|format(d.avg_placement) }} avg placement, {{ d.top4_pct }} top 4. Real best items and comps.{% endif %}{% endblock %}
 {% block content %}
-<div class="champ-fiche-header">
-  <img class="champ-fiche-icon" src="{{ root }}assets/champions/{{ d.slug }}.png" alt="{{ d.name }}">
+<div class="champ-fiche-header tx-champ">
+  <span class="tx-portrait" style="--cc:var(--cost-{{ d.cost or 1 }})"><img class="champ-fiche-icon" src="{{ root }}assets/champions/{{ d.slug }}.png" alt="{{ d.name }}"></span>
   <div class="champ-fiche-info">
     <div class="champ-fiche-title-row">
       <div class="champ-fiche-tier-badge" style="--tc:{{ d.tier_var }}">{{ d.tier }}</div>
@@ -24,10 +24,11 @@
       {% endfor %}
     </div>
     {% endif %}
-    <div class="champ-fiche-stats pill-row">
-      <div class="pill"><div class="p-label">{{ t(lang, 'th_playrate') }}</div><div class="p-value nums">{{ d.pick_rate_pct }}</div></div>
-      <div class="pill"><div class="p-label">{{ t(lang, 'top4_label') }}</div><div class="p-value nums">{{ d.top4_pct }}</div></div>
-      <div class="pill"><div class="p-label">{{ t(lang, 'placement_label') }}</div><div class="p-value nums">{{ '%.2f'|format(d.avg_placement) }}</div></div>
+    <div class="champ-fiche-stats tx-dials">
+      {% import "macros.html" as m %}
+      {{ m.dial(t(lang, 'th_playrate'), d.pick_rate_pct, (d.pick_rate_pct|string|replace('%', '')|replace(',', '.')|replace(' ', '')|float(0)) / 30) }}
+      {{ m.dial(t(lang, 'top4_label'), d.top4_pct, (d.top4_pct|string|replace('%', '')|replace(',', '.')|replace(' ', '')|float(0)) / 100) }}
+      {{ m.dial(t(lang, 'placement_label'), '%.2f'|format(d.avg_placement), (8 - d.avg_placement) / 7) }}
     </div>
   </div>
 </div>

@@ -18,18 +18,25 @@
     </div>
     <a class="th-fav" href="{{ root }}favoris/">{{ star_svg|safe }} {{ t(lang, 'favorites_promo_hint') }} →</a>
   </div>
-  <a class="th-spot" href="{{ root }}compo/{{ top.slug }}/">
-    <span class="th-spot-k">{{ 'Meilleure comp du moment' if fr else 'Best comp right now' }}</span>
+  {# War table: the best comp laid out on a hex arena (4 rows x 7 cells), front line at the bottom. #}
+  {% set pos = [[3,3],[3,1],[3,5],[2,2],[2,4],[3,0],[3,6],[2,0],[2,5],[1,3],[1,1],[1,5]] %}
+  {% set cm = {} %}
+  {% for u in top.core_units_display %}{% if loop.index0 < pos|length %}{% set _ = cm.update({(pos[loop.index0][0]|string) ~ '-' ~ (pos[loop.index0][1]|string): u}) %}{% endif %}{% endfor %}
+  <a class="th-spot tx-table" href="{{ root }}compo/{{ top.slug }}/" style="--tc:{{ top.tier_var }}">
+    <span class="tx-table-top"><span class="th-spot-k">{{ 'Meilleure comp du moment' if fr else 'Best comp right now' }}</span><span class="tx-live"><i></i>LIVE</span></span>
+    <span class="tx-arena" aria-hidden="true">
+      <span class="tx-scan"></span>
+      {% for r in range(4) %}<span class="tx-hrow{% if r % 2 %} odd{% endif %}">{% for c in range(7) %}{% set u = cm.get((r|string) ~ '-' ~ (c|string)) %}<span class="tx-hex{% if u %} on{% endif %}"{% if u %} style="--cc:var(--cost-{{ u.cost or 1 }});--i:{{ loop.index0 + r * 7 }}"{% endif %}>{% if u %}<img src="{{ root }}assets/champions/{{ u.slug }}.png" alt="" width="64" height="64" loading="lazy">{% endif %}</span>{% endfor %}</span>{% endfor %}
+    </span>
     <span class="th-spot-head">
-      {% if top.carry_slug %}<img src="{{ root }}assets/champions/{{ top.carry_slug }}.png" alt="{{ top.carry }}" width="64" height="64">{% endif %}
-      <span><b class="th-spot-name">{{ top.display_label }}</b><span class="th-spot-tier">Tier {{ top.tier }}</span></span>
+      <span class="tx-tier">{{ top.tier }}</span>
+      <span><b class="th-spot-name">{{ top.display_label }}</b><span class="th-spot-tier">{{ top.core_units_display|map(attribute='champion')|join(' · ') }}</span></span>
     </span>
-    <span class="th-spot-stats">
-      <span><em>{{ t(lang, 'placement_label') }}</em><b class="nums">{{ '%.2f'|format(top.avg_placement) }}</b></span>
-      <span><em>{{ t(lang, 'top4_label') }}</em><b class="nums">{{ top.top4_pct }}</b></span>
-      <span><em>{{ t(lang, 'contest_label') }}</em><b class="nums">{{ top.contestation_index|round|int }}</b></span>
+    <span class="tx-dials">
+      {{ m.dial(t(lang, 'placement_label'), '%.2f'|format(top.avg_placement), (8 - top.avg_placement) / 7) }}
+      {{ m.dial(t(lang, 'top4_label'), top.top4_pct, (top.top4_pct|string|replace('%', '')|replace(',', '.')|replace(' ', '')|float(0)) / 100) }}
+      {{ m.dial(t(lang, 'contest_label'), top.contestation_index|round|int, top.contestation_index / 100, top.contestation_level) }}
     </span>
-    {{ m.units_row(top.core_units_display, root, lang) }}
   </a>
 </section>
 <div class="th-runners">
@@ -83,11 +90,13 @@
 <nav class="tl-nav" aria-label="{{ 'Tiers' if fr else 'Tiers' }}">{% for group in tier_groups %}<a href="#tier-{{ group.tier }}" data-tier="{{ group.tier }}">{% if group.tier == 'HM' %}{{ t(lang, 'tier_hors_meta') }}{% else %}{{ t(lang, 'tier_word') }} {{ group.tier }}{% endif %} <b class="nums">{{ group.total }}</b></a>{% endfor %}</nav>
 {% for group in tier_groups %}
 <div class="tier-group" id="tier-{{ group.tier }}" data-tier-group="{{ group.tier }}">
-  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:30px 0 14px;{% if loop.first %}margin-top:0;{% endif %}">
-    <h2 class="fiche-section-title" style="margin:0;padding-bottom:0;border-bottom:none">{% if group.tier == 'HM' %}{{ t(lang, 'tier_hors_meta') }}{% else %}{{ t(lang, 'tier_word') }} {{ group.tier }}{% endif %}</h2>
-    <a href="{{ tier_href(group.tier) }}" class="fiche-link see-full-tier-link" style="margin-top:0">{% if group.tier == 'HM' %}{{ t(lang, 'see_full_hors_meta', group.total) }}{% else %}{{ t(lang, 'see_full_tier', group.total, group.tier) }}{% endif %}</a>
+  {% set all_n = tier_groups|sum(attribute='total') %}
+  <div class="tx-band" data-tier="{{ group.tier }}"{% if loop.first %} data-first="1"{% endif %}>
+    <span class="tx-band-hex">{{ group.tier }}</span>
+    <h2 class="fiche-section-title tx-band-title">{% if group.tier == 'HM' %}{{ t(lang, 'tier_hors_meta') }}{% else %}{{ t(lang, 'tier_word') }} {{ group.tier }}{% endif %}</h2>
+    <span class="tx-band-share" title="{{ group.total }} / {{ all_n }}"><i style="--w:{{ '%.1f'|format(100 * group.total / all_n if all_n else 0) }}%"></i></span>
+    <a href="{{ tier_href(group.tier) }}" class="fiche-link see-full-tier-link">{% if group.tier == 'HM' %}{{ t(lang, 'see_full_hors_meta', group.total) }}{% else %}{{ t(lang, 'see_full_tier', group.total, group.tier) }}{% endif %}</a>
   </div>
-  <div style="border-bottom:1px solid var(--border);margin-bottom:16px"></div>
   <div class="tier-rows">
     {% if interactive_rank_filter and group.tier != 'HM' %}
       {% for c in group.full %}{{ m.comp_summary_row(c, root, lang, preview_hidden=(loop.index0 >= rank_filter_preview_cap)) }}{% endfor %}

@@ -7666,7 +7666,7 @@ def main() -> None:
     env.globals["addon_urls"] = ADDON_CURSEFORGE_URLS
     env.globals["js_v"] = lambda name: hashlib.sha256((ROOT / "js" / name).read_bytes()).hexdigest()[:10]
     env.globals["page_css_v"] = lambda name: hashlib.sha256((ROOT / "css" / name).read_bytes()).hexdigest()[:10]   # per-page stylesheets (css/), own cache-buster
-    env.globals["css_v"] = hashlib.sha256(Path(__file__).read_bytes() + (ROOT / "style_base.css").read_bytes() + (ROOT / "theme_arcane.css").read_bytes() + (ROOT / "vendor" / "bm-charts.js").read_bytes()).hexdigest()[:10]
+    env.globals["css_v"] = hashlib.sha256(Path(__file__).read_bytes() + (ROOT / "style_base.css").read_bytes() + (ROOT / "theme_arcane.css").read_bytes() + (ROOT / "theme_tft.css").read_bytes() + (ROOT / "vendor" / "bm-charts.js").read_bytes()).hexdigest()[:10]
     # Ads (2026-10-28): off by default. BM_ADS=1 turns the placements on, and a placement only renders when it has an AdSense ad-unit id here (create the units in AdSense, paste the ids).
     env.globals["ads_enabled"] = os.environ.get("BM_ADS") == "1"
     env.globals["ads_client"] = "ca-pub-4788078780190427"
@@ -10134,6 +10134,7 @@ def main() -> None:
   }
 """
     css += "\n" + (ROOT / "theme_arcane.css").read_text(encoding="utf-8")   # "arcane" theme, last so it wins; remove this line for the previous look
+    css += "\n" + (ROOT / "theme_tft.css").read_text(encoding="utf-8")   # TFT war-table layer, after arcane; remove this line to drop it
     (DIST / "assets" / "css" / "style.css").write_text(css, encoding="utf-8")
     if (ROOT / "wowsims_web").exists():      # WoWSims Forever engine for the browser (site_build/wowsims_rank/package_web.py): lib.wasm.gz, wasm_exec.js, presets
         shutil.copytree(ROOT / "wowsims_web", DIST / "assets" / "wowsims", dirs_exist_ok=True)
@@ -10240,7 +10241,7 @@ def main() -> None:
     (DIST / "assets" / "js" / "list-filters.js").write_text(LIST_FILTERS_JS, encoding="utf-8")
     if wt_classes:
         shutil.copy(ROOT / "js" / "wow-talents.js", DIST / "assets" / "js" / "wow-talents.js")
-    for _js in ("consent.js", "ads.js", "bm-arcane.js", "bm-armory.js"):
+    for _js in ("consent.js", "ads.js", "bm-arcane.js", "bm-armory.js", "bm-tft.js"):
         shutil.copy(ROOT / "js" / _js, DIST / "assets" / "js" / _js)
     if (ROOT / "js" / "wow-dungeons.js").exists():
         shutil.copy(ROOT / "js" / "wow-dungeons.js", DIST / "assets" / "js" / "wow-dungeons.js")
