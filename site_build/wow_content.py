@@ -416,12 +416,12 @@ PAGES_FR = {
                     "Barrow Deeps : les trois derniers boss sont derrière une porte dont la clé se fabrique avec une réputation. Blizzard s'attend à ce qu'il faille plus d'une semaine pour l'ouvrir : la première semaine, cinq boss sur huit (podcast WoW: Forever, relayé par Wowhead).",
                     "Onyxia n'est pas une copie exacte de 2004 : le combat est relevé pour Forever et des mécaniques comme le Souffle profond sont retouchées. Blizzard conseille de venir à 40 au début (podcast WoW: Forever, relayé par Wowhead).",
                 ]},
-                {"type": "p", "text": "Les trois raids s'ouvrent le 9 décembre 2026. Rencontres listées par les succès « Conqueror of the Deeps » et « Conqueror of the Wilds » de la base Wowhead Forever (ordre de la liste, pas un ordre de combat confirmé)."},
+                {"type": "p", "text": "Les trois raids sont ouverts depuis le 9 décembre 2026. Rencontres listées par les succès « Conqueror of the Deeps » et « Conqueror of the Wilds » de la base Wowhead Forever (ordre de la liste, pas un ordre de combat confirmé)."},
                 {"type": "table", "head": ["Raid", "Rencontres"], "rows": [
                     ["The Barrow Deeps (10 joueurs)", "Chillhowl, Khalith the Dreadspinner, Amethrax, Ravus and Darlissa, Elder Tangleclaw, Well of Sorrow, Del'lynar Songwood, Sonya Darkhallow"],
                     ["Hyjal Summit (20 joueurs)", "Bandalar, Time-Lost Battalion, Old Gloomlurker, Kathris the Haunted, Elder Minderel, Council of Thorns, The Wild King, Ancient of Decay, Sylvestris Dusksong, Gharalis the Abyssal, Anara Chillwind, Tracker Stillwind, Nythus the Dreambound"],
                 ]},
-                {"type": "note", "text": "Le butin des raids n'est pas encore listé sur Wowhead (page Hyjal vide au 21 novembre 2026) : nous ne publions aucune table de drops avant qu'elle soit sourcée."},
+                {"type": "note", "text": "Le butin par boss des trois raids, avec stats, niveau d'objet et taux de drop, est sur les pages Raids (rubrique Raids du menu WoW: Forever)."},
                 {"type": "p", "text": "Le calendrier des raids suivants, du printemps et de l'été 2027, est sur la page Sortie."},
             ]},
         ],
@@ -653,12 +653,12 @@ PAGES_EN = {
                     "Barrow Deeps: the last three bosses sit behind a door whose key is crafted with a reputation. Blizzard expects it to take more than a week to open, so five of the eight bosses in the first week (WoW: Forever podcast, via Wowhead).",
                     "Onyxia is not a 1:1 copy of 2004: the fight is tuned up for Forever and mechanics such as Deep Breath were cleaned up. Blizzard advises bringing a full 40 early on (WoW: Forever podcast, via Wowhead).",
                 ]},
-                {"type": "p", "text": "All three raids open on December 9, 2026. Encounters are listed by the \"Conqueror of the Deeps\" and \"Conqueror of the Wilds\" achievements in the Wowhead Forever database (list order, not a confirmed fight order)."},
+                {"type": "p", "text": "All three raids have been open since December 9, 2026. Encounters are listed by the \"Conqueror of the Deeps\" and \"Conqueror of the Wilds\" achievements in the Wowhead Forever database (list order, not a confirmed fight order)."},
                 {"type": "table", "head": ["Raid", "Encounters"], "rows": [
                     ["The Barrow Deeps (10-player)", "Chillhowl, Khalith the Dreadspinner, Amethrax, Ravus and Darlissa, Elder Tangleclaw, Well of Sorrow, Del'lynar Songwood, Sonya Darkhallow"],
                     ["Hyjal Summit (20-player)", "Bandalar, Time-Lost Battalion, Old Gloomlurker, Kathris the Haunted, Elder Minderel, Council of Thorns, The Wild King, Ancient of Decay, Sylvestris Dusksong, Gharalis the Abyssal, Anara Chillwind, Tracker Stillwind, Nythus the Dreambound"],
                 ]},
-                {"type": "note", "text": "Raid loot is not listed on Wowhead yet (the Hyjal page was empty on November 21, 2026): we publish no drop table until it is sourced."},
+                {"type": "note", "text": "Loot per boss for all three raids, with stats, item level and drop rate, is on the Raids pages (Raids in the WoW: Forever menu)."},
                 {"type": "p", "text": "The schedule for the later raids, in spring and summer 2027, is on the Release page."},
             ]},
         ],
@@ -742,6 +742,48 @@ def check() -> None:
 # (read 2026-11-27): December 9, 2026 = The Barrow Deeps (10), Hyjal Summit (20), Onyxia's Lair (40); Molten Core is in the game data but not announced.
 # Update the answers when Blizzard announces a date. {loc}, {quest}, {lvl} come from data/wow_raids/raids.json.
 RAID_FAQ = {
+    "barrow-deeps": {
+        "fr": [
+            ("Quand ouvre The Barrow Deeps dans WoW Forever ?", "Le raid est ouvert depuis le 9 décembre 2026 (23:00 GMT en Europe, 15:00 PST en Amérique du Nord), avec un verrouillage hebdomadaire : réinitialisation le mercredi à 04:00 GMT en Europe."),
+            ("Combien de joueurs et de boss dans The Barrow Deeps ?", "10 joueurs, niveau 60, 8 boss. Les 3 derniers (Well of Sorrow, Del'lynar Songwood, Sonya Darkhallow) sont derrière une porte verrouillée."),
+            ("Comment ouvrir la porte des 3 derniers boss ?", "Avec la Brooch of the Wardens : chacun des 5 premiers boss donne un fragment, et la broche ne se fabrique qu'avec assez de réputation auprès de The Watchers. Blizzard s'attend à ce qu'il faille plus d'une semaine pour y arriver."),
+            ("Où est l'entrée de The Barrow Deeps ?", "{loc}."),
+        ],
+        "en": [
+            ("When does The Barrow Deeps open in WoW Forever?", "The raid has been open since December 9, 2026 (23:00 GMT in Europe, 15:00 PST in North America), with a weekly lockout: it resets on Wednesday at 04:00 GMT in Europe and Tuesday at 07:00 PST in North America."),
+            ("How many players and bosses in The Barrow Deeps?", "10 players, level 60, 8 bosses. The last 3 (Well of Sorrow, Del'lynar Songwood, Sonya Darkhallow) are behind a locked door."),
+            ("How do you open the door to the last 3 bosses?", "With the Brooch of the Wardens: each of the first 5 bosses drops a fragment, and the brooch can only be made with enough reputation with The Watchers. Blizzard expects it to take more than a week."),
+            ("Where is the entrance to The Barrow Deeps?", "{loc}."),
+        ],
+    },
+    "hyjal-summit": {
+        "fr": [
+            ("Quand ouvre Hyjal Summit dans WoW Forever ?", "Le raid est ouvert depuis le 9 décembre 2026, avec un verrouillage hebdomadaire : réinitialisation le mercredi à 04:00 GMT en Europe."),
+            ("Combien de joueurs et de boss dans Hyjal Summit ?", "20 joueurs, niveau 60, 13 boss. Après le premier boss, plusieurs chemins sont possibles ; le raid finit sur The Wild King."),
+            ("Faut-il une quête d'accès pour Hyjal Summit ?", "Non, aucune harmonisation. L'entrée est au sommet du mont Hyjal : {loc}."),
+            ("Quel légendaire tombe dans Hyjal Summit ?", "Taldramir, the Whispering Wood, un bâton légendaire pour les soigneurs, obtenu par un effort de groupe. Les étapes pour l'obtenir ne sont pas encore connues."),
+        ],
+        "en": [
+            ("When does Hyjal Summit open in WoW Forever?", "The raid has been open since December 9, 2026, with a weekly lockout: it resets on Wednesday at 04:00 GMT in Europe and Tuesday at 07:00 PST in North America."),
+            ("How many players and bosses in Hyjal Summit?", "20 players, level 60, 13 bosses. After the first boss several paths are possible; the raid ends on The Wild King."),
+            ("Do you need an attunement for Hyjal Summit?", "No attunement. The entrance is at the top of Mount Hyjal: {loc}."),
+            ("Which legendary drops in Hyjal Summit?", "Taldramir, the Whispering Wood, a legendary staff for healers, earned through a group effort. The steps to get it are not known yet."),
+        ],
+    },
+    "onyxias-lair": {
+        "fr": [
+            ("Quand ouvre le Repaire d'Onyxia dans WoW Forever ?", "Le raid est ouvert depuis le 9 décembre 2026. Contrairement au verrouillage de 5 jours de Classic, Onyxia ne se tue plus qu'une fois par semaine (réinitialisation le mercredi à 04:00 GMT en Europe)."),
+            ("Faut-il une harmonisation pour Onyxia ?", "Oui : chaque joueur doit avoir le Drakefire Amulet dans ses sacs (pas en banque). Elle conclut une chaîne de quêtes propre à chaque faction, qui passe par le pic Rochenoire et finit sur le général Drakkisath."),
+            ("Combien de joueurs pour Onyxia ?", "40 joueurs, niveau 60, un seul boss en trois phases : au sol de 100 à 65 %, en vol de 65 à 40 %, puis au sol avec peur et éruptions de lave jusqu'à la fin. Blizzard conseille de monter sa résistance au feu."),
+            ("Où est l'entrée du Repaire d'Onyxia ?", "{loc}."),
+        ],
+        "en": [
+            ("When does Onyxia's Lair open in WoW Forever?", "The raid has been open since December 9, 2026. Unlike Classic's 5-day lockout, Onyxia can now only be killed once a week (reset on Wednesday at 04:00 GMT in Europe, Tuesday at 07:00 PST in North America)."),
+            ("Do you need an attunement for Onyxia?", "Yes: every player needs the Drakefire Amulet in their bags (not the bank). It ends a faction-specific quest chain through Blackrock Spire that finishes on General Drakkisath."),
+            ("How many players for Onyxia?", "40 players, level 60, a single boss in three phases: on the ground from 100 to 65 %, in the air from 65 to 40 %, then on the ground with fear and lava eruptions to the end. Blizzard advises stacking fire resistance."),
+            ("Where is the entrance to Onyxia's Lair?", "{loc}."),
+        ],
+    },
     "molten-core": {
         "fr": [
             ("Le Cœur du Magma est-il dans WoW Forever ?", "Le Cœur du Magma est dans les données du jeu : Wowhead Forever liste la zone, ses boss et son butin, et c'est de là que vient cette page. En revanche, Blizzard ne l'a pas annoncé parmi les raids de lancement : le 9 décembre 2026 ouvrent The Barrow Deeps (10 joueurs), Hyjal Summit (20 joueurs) et le Repaire d'Onyxia (40 joueurs)."),

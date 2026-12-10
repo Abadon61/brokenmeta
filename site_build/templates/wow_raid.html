@@ -5,98 +5,200 @@
 {% block title %}{{ g_title }}{% endblock %}
 {% block description %}{{ g_desc }}{% endblock %}
 {% block og_type %}article{% endblock %}
-{% block extra_head %}
+{% block og_image %}{% set _media = raid.info.media or {} %}{% set _hero = _media.hero or (raid.info.screenshots[0] ~ '.jpg' if raid.info.screenshots else None) %}{% if _hero %}https://wow.zamimg.com/uploads/screenshots/normal/{{ _hero }}{% else %}{{ super() }}{% endif %}{% endblock %}
+{% block og_image_size %}{% set _media = raid.info.media or {} %}{% set _hero = _media.hero or (raid.info.screenshots[0] ~ '.jpg' if raid.info.screenshots else None) %}{% if not _hero %}{{ super() }}{% endif %}{% endblock %}
+{% block extra_head %}{% set _media = raid.info.media or {} %}{% set _hero = _media.hero or (raid.info.screenshots[0] ~ '.jpg' if raid.info.screenshots else None) %}
 <script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
 <script type="application/ld+json">{{ article_schema|tojson }}</script>
 {% if faq_schema %}<script type="application/ld+json">{{ faq_schema|tojson }}</script>{% endif %}
+{% if _hero %}<link rel="preload" as="image" href="https://wow.zamimg.com/uploads/screenshots/normal/{{ _hero }}">{% endif %}
 {% endblock %}
-{% block content %}
+{% block content %}{% set _media = raid.info.media or {} %}{% set _hero = _media.hero or (raid.info.screenshots[0] ~ '.jpg' if raid.info.screenshots else None) %}
+{#
+  Raid page, "salle des opérations" (2026-12-10, skill web-design-futuriste, Arcane tokens): a real in-game screenshot
+  behind the hero, ONE animated piece (the encounter ring: one node per boss, the locked door on a dashed segment,
+  Onyxia's three health phases), then calm instrument panels. Every figure comes from data/wow_raids/raids.json.
+#}
 {% set fr = lang == 'fr' %}
-{# Raid page layout (maquette validée 2026-10-10): a raid screenshot behind the title, sticky summary, one tile per part, boss cards, folded filters. #}
-{% set shot0 = raid.info.screenshots[0] if raid.info.screenshots else None %}
-<section class="gh-hero is-raid">
-  {% if shot0 %}<div class="gh-art" style="background-image: url('https://wow.zamimg.com/uploads/screenshots/normal/{{ shot0 }}.jpg'); background-position: 60% 35%"></div>{% endif %}
-  <div class="gh-in">
-    <div class="gh-main">
-      <div class="fiche-kicker">{{ tx.rd_kicker }}</div>
-      <h1 class="gh-title">{{ g_h1 }}</h1>
-      <div class="gh-chips">
-        <span class="gh-chip"><b class="nums">{{ raid.bosses|length }}</b> {{ tx.rd_bosses_n }}</span>
-        <span class="gh-chip"><b class="nums">{{ items|length }}</b> {{ tx.dg_items_n }}</span>
-        {% if raid.info.level %}<span class="gh-chip is-gold">{{ tx.rd_level }} <b class="nums">{{ raid.info.level }}</b></span>
-        <span class="gh-chip"><b class="nums">{{ raid.info.players }}</b> {{ tx.rd_players|lower }}</span>{% endif %}
+{% set guide = raid.source is not none and raid.source %}
+{% set nb = raid.bosses|length %}
+{% set nlocked = raid.bosses|selectattr('locked')|list|length %}
+{% set ndocumented = raid.bosses|selectattr('drops')|list|length %}
+{% set shot = 'https://wow.zamimg.com/uploads/screenshots/normal/' %}
+{% set opened = raid.info.opened %}
+{% set months_fr = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'] %}
+{% set months_en = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] %}
+{% if opened %}{% set _d = opened.split('-') %}{% set opened_label = (_d[2]|int ~ ' ' ~ months_fr[_d[1]|int - 1] ~ ' ' ~ _d[0]) if fr else (months_en[_d[1]|int - 1] ~ ' ' ~ _d[2]|int ~ ', ' ~ _d[0]) %}{% endif %}
+{% set h1_parts = g_h1.split(' : ' if fr else ': ', 1) %}
+
+<section class="rr-hero{{ ' has-img' if _hero }}" id="rrHero">
+  {% if _hero %}<div class="rr-hero-img" style="background-image: url('{{ shot }}{{ _hero }}')" aria-hidden="true"></div>{% endif %}
+  <div class="rr-hero-in">
+    <div class="rr-copy">
+      <p class="rr-eyebrow ax-mono"><span class="ax-dot"></span><span>Raid</span><span>//</span><span><b>{{ raid.info.players }}</b> {{ 'joueurs' if fr else 'players' }}</span><span>//</span><span>{{ 'Niveau' if fr else 'Level' }} {{ raid.info.level }}</span>{% if opened %}<span>//</span><span>{{ 'Ouvert le' if fr else 'Open since' }} {{ opened_label }}</span>{% else %}<span>//</span><span class="rr-warn">{{ 'Pas encore annoncé' if fr else 'Not announced yet' }}</span>{% endif %}</p>
+      <h1 class="rr-title">{{ h1_parts[0] }}{% if h1_parts|length > 1 %}<span>{{ h1_parts[1] }}</span>{% endif %}</h1>
+      <p class="rr-lead">{{ g_intro }}</p>
+      <dl class="rr-stats">
+        <div><dt class="ax-mono">{{ 'Rencontres' if fr else 'Encounters' }}</dt><dd class="nums" data-to="{{ nb }}">{{ nb }}</dd></div>
+        <div><dt class="ax-mono">{{ 'Objets' if fr else 'Items' }}</dt><dd class="nums" data-to="{{ items|length }}">{{ items|length }}</dd></div>
+        {% if guide and ilvls %}<div><dt class="ax-mono">{{ "Niv. d'objet" if fr else 'Item level' }}</dt><dd class="nums">{{ ilvls[0] }}{% if ilvls|length > 1 %}<small>–{{ ilvls[-1] }}</small>{% endif %}</dd></div>{% endif %}
+        <div><dt class="ax-mono">{{ 'Joueurs' if fr else 'Players' }}</dt><dd class="nums">{{ raid.info.players }}</dd></div>
+      </dl>
+      <div class="ax-btns">
+        <a class="ax-btn is-primary" href="#rr-boss">{{ 'Boss et butin' if fr else 'Bosses and loot' }} →</a>
+        {% if n_picks %}<a class="ax-btn" href="#rr-spec">{{ 'Meilleur butin par spé' if fr else 'Best loot per spec' }}</a>{% endif %}
+        <a class="ax-btn" href="#rr-loot">{{ 'Tableau complet' if fr else 'Full table' }}</a>
       </div>
-      <p class="gh-lede">{{ g_intro }}</p>
     </div>
-    <div class="gh-cta">
-      <a class="gh-btn is-primary" href="#rd-boss">{{ 'Voir les boss' if fr else 'See the bosses' }}</a>
-      <a class="gh-btn" href="#rd-loot">{{ 'Tout le butin' if fr else 'All the loot' }}</a>
+
+    <div class="rr-ring" id="rrRing" aria-hidden="true">
+      <svg viewBox="-20 -20 640 640">
+        <circle cx="300" cy="300" r="286" class="rr-r0"/>
+        <circle cx="300" cy="300" r="250" class="rr-r1 rr-spin"/>
+        <circle cx="300" cy="300" r="170" class="rr-r2 rr-spin-r"/>
+        {% if ring_open %}<path d="{{ ring_open }}" class="rr-path" pathLength="1"/>{% endif %}
+        {% if ring_locked %}<path d="{{ ring_locked }}" class="rr-path is-locked"/>{% endif %}
+        {% for ph in ring_phases %}<path d="{{ ph.d }}" class="rr-path rr-phase rr-ph-{{ loop.index }}" pathLength="1" style="--k: {{ loop.index0 }}"/>
+        <text x="{{ ph.lx }}" y="{{ ph.ly }}" class="rr-ph-t" text-anchor="{{ 'start' if ph.lx < 260 else ('end' if ph.lx > 340 else 'middle') }}">P{{ loop.index }} · {{ ph.label }}</text>{% endfor %}
+        {% for n in ring %}
+        <g class="rr-node{{ ' is-locked' if n.locked }}{{ ' is-empty' if not n.n }}" data-i="{{ loop.index0 }}" style="--k: {{ loop.index0 }}" transform="translate({{ n.x }} {{ n.y }})">
+          <circle r="22" class="rr-hit"/>
+          <circle r="11" class="rr-dot"/>
+          {% if n.locked %}<path d="M-4 -1v-3a4 4 0 0 1 8 0v3M-6 -1h12v8h-12z" class="rr-lock"/>{% else %}<text y="4" text-anchor="middle" class="rr-num">{{ n.i }}</text>{% endif %}
+        </g>
+        {% endfor %}
+      </svg>
+      <div class="rr-read">
+        <div class="ax-mono rr-read-k" id="rrReadK">{{ 'Raid à' if fr else 'Raid for' }}</div>
+        <b class="nums" id="rrReadV">{{ raid.info.players }}</b>
+        <div class="ax-mono rr-read-s" id="rrReadS">{{ 'joueurs' if fr else 'players' }} · {{ nb }} {{ 'rencontre' ~ ('s' if nb > 1) if fr else 'encounter' ~ ('s' if nb > 1) }}</div>
+      </div>
+      {% if nlocked %}<div class="rr-tele t1">{{ 'Porte' if fr else 'Door' }} <b>{{ nlocked }} boss</b><br>{{ 'Clé' if fr else 'Key' }} <b>Brooch</b></div>{% endif %}
+      {% if guide %}<div class="rr-tele t2">{{ 'Butin documenté' if fr else 'Loot documented' }}<br><b>{{ ndocumented }}/{{ nb }}</b> boss</div>{% endif %}
+      {% if n_chaser %}<div class="rr-tele t3">{{ "Niv. d'objet 75" if fr else 'Item level 75' }}<br><b>{{ n_chaser }}</b> {{ 'objet' ~ ('s' if n_chaser > 1) if fr else 'item' ~ ('s' if n_chaser > 1) }}</div>{% endif %}
+      <script type="application/json" id="rrNodes">{{ ring|tojson }}</script>
+      <script type="application/json" id="rrTx">{{ {'boss': ('Boss' if fr else 'Boss'), 'items': ('objets' if fr else 'items'), 'item': ('objet' if fr else 'item'), 'locked': ('Derrière la porte' if fr else 'Behind the door'), 'none': ('Butin pas encore documenté' if fr else 'Loot not documented yet'), 'drop': ('drop max' if fr else 'top drop'), 'k': ('Raid à' if fr else 'Raid for'), 'v': raid.info.players|string, 's': (('joueurs' if fr else 'players') ~ ' · ' ~ nb ~ ' ' ~ (('rencontre' ~ ('s' if nb > 1)) if fr else ('encounter' ~ ('s' if nb > 1))))}|tojson }}</script>
     </div>
   </div>
 </section>
 
-<nav class="gs-toc" aria-label="{{ 'Sommaire' if fr else 'Contents' }}">
-  {% if raid.info.level or raid.info.screenshots %}<a href="#rd-place">{{ 'Lieu et accès' if fr else 'Location and access' }}</a>{% endif %}
-  <a href="#rd-boss">{{ 'Boss' if fr else 'Bosses' }}</a>
-  <a href="#rd-loot">{{ 'Butin' if fr else 'Loot' }}</a>
-  <a href="#rd-method">{{ 'Méthode' if fr else 'Method' }}</a>
+<nav class="gs-toc rr-toc" aria-label="{{ 'Sommaire' if fr else 'Contents' }}">
+  <a href="#rr-boss">{{ 'Boss' if fr else 'Bosses' }}</a>
+  {% if n_picks %}<a href="#rr-spec">{{ 'Par spé' if fr else 'Per spec' }}</a>{% endif %}
+  <a href="#rr-place">{{ 'Accès' if fr else 'Access' }}</a>
+  <a href="#rr-loot">{{ 'Butin' if fr else 'Loot' }}</a>
+  {% if raid_faq %}<a href="#rr-faq">FAQ</a>{% endif %}
+  <a href="#rr-method">{{ 'Sources' if fr else 'Sources' }}</a>
 </nav>
 
-<div class="gs-grid">
+{# ---------- encounters ---------- #}
+<section class="rr-block" id="rr-boss">
+  <div class="rr-head">
+    <div><p class="ax-mono">01 // {{ 'Rencontres' if fr else 'Encounters' }}</p><h2 class="rr-h2">{{ ('Les ' ~ nb ~ ' boss de ' ~ raid.name[lang] if nb > 1 else 'Le boss de ' ~ raid.name[lang]) if fr else (raid.name[lang] ~ ': ' ~ nb ~ ' boss' ~ ('es' if nb > 1)) }}</h2></div>
+    <p>{{ raid.info.note[lang] if raid.info.note else tx.rd_attribution_note }}{% if raid.info.extra_note %} {{ raid.info.extra_note[lang] }}{% endif %}</p>
+  </div>
 
-{% if raid.info.level or raid.info.screenshots %}
-<section class="gs-tile" id="rd-place">
-  <div class="gs-th"><h2 class="gs-h2">{{ tx.rd_access_h2 }}</h2></div>
-  <div class="rb-place{{ ' no-shots' if not raid.info.screenshots }}">
-    {% if raid.info.level %}
-    <div class="rb-facts">
-      <div class="rb-fact"><span>{{ tx.rd_level }}</span><b>{{ raid.info.level }}</b></div>
-      <div class="rb-fact"><span>{{ tx.rd_players }}</span><b>{{ raid.info.players }}</b></div>
-      <div class="rb-fact"><span>{{ tx.rd_territory }}</span><b>{{ raid.info.territory[lang] }}</b></div>
-      <div class="rb-fact"><span>{{ tx.rd_patch }}</span><b>{{ raid.info.patch }}</b></div>
-      <div class="rb-fact rb-wide"><span>{{ tx.rd_location }}</span><b>{{ raid.info.location[lang] }}</b></div>
-      <div class="rb-fact rb-wide"><span>{{ tx.rd_attunement }}</span>
-        {% if raid.info.attunement %}<b><a href="https://www.wowhead.com/forever/quest={{ raid.info.attunement.questid }}" rel="noopener nofollow" target="_blank">{{ raid.info.attunement.quest }}</a> ({{ tx.rd_attunement_lvl.format(lvl=raid.info.attunement.reqlevel) }})</b>
-        {% else %}<b>{{ tx.rd_no_attunement }}</b>{% endif %}
+  {% if ring_phases %}
+  <ol class="rr-phases" data-reveal>
+    {% for ph in raid.info.phases %}<li><span class="ax-mono">{{ 'Phase' }} {{ loop.index }}</span><b class="nums">{{ ph['from'] }} → {{ ph.to }} %</b><span>{{ ph[lang] }}</span></li>{% endfor %}
+  </ol>
+  {% endif %}
+
+  <div class="rr-bosses{{ ' is-single' if nb == 1 }}">
+    {% for b in raid.bosses %}
+    {% set top = b.drops|map(attribute='pct')|select|list %}
+    <article class="rr-boss{{ ' is-locked' if b.locked }}{{ ' has-shot' if b.shot }}{{ ' is-empty' if not b.drops }}" id="boss-{{ loop.index }}" data-i="{{ loop.index0 }}" data-reveal>
+      <div class="rr-boss-top">
+        {% if b.shot %}<img class="rr-boss-shot" src="{{ shot }}{{ b.shot }}" alt="{{ b.name[lang] }}" loading="lazy" decoding="async">{% endif %}
+        <span class="rr-boss-i nums">{{ '%02d'|format(loop.index) }}</span>
+        {% if b.locked %}<span class="rr-flag is-lock">{{ 'Derrière la porte' if fr else 'Behind the door' }}</span>{% elif not b.drops %}<span class="rr-flag">{{ 'Butin à venir' if fr else 'Loot pending' }}</span>{% endif %}
+        <h3 class="rr-boss-n">{{ dm.npc_link(b.name[lang], b.npc) }}</h3>
       </div>
-    </div>
-    {% endif %}
-    {% if raid.info.screenshots %}
-    <div class="rb-shots" title="{{ tx.rd_gallery_p }}">
-      {% for sid in raid.info.screenshots[:3] %}
-      <a href="https://wow.zamimg.com/uploads/screenshots/normal/{{ sid }}.jpg" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/uploads/screenshots/normal/{{ sid }}.jpg" alt="{{ raid.name[lang] }}" loading="lazy"></a>
+      <div class="rr-boss-meta ax-mono">
+        {% if b.drops %}<span><b class="nums">{{ b.drops|length }}</b> {{ 'objet' ~ ('s' if b.drops|length > 1) if fr else 'item' ~ ('s' if b.drops|length > 1) }}</span>{% if top %}<span>{{ 'Drop max' if fr else 'Top drop' }} <b class="nums">{{ ('%.1f'|format(top|max)).replace('.', ',') if fr else '%.1f'|format(top|max) }} %</b></span>{% endif %}
+        {% else %}<span>{{ "Aucun objet documenté par Wowhead à ce jour" if fr else 'No item documented by Wowhead yet' }}</span>{% endif %}
+      </div>
+      {% if b.drops %}
+      <ul class="rr-loot">
+        {% for it in b.drops|sort(attribute='lvl', reverse=true) %}
+        <li class="{{ 'is-chaser' if (it.lvl or 0) >= 75 }}">
+          <a class="rr-ic dg-q{{ it.q }}" href="https://www.wowhead.com/forever/item={{ it.id }}" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/medium/{{ it.icon }}.jpg" alt="" width="30" height="30" loading="lazy"></a>
+          <span class="rr-it"><a class="dg-q{{ it.q }}" href="https://www.wowhead.com/forever/item={{ it.id }}" rel="noopener nofollow" target="_blank">{{ it.name }}</a><small>{{ dd.slots[it.slot|string][lang] }}{% if it.type[lang] and it.type[lang] != dd.slots[it.slot|string][lang] %} · {{ it.type[lang] }}{% endif %}</small></span>
+          <span class="rr-it-r nums">{% if (it.lvl or 0) >= 75 %}<em>{{ it.lvl }}</em>{% endif %}{% if it.pct %}{{ ('%.1f'|format(it.pct)).replace('.', ',') if fr else '%.1f'|format(it.pct) }} %{% endif %}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% if nlocked %}<p class="rr-foot">{{ "Porte verrouillée : chacun des 5 premiers boss donne un fragment de la Brooch of the Wardens, qui ne se fabrique qu'avec assez de réputation auprès de The Watchers. Blizzard s'attend à ce qu'il faille plus d'une semaine pour l'ouvrir." if fr else "Locked door: each of the first 5 bosses drops a Brooch of the Wardens fragment, and the brooch can only be made with enough reputation with The Watchers. Blizzard expects it to take more than a week to open." }}</p>{% endif %}
+</section>
+
+{# ---------- best loot per spec (simulator stat weights) ---------- #}
+{% if n_picks %}
+<section class="rr-block" id="rr-spec">
+  <div class="rr-head">
+    <div><p class="ax-mono">02 // {{ 'Par spécialisation' if fr else 'Per specialization' }}</p><h2 class="rr-h2">{{ 'Le meilleur butin de ' ~ raid.name[lang] ~ ' pour chaque spé' if fr else 'Best ' ~ raid.name[lang] ~ ' loot for each spec' }}</h2></div>
+    <p>{{ "Les 3 objets du raid qui ajoutent le plus de dégâts à chaque spécialisation, d'après les poids de stats de notre simulateur. Un objet n'est proposé que s'il a au moins une stat utile à la spé et aucune stat principale inutile pour elle. Les tanks ne sont pas classés : le moteur ne simule que leurs dégâts." if fr else "The 3 raid items that add the most damage to each specialization, from our simulator's stat weights. An item is only advised if at least one of its stats is useful to the spec and none of its primary stats is useless to it. Tanks are not ranked: the engine only simulates their damage." }}</p>
+  </div>
+  <div class="dp-grid">
+    {% for c in picks_by_class %}
+    <div class="dp-card" style="--c: {{ c.class_color or '#8a6cff' }}" data-reveal>
+      <h3>{{ c.class_name }}</h3>
+      {% for p in c.specs %}
+      <div class="dp-spec">
+        <a class="dp-spec-n" href="{{ root }}{{ p.guide }}"><img src="{{ root }}{{ p.icon }}" alt="{{ p.class_name ~ ' ' ~ p.spec_name if fr else p.spec_name ~ ' ' ~ p.class_name }}" width="20" height="20" loading="lazy">{{ p.spec_name }}</a>
+        <div class="dp-items">{% for it in p['items'] %}<span><em>{{ loop.index }}</em>{{ dm.item_link(it, lang, 18) }}</span>{% endfor %}</div>
+      </div>
       {% endfor %}
     </div>
-    {% endif %}
+    {% endfor %}
   </div>
 </section>
 {% endif %}
 
-<section class="gs-tile" id="rd-boss">
-  <div class="gs-th"><h2 class="gs-h2">{{ tx.rd_bosses_h2 }}</h2><span class="gs-meta">{{ raid.bosses|length }} {{ tx.rd_bosses_n|upper }}</span></div>
-  <div class="rb-bosses">
-    {% for b in raid.bosses %}
-    <div class="rb-boss{{ ' has-loot' if b.drops }}">
-      <div class="rb-bh"><b>{{ dm.npc_link(b.name[lang], b.npc) }}</b><span class="rb-n nums">#{{ loop.index }}</span></div>
-      {% if b.type and b.type.en %}<span class="rb-type">{{ b.type[lang] }}</span>{% endif %}
-      {% if b.abilities %}<div class="rb-ab">{% for sp in b.abilities %}{{ dm.spell_link(sp) }}{% endfor %}</div>{% endif %}
-      {% if b.drops %}<div class="rb-dr is-on"><span>{{ 'Butin confirmé' if fr else 'Confirmed loot' }} :</span> <div class="rb-drops">{% for it in b.drops %}{{ dm.item_link(it, lang) }}{% endfor %}</div></div>
-      {% else %}<div class="rb-dr">{{ 'Butin non attribué' if fr else 'Loot not attributed' }}</div>{% endif %}
-    </div>
-    {% endfor %}
+{# ---------- access ---------- #}
+<section class="rr-block" id="rr-place">
+  <div class="rr-head">
+    <div><p class="ax-mono">{{ '03' if n_picks else '02' }} // {{ 'Accès' if fr else 'Access' }}</p><h2 class="rr-h2">{{ 'Entrée, accès et réinitialisation' if fr else 'Entrance, access and reset' }}</h2></div>
   </div>
-  <p class="wow-note">{{ tx.rd_attribution_note }}</p>
-  <details class="gs-more"><summary>{{ "D'où viennent ces données" if fr else 'Where this data comes from' }}</summary>
-    <p class="gs-lede">{{ tx.rd_bosses_p }}</p>
-  </details>
+  <div class="rr-place{{ ' no-map' if not (_media.maps or raid.info.screenshots) }}">
+    <dl class="rr-facts" data-reveal>
+      <div class="rr-wide"><dt class="ax-mono">{{ tx.rd_location }}</dt><dd>{{ raid.info.location[lang] }}</dd></div>
+      <div class="rr-wide"><dt class="ax-mono">{{ 'Accès' if fr else 'Access' }}</dt><dd>{% if raid.info.attunement_text %}{{ raid.info.attunement_text[lang] }}{% elif raid.info.attunement %}<a href="https://www.wowhead.com/forever/quest={{ raid.info.attunement.questid }}" rel="noopener nofollow" target="_blank">{{ raid.info.attunement.quest }}</a> ({{ tx.rd_attunement_lvl.format(lvl=raid.info.attunement.reqlevel) }}){% else %}{{ 'Aucune harmonisation : le raid est ouvert à l’entrée.' if fr else 'No attunement: the raid is open at the entrance.' }}{% endif %}</dd></div>
+      <div><dt class="ax-mono">{{ tx.rd_level }}</dt><dd class="nums">{{ raid.info.level }}</dd></div>
+      <div><dt class="ax-mono">{{ tx.rd_players }}</dt><dd class="nums">{{ raid.info.players }}</dd></div>
+      <div><dt class="ax-mono">{{ tx.rd_territory }}</dt><dd>{{ raid.info.territory[lang] }}</dd></div>
+      <div><dt class="ax-mono">{{ tx.rd_patch }}</dt><dd class="nums">{{ raid.info.patch }}</dd></div>
+      {% if raid.info.resets %}
+      <div class="rr-wide"><dt class="ax-mono">{{ 'Réinitialisation hebdomadaire' if fr else 'Weekly reset' }}</dt>
+        <dd><ul class="rr-resets">{% for r in raid.info.resets %}<li><span class="ax-mono">{{ r.region }}</span>{{ r.when[lang] }}</li>{% endfor %}</ul></dd></div>
+      {% endif %}
+    </dl>
+    {% set maps = _media.maps or [] %}
+    {% if maps %}
+    <figure class="rr-map" data-reveal>
+      <a href="{{ shot }}{{ maps[0] }}" rel="noopener nofollow" target="_blank"><img src="{{ shot }}{{ maps[0] }}" alt="{{ ('Carte de ' if fr else 'Map of ') ~ raid.name[lang] }}" loading="lazy" decoding="async"></a>
+      <figcaption class="ax-mono">{{ 'Carte du raid' if fr else 'Raid map' }} · {{ 'capture Wowhead' if fr else 'Wowhead screenshot' }}{% if maps|length > 1 %} · <a href="{{ shot }}{{ maps[1] }}" rel="noopener nofollow" target="_blank">{{ 'autre niveau' if fr else 'other level' }} ↗</a>{% endif %}</figcaption>
+    </figure>
+    {% elif _media.art %}
+    <figure class="rr-map is-art" data-reveal><img src="{{ shot }}{{ _media.art }}" alt="{{ raid.name[lang] }}" loading="lazy" decoding="async"><figcaption class="ax-mono">{{ 'Illustration du raid · capture Wowhead' if fr else 'Raid artwork · Wowhead screenshot' }}</figcaption></figure>
+    {% elif raid.info.screenshots %}
+    <div class="rr-shots" data-reveal>{% for sid in raid.info.screenshots[:3] %}<a href="{{ shot }}{{ sid }}.jpg" rel="noopener nofollow" target="_blank"><img src="{{ shot }}{{ sid }}.jpg" alt="{{ raid.name[lang] }}" loading="lazy"></a>{% endfor %}</div>
+    {% endif %}
+  </div>
 </section>
 
-<section class="gs-tile" id="rd-loot">
-  <div class="gs-th"><h2 class="gs-h2">{{ tx.rd_all_h2 }}</h2><span class="gs-meta">{{ items|length }} {{ tx.dg_items_n|upper }}</span></div>
-  <p class="gs-lede">{{ tx.rd_all_p }}</p>
+{# ---------- full loot table (filters: wow-dungeons.js) ---------- #}
+<section class="rr-block" id="rr-loot">
+  <div class="rr-head">
+    <div><p class="ax-mono">{{ '04' if n_picks else '03' }} // {{ 'Butin' if fr else 'Loot' }}</p><h2 class="rr-h2">{{ tx.rd_all_h2 }}</h2></div>
+    <p>{{ ("Les " ~ items|length ~ " objets équipables du raid avec leurs vraies stats dans Forever, leur niveau d'objet et leur taux de drop. Filtrez par type, par stat ou par niveau d'objet." if guide else tx.rd_all_p) if fr else ("All " ~ items|length ~ " equippable raid items with their real Forever stats, item level and drop rate. Filter by type, stat or item level." if guide else tx.rd_all_p) }}</p>
+  </div>
   {% set ns = namespace(types=[]) %}
   {% for it in items %}{% if it.type.en and it.type.en not in ns.types %}{% set ns.types = ns.types + [it.type.en] %}{% endif %}{% endfor %}
-  <details class="gs-more rb-filt"><summary>{{ 'Filtrer le butin (type, stats, niveau)' if fr else 'Filter the loot (type, stats, level)' }}</summary>
+  <details class="gs-more rb-filt rr-filt"><summary>{{ "Filtrer le butin (type, stats, niveau d'objet)" if fr and guide else ('Filtrer le butin (type, stats, niveau)' if fr else 'Filter the loot (type, stats, level)') }}</summary>
   <div class="dg-filters" id="dgFilters">
     <fieldset class="dg-facet">
       <legend>{{ tx.dg_filter_type }}</legend>
@@ -112,7 +214,7 @@
       <div class="dg-facet-grid">{% for k in dd.secondary_stats %}<label class="dg-check"><input type="checkbox" data-facet="secondary" value="{{ k }}">{{ tx.stat_names[k] }}</label>{% endfor %}</div>
     </fieldset>
     <fieldset class="dg-facet dg-facet-level">
-      <legend>{{ tx.dg_filter_level }}</legend>
+      <legend>{{ ("Niveau d'objet" if fr else 'Item level') if guide else tx.dg_filter_level }}</legend>
       <div class="dg-level-range">
         <input type="number" id="dgLevelMin" min="0" placeholder="{{ tx.dg_level_min }}">
         <span>–</span>
@@ -123,53 +225,45 @@
   </div>
   </details>
   <p class="gs-meta nums" id="dgCount" style="margin:10px 0 6px"></p>
-  <div class="rs-table-wrap"><table class="pf-table dg-table" id="dgTable">
-    <thead><tr><th>{{ tx.dg_slot }}</th><th>{{ tx.dg_item }}</th><th class="rb-hm">{{ tx.dg_type }}</th><th id="dgSortReq" class="dg-sortable" tabindex="0" role="button">{{ tx.dg_req }}<span class="dg-sort-arrow" aria-hidden="true"></span></th><th>{{ tx.dg_stats }}</th><th>{{ tx.dg_from }}</th></tr></thead>
+  <div class="rs-table-wrap rr-table"><table class="pf-table dg-table" id="dgTable">
+    <thead><tr><th>{{ tx.dg_slot }}</th><th>{{ tx.dg_item }}</th><th class="rb-hm">{{ tx.dg_type }}</th><th id="dgSortReq" class="dg-sortable" tabindex="0" role="button">{{ ("Niv. obj." if fr else 'ilvl') if guide else tx.dg_req }}<span class="dg-sort-arrow" aria-hidden="true"></span></th><th>{{ tx.dg_stats }}</th><th>{{ tx.dg_from }}</th></tr></thead>
     <tbody>{% for it in items %}
-    <tr data-type="{{ it.type.en }}" data-stats='{{ it.st|tojson }}' data-req="{{ it.req or 0 }}">
+    {% set lv = (it.lvl if guide else it.req) or 0 %}
+    <tr data-type="{{ it.type.en }}" data-stats='{{ it.st|tojson }}' data-req="{{ lv }}">
       <td data-first>{{ dd.slots[it.slot|string][lang] }}</td>
       <td>{{ dm.item_link(it, lang) }}</td>
       <td class="rb-hm">{{ it.type[lang] }}</td>
-      <td class="nums" style="text-align:left">{{ it.req or '–' }}</td>
-      <td>{{ dm.stats_text(it, tx) }}</td>
-      <td>{% if it.kind == 'quest' %}<span class="rb-src is-ok">{{ tx.dg_quest }}</span>{% elif it.src %}<span class="rb-src is-ok">{{ it.src|join(', ') }}</span>{% else %}<span class="rb-src">{{ tx.rd_unattributed }}</span>{% endif %}</td>
+      <td class="nums{{ ' rr-chaser' if guide and lv >= 75 }}" style="text-align:left">{{ lv or '–' }}</td>
+      <td>{{ dm.stats_text(it, tx) }}{% if it.effects %}<small class="rr-fx">{{ (it.effects[lang] if it.effects is mapping else it.effects)|join(' · ') }}</small>{% endif %}</td>
+      <td>{% if it.kind == 'quest' %}<span class="rb-src is-ok">{{ tx.dg_quest }}</span>{% elif it.kind == 'trash' %}<span class="rb-src">{{ 'Trash du raid' if fr else 'Raid trash' }}</span>{% elif it.src %}<span class="rb-src is-ok">{{ it.src|join(', ') }}</span>{% if it.pct %} <span class="gs-meta nums">{{ ('%.1f'|format(it.pct)).replace('.', ',') if fr else '%.1f'|format(it.pct) }} %</span>{% endif %}{% else %}<span class="rb-src">{{ tx.rd_unattributed }}</span>{% endif %}</td>
     </tr>{% endfor %}</tbody>
   </table></div>
   <p class="wow-note" id="dgNone" hidden>{{ tx.dg_none }}</p>
 </section>
 
 {% if raid_faq %}
-<section class="gs-tile" id="rd-faq">
-  <div class="gs-th"><h2 class="gs-h2">{{ 'Questions fréquentes' if fr else 'FAQ' }}</h2></div>
+<section class="rr-block" id="rr-faq">
+  <div class="rr-head"><div><p class="ax-mono">FAQ</p><h2 class="rr-h2">{{ 'Questions fréquentes' if fr else 'Frequently asked questions' }}</h2></div></div>
+  <div class="rr-faq">
   {% for q, a in raid_faq %}<details class="gs-more"{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><p class="gs-lede">{{ a }}</p></details>{% endfor %}
+  </div>
 </section>
 {% endif %}
 
-<section class="gs-tile" id="rd-method">
-  <div class="gs-th"><h2 class="gs-h2">{{ tx.dg_method_h2 }}</h2></div>
-  <details class="gs-more" open><summary>{{ 'Méthode' if fr else 'Method' }}</summary>
-    <ul class="gd-list">{% for h in tx.rd_method %}<li>{{ h }}</li>{% endfor %}</ul>
-  </details>
-  <details class="gs-more"><summary>{{ tx.sources }}</summary>
+<section class="rr-block" id="rr-method">
+  <div class="rr-head"><div><p class="ax-mono">{{ 'Méthode' if fr else 'Method' }}</p><h2 class="rr-h2">{{ "D'où viennent ces données" if fr else 'Where this data comes from' }}</h2></div></div>
+  <div class="rr-method">
+    <ul class="gd-list">{% for h in (raid.info.method[lang] if raid.info.method else tx.rd_method) %}<li>{{ h }}</li>{% endfor %}</ul>
     <ul class="gd-list wow-sources">
+      {% if guide %}<li>{{ 'Butin par boss : ' if fr else 'Loot per boss: ' }}<a href="{{ raid.source.url }}" rel="noopener nofollow" target="_blank">{{ raid.source.label }}</a></li>{% endif %}
       <li>{{ tx.dg_src }}<a href="{{ dd.source.url }}" rel="noopener nofollow" target="_blank">{{ dd.source.label }}</a></li>
+      {% if _hero %}<li>{{ 'Images : captures publiées sur Wowhead' if fr else 'Images: screenshots published on Wowhead' }} (wow.zamimg.com)</li>{% endif %}
     </ul>
-  </details>
+  </div>
 </section>
 
-</div>
 <script>window.dgCountTpl = {{ tx.dg_count|tojson }};</script>
 <script src="{{ root }}assets/js/wow-dungeons.js?v={{ css_v }}" defer></script>
-<script>
-(function () {
-  var links = document.querySelectorAll('.gs-toc a');
-  if (links.length && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (l) { l.classList.toggle('is-on', l.getAttribute('href') === '#' + e.target.id); }); });
-    }, { rootMargin: '-30% 0px -60% 0px' });
-    document.querySelectorAll('.gs-tile[id]').forEach(function (t) { io.observe(t); });
-  }
-})();
-</script>
+<script src="{{ root }}assets/js/bm-raid.js?v={{ js_v('bm-raid.js') }}" defer></script>
 {{ rel.related(root, lang == 'fr', ['tier', 'races', 'leveling']) }}
 {% endblock %}

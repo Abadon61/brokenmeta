@@ -8,37 +8,51 @@
 <script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
 {% endblock %}
 {% block content %}
+{#
+  Raids hub, "salle des opérations" (2026-12-10): one large card per raid, its real Wowhead screenshot behind,
+  the raid size as the big figure. Open raids first, the not-announced one (Molten Core) last and marked as such.
+#}
 {% set fr = lang == 'fr' %}
-<section class="gh-hero is-flat">
-  <div class="gh-in">
-    <div class="gh-main">
-      <div class="fiche-kicker">{{ tx.rd_kicker }}</div>
-      <h1 class="gh-title">{{ tx.rd_h1_hub }}</h1>
-      <p class="gh-lede">{{ tx.rd_intro_hub }}</p>
-    </div>
-  </div>
+{% set shot = 'https://wow.zamimg.com/uploads/screenshots/normal/' %}
+{% set open_raids = dd.raids|selectattr('info.opened')|list %}
+{% set later = dd.raids|rejectattr('info.opened')|list %}
+<section class="rr-hub-hero">
+  <p class="rr-eyebrow ax-mono"><span class="ax-dot"></span><span>{{ 'Raids' }}</span><span>//</span><span>{{ 'Niveau 60' if fr else 'Level 60' }}</span><span>//</span><span><b>{{ open_raids|length }}</b> {{ 'ouverts depuis le 9 déc. 2026' if fr else 'open since Dec 9, 2026' }}</span></p>
+  <h1 class="rr-title">{{ tx.rd_h1_hub }}<span>{{ 'boss, butin, accès' if fr else 'bosses, loot, access' }}</span></h1>
+  <p class="rr-lead">{{ tx.rd_intro_hub }}</p>
 </section>
-<div class="rb-hubs">
-  {% for r in dd.raids %}
-  <a class="rb-hub" href="{{ root }}wow-forever/raids/{{ r.id }}/">
-    {% if r.info and r.info.screenshots %}<span class="rb-hub-art" style="background-image: url('https://wow.zamimg.com/uploads/screenshots/normal/{{ r.info.screenshots[0] }}.jpg')"></span>{% endif %}
-    <span class="rb-hub-body">
-      <b>{{ r.name[lang] }}</b>
-      <span class="rb-hub-chips"><span class="gh-chip"><b class="nums">{{ r.bosses|length }}</b> {{ tx.rd_bosses_n }}</span><span class="gh-chip"><b class="nums">{{ r['items']|length }}</b> {{ tx.dg_items_n }}</span>{% if r.info and r.info.level %}<span class="gh-chip">{{ tx.rd_level }} <b class="nums">{{ r.info.level }}</b></span>{% endif %}</span>
-      <span class="rb-hub-go">{{ 'Voir les boss et le butin' if fr else 'See bosses and loot' }} →</span>
+
+<div class="rr-hubs">
+  {% for r in open_raids + later %}
+  {% set med = r.info.media or {} %}
+  {% set img = med.hero or (r.info.screenshots[0] ~ '.jpg' if r.info.screenshots else None) %}
+  {% set docd = r.bosses|selectattr('drops')|list|length %}
+  <a class="rr-hub{{ ' is-later' if not r.info.opened }}" href="{{ root }}wow-forever/raids/{{ r.id }}/" data-reveal>
+    {% if img %}<span class="rr-hub-img" style="background-image: url('{{ shot }}{{ img }}')" aria-hidden="true"></span>{% endif %}
+    <span class="rr-hub-size"><b class="nums">{{ r.info.players }}</b><span class="ax-mono">{{ 'joueurs' if fr else 'players' }}</span></span>
+    <span class="rr-hub-body">
+      <span class="ax-mono rr-hub-k">{% if r.info.opened %}<span class="ax-dot"></span>{{ 'Ouvert' if fr else 'Open' }}{% else %}{{ 'Dans les données du jeu · pas encore annoncé' if fr else 'In the game data · not announced yet' }}{% endif %}</span>
+      <b class="rr-hub-n">{{ r.name[lang] }}</b>
+      <span class="rr-hub-chips ax-mono"><span><b class="nums">{{ r.bosses|length }}</b> boss</span><span><b class="nums">{{ r['items']|length }}</b> {{ 'objets' if fr else 'items' }}</span>{% if r.info.opened %}<span>{{ 'butin documenté' if fr else 'loot documented' }} <b class="nums">{{ docd }}/{{ r.bosses|length }}</b></span>{% endif %}</span>
+      <span class="rr-hub-go ax-mono">{{ 'Boss et butin' if fr else 'Bosses and loot' }} →</span>
     </span>
   </a>
   {% endfor %}
 </div>
-<details class="gs-more gs-sources">
-  <summary>{{ tx.dg_method_h2 }}</summary>
-  <ul class="gd-list">{% for h in tx.rd_method %}<li>{{ h }}</li>{% endfor %}</ul>
-</details>
-<details class="gs-more">
-  <summary>{{ tx.sources }}</summary>
-  <ul class="gd-list wow-sources">
-    <li>{{ tx.dg_src }}<a href="{{ dd.source.url }}" rel="noopener nofollow" target="_blank">{{ dd.source.label }}</a></li>
-  </ul>
-</details>
+
+<section class="rr-block" id="rr-method">
+  <div class="rr-head"><div><p class="ax-mono">{{ 'Méthode' if fr else 'Method' }}</p><h2 class="rr-h2">{{ "D'où viennent ces données" if fr else 'Where this data comes from' }}</h2></div></div>
+  <div class="rr-method">
+    <ul class="gd-list">
+      <li>{{ "The Barrow Deeps, Hyjal Summit et le Repaire d'Onyxia : boss, butin par boss, niveau d'objet et taux de drop lus sur les guides et les fiches Forever de Wowhead le 10 décembre 2026, au lendemain de l'ouverture. Les pages se complètent au fil des découvertes des joueurs." if fr else "The Barrow Deeps, Hyjal Summit and Onyxia's Lair: bosses, loot per boss, item level and drop rate read from Wowhead's Forever guides and item pages on December 10, 2026, the day after the raids opened. The pages fill in as players discover more." }}</li>
+      <li>{{ "Cœur du Magma : zone, boss et butin présents dans les données du jeu sur Wowhead, sans date annoncée par Blizzard." if fr else 'Molten Core: zone, bosses and loot present in the game data on Wowhead, with no date announced by Blizzard.' }}</li>
+      <li>{{ "Images : captures d'écran publiées sur Wowhead." if fr else 'Images: screenshots published on Wowhead.' }}</li>
+    </ul>
+    <ul class="gd-list wow-sources">
+      <li>{{ tx.dg_src }}<a href="{{ dd.source.url }}" rel="noopener nofollow" target="_blank">{{ dd.source.label }}</a></li>
+      <li>Wowhead — <a href="https://www.wowhead.com/forever/news/forever-raid-compendium-barrow-deeps-onyxias-lair-and-hyjal-summit-384159" rel="noopener nofollow" target="_blank">Forever Raid Compendium</a></li>
+    </ul>
+  </div>
+</section>
 {{ rel.related(root, lang == 'fr', ['tier', 'races', 'leveling']) }}
 {% endblock %}

@@ -9017,14 +9017,76 @@ def main() -> None:
                     _rt, _rd_ = _gx["rd_title"].format(name=_rn), _gx["rd_desc"].format(name=_rn)
                     assert len(_rt) <= 60 and len(_rd_) <= 155, (_rt, len(_rt), len(_rd_))
                     _rh1 = _gx["rd_h1"].format(name=_rn)
-                    _ri = _gx["rd_intro"].format(name=_rn)
+                    _ri = {   # hero lede per raid (facts from data/wow_raids/raids.json), the generic line otherwise
+                        "barrow-deeps": {"fr": "Raid à 10 joueurs ouvert le 9 décembre 2026 : 8 rencontres, dont 3 derrière une porte qui ne s'ouvre qu'avec la Brooch of the Wardens. Le butin de chaque boss, ses taux de drop et le meilleur objet pour chaque spé.",
+                                         "en": "10-player raid open since December 9, 2026: 8 encounters, 3 of them behind a door that only the Brooch of the Wardens opens. Each boss's loot, its drop rates and the best item for each spec."},
+                        "hyjal-summit": {"fr": "Raid à 20 joueurs ouvert le 9 décembre 2026 sur le mont Hyjal : 13 rencontres et 132 objets, presque tous de niveau 65, dont 3 pièces rares de niveau 75. Le butin de chaque boss, ses taux de drop et le meilleur objet pour chaque spé.",
+                                         "en": "20-player raid open since December 9, 2026 on Mount Hyjal: 13 encounters and 132 items, almost all item level 65, including 3 rare item level 75 pieces. Each boss's loot, its drop rates and the best item for each spec."},
+                        "onyxias-lair": {"fr": "Raid à 40 joueurs ouvert le 9 décembre 2026 : un seul boss, Onyxia, en trois phases (au sol, en vol, puis au sol avec peur et lave). Son butin, ses taux de drop et le meilleur objet pour chaque spé.",
+                                         "en": "40-player raid open since December 9, 2026: a single boss, Onyxia, in three phases (ground, air, then ground with fear and lava). Her loot, its drop rates and the best item for each spec."},
+                    }.get(_r["id"], {}).get(lang) or _gx["rd_intro"].format(name=_rn)
                     _ritems = sorted(_r["items"], key=lambda i: (_rorder.get(i["slot"], 99), i["name"]))
                     _rinfo = _r.get("info") or {}
                     _rfmt = {"loc": (_rinfo.get("location") or {}).get(lang) or "",
                              "quest": (_rinfo.get("attunement") or {}).get("quest", ""), "lvl": (_rinfo.get("attunement") or {}).get("reqlevel", "")}
                     _rfaq = [(q, a.format(**_rfmt)) for q, a in (wow_content.RAID_FAQ.get(_r["id"]) or {}).get(lang, [])
                              if "{quest}" not in a or _rfmt["quest"]]
+                    # Best raid loot per simulated spec: the same stat-weight picks as the dungeon pages (level 60, tanks excluded)
+                    _rpicks = []
+                    if (_r.get("info") or {}).get("media"):
+                        for _sid in wow_dps_sim.ROTATIONS:
+                            if _sid in ("warrior_protection", "paladin_protection", "druid_feral_tank"):
+                                continue
+                            _cls_id = wow_dps_sim.ROTATIONS[_sid].get("glossary", _sid)
+                            _cls = next((c for c in wt_classes if c["id"] == _cls_id), None)
+                            _wsid = wow_dps_sim.SPEC_ID_MAP.get(_sid)
+                            if not _cls or not _wsid:
+                                continue
+                            _top = wow_bis_optimizer.dungeon_picks(_sid, _r["items"], 60, OP_RACE_BASE_STATS, OP_CLASS_BONUS_STATS)
+                            if not _top:
+                                continue
+                            _sname = next((x["name"][lang] for x in _cls.get("specs", []) if x["id"] == _wsid), _wsid)
+                            _rpicks.append({"class_name": _cls["name"][lang], "class_color": _cls.get("color"), "spec_name": _sname,
+                                            "icon": f"assets/img/spec/{_cls_id}-{_wsid}.png", "guide": f"wow-forever/guides/{_cls_id}/{_wsid}/",
+                                            "items": [it for it, _ in _top]})
+                    _rpicks_by_class = []
+                    for _pk in _rpicks:
+                        if not _rpicks_by_class or _rpicks_by_class[-1]["class_name"] != _pk["class_name"]:
+                            _rpicks_by_class.append({"class_name": _pk["class_name"], "class_color": _pk["class_color"], "specs": []})
+                        _rpicks_by_class[-1]["specs"].append(_pk)
+                    # Hero "encounter ring": one node per boss on a 300-degree arc (gap at the bottom for the label), the
+                    # bosses behind a locked door on a dashed segment. Geometry computed here, the template only draws it.
+                    import math as _m
+                    _rb = _r["bosses"]
+                    _n = len(_rb)
+                    _ring = []
+                    for _i, _b in enumerate(_rb):
+                        _ang = _m.radians(-90 if _n == 1 else -240 + _i * 300 / (_n - 1))
+                        _pcts = [it.get("pct") for it in _b["drops"] if it.get("pct")]
+                        _ring.append({"x": round(300 + 228 * _m.cos(_ang), 1), "y": round(300 + 228 * _m.sin(_ang), 1), "i": _i + 1,
+                                      "name": _b["name"][lang], "n": len(_b["drops"]), "locked": bool(_b.get("locked")),
+                                      "top": max(_pcts) if _pcts else None, "lx": round(300 + 268 * _m.cos(_ang), 1), "ly": round(300 + 268 * _m.sin(_ang), 1)})
+                    def _arc(a0, a1):
+                        x0, y0 = 300 + 228 * _m.cos(_m.radians(a0)), 300 + 228 * _m.sin(_m.radians(a0))
+                        x1, y1 = 300 + 228 * _m.cos(_m.radians(a1)), 300 + 228 * _m.sin(_m.radians(a1))
+                        return f"M{x0:.1f} {y0:.1f} A228 228 0 {1 if a1 - a0 > 180 else 0} 1 {x1:.1f} {y1:.1f}"
+                    _first_locked = next((k for k, _b in enumerate(_rb) if _b.get("locked")), None)
+                    if _n > 1:
+                        _step = 300 / (_n - 1)
+                        _cut = -240 + ((_first_locked - 1) * _step + _step / 2 if _first_locked else 300)
+                        _ring_open, _ring_locked = _arc(-240, _cut), (_arc(_cut, 60) if _first_locked else None)
+                    else:
+                        _ring_open, _ring_locked = None, None
+                    _rphases = []
+                    for _ph in (_r.get("info") or {}).get("phases") or []:      # Onyxia: the 3 health phases as arcs (100 % at the top, clockwise)
+                        _a0, _a1 = -90 + (100 - _ph["from"]) * 3.6, -90 + (100 - _ph["to"]) * 3.6
+                        _mid = _m.radians((_a0 + _a1) / 2)
+                        _rphases.append({"d": _arc(_a0 + 4, _a1 - 4), "label": f"{_ph['from']}→{_ph['to']} %", "text": _ph[lang],
+                                         "lx": round(300 + 186 * _m.cos(_mid), 1), "ly": round(300 + 186 * _m.sin(_mid), 1)})
+                    _lv = sorted({it["lvl"] for it in _r["items"] if it.get("lvl")})
                     render("wow_raid.html", _rpath, lang, active_nav="wow", active_sub="wow-raids", tx=_gx, dd=wow_raids, raid=_r, items=_ritems,
+                           picks_by_class=_rpicks_by_class, n_picks=len(_rpicks), ring=_ring, ring_open=_ring_open, ring_locked=_ring_locked,
+                           ring_phases=_rphases, ilvls=_lv, n_chaser=sum(1 for it in _r["items"] if (it.get("lvl") or 0) >= 75),
                            g_title=_rt, g_desc=_rd_, g_h1=_rh1, g_intro=_ri, raid_faq=_rfaq,
                            faq_schema=({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _rfaq]} if _rfaq else None),
                            breadcrumb_schema=breadcrumb_schema(_rcrumb + [(_rn, canonical_for(_rpath, lang))]),
@@ -10241,7 +10303,7 @@ def main() -> None:
     (DIST / "assets" / "js" / "list-filters.js").write_text(LIST_FILTERS_JS, encoding="utf-8")
     if wt_classes:
         shutil.copy(ROOT / "js" / "wow-talents.js", DIST / "assets" / "js" / "wow-talents.js")
-    for _js in ("consent.js", "ads.js", "bm-arcane.js", "bm-armory.js", "bm-tft.js"):
+    for _js in ("consent.js", "ads.js", "bm-arcane.js", "bm-armory.js", "bm-tft.js", "bm-raid.js"):
         shutil.copy(ROOT / "js" / _js, DIST / "assets" / "js" / _js)
     if (ROOT / "js" / "wow-dungeons.js").exists():
         shutil.copy(ROOT / "js" / "wow-dungeons.js", DIST / "assets" / "js" / "wow-dungeons.js")

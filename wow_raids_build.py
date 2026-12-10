@@ -28,7 +28,72 @@ RAW = P / "data" / "wow_talents_raw" / BUILD
 WH = P / "data" / "wow_wowhead_raw"
 OUT = P / "data" / "wow_raids"
 
-RAIDS = {2717: ("molten-core", "Molten Core")}                      # zone id -> (slug, Wowhead's English zone title, for reference)
+RAIDS = {16871: ("barrow-deeps", "The Barrow Deeps"), 16597: ("hyjal-summit", "Hyjal Summit"), 2159: ("onyxias-lair", "Onyxia's Lair"),
+         2717: ("molten-core", "Molten Core")}                      # zone id -> (slug, Wowhead's English zone title, for reference)
+
+# Raids opened on 9 Dec 2026: Wowhead's zone pages carry no drop list yet, so the loot comes from Wowhead's own per-boss loot
+# guides, captured with each item's Forever tooltip (item level, class/subclass) and stats -> data/wow_wowhead_raw/raidguide_<zone>.json
+GUIDE_RAIDS = {
+    16871: "https://www.wowhead.com/forever/guide/raids/barrow-deeps/rewards-loot-item-levels",
+    16597: "https://www.wowhead.com/forever/guide/raids/hyjal-summit/rewards-loot-item-levels",
+    2159: "https://www.wowhead.com/forever/guide/raids/onyxias-lair-overview",
+}
+# Images: Wowhead screenshot uploads used by Wowhead's own raid guides (read 10 Dec 2026). The boss shots are model renders;
+# Wowhead still shows one shared placeholder (1300023 / 1300026) for the bosses it has no picture of: those get no portrait.
+RAID_MEDIA = {
+    16871: {"hero": "1311499.png", "art": "1312456.png", "maps": ["1312452.jpg"], "shots": {}},
+    16597: {"hero": "1300026.jpg", "art": "1312449.png", "maps": ["1312455.jpg", "1312454.jpg"],
+            "shots": {"Bandalar": "1312451.jpg", "Old Gloomlurker": "1312459.jpg", "Kathris the Haunted": "1312461.png",
+                      "Elder Minderel": "1312462.jpg", "Ancient of Decay": "1312463.jpg", "Sylvestris Dusksong": "1312464.png",
+                      "Gharalis the Abyssal": "1312466.png", "Anara Chillwind": "1312450.png", "Tracker Stillwind": "1312467.png",
+                      "Nythus the Dreambound": "1312460.png", "The Wild King": "1312448.jpg"}},
+    2159: {"hero": "79191.jpg", "art": None, "maps": [], "shots": {"Onyxia": "79191.jpg"}},
+}
+# Bosses behind the Barrow Deeps door (Brooch of the Wardens + The Watchers reputation), per Wowhead's overview guide
+LOCKED = {16871: ["Well of Sorrow", "Del'lynar Songwood", "Sonya Darkhallow"]}
+# Weekly reset, the same for every raid of a region (Blizzard, 4 Dec 2026, relayed by Wowhead's guides)
+RESETS = [("EU", {"fr": "mercredi 04:00 GMT", "en": "Wednesday 04:00 GMT"}), ("NA", {"fr": "mardi 07:00 PST", "en": "Tuesday 07:00 PST"}),
+          ("KR", {"fr": "jeudi 08:00 KST", "en": "Thursday 08:00 KST"}), ("TW", {"fr": "jeudi 07:00 CST", "en": "Thursday 07:00 CST"})]
+
+GUIDE_NOTE = {
+    "note": {"fr": "Raid ouvert le 9 décembre 2026. Le butin par boss vient du guide de butin de Wowhead, complété au fil des découvertes des joueurs : un boss sans objet listé n'a simplement pas encore été documenté. La plupart des objets sont de niveau 65, quelques objets rares de niveau 75.",
+             "en": "Raid opened on December 9, 2026. Loot per boss comes from Wowhead's loot guide, filled in as players discover items: a boss with no item listed simply has not been documented yet. Most items are item level 65, a few rare ones item level 75."},
+    "method": {"fr": ["Liste et ordre des boss : guide du raid sur Wowhead, qui précise que l'ordre réel n'est pas encore confirmé.",
+                      "Butin : tableaux « loot by boss » du guide Wowhead. Pour chaque objet, les stats, le niveau d'objet et le taux de drop viennent de sa fiche Forever sur Wowhead, lue le 10 décembre 2026, au lendemain de l'ouverture : les taux reposent encore sur peu de kills.",
+                      "Les jetons de set (épaules, torse, bottes) et les objets sans emplacement d'équipement ne sont pas dans le tableau : un jeton devient une pièce de set via une quête dans un donjon.",
+                      "Les noms des boss et des objets sont en anglais : Wowhead n'a pas encore leur traduction française."],
+               "en": ["Boss list and order: Wowhead's raid guide, which says the real order is not confirmed yet.",
+                      "Loot: the \"loot by boss\" tables of Wowhead's guide. Each item's stats, item level and drop rate come from its Forever page on Wowhead, read on December 10, 2026, the day after the raid opened: drop rates still rest on few kills.",
+                      "Tier tokens (shoulders, chest, boots) and items with no equipment slot are not in the table: a token turns into a set piece through a quest in a dungeon.",
+                      "Boss and item names are in English, as on Wowhead."]},
+}
+EXTRA_NOTE = {2159: {"fr": "Wowhead prévient que sa table de butin d'Onyxia peut encore contenir des données de WoW Classic.",
+                     "en": "Wowhead warns that its Onyxia loot table may still include some WoW Classic data."}}
+
+# "Equip:" lines that only restate a stat already shown from the item's stats (crit, hit, plain attack power, spell
+# damage, mp5, defense, dodge/parry, block): dropped so that only real special effects (procs, "Use:", bonuses vs a
+# creature type, resistance piercing...) are listed
+import re as _re
+PLAIN_EFFECT = _re.compile(r"^Equip: (Improves your chance to (get a critical strike|hit)( with spells)? by [\d.]+%\.|\+\d+ Attack Power\.|"
+                           r"Increases damage and healing done by magical spells and effects by up to \d+\.|Increases healing done by spells and effects by up to \d+\.|"
+                           r"Restores \d+ mana per 5 sec\.|Increased Defense \+\d+\.|Increases your chance to (dodge|parry|block) an attack by [\d.]+%\.|"
+                           r"Increases the block value of your shield by \d+\.)$|^(Equip: )?Restores \+?\d+ mana per 5 sec\.$")
+
+
+def tooltip_effects(html):
+    """Green lines of a Wowhead tooltip ("Equip:", "Use:", "Chance on hit:"), tags stripped, in tooltip order."""
+    out = []
+    for m in _re.finditer(r'<span[^>]*class="q2"[^>]*>(.*?)</span>(?!</a>)', html or "", _re.S):
+        t = _re.sub(r"<[^>]+>", "", m.group(1)).replace(" ", " ").strip()
+        if t and not t.startswith("&lt;") and t not in out:
+            out.append(t)
+    return out
+
+
+FX_FR = {}      # item id -> French green lines, same order as the English ones (data/wow_wowhead_raw/raidfx_fr.json)
+
+# armor items whose tooltip has no subclass (rings, necks, trinkets, cloaks, held in off-hand): the codes the dungeon data uses
+MISC_SC = {2: -2, 11: -2, 12: -2, 16: 1, 23: 0}
 
 # classification-3 NPCs that are not a real encounter (checked by hand against each raid's real boss roster)
 NOT_A_BOSS = {"Image of Shazzrah", "The Molten Core"}
@@ -36,6 +101,31 @@ NOT_A_BOSS = {"Image of Shazzrah", "The Molten Core"}
 # Zone-level facts, read by hand from Wowhead's own zone quick-facts box (Forever zone page for level/players/patch/attunement,
 # classic zone page for the fixed real-world location, since Forever's own quick-facts box omits it) -- nothing invented.
 RAID_INFO = {
+    # Facts from Wowhead's raid overview guides (Barrow Deeps / Hyjal Summit / Onyxia's Lair, read 10 Dec 2026)
+    16871: {
+        "level": 60, "players": "10", "territory": {"en": "Contested", "fr": "Contesté"}, "patch": "1.60.1", "opened": "2026-12-09",
+        "location": {"en": "Inside Mount Hyjal: entrances in Mount Hyjal (70.0, 62.0), Winterspring (52.8, 40.4) and through Blackmaw Hold",
+                     "fr": "Sous le mont Hyjal : entrées au mont Hyjal (70.0, 62.0), au Berceau-de-l'Hiver (52.8, 40.4) et par Blackmaw Hold"},
+        "attunement_text": {"en": "None, but the last 3 bosses sit behind a door opened with the Brooch of the Wardens (5 boss shards + reputation with The Watchers)",
+                            "fr": "Aucune, mais les 3 derniers boss sont derrière une porte qui s'ouvre avec la Brooch of the Wardens (5 fragments lâchés par les boss + réputation auprès de The Watchers)"},
+        "screenshots": [],
+    },
+    16597: {
+        "level": 60, "players": "20", "territory": {"en": "Contested", "fr": "Contesté"}, "patch": "1.60.1", "opened": "2026-12-09",
+        "location": {"en": "Summit of Mount Hyjal, near Nordrassil (89.0, 32.0); nearest flight point Fayran Elthas (68.6, 44.0)",
+                     "fr": "Sommet du mont Hyjal, près de Nordrassil (89.0, 32.0) ; point de vol le plus proche : Fayran Elthas (68.6, 44.0)"},
+        "screenshots": [],
+    },
+    2159: {
+        "level": 60, "players": "40", "territory": {"en": "Contested", "fr": "Contesté"}, "patch": "1.60.1", "opened": "2026-12-09",
+        "location": {"en": "Wyrmbog, south of Dustwallow Marsh (56, 71)", "fr": "Dans le Wyrmbog, au sud du marécage d'Âprefange (56, 71)"},
+        "phases": [{"from": 100, "to": 65, "en": "Ground: turn her, DPS carefully", "fr": "Au sol : la tourner, DPS prudent"},
+                   {"from": 65, "to": 40, "en": "Air: spread out, dodge Deep Breath", "fr": "En vol : s'écarter, éviter le Souffle profond"},
+                   {"from": 40, "to": 0, "en": "Ground: fear and lava eruptions", "fr": "Au sol : peur et éruptions de lave"}],
+        "attunement_text": {"en": "Drakefire Amulet, in your bags, for every player (faction quest chain ending on General Drakkisath in Upper Blackrock Spire)",
+                            "fr": "Drakefire Amulet dans les sacs de chaque joueur (chaîne de quêtes de faction qui finit sur le général Drakkisath au sommet du pic Rochenoire)"},
+        "screenshots": [],
+    },
     2717: {
         "level": 60, "players": "20/40", "territory": {"en": "Contested", "fr": "Contesté"}, "patch": "1.60.1",
         "location": {"en": "Blackrock Mountain, beneath Blackrock Depths", "fr": "Mont Rochenoire, sous les Profondeurs de Rochenoire"},
@@ -47,6 +137,13 @@ RAID_INFO = {
 # Real, canonical encounter order for each raid, read from Wowhead's own zone page boss list -- Forever's classification-3 signal
 # does not preserve encounter order, so this fills that gap from the (identical, decades-old) real raid's own documented order.
 BOSS_ORDER = {
+    # Wowhead's guide order; Wowhead says the real order is not confirmed yet (Hyjal Summit has several paths after the first boss)
+    16871: ["Chillhowl", "Khalith the Dreadspinner", "Amethrax", "Ravus and Darlissa", "Elder Tangleclaw", "Well of Sorrow",
+            "Del'lynar Songwood", "Sonya Darkhallow"],
+    16597: ["Bandalar", "Time-Lost Battalion", "Old Gloomlurker", "Kathris the Haunted", "Elder Minderel", "Council of Thorns",
+            "Ancient of Decay", "Sylvestris Dusksong", "Gharalis the Abyssal", "Anara Chillwind", "Tracker Stillwind",
+            "Nythus the Dreambound", "The Wild King"],
+    2159: ["Onyxia"],
     2717: ["Lucifron", "Magmadar", "Gehennas", "Garr", "Baron Geddon", "Shazzrah", "Golemagg the Incinerator",
            "Sulfuron Harbinger", "Majordomo Executus", "Ragnaros"],
 }
@@ -54,6 +151,15 @@ BOSS_ORDER = {
 # Per-boss creature type and known abilities, read by hand from each boss's own Wowhead NPC page (Quick Facts "Type:" field and
 # the "Abilities" tab, both pulled from the game's own creature data) -- real spell names/ids, not invented mechanics or strategy.
 BOSS_INFO = {
+    # NPC ids from the Wowhead Forever zone pages' NPC lists (10 Dec 2026); None = not in Wowhead's list yet, or a multi-NPC encounter
+    "Chillhowl": {"npc": 259867, "type": "", "abilities": []}, "Khalith the Dreadspinner": {"npc": 259902, "type": "", "abilities": []},
+    "Amethrax": {"npc": 259907, "type": "", "abilities": []}, "Elder Tangleclaw": {"npc": 259904, "type": "", "abilities": []},
+    "Well of Sorrow": {"npc": 259866, "type": "", "abilities": []},
+    "Bandalar": {"npc": 249790, "type": "", "abilities": []}, "Old Gloomlurker": {"npc": 250070, "type": "", "abilities": []},
+    "Kathris the Haunted": {"npc": 250077, "type": "", "abilities": []}, "Elder Minderel": {"npc": 253861, "type": "", "abilities": []},
+    "Ancient of Decay": {"npc": 250076, "type": "", "abilities": []}, "Sylvestris Dusksong": {"npc": 257638, "type": "", "abilities": []},
+    "Anara Chillwind": {"npc": 249787, "type": "", "abilities": []}, "Tracker Stillwind": {"npc": 250074, "type": "", "abilities": []},
+    "Onyxia": {"npc": 10184, "type": "Dragonkin", "abilities": []},
     "Lucifron": {"npc": 12118, "type": "Humanoid",
                  "abilities": [(19460, "Shadow Shock"), (19702, "Impending Doom"), (19703, "Lucifron's Curse"), (20604, "Dominate Mind")]},
     "Magmadar": {"npc": 11982, "type": "Beast",
@@ -101,6 +207,9 @@ def read_csv(name):
 
 
 def main():
+    ffx = WH / "raidfx_fr.json"
+    if ffx.exists():
+        FX_FR.update(json.loads(ffx.read_text(encoding="utf-8")))
     skills_en = {r["ID"]: r["DisplayName_lang"] for r in read_csv("SkillLine.csv")}
     fr_file = RAW / "SkillLine.frFR.csv"
     skills_fr = {r["ID"]: r["DisplayName_lang"] for r in csv.DictReader(open(fr_file, encoding="utf-8"))} if fr_file.exists() else skills_en
@@ -113,10 +222,40 @@ def main():
 
     raids = []
     for zone, (slug, zonename) in RAIDS.items():
-        f = WH / f"raid_{zone}.json"
-        if not f.exists():
-            continue
-        d = json.loads(f.read_text(encoding="utf-8"))
+        if zone in GUIDE_RAIDS:
+            g = WH / f"raidguide_{zone}.json"
+            if not g.exists():
+                continue
+            gd = json.loads(g.read_text(encoding="utf-8"))
+            items_raw, seen = [], {}
+            for it in gd["items"]:
+                st = it.get("st") or {}
+                slot = st.get("slotbak")
+                if not slot:
+                    continue                      # tier tokens, books, relics with no slot
+                c = it["c"] if it["c"] is not None else 4
+                sc = it["sc"] if it["sc"] is not None else MISC_SC.get(slot, 0)
+                if it["id"] in seen:
+                    seen[it["id"]]["src"].append(it["boss"])
+                    continue
+                row = {"id": it["id"], "name": it["name"], "q": it["q"], "slot": slot, "c": c, "sc": sc, "lvl": it["lvl"], "req": it["req"],
+                       "icon": it["icon"] if it["icon"] and it["icon"] != "inv_misc_questionmark" else (st.get("appearances", {}).get("0", [0, ""])[1] or "inv_misc_questionmark"),
+                       "st": st, "src": [it["boss"]] if it["boss"] and it["boss"] != "Trash Drops" else [],
+                       "kind": "trash" if it["boss"] == "Trash Drops" else "drop", "pct": it.get("drop_pct")}
+                en_fx = tooltip_effects(it.get("tooltip"))
+                keep = [not PLAIN_EFFECT.match(e.rstrip(".") + ".") for e in en_fx]
+                row["effects"] = [e for e, k in zip(en_fx, keep) if k]
+                fr_fx = FX_FR.get(str(it["id"]))
+                if fr_fx and len(fr_fx) == len(en_fx):
+                    row["effects_fr"] = [e for e, k in zip(fr_fx, keep) if k]
+                seen[it["id"]] = row
+                items_raw.append(row)
+            d = {"items": items_raw, "npcs": [{"id": BOSS_INFO.get(b, {}).get("npc"), "name": b, "classification": 3} for b in BOSS_ORDER[zone]]}
+        else:
+            f = WH / f"raid_{zone}.json"
+            if not f.exists():
+                continue
+            d = json.loads(f.read_text(encoding="utf-8"))
         fr_names = {}
         ffr = WH / f"raid_{zone}_fr.json"
         if ffr.exists():
@@ -135,7 +274,7 @@ def main():
         for bn in boss_names:
             info = BOSS_INFO.get(bn, {"npc": None, "type": "", "abilities": []})
             bosses.append({
-                "name": {"en": bn, "fr": fr_names.get(next(n["id"] for n in d["npcs"] if n["name"] == bn), bn)},
+                "name": {"en": bn, "fr": fr_names.get(next((n["id"] for n in d["npcs"] if n["name"] == bn), None), bn)},
                 "npc": info["npc"], "type": {"en": info["type"], "fr": CREATURE_TYPE_FR.get(info["type"], info["type"])},
                 "abilities": [{"id": sid, "name": sname} for sid, sname in info["abilities"]],
                 "drops": [],
@@ -147,16 +286,36 @@ def main():
             if it["slot"] not in SLOTS or it["c"] not in (2, 4) or it["q"] < 2:
                 continue
             st = {k: v for k, v in it["st"].items() if k in KEEP_STATS}
-            if not st and it["slot"] != 12:      # trinkets often carry an on-use effect instead of flat stats -- still real gear, just not filterable by stat
+            if not st and it["slot"] != 12 and not it.get("effects"):      # trinkets often carry an on-use effect instead of flat stats -- still real gear, just not filterable by stat
                 continue
             row = {"id": it["id"], "name": it["name"], "q": it["q"], "slot": it["slot"], "type": type_label(it), "req": it["req"], "lvl": it["lvl"],
                    "icon": it["icon"], "st": st, "src": it["src"][:3], "kind": it["kind"]}
+            if it.get("effects"):
+                row["effects"] = {"en": it["effects"], "fr": it.get("effects_fr") or it["effects"]}
+            if it.get("pct") is not None and zone in GUIDE_RAIDS:
+                row["pct"] = it["pct"]
             items.append(row)
             for b in bosses:
                 if b["name"]["en"] in it["src"]:
                     b["drops"].append(row)
-        raids.append({"id": slug, "zone": zone, "name": {"en": zonename, "fr": zonename}, "info": RAID_INFO.get(zone, {}),
-                      "bosses": bosses, "items": items})
+        info = dict(RAID_INFO.get(zone, {}))
+        if zone in GUIDE_RAIDS:
+            info.update(GUIDE_NOTE)
+            if zone in EXTRA_NOTE:
+                info["extra_note"] = EXTRA_NOTE[zone]
+            info["media"] = {k: v for k, v in RAID_MEDIA.get(zone, {}).items() if k != "shots"}
+            if RAID_INFO.get(zone, {}).get("phases"):
+                info["phases"] = RAID_INFO[zone]["phases"]
+            info["resets"] = [{"region": r, "when": w} for r, w in RESETS]
+            shots = RAID_MEDIA.get(zone, {}).get("shots", {})
+            for b in bosses:
+                b["shot"] = shots.get(b["name"]["en"])
+                b["locked"] = b["name"]["en"] in LOCKED.get(zone, [])
+        for b in bosses:      # rare item level 75 first, then by drop rate
+            b["drops"].sort(key=lambda r: (-(r.get("lvl") or 0), -(r.get("pct") or 0)))
+        raids.append({"id": slug, "zone": zone, "name": {"en": zonename, "fr": zonename}, "info": info,
+                      "bosses": bosses, "items": items,
+                      "source": {"label": "Wowhead", "url": GUIDE_RAIDS[zone]} if zone in GUIDE_RAIDS else None})
 
     # French zone display name, from the client's own Map table when available
     maps_en = {r["ID"]: r["MapName_lang"] for r in read_csv("Map.csv")}
@@ -167,7 +326,7 @@ def main():
             r["name"]["fr"] = maps_fr[map_id[r["name"]["en"]]]
 
     OUT.mkdir(parents=True, exist_ok=True)
-    data = {"build": BUILD, "generated": "2026-10-17", "slots": {str(k): {"en": v[0], "fr": v[1]} for k, v in SLOTS.items()}, "slot_order": SLOT_ORDER,
+    data = {"build": BUILD, "generated": "2026-12-10", "slots": {str(k): {"en": v[0], "fr": v[1]} for k, v in SLOTS.items()}, "slot_order": SLOT_ORDER,
             "primary_stats": PRIMARY_STATS, "secondary_stats": SECONDARY_STATS, "raids": raids,
             "source": {"label": "Wowhead — Forever zone pages (drops, quest rewards and NPCs)", "url": "https://www.wowhead.com/forever/zones/dungeons"}}
     (OUT / "raids.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
