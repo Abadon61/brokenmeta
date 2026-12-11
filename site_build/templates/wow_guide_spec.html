@@ -387,6 +387,33 @@
   <p class="gs-foot">{{ tx.updated.format(date=content.updated) }}</p>
 </section>
 
+{# ---------------------------------------------------------------- BiS ranking per slot (WoWSims, bis_slots.py, 2026-12-11) #}
+{% if bis %}
+<section class="gs-tile" id="gs-bis">
+  <div class="gs-th"><h2 class="gs-h2">{{ bis.h2 }}</h2></div>
+  <p class="rs-hint">{{ bis.p }}</p>
+  <p class="bis-sum">{{ bis.summary }}</p>
+  <div class="bis-grid">
+    {% for sl in bis.slots %}
+    <div class="bis-slot{{ ' bis-has-up' if sl.best_up }}">
+      <div class="bis-sh"><span class="bis-sl">{{ sl.label }}</span><span class="bis-n">{{ sl.n }} {{ bis.slot_n }}</span></div>
+      <ol class="bis-list">
+        {% for it in sl['items'] %}
+        <li class="bis-it bis-{{ it.cls }} q{{ it.q }}">
+          <span class="bis-ico">{% if it.icon %}<img src="{{ it.icon }}" alt="" width="28" height="28" loading="lazy">{% endif %}</span>
+          <span class="bis-b">
+            <a class="bis-name" href="https://www.wowhead.com/forever/item={{ it.id }}" rel="noopener nofollow" target="_blank">{{ it.name }}</a>
+            {% if it.src or it.extra %}<span class="bis-src">{% if it.path %}<a href="{{ root }}{{ it.path }}">{{ it.src }}</a>{% else %}{{ it.src }}{% endif %}{% if it.extra %}{{ ' — ' if it.src }}{{ it.extra }}{% endif %}</span>{% endif %}
+          </span>
+          <span class="bis-d">{{ it.delta_txt }}</span>
+        </li>{% endfor %}
+      </ol>
+    </div>{% endfor %}
+  </div>
+  <details class="gs-more"><summary>{{ 'Méthode' if fr else 'Method' }}</summary><p class="rs-hint">{{ bis.method }}</p></details>
+</section>
+{% endif %}
+
 {# ---------------------------------------------------------------- Consumables #}
 <section class="gs-tile" id="gs-cons">
   {% if wsb %}

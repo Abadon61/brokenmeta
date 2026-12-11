@@ -8793,6 +8793,7 @@ def main() -> None:
                     # the spec's simulated build (WoWSims, 2026-11-28): the guide shows the spec page's build and links to it; its old "at launch" block (sim60) is hidden
                     _wsr = next((r for r in _own_rows if r.get("ws")), None)
                     _wsb = wow_rank_ws.guide_block(lang, _wsr, _wow_ranking, zone_path, _prof_info, zone_fr) if _wsr else None
+                    _bis = wow_rank_ws.bis_view(lang, _wsr["spec_id"], _wsb["gear"], zone_fr, zone_path) if _wsb else None      # BiS ranking per slot (bis_slots.py, 2026-12-11)
                     if _wsb and _leveling:          # the leveling order follows the same (simulated) build as the rest of the guide
                         _gt = wow_rank_ws.guide_talents(_wsr["spec_id"], _plc, _pen)
                         if _gt:
@@ -8818,7 +8819,7 @@ def main() -> None:
                                            else f" With the WoWSims engine and its Pre-BiS presets: {_tkn} (other gear, not directly comparable).")
                     _duo_tank = next((_tank_duo(lang, r) for r in _own_rows if r["role"] == "tank" and r.get("aoe")), None)       # 1 enemy against 5 (sim60 ranking.mjs, 2026-11-28)
                     render("wow_guide_spec.html", _spath, lang, active_nav="wow", active_sub="wow-guides", tx=_gx, wow_ui=_wow_ui, cls=_cls, spec=_s, launch=_launch, lx=wow_launch.TX[lang], dg_spec_key=_dg_spec_key, sim_id=_sim_page_id, class_news=_class_news, duo_tank=_duo_tank,
-                           quick=_quick, quick_h2=(wow_guide_seo.QA[lang]["h2"].format(cls=_cn, spec=_sn) if _quick else None), leveling=_leveling, wsb=_wsb, wstx=wow_rank_ws.TX[lang], wsr=_wsr,
+                           bis=_bis, quick=_quick, quick_h2=(wow_guide_seo.QA[lang]["h2"].format(cls=_cn, spec=_sn) if _quick else None), leveling=_leveling, wsb=_wsb, wstx=wow_rank_ws.TX[lang], wsr=_wsr,
                            faq_schema=({"@context": "https://schema.org", "@type": "FAQPage",
                                         "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in _quick]} if _quick else None),
                            rank_info=_rank_info, rotation_steps=_rotation_steps,

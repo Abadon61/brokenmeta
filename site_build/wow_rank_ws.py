@@ -341,3 +341,80 @@ def guide_quick(lang, quick, pg, r, leader, n, fight, cls_name, spec_name):
             x["link"] = {"href": r["page_path"] + "#rk-gear", "label": t["g_fiche"]}
     return quick
 
+
+
+# ---------------------------------------------------------------------------
+# BiS ranking per slot (2026-12-11, user request): wowsims_rank/bis_slots.py puts every candidate item from our dungeon and raid
+# data in the build's slot and simulates the fight again with the WoWSims engine; the gap with the build is the item's value.
+# ---------------------------------------------------------------------------
+BIS = PROJECT / "data" / "wow_bis_slots.json"
+BIS_SLOT = {"finger1": "ring1", "trinket1": "trinket1", "main_hand": "mh", "off_hand": "oh", "ranged": "rng"}
+BIS_TX = {
+    "fr": {"h2": "Classement BiS par emplacement : combien de DPS apporte chaque objet",
+           "p": "Pour chaque emplacement, nous avons mis chaque objet de donjon et de raid à la place de celui du build simulé, puis relancé le combat avec le moteur WoWSims. Le chiffre est l'écart de DPS avec le build : positif, l'objet fait mieux ; négatif, la pièce du build reste meilleure.",
+           "build": "Build", "ref": "pièce du build", "none": "Aucun objet de donjon ou de raid ne fait mieux que la pièce du build.",
+           "method": "{n} combats de {fight} s par essai, même graine aléatoire pour tous les essais (les écarts de moins de {noise} DPS ne sont pas significatifs). Candidats : objets de niveau requis 55 ou plus de nos pages donjon et raid, filtrés par les armes et armures de la classe, les {top} meilleurs par emplacement selon nos poids de stats. L'enchantement de l'emplacement est conservé. Anneaux et bijoux : essayés aux deux places, la meilleure est gardée.",
+           "better": "{n} objets font mieux que le build", "better1": "1 objet fait mieux que le build", "slot_n": "objets testés"},
+    "en": {"h2": "BiS ranking per slot: how much DPS each item brings",
+           "p": "For each slot, we put every dungeon and raid item in place of the simulated build's item and ran the fight again with the WoWSims engine. The number is the DPS gap with the build: positive, the item does better; negative, the build's piece stays better.",
+           "build": "Build", "ref": "build piece", "none": "No dungeon or raid item beats the build's piece.",
+           "method": "{n} fights of {fight} s per try, the same random seed for every try (gaps under {noise} DPS are not significant). Candidates: items with a required level of 55 or more from our dungeon and raid pages, filtered by the class's weapons and armor, the {top} best per slot by our stat weights. The slot's enchantment is kept. Rings and trinkets: tried in both places, the better one is kept.",
+           "better": "{n} items beat the build", "better1": "1 item beats the build", "slot_n": "items tested"},
+}
+
+
+def bis_view(lang, spec_id, gear, zone_fr, zone_path, fight=180):
+    """Per slot: the build's piece (gap 0) among the tested items, best first; None when the spec has no BiS data."""
+    if "bis" not in _CACHE:
+        _CACHE["bis"] = json.loads(BIS.read_text(encoding="utf-8")) if BIS.exists() else {"specs": {}}
+    data = _CACHE["bis"]
+    s = data["specs"].get(spec_id)
+    if not s:
+        return None
+    t = BIS_TX[lang]
+    by_slot = {}
+    for g in gear:
+        by_slot.setdefault(g["slot_key"], []).append(g)
+    fr_names = _fr_items()
+    slots, n_better = [], 0
+    for key, rows in s["slots"].items():
+        gkey = BIS_SLOT.get(key, key)
+        worn = by_slot.get(gkey, []) + (by_slot.get("ring2", []) if gkey == "ring1" else []) + (by_slot.get("trinket2", []) if gkey == "trinket1" else [])
+        if gkey == "mh" and not worn:
+            worn = by_slot.get("th", [])
+        if gkey == "oh" and not worn:
+            worn = by_slot.get("shield", []) + by_slot.get("held", [])
+        lst = [{"ref": True, "name": g["name"], "id": g["id"], "q": g["q"], "icon": g["icon"], "src": g["src"], "path": g["path"], "extra": g["extra"], "delta": 0.0}
+               for g in worn]
+        for x in rows:
+            zn = x["zone"]["en"] if isinstance(x["zone"], dict) else x["zone"]
+            nm = x["name"]["en"] if isinstance(x["name"], dict) else x["name"]
+            lst.append({"ref": False, "name": (fr_names.get(x["id"]) or nm) if lang == "fr" else nm, "id": x["id"], "q": x.get("q") or 1,
+                        "icon": ICON.format(x["icon"]) if x.get("icon") else None, "src": zone_fr(zn, lang), "path": zone_path(zn),
+                        "extra": ", ".join(x.get("src") or []), "delta": x["delta"]})
+            if x["delta"] > 0:
+                n_better += 1
+        lst.sort(key=lambda y: -y["delta"])
+        label = (gear and next((g["slot"] for g in worn), None)) or wow_rank_texts.SLOTS[lang].get(gkey, gkey)
+        if gkey == "ring1":
+            label = "Anneaux" if lang == "fr" else "Rings"
+        elif gkey == "trinket1":
+            label = "Bijoux" if lang == "fr" else "Trinkets"
+        for y in lst:
+            y["delta_txt"] = ("+" if y["delta"] > 0 else "") + num(y["delta"], lang) if not y["ref"] else t["ref"]
+            y["cls"] = "up" if y["delta"] >= 0.5 and not y["ref"] else ("ref" if y["ref"] else ("eq" if y["delta"] > -0.5 else "down"))
+        slots.append({"label": label, "items": lst[:6], "n": len(rows), "best_up": any(y["delta"] >= 0.5 and not y["ref"] for y in lst)})
+    order = {k: i for i, k in enumerate(wow_rank_texts.SLOT_ORDER)}
+    noise = 1.0
+    return {"h2": t["h2"], "p": t["p"], "slots": slots, "slot_n": t["slot_n"], "none": t["none"],
+            "summary": (t["better1"] if n_better == 1 else t["better"].format(n=n_better)) if n_better else t["none"],
+            "method": t["method"].format(n=num(data["iterations"], lang, 0), fight=fight, noise=num(noise, lang, 0), top=data["top"]),
+            "base": num(s["base_dps"], lang)}
+
+
+def _fr_items():
+    if "fr_items" not in _CACHE:
+        f = ROOT / "wowsims_rank" / "wh_fr_names_2026-11-26.json"
+        d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"item": {}}
+        _CACHE["fr_items"] = {int(k): v for k, v in d.get("item", {}).items() if not v.startswith("[")}
+    return _CACHE["fr_items"]

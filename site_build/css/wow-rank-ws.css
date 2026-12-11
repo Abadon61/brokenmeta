@@ -115,3 +115,27 @@
   .wsr-ups li { grid-template-columns: minmax(0, 1fr) 70px 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .wsr-it, .wsr-seg, .wsr-dmg tbody tr { transition: none; } .wsr-it:hover { transform: none; } }
+
+/* ---- BiS ranking per slot (guide, 2026-12-11): one card per slot, the build's piece among the tested items, gap in DPS */
+.bis-sum { margin: 6px 0 14px; font-family: var(--font-mono); font-size: 13px; letter-spacing: .04em; color: var(--cyan); }
+.bis-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+.bis-slot { padding: 10px 12px 8px; border-radius: 11px; background: rgba(13, 18, 69, .55); border: 1px solid var(--border); }
+.bis-slot.bis-has-up { border-color: rgba(94, 242, 255, .35); }
+.bis-sh { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.bis-sl { font-family: var(--font-display); font-size: 15px; color: var(--cream); }
+.bis-n { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+.bis-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.bis-it { --q: #9aa3c7; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 9px; align-items: center; padding: 4px 6px; border-radius: 8px; }
+.bis-it.q2 { --q: #1eff00; } .bis-it.q3 { --q: #4aa3ff; } .bis-it.q4 { --q: #c77bff; } .bis-it.q5 { --q: #ff8000; }
+.bis-it.bis-ref { background: rgba(255, 200, 103, .07); box-shadow: inset 2px 0 0 var(--gold); }
+.bis-ico { width: 28px; height: 28px; border-radius: 6px; overflow: hidden; background: #060930; box-shadow: 0 0 0 1.5px var(--q); }
+.bis-ico img { display: block; width: 100%; height: 100%; }
+.bis-b { display: flex; flex-direction: column; min-width: 0; }
+.bis-name { color: var(--q); font-size: 14px; line-height: 1.25; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bis-name:hover { text-decoration: underline; }
+.bis-src { font-size: 12px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bis-src a { color: var(--text-2); }
+.bis-d { font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.bis-up .bis-d { color: #6dffb0; } .bis-down .bis-d { color: #ff8a9a; } .bis-eq .bis-d { color: var(--text-2); }
+.bis-ref .bis-d { color: var(--gold); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+@media (max-width: 640px) { .bis-grid { grid-template-columns: 1fr; } }
