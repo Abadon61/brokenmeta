@@ -294,7 +294,7 @@ HOTFIXES_1208_1210 = {
             ("h2", "Chasseur et Démoniste : les familiers changent"),
             ("list", [
                 "{up} Vie de base et gain de vie des familiers : [up]+25 %[/up]. **Guérison du familier** (Mend Pet) et **Captation de vie** (Health Funnel) soignent [up]25 % de plus[/up].",
-                "{nerf} Dégâts en auto-attaque des familiers : [nerf]-20 %[/nerf]. Blizzard parle d'un bug qui leur donnait trop de dégâts.",
+                "{nerf} Dégâts en auto-attaque des familiers : [nerf]-20 %[/nerf] selon Blizzard, **-17 %** dans les données du jeu mises en ligne le 9 décembre. Blizzard parle d'un bug qui leur donnait trop de dégâts.",
                 "{nerf} Chasseur : le familier prend désormais son **toucher** sur le toucher à distance du Chasseur (il en avait trop).",
                 "{up} Chasseur, 10 décembre : **Piège explosif** touche à nouveau de façon fiable, active **Entrapment**, et plusieurs Chasseurs peuvent poser leur Piège explosif ou de givre sur la même cible.",
             ]),
@@ -315,13 +315,14 @@ HOTFIXES_1208_1210 = {
             ]),
             ("h2", "Ce que ça change pour toi"),
             ("list", [
-                "Chasseur ou Démoniste : ton familier tient mieux mais tape moins. Notre classement DPS ne tient pas encore compte de la baisse de 20 % ; il sera recalculé.",
+                "Chasseur ou Démoniste : ton familier tient mieux mais tape moins. Recalculé le 11 décembre : Chasseur Maîtrise des bêtes [nerf]-1,7 %[/nerf] (10e → 12e), Précision [nerf]-1,4 %[/nerf] (7e → 9e) ; Survie et Démonologie bougent de moins de 0,5 %.",
                 "Avant un raid, passe par **n'importe quelle capitale** pour les buffs mondiaux.",
                 "Garde tes Pierres de soins en raid : elles rendent 25 % de vie en plus.",
             ]),
+            ("note", "Classement : moteur WoWSims Forever (commit 1d4cfda, 11 décembre 2026), préréglages de wowsims.com exportés le 11 décembre, 12 500 combats de 180 s par préréglage. Ces préréglages ont aussi changé depuis le 5 décembre (combat à Hyjal Summit, rotations du Chasseur) : l'écart ne vient pas que du nerf des familiers."),
         ],
         "faq": [
-            ("Les familiers du Chasseur ont-ils été nerfés dans WoW Forever ?", "Leurs dégâts en auto-attaque baissent de 20 % (correction d'un bug), mais leur vie monte de 25 %, depuis le correctif du 8 décembre 2026."),
+            ("Les familiers du Chasseur ont-ils été nerfés dans WoW Forever ?", "Oui : leurs auto-attaques font 17 % de dégâts en moins dans les données du jeu (20 % annoncés par Blizzard), mais leur vie monte de 25 %, depuis le correctif du 8 décembre 2026. Le Chasseur Maîtrise des bêtes perd 1,7 % de DPS dans notre classement."),
             ("Où obtenir les buffs mondiaux dans WoW Forever ?", "Dans les six capitales depuis le 9 décembre 2026 ; ils ne s'appliquent plus dans les zones de départ humaines et orques."),
         ],
         "links": [
@@ -346,7 +347,7 @@ HOTFIXES_1208_1210 = {
             ("h2", "Hunter and Warlock: pet changes"),
             ("list", [
                 "{up} Pet base health and health scaling: [up]+25%[/up]. **Mend Pet** and **Health Funnel** heal [up]25% more[/up].",
-                "{nerf} Pet auto-attack damage: [nerf]-20%[/nerf]. Blizzard calls it a bug that gave them too much damage.",
+                "{nerf} Pet auto-attack damage: [nerf]-20%[/nerf] per Blizzard, **-17%** in the game data pushed on December 9. Blizzard calls it a bug that gave them too much damage.",
                 "{nerf} Hunter: pets now take their **hit chance** from the Hunter's ranged hit (they had too much).",
                 "{up} Hunter, December 10: **Explosive Trap** hits reliably again, triggers **Entrapment**, and several Hunters can keep their Explosive or Frost Trap on the same target.",
             ]),
@@ -367,13 +368,14 @@ HOTFIXES_1208_1210 = {
             ]),
             ("h2", "What it means for you"),
             ("list", [
-                "Hunter or Warlock: your pet survives better but hits less. Our DPS ranking does not include the 20% cut yet; it will be recomputed.",
+                "Hunter or Warlock: your pet survives better but hits less. Recomputed on December 11: Beast Mastery Hunter [nerf]-1.7%[/nerf] (10th → 12th), Marksmanship [nerf]-1.4%[/nerf] (7th → 9th); Survival and Demonology move by less than 0.5%.",
                 "Before a raid, stop in **any capital city** for world buffs.",
                 "Keep Healthstones in raids: they heal 25% more.",
             ]),
+            ("note", "Ranking: WoWSims Forever engine (commit 1d4cfda, December 11, 2026), wowsims.com presets exported on December 11, 12,500 fights of 180 s per preset. Those presets also changed since December 5 (fight in Hyjal Summit, Hunter rotations): the gap is not only the pet nerf."),
         ],
         "faq": [
-            ("Were Hunter pets nerfed in WoW Forever?", "Their auto-attack damage drops by 20% (a bug fix), but their health goes up 25%, since the December 8, 2026 hotfix."),
+            ("Were Hunter pets nerfed in WoW Forever?", "Yes: their auto attacks deal 17% less damage in the game data (Blizzard announced 20%), but their health goes up 25%, since the December 8, 2026 hotfix. Beast Mastery Hunter loses 1.7% DPS in our ranking."),
             ("Where do you get world buffs in WoW Forever?", "In all six capital cities since December 9, 2026; they no longer apply in the human and orc starting zones."),
         ],
         "links": [
