@@ -1,0 +1,146 @@
+/* Article "best BiS items per spec" (2026-12-11) - direction: arcane scanner.
+   Tokens: everything derives from the Arcane theme (theme_arcane.css); one accent (cyan), gold for the build reference,
+   class colours only as data (one per spec). The radar is the only spectacle; the rest is calm. */
+.bisx {
+  --bx-bg: rgba(10, 7, 25, .72);
+  --bx-surface: rgba(23, 17, 51, .78);
+  --bx-surface-2: rgba(31, 24, 66, .9);
+  --bx-line: rgba(170, 150, 255, .14);
+  --bx-line-2: rgba(170, 150, 255, .28);
+  --bx-acc: #5ef2ff;
+  --bx-gold: #ffc867;
+  --bx-t1: #efeaff; --bx-t2: #a69fc6; --bx-t3: #857dab;
+  --bx-k-raid: #5ef2ff; --bx-k-rep: #ffc867; --bx-k-craft: #b69cff; --bx-k-dungeon: #857dab;
+  --bx-r1: 6px; --bx-r2: 14px;
+  --bx-ease: cubic-bezier(.16, 1, .3, 1);
+  --bx-mono: var(--font-mono, "Space Mono", ui-monospace, monospace);
+  --bx-display: var(--font-display, "Cal Sans", system-ui, sans-serif);
+  position: relative;
+}
+.bisx .q2 { color: #1eff00; } .bisx .q3 { color: #4aa3ff; } .bisx .q4 { color: #c77bff; } .bisx .q5 { color: #ff8000; }
+
+/* ---------- hero: radar + HUD panel */
+.bisx-hero { margin: 8px 0 28px; padding: 18px 20px 20px; border: 1px solid var(--bx-line); border-radius: var(--bx-r2); overflow: hidden;
+  background: radial-gradient(120% 80% at 30% 40%, rgba(94, 242, 255, .06), transparent 60%), linear-gradient(180deg, #130d2e, #0d0922); }
+.bisx-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: linear-gradient(var(--bx-line) 1px, transparent 1px), linear-gradient(90deg, var(--bx-line) 1px, transparent 1px);
+  background-size: 32px 32px; mask-image: radial-gradient(80% 70% at 40% 50%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(80% 70% at 40% 50%, #000 20%, transparent 75%); }
+.bisx-corner { position: absolute; width: 14px; height: 14px; border: 1.5px solid var(--bx-acc); opacity: .7; z-index: 2; }
+.bisx-corner.tl { top: 8px; left: 8px; border-right: 0; border-bottom: 0; } .bisx-corner.tr { top: 8px; right: 8px; border-left: 0; border-bottom: 0; }
+.bisx-corner.bl { bottom: 8px; left: 8px; border-right: 0; border-top: 0; } .bisx-corner.br { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+.bisx-hud-top { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-family: var(--bx-mono); font-size: 10.5px; letter-spacing: .14em; color: var(--bx-t3); padding: 0 6px 10px; border-bottom: 1px dashed var(--bx-line); }
+.bisx-hud-top span:first-child { color: var(--bx-acc); }
+.bisx-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: center; padding-top: 10px; }
+.bisx-radar-wrap { aspect-ratio: 1; max-width: 460px; width: 100%; margin: 0 auto; }
+.bisx-radar { width: 100%; height: 100%; display: block; overflow: visible; }
+.bisx-ring { fill: none; stroke: var(--bx-line-2); stroke-width: 1; stroke-dasharray: 2 5; }
+.bisx-ring-core { stroke-dasharray: none; stroke: var(--bx-line); }
+.bisx-ring-t { font-family: var(--bx-mono); font-size: 10px; fill: var(--bx-t3); letter-spacing: .06em; }
+.bisx-tick { stroke: var(--bx-line-2); stroke-width: 1; } .bisx-tick.is-major { stroke: var(--bx-acc); opacity: .5; }
+.bisx-beam-edge { stroke: var(--bx-acc); stroke-width: 1.5; opacity: .8; }
+.bisx-spoke { cursor: pointer; outline: none; }
+.bisx-spoke-l { stroke: var(--c); stroke-width: 3; stroke-linecap: round; opacity: .55; transition: opacity .3s var(--bx-ease), stroke-width .3s var(--bx-ease); }
+.bisx-tip-ring { fill: #0a0719; stroke: var(--c); stroke-width: 2; }
+.bisx-spoke image { opacity: .82; transition: opacity .3s var(--bx-ease); }
+.bisx-spoke.is-on .bisx-spoke-l, .bisx-spoke:hover .bisx-spoke-l, .bisx-spoke:focus-visible .bisx-spoke-l { opacity: 1; stroke-width: 5; }
+.bisx-spoke.is-on image, .bisx-spoke:hover image { opacity: 1; }
+.bisx-spoke.is-on .bisx-tip-ring, .bisx-spoke:focus-visible .bisx-tip-ring { stroke-width: 3.5; filter: drop-shadow(0 0 6px var(--c)); }
+.bisx-spoke.is-empty .bisx-spoke-l { opacity: .25; }
+.bisx-core { fill: #0d0922; stroke: var(--bx-acc); stroke-opacity: .35; }
+.bisx-core-k { font-family: var(--bx-mono); font-size: 10px; letter-spacing: .16em; fill: var(--bx-t3); }
+.bisx-core-v { font-family: var(--bx-display); font-size: 34px; fill: var(--bx-t1); font-variant-numeric: tabular-nums; }
+
+.bisx-panel { position: relative; padding: 18px; border: 1px solid var(--bx-line); border-radius: var(--bx-r2); background: var(--bx-surface); min-width: 0; }
+.bisx-panel-k { font-family: var(--bx-mono); font-size: 10.5px; letter-spacing: .16em; color: var(--bx-t3); margin-bottom: 10px; }
+.bisx-panel-k #bxIdx { color: var(--bx-acc); }
+.bisx-spec { display: inline-block; font-family: var(--bx-display); font-size: 21px; line-height: 1.15; color: var(--c); text-decoration: none; margin-bottom: 14px; }
+.bisx-spec:hover { text-decoration: underline; text-underline-offset: 3px; }
+.bisx-item { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; }
+.bisx-item-ico { width: 56px; height: 56px; border-radius: 10px; overflow: hidden; background: #060930; box-shadow: 0 0 0 2px var(--bx-acc), 0 6px 22px rgba(94, 242, 255, .18); }
+.bisx-item-ico img { display: block; width: 100%; height: 100%; }
+.bisx-item-b { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.bisx-item-b b { font-size: 16px; color: var(--bx-t1); line-height: 1.2; }
+.bisx-item-b span { font-size: 12.5px; color: var(--bx-t2); line-height: 1.3; }
+.bisx-gain { margin-top: 16px; display: flex; align-items: baseline; gap: 8px; }
+.bisx-gain span { font-family: var(--bx-display); font-size: 54px; line-height: 1; color: var(--bx-acc); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.bisx-gain em { font-style: normal; font-family: var(--bx-mono); font-size: 12px; letter-spacing: .14em; color: var(--bx-t3); }
+.bisx-rel { font-family: var(--bx-mono); font-size: 12px; color: var(--bx-t2); margin-top: 6px; }
+.bisx-hint { margin: 14px 0 0; font-size: 12px; color: var(--bx-t3); }
+
+/* ---------- leaderboard */
+.bisx-board { display: flex; flex-direction: column; gap: 4px; margin: 10px 0 22px; }
+.bisx-row { display: grid; grid-template-columns: 26px minmax(130px, 1.1fr) minmax(0, 1.6fr) minmax(60px, 1fr) 54px; gap: 12px; align-items: center;
+  padding: 8px 12px; border-radius: var(--bx-r1); background: var(--bx-surface); border: 1px solid transparent; transition: border-color .25s var(--bx-ease), background-color .25s var(--bx-ease); }
+.bisx-row:hover { border-color: var(--bx-line-2); background: var(--bx-surface-2); }
+.bisx-rk { font-family: var(--bx-mono); font-size: 11px; color: var(--bx-t3); }
+.bisx-row-spec { color: var(--bx-t2); text-decoration: none; font-size: 13.5px; line-height: 1.2; border-left: 3px solid var(--c); padding-left: 8px; }
+.bisx-row-spec b { color: var(--c); font-weight: 600; }
+.bisx-row-it { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 9px; align-items: center; min-width: 0; }
+.bisx-row-it img { grid-row: span 2; border-radius: 5px; box-shadow: 0 0 0 1px var(--bx-line-2); }
+.bisx-row-it a { font-size: 14px; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bisx-row-it small { font-size: 11.5px; color: var(--bx-t3); }
+.bisx-row-bar { height: 6px; border-radius: 3px; background: var(--bx-line); overflow: hidden; }
+.bisx-row-bar i { display: block; height: 100%; width: var(--w); background: linear-gradient(90deg, color-mix(in srgb, var(--c) 40%, transparent), var(--c)); border-radius: 3px;
+  transform-origin: left; transform: scaleX(0); transition: transform 1s var(--bx-ease); }
+.bisx-row.is-in .bisx-row-bar i { transform: scaleX(1); }
+.bisx-row-v { font-family: var(--bx-mono); font-size: 14px; text-align: right; color: var(--bx-acc); font-variant-numeric: tabular-nums; }
+.bisx-none { color: var(--bx-t3); font-size: 13px; }
+
+/* ---------- source split */
+.bisx-src { margin: 10px 0 22px; }
+.bisx-src-bar { display: flex; gap: 3px; height: 14px; border-radius: 7px; overflow: hidden; }
+.bisx-src-bar span { transform-origin: left; transform: scaleX(0); transition: transform 1.1s var(--bx-ease); }
+.bisx-src.is-in .bisx-src-bar span { transform: scaleX(1); }
+.bisx-src-bar .bx-k-raid, .bisx-src-leg .bx-k-raid i { background: var(--bx-k-raid); }
+.bisx-src-bar .bx-k-rep, .bisx-src-leg .bx-k-rep i { background: var(--bx-k-rep); }
+.bisx-src-bar .bx-k-craft, .bisx-src-leg .bx-k-craft i { background: var(--bx-k-craft); }
+.bisx-src-bar .bx-k-dungeon, .bisx-src-leg .bx-k-dungeon i { background: var(--bx-k-dungeon); }
+.bisx-src-leg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.bisx-src-leg div { padding: 10px 12px; border-radius: var(--bx-r1); background: var(--bx-surface); border: 1px solid var(--bx-line); display: grid; grid-template-columns: 10px auto 1fr; column-gap: 8px; align-items: baseline; }
+.bisx-src-leg i { width: 10px; height: 10px; border-radius: 2px; align-self: center; }
+.bisx-src-leg b { font-family: var(--bx-display); font-size: 24px; color: var(--bx-t1); font-weight: 400; }
+.bisx-src-leg span { font-size: 13px; color: var(--bx-t2); }
+.bisx-src-leg em { grid-column: 2 / -1; font-style: normal; font-family: var(--bx-mono); font-size: 11px; color: var(--bx-t3); letter-spacing: .06em; }
+
+/* ---------- per-spec cards */
+.bisx-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; margin: 10px 0 22px; }
+.bisx-card { border-radius: var(--bx-r2); background: var(--bx-surface); border: 1px solid var(--bx-line); overflow: hidden; }
+.bisx-card header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--bx-line);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 16%, transparent), transparent 70%); box-shadow: inset 3px 0 0 var(--c); }
+.bisx-card header a { font-family: var(--bx-display); font-size: 16px; color: var(--c); text-decoration: none; }
+.bisx-card header a:hover { text-decoration: underline; }
+.bisx-card header span { font-family: var(--bx-mono); font-size: 10.5px; color: var(--bx-t3); letter-spacing: .06em; white-space: nowrap; }
+.bisx-card ol { list-style: none; margin: 0; padding: 6px 8px 8px; display: flex; flex-direction: column; gap: 2px; }
+.bisx-card li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 9px; align-items: center; padding: 4px 6px; border-radius: var(--bx-r1); }
+.bisx-card li:hover { background: var(--bx-surface-2); }
+.bisx-card li img { border-radius: 4px; box-shadow: 0 0 0 1px var(--bx-line-2); }
+.bisx-card-b { display: flex; flex-direction: column; min-width: 0; }
+.bisx-card-b a { font-size: 13.5px; text-decoration: none; line-height: 1.25; }
+.bisx-card-b small { font-size: 11.5px; color: var(--bx-t3); line-height: 1.3; }
+.bisx-card-b small a { color: var(--bx-t2); font-size: 11.5px; }
+.bisx-card li b { font-family: var(--bx-mono); font-size: 12.5px; color: #6dffb0; font-weight: 400; font-variant-numeric: tabular-nums; }
+.bisx-card .bisx-none { padding: 12px 14px; margin: 0; }
+
+/* ---------- reveal */
+.bx-reveal { opacity: 0; transform: translateY(10px); transition: opacity .6s var(--bx-ease), transform .6s var(--bx-ease); }
+.bx-reveal.is-in { opacity: 1; transform: none; }
+
+@media (max-width: 860px) {
+  .bisx-grid { grid-template-columns: 1fr; }
+  .bisx-radar-wrap { max-width: 400px; }
+}
+@media (max-width: 640px) {
+  .bisx-hero { padding: 14px 12px 14px; }
+  .bisx-gain span { font-size: 44px; }
+  .bisx-row { grid-template-columns: 22px minmax(0, 1fr) 50px; row-gap: 6px; }
+  .bisx-row-spec { grid-column: 2 / 3; }
+  .bisx-row-v { grid-column: 3; grid-row: 1; }
+  .bisx-row-it { grid-column: 2 / 4; }
+  .bisx-row-bar { grid-column: 2 / 4; }
+  .bisx-src-leg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bx-reveal, .bisx-row-bar i, .bisx-src-bar span { transition: none; opacity: 1; transform: none; }
+  .bisx-beam { display: none; }
+}

@@ -1,0 +1,126 @@
+"""WoW: Forever article "best BiS items per spec" (2026-12-11), skill brokenmeta-article + web-design-futuriste.
+Every number comes from data/wow_bis_slots.json (site_build/wowsims_rank/bis_slots.py, WoWSims engine 1d4cfda, 5000 fights
+of 180 s per try, same seed), read on 2026-12-11. The visual blocks (bislab_*) are drawn from that file at build time
+(wow_article_bis.py); the numbers typed in the text below must be updated by hand when the file is recomputed."""
+
+I = "https://wow.zamimg.com/images/wow/icons/large/"
+
+BIS_ARTICLE = {
+    "slug": "meilleurs-objets-bis-wow-forever-par-spe-gain-dps",
+    "format": "guide",
+    "date": "2026-12-11",
+    "updated": "2026-12-11",
+    "draft": False,
+    "tag": "news",
+    "kind": None,
+    "class": None,
+    "bislab": True,
+    "image": I + "inv_polearm_2h_raidbarrowc60_d_01.jpg",
+    "sources": [
+        ("WoWSims Forever (moteur de simulation, licence MIT), commit 1d4cfda du 11 déc. 2026", "https://github.com/wowsims/forever"),
+        ("WoWSims Forever : builds Pre-BiS publiés par spé (exportés le 11 déc. 2026)", "https://www.wowsims.com/forever/"),
+        ("Wowhead : guides de butin des raids Forever (9 déc. 2026)", "https://www.wowhead.com/forever/news/forever-raid-compendium-barrow-deeps-onyxias-lair-and-hyjal-summit-384159"),
+    ],
+    "fr": {
+        "title": "Meilleurs objets BiS WoW Forever par spé : gain DPS",
+        "description": "126 objets battent les builds Pre-BiS : jusqu'à +17,7 DPS (Strataspike). Le meilleur objet de chaque spé, simulé avec le moteur WoWSims.",
+        "h1": "Meilleurs objets BiS de WoW Forever par spé : combien de DPS chaque objet apporte",
+        "lede": "Nous avons essayé chaque objet de donjon, de raid, d'artisanat et de réputation de niveau 55 et plus à la place des pièces du build Pre-BiS de **WoWSims**, pour les **20 spés DPS** de **WoW Forever**. Résultat au 11 décembre : **126 objets** font mieux que le build, et le plus gros gain est [up]+17,7 DPS[/up] avec **Strataspike** pour le Chasseur Survie.",
+        "summary": [
+            "**Strataspike** (The Barrow Deeps) : [up]+17,7 DPS[/up] pour le Chasseur Survie, le plus gros gain de toutes les spés.",
+            "**Ironbark Staff** (réputation Exalté, Ligue d'Arathor ou Profanateurs) est le meilleur objet de **6 spés de lanceur de sorts**, de [up]+2,4[/up] à [up]+13,4 DPS[/up].",
+            "**58 %** des améliorations viennent des raids, **27 %** de la réputation, **13 %** de l'artisanat et **2 %** des donjons.",
+            "Le **Mage Givre** est la seule spé où [eq]aucun objet ne bat le build[/eq] simulé.",
+        ],
+        "body": [
+            ("bislab_hero", None),
+            ("h2", "Le meilleur objet BiS de chaque spé dans WoW Forever"),
+            ("p", "Le classement ci-dessous donne, pour chaque spé, l'objet qui rapporte le plus de DPS quand il remplace une pièce du build simulé. La barre est proportionnelle au gain ; le chiffre est l'écart avec le build en DPS."),
+            ("bislab_board", None),
+            ("p", "Les gains restent modestes : **1,7 % au maximum** du DPS du build. Les builds Pre-BiS publiés par WoWSims sont déjà très optimisés ; un objet de raid ne vaut le coup que s'il bat la pièce que vous portez déjà."),
+            ("h2", "Raid, réputation ou artisanat : d'où viennent les objets BiS ?"),
+            ("bislab_sources", None),
+            ("list", [
+                "**Raids** : les armes font la différence. Strataspike et Crystalstring Hornbow (The Barrow Deeps) pour les Chasseurs, **Abysswalker Greathammer** (Hyjal Summit) pour le Chaman Amélioration ([up]+10 DPS[/up]) et le Druide farouche ([up]+6,5[/up]), **Ancient Cornerstone Grimoire** (Onyxia) pour le Mage Arcanes ([up]+13,3[/up]).",
+                "**Réputation** : **Ironbark Staff** au rang Exalté auprès de la Ligue d'Arathor (Alliance) ou des Profanateurs (Horde) bat même **Key to the Kingdom** d'Onyxia pour le Prêtre Ombre, le Druide Équilibre, le Chaman Élémentaire et les Démonistes. Les épaulières Exalté de Theramore ou des Darkspear valent [up]+10,6 à +10,9 DPS[/up] aux Chasseurs Précision et Maîtrise des bêtes.",
+                "**Artisanat** : la Forge fournit **Shoulders of Glory**, meilleur objet du Guerrier Fureur ([up]+8 DPS[/up]) et du Guerrier Armes ([up]+5,5[/up]). Les Démonistes gagnent [up]+7 à +9 DPS[/up] avec **Demonheart Spaulders**.",
+                "**Donjons** : seulement 3 améliorations sur 126. Les pièces de donjon sont déjà dans les builds Pre-BiS.",
+            ]),
+            ("h2", "Toutes les améliorations, spé par spé"),
+            ("p", "Chaque carte liste les objets qui font mieux que le build de la spé, du plus gros gain au plus petit, avec l'emplacement et la source. Le guide de chaque spé détaille aussi les objets qui font moins bien."),
+            ("bislab_specs", None),
+            ("h2", "Comment nous avons calculé le gain de chaque objet"),
+            ("p", "Pour chaque spé, nous partons du meilleur build **Pre-BiS** publié par WoWSims (talents, équipement, enchantements, consommables, buffs de raid). Pour chaque emplacement, nous remplaçons la pièce par un candidat en gardant l'enchantement, puis nous relançons **5 000 combats de 180 secondes** contre un boss de raid, avec la même graine aléatoire que le build."),
+            ("list", [
+                "Candidats : objets de niveau requis 55 ou plus de nos pages donjon et raid, plus les objets d'artisanat et de réputation disponibles aujourd'hui (base d'objets WoWSims). Les récompenses de la Progéniture de Nozdormu sont exclues, elles arrivent avec Ahn'Qiraj.",
+                "Les 10 meilleurs candidats par emplacement selon nos poids de stats, filtrés par les armes et armures de la classe (pas d'arme d'hast ni de pugilat pour le Chaman, deux-mains seulement en Amélioration et en farouche).",
+                "Anneaux et bijoux : essayés aux deux places, la meilleure est gardée.",
+                "Les gains [eq]ne s'additionnent pas[/eq] : deux objets qui donnent du toucher peuvent dépasser le plafond ensemble. Un écart de moins de 1 DPS n'est pas significatif.",
+            ]),
+            ("note", "Moteur WoWSims Forever, commit 1d4cfda du 11 décembre 2026 ; builds Pre-BiS exportés de wowsims.com le même jour ; combat à Hyjal Summit. Les tanks et les soigneurs ne sont pas classés ici."),
+        ],
+        "faq": [
+            ("Quel est le meilleur objet BiS de WoW Forever ?", "En gain de DPS sur un build Pre-BiS, c'est Strataspike (The Barrow Deeps) pour le Chasseur Survie : +17,7 DPS. Viennent ensuite Ring of Violet Diamonds pour le Paladin Vindicte (+15,9) et Ironbark Staff pour le Démoniste Affliction (+13,4)."),
+            ("Faut-il monter la réputation de la Ligue d'Arathor ou des Profanateurs ?", "Oui pour les lanceurs de sorts : leur Ironbark Staff au rang Exalté est le meilleur objet de 6 spés, de +2,4 à +13,4 DPS, devant le bâton d'Onyxia."),
+            ("Quels objets d'artisanat sont BiS dans WoW Forever ?", "Shoulders of Glory (Forge) pour les Guerriers Fureur et Armes, Titanic Leggings pour le Guerrier, Demonheart Spaulders pour les Démonistes."),
+            ("Pourquoi le Mage Givre n'a aucun objet BiS ?", "Aucun objet testé ne fait mieux que les pièces de son build Pre-BiS : le build WoWSims est déjà le meilleur avec les objets disponibles aujourd'hui."),
+        ],
+        "links": [
+            ("Tier list WoW Forever : meilleures classes", "wow-forever/tier-list/"),
+            ("Tous les raids de WoW Forever", "wow-forever/raids/"),
+            ("Guides des classes et spés WoW Forever", "wow-forever/classes/"),
+            ("Métiers WoW Forever", "wow-forever/professions/"),
+        ],
+    },
+    "en": {
+        "title": "Best BiS items per spec in WoW Forever: DPS gains",
+        "description": "126 items beat the Pre-BiS builds: up to +17.7 DPS (Strataspike). The best item for every spec, simulated with the WoWSims engine.",
+        "h1": "Best BiS items per spec in WoW Forever: how much DPS each item brings",
+        "lede": "We tried every dungeon, raid, crafted and reputation item of level 55 and up in place of the pieces of **WoWSims'** Pre-BiS build, for the **20 DPS specs** of **WoW Forever**. Result on December 11: **126 items** beat the build, and the biggest gain is [up]+17.7 DPS[/up] with **Strataspike** for Survival Hunters.",
+        "summary": [
+            "**Strataspike** (The Barrow Deeps): [up]+17.7 DPS[/up] for Survival Hunters, the biggest gain of all specs.",
+            "**Ironbark Staff** (Exalted reputation, League of Arathor or Defilers) is the best item of **6 caster specs**, from [up]+2.4[/up] to [up]+13.4 DPS[/up].",
+            "**58%** of the upgrades come from raids, **27%** from reputation, **13%** from crafting and **2%** from dungeons.",
+            "**Frost Mage** is the only spec where [eq]no item beats the simulated build[/eq].",
+        ],
+        "body": [
+            ("bislab_hero", None),
+            ("h2", "The best BiS item of every spec in WoW Forever"),
+            ("p", "The ranking below gives, for each spec, the item that brings the most DPS when it replaces a piece of the simulated build. The bar is proportional to the gain; the number is the DPS gap with the build."),
+            ("bislab_board", None),
+            ("p", "The gains stay small: **1.7% at most** of the build's DPS. The Pre-BiS builds WoWSims publishes are already well optimised; a raid item is only worth it if it beats the piece you already wear."),
+            ("h2", "Raid, reputation or crafting: where do BiS items come from?"),
+            ("bislab_sources", None),
+            ("list", [
+                "**Raids**: weapons make the difference. Strataspike and Crystalstring Hornbow (The Barrow Deeps) for Hunters, **Abysswalker Greathammer** (Hyjal Summit) for Enhancement Shamans ([up]+10 DPS[/up]) and Feral Druids ([up]+6.5[/up]), **Ancient Cornerstone Grimoire** (Onyxia) for Arcane Mages ([up]+13.3[/up]).",
+                "**Reputation**: **Ironbark Staff** at Exalted with the League of Arathor (Alliance) or the Defilers (Horde) even beats Onyxia's **Key to the Kingdom** for Shadow Priests, Balance Druids, Elemental Shamans and Warlocks. The Exalted shoulders from Theramore or the Darkspear are worth [up]+10.6 to +10.9 DPS[/up] to Marksmanship and Beast Mastery Hunters.",
+                "**Crafting**: Blacksmithing makes **Shoulders of Glory**, the best item for Fury ([up]+8 DPS[/up]) and Arms Warriors ([up]+5.5[/up]). Warlocks gain [up]+7 to +9 DPS[/up] with **Demonheart Spaulders**.",
+                "**Dungeons**: only 3 upgrades out of 126. Dungeon pieces are already in the Pre-BiS builds.",
+            ]),
+            ("h2", "Every upgrade, spec by spec"),
+            ("p", "Each card lists the items that beat the spec's build, biggest gain first, with the slot and the source. Each spec guide also shows the items that do worse."),
+            ("bislab_specs", None),
+            ("h2", "How we measured each item's gain"),
+            ("p", "For each spec we start from the best **Pre-BiS** build WoWSims publishes (talents, gear, enchantments, consumables, raid buffs). For each slot we swap the piece for a candidate, keep the enchantment and run **5,000 fights of 180 seconds** against a raid boss again, with the same random seed as the build."),
+            ("list", [
+                "Candidates: items with a required level of 55 or more from our dungeon and raid pages, plus the crafted and reputation items available today (WoWSims item database). Brood of Nozdormu rewards are left out; they come with Ahn'Qiraj.",
+                "The 10 best candidates per slot by our stat weights, filtered by the class's weapons and armour (no polearms or fist weapons for Shamans, two-handers only for Enhancement and Feral).",
+                "Rings and trinkets: tried in both places, the better one is kept.",
+                "Gains [eq]do not add up[/eq]: two items that give hit can go over the cap together. A gap under 1 DPS is not significant.",
+            ]),
+            ("note", "WoWSims Forever engine, commit 1d4cfda of December 11, 2026; Pre-BiS builds exported from wowsims.com the same day; fight in Hyjal Summit. Tanks and healers are not ranked here."),
+        ],
+        "faq": [
+            ("What is the best BiS item in WoW Forever?", "In DPS gained over a Pre-BiS build, Strataspike (The Barrow Deeps) for Survival Hunters: +17.7 DPS. Then Ring of Violet Diamonds for Retribution Paladins (+15.9) and Ironbark Staff for Affliction Warlocks (+13.4)."),
+            ("Should I farm League of Arathor or Defilers reputation?", "Yes for casters: their Exalted Ironbark Staff is the best item of 6 specs, from +2.4 to +13.4 DPS, ahead of Onyxia's staff."),
+            ("Which crafted items are BiS in WoW Forever?", "Shoulders of Glory (Blacksmithing) for Fury and Arms Warriors, Titanic Leggings for Warriors, Demonheart Spaulders for Warlocks."),
+            ("Why does Frost Mage have no BiS item?", "No tested item beats the pieces of its Pre-BiS build: the WoWSims build is already the best with the items available today."),
+        ],
+        "links": [
+            ("WoW Forever tier list: best classes", "wow-forever/tier-list/"),
+            ("All WoW Forever raids", "wow-forever/raids/"),
+            ("WoW Forever class and spec guides", "wow-forever/classes/"),
+            ("WoW Forever professions", "wow-forever/professions/"),
+        ],
+    },
+}

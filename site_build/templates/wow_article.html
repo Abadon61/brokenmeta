@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "macros.html" as m %}
+{% import "wow_article_bislab.html" as bl %}
 {% set fr = lang == 'fr' %}
 {% set I = 'https://wow.zamimg.com/images/wow/icons/large/' %}
 {% block title %}{{ art.title }}{% endblock %}
@@ -7,6 +8,7 @@
 {% block og_type %}article{% endblock %}
 {% block og_image %}{% if banner %}{{ BASE_URL }}{{ banner }}{% else %}{{ image if image.startswith('http') else BASE_URL ~ image }}{% endif %}{% endblock %}
 {% block extra_head %}
+{% if bislab %}<link rel="stylesheet" href="{{ root }}assets/css/wow-article-bis.css?v={{ page_css_v('wow-article-bis.css') }}">{% endif %}
 {% if draft or noindex %}<meta name="robots" content="noindex,follow">{% endif %}
 <meta property="article:published_time" content="{{ date }}">
 <meta property="article:modified_time" content="{{ updated }}">
@@ -42,6 +44,10 @@
     {% elif kind_ == 'note' %}<p class="wow-note art-note">{{ x|artfmt(lang) }}</p>
     {% elif kind_ == 'table' %}<div class="wow-table-wrap"><table class="wow-table"><thead><tr>{% for h in x.head %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for r in x.rows %}<tr>{% for c in r %}<td>{{ c|artfmt(lang) }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
     {% elif kind_ == 'cards' %}<div class="art-cards">{% for icon, t, sub, k in x %}<div class="art-card art-card-{{ k }}"><img src="{{ I ~ icon }}.jpg" alt="" width="56" height="56" loading="lazy"><div><span class="chg chg-{{ k }}">{{ ('{' ~ k ~ '}')|artfmt(lang)|striptags }}</span><b>{{ t }}</b><span>{{ sub }}</span></div></div>{% endfor %}</div>
+    {% elif kind_ == 'bislab_hero' and bislab %}{{ bl.hero(bislab, lang, root) }}
+    {% elif kind_ == 'bislab_board' and bislab %}{{ bl.board(bislab, lang, root) }}
+    {% elif kind_ == 'bislab_sources' and bislab %}{{ bl.sources(bislab, lang, root) }}
+    {% elif kind_ == 'bislab_specs' and bislab %}{{ bl.specs(bislab, lang, root) }}
     {% elif kind_ == 'bars' %}{% set mx = x.rows|map(attribute=2)|max %}
     <div class="art-bars" role="img" aria-label="{{ x.unit }}">
       {% for label, b, a in x.rows %}
@@ -74,4 +80,5 @@
   </aside>
   </div>
 </article>
+{% if bislab %}{{ bl.script() }}{% endif %}
 {% endblock %}

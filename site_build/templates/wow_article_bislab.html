@@ -1,0 +1,152 @@
+{# Visual blocks of the article "best BiS items per spec" (2026-12-11), data from wow_article_bis.build (data/wow_bis_slots.json).
+   Direction: "arcane scanner" - one radar sweeps the 20 specs and reads each spec's best upgrade aloud on the HUD panel;
+   everything else on the page is calm (board, source split, per-spec cards). #}
+{% set WI = 'https://wow.zamimg.com/images/wow/icons/medium/' %}
+
+{% macro hero(B, lang, root) %}{% set fr = lang == 'fr' %}
+{% set N = B.specs|length %}{% set R0 = 92 %}{% set R1 = 262 %}
+<section class="bisx bisx-hero" aria-label="{{ 'Radar des meilleurs objets par spé' if fr else 'Radar of the best item per spec' }}">
+  <span class="bisx-corner tl"></span><span class="bisx-corner tr"></span><span class="bisx-corner bl"></span><span class="bisx-corner br"></span>
+  <div class="bisx-hud-top"><span>BIS-SCAN // WOWSIMS {{ B.commit.split(' ')[0][:7] }}</span><span>{{ B.n_specs }} {{ 'SPÉS' if fr else 'SPECS' }} · {{ B.total }} {{ 'AMÉLIORATIONS' if fr else 'UPGRADES' }}</span></div>
+  <div class="bisx-grid">
+    <div class="bisx-radar-wrap">
+      <svg class="bisx-radar" viewBox="0 0 600 600" role="img" aria-label="{{ 'Gain de DPS du meilleur objet de chaque spé, en rayon' if fr else 'DPS gain of each spec\'s best item, as a spoke' }}">
+        <defs>
+          <radialGradient id="bxGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--bx-acc)" stop-opacity=".16"/><stop offset="1" stop-color="var(--bx-acc)" stop-opacity="0"/></radialGradient>
+          <clipPath id="bxTip"><circle r="15"/></clipPath>
+        </defs>
+        <circle cx="300" cy="300" r="290" fill="url(#bxGlow)"/>
+        {% for v in [5, 10, 15] %}{% set rr = R0 + (R1 - R0) * v / B.top %}
+        <circle class="bisx-ring" cx="300" cy="300" r="{{ rr|round(1) }}"/>
+        <text class="bisx-ring-t" x="{{ (300 + rr * 0.1564 + 3)|round(1) }}" y="{{ (300 - rr * 0.9877 - 3)|round(1) }}">+{{ v }}</text>{% endfor %}
+        <circle class="bisx-ring bisx-ring-core" cx="300" cy="300" r="{{ R0 }}"/>
+        {% for i in range(72) %}{% set a = i * 5 %}<line class="bisx-tick{{ ' is-major' if i % 6 == 0 }}" x1="300" y1="{{ 300 - 284 }}" x2="300" y2="{{ 300 - (276 if i % 6 == 0 else 280) }}" transform="rotate({{ a }} 300 300)"/>{% endfor %}
+        <g class="bisx-beam" id="bxBeam"><path d="M300 300 L300 12 A288 288 0 0 1 {{ (300 + 288 * 0.3420)|round(1) }} {{ (300 - 288 * 0.9397)|round(1) }} Z" fill="url(#bxBeamG)"/><line x1="300" y1="300" x2="300" y2="12" class="bisx-beam-edge"/></g>
+        <defs><linearGradient id="bxBeamG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--bx-acc)" stop-opacity=".30"/><stop offset="1" stop-color="var(--bx-acc)" stop-opacity="0"/></linearGradient></defs>
+        {% for x in B.specs %}{% set ang = 360 * loop.index0 / N %}{% set len = R0 + (R1 - R0) * (x.best.delta if x.best else 0) / B.top %}
+        <g class="bisx-spoke{{ ' is-empty' if not x.best }}" data-i="{{ loop.index0 }}" tabindex="0" role="button" aria-label="{{ x.class_name }} {{ x.spec_name }} : {{ x.best.name if x.best else ('aucun objet ne bat le build' if fr else 'no item beats the build') }} {{ x.best_txt }} DPS" style="--c: {{ x.color }}" transform="rotate({{ ang|round(2) }} 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="{{ 300 - R0 }}" x2="300" y2="{{ (300 - len)|round(1) }}"/>
+          <g transform="translate(300 {{ (300 - len - (17 if x.best else 0))|round(1) }}) rotate({{ (-ang)|round(2) }})">
+            {% if x.best %}<circle class="bisx-tip-ring" r="17"/><image href="{{ WI }}{{ x.best.icon_name }}.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            {% else %}<circle class="bisx-tip-ring" r="6"/>{% endif %}
+          </g>
+        </g>{% endfor %}
+        <circle class="bisx-core" cx="300" cy="300" r="{{ R0 - 14 }}"/>
+        <text class="bisx-core-k" x="300" y="284" text-anchor="middle">{{ 'MEILLEUR OBJET' if fr else 'BEST ITEM' }}</text>
+        <text class="bisx-core-v" x="300" y="318" text-anchor="middle" id="bxCoreV">{{ B.specs[0].best_txt }}</text>
+        <text class="bisx-core-k" x="300" y="340" text-anchor="middle">DPS</text>
+      </svg>
+    </div>
+    <div class="bisx-panel" id="bxPanel" aria-live="polite">
+      <div class="bisx-panel-k"><span id="bxIdx">01</span>/{{ '%02d'|format(N) }} · <span>{{ 'LECTURE' if fr else 'READOUT' }}</span></div>
+      {% set x = B.specs[0] %}
+      <a class="bisx-spec" id="bxSpec" href="{{ root }}{{ x.guide }}" style="--c: {{ x.color }}">{{ x.class_name }} {{ x.spec_name }}</a>
+      <div class="bisx-item">
+        <span class="bisx-item-ico"><img id="bxIco" src="{{ WI }}{{ x.best.icon_name }}.jpg" alt="" width="56" height="56"></span>
+        <span class="bisx-item-b"><b id="bxName">{{ x.best.name }}</b><span id="bxSrc">{{ x.best.slot }} · {{ x.best.src }}</span></span>
+      </div>
+      <div class="bisx-gain"><span id="bxGain">{{ x.best_txt }}</span><em>DPS</em></div>
+      <div class="bisx-rel" id="bxRel">{{ '+' ~ x.best_rel }} {{ 'sur' if fr else 'on' }} {{ x.base_txt }} DPS {{ 'du build' if fr else 'build' }}</div>
+      <p class="bisx-hint">{{ 'Survolez ou touchez un rayon pour lire une spé.' if fr else 'Hover or tap a spoke to read a spec.' }}</p>
+    </div>
+  </div>
+  <script type="application/json" id="bxData">{{ B.hero_json|safe }}</script>
+</section>
+{% endmacro %}
+
+{% macro board(B, lang, root) %}{% set fr = lang == 'fr' %}
+<div class="bisx bisx-board">
+  {% for x in B.specs %}
+  <div class="bisx-row bx-reveal" style="--c: {{ x.color }}; --w: {{ x.pct }}%">
+    <span class="bisx-rk">{{ '%02d'|format(loop.index) }}</span>
+    <a class="bisx-row-spec" href="{{ root }}{{ x.guide }}">{{ x.class_name }} <b>{{ x.spec_name }}</b></a>
+    {% if x.best %}
+    <span class="bisx-row-it"><img src="{{ WI }}{{ x.best.icon_name }}.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item={{ x.best.id }}" rel="noopener nofollow" target="_blank" class="q{{ x.best.q }}">{{ x.best.name }}</a><small>{{ x.best.slot }} · {{ x.best.kind_label }}</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">{{ x.best_txt }}</span>
+    {% else %}
+    <span class="bisx-row-it bisx-none">{{ 'Aucun objet ne bat le build actuel' if fr else 'No item beats the current build' }}</span><span class="bisx-row-bar"></span><span class="bisx-row-v">0</span>
+    {% endif %}
+  </div>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro sources(B, lang, root) %}{% set fr = lang == 'fr' %}
+<div class="bisx bisx-src bx-reveal">
+  <div class="bisx-src-bar" role="img" aria-label="{% for s in B.sources %}{{ s.label }} {{ s.n }}{{ ', ' if not loop.last }}{% endfor %}">{% for s in B.sources %}<span class="bx-k-{{ s.k }}" style="flex: {{ s.n }}"></span>{% endfor %}</div>
+  <div class="bisx-src-leg">{% for s in B.sources %}<div class="bx-k-{{ s.k }}"><i></i><b>{{ s.n }}</b><span>{{ s.label }}</span><em>{{ (s.pct|string)|replace('.', ',' if fr else '.') }}{{ ' %' if fr else '%' }}</em></div>{% endfor %}</div>
+</div>
+{% endmacro %}
+
+{% macro specs(B, lang, root) %}{% set fr = lang == 'fr' %}
+<div class="bisx bisx-cards">
+  {% for x in B.specs %}
+  <section class="bisx-card bx-reveal" style="--c: {{ x.color }}">
+    <header><a href="{{ root }}{{ x.guide }}">{{ x.class_name }} {{ x.spec_name }}</a><span>{{ 'build' }} {{ x.base_txt }} DPS</span></header>
+    {% if x.ups %}<ol>{% for u in x.ups %}<li><img src="{{ WI }}{{ u.icon_name }}.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q{{ u.q }}" href="https://www.wowhead.com/forever/item={{ u.id }}" rel="noopener nofollow" target="_blank">{{ u.name }}</a><small>{{ u.slot }} · {% if u.path %}<a href="{{ root }}{{ u.path }}">{{ u.src }}</a>{% else %}{{ u.src }}{% endif %}{% if u.extra %} — {{ u.extra }}{% endif %}</small></span><b>+{{ u.delta_txt[1:] if u.delta_txt.startswith('+') else u.delta_txt }}</b></li>{% endfor %}</ol>
+    {% else %}<p class="bisx-none">{{ "Aucun objet de donjon, de raid, d'artisanat ou de réputation ne fait mieux que le build simulé." if fr else 'No dungeon, raid, crafted or reputation item beats the simulated build.' }}</p>{% endif %}
+  </section>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro script() %}
+<script>
+(function () {
+  var data = document.getElementById('bxData'); if (!data) return;
+  var S = JSON.parse(data.textContent), N = S.length;
+  var beam = document.getElementById('bxBeam'), spokes = [].slice.call(document.querySelectorAll('.bisx-spoke'));
+  var el = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = -1, hold = 0, scr = 0;
+  function scramble(node, text) {                      // the number "decrypts" for 320 ms, then settles on the real value
+    if (reduce) { node.textContent = text; return; }
+    var t0 = performance.now(), id = node._scr = (node._scr || 0) + 1;
+    (function step(t) {
+      if (id !== node._scr) return;
+      var k = (t - t0) / 320;
+      if (k >= 1) { node.textContent = text; return; }
+      node.textContent = text.replace(/\d/g, function () { return Math.floor(Math.random() * 10); });
+      requestAnimationFrame(step);
+    })(t0);
+  }
+  function show(i) {
+    if (i === cur) return; cur = i;
+    var x = S[i];
+    spokes.forEach(function (s, j) { s.classList.toggle('is-on', j === i); });
+    el('bxIdx').textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
+    var a = el('bxSpec'); a.textContent = x.spec; a.href = x.guide; a.style.setProperty('--c', x.color);
+    el('bxName').textContent = x.item; el('bxSrc').textContent = x.src;
+    var ico = el('bxIco'); ico.style.visibility = x.icon ? 'visible' : 'hidden'; if (x.icon) ico.src = x.icon;
+    scramble(el('bxGain'), x.gain); scramble(el('bxCoreV'), x.gain);
+    el('bxRel').textContent = x.rel;
+  }
+  spokes.forEach(function (s, j) {
+    var pick = function () { hold = performance.now() + 6000; show(j); };
+    s.addEventListener('mouseenter', pick); s.addEventListener('focus', pick); s.addEventListener('click', pick);
+  });
+  show(0);
+  if (reduce || !beam) return;
+  var PERIOD = 26000, t0 = performance.now(), visible = true, raf = 0, last = performance.now();
+  function frame(t) {                                   // one loop: rotates the beam and reads the spec it just swept
+    raf = 0;
+    if (!visible || document.hidden) return;
+    var dt = t - last; last = t;
+    if (t < hold) { t0 += dt; }
+    var a = ((t - t0) % PERIOD) / PERIOD * 360;
+    beam.setAttribute('transform', 'rotate(' + a.toFixed(2) + ' 300 300)');
+    if (t >= hold) show(Math.floor(((a + 360 / N / 2) % 360) / (360 / N)) % N);
+    raf = requestAnimationFrame(frame);
+  }
+  function go() { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  new IntersectionObserver(function (e) { visible = e[0].isIntersecting; go(); }).observe(beam.closest('svg'));
+  document.addEventListener('visibilitychange', go);
+  go();
+})();
+(function () {
+  var els = document.querySelectorAll('.bx-reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+  var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+{% endmacro %}

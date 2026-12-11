@@ -75,6 +75,10 @@ FACTION_FR = {"The League of Arathor": "Ligue d'Arathor", "The Defilers": "Les P
 NOT_OPEN = {"Brood of Nozdormu"}
 
 
+# icons of the Forever-only items, missing from the WoWSims database: Wowhead tooltip JSON (nether.wowhead.com/forever/tooltip/item/<id>), cached
+WH_ICONS = json.loads((HERE / "wh_item_icons.json").read_text(encoding="utf-8")) if (HERE / "wh_item_icons.json").exists() else {}
+
+
 def db_pool(known):
     db = json.loads(WS_DB.read_text(encoding="utf-8"))
     fac = {f["id"]: f["name"] for f in db["factions"]}
@@ -132,7 +136,7 @@ def db_pool(known):
         if it.get("classAllowlist"):
             src["classes"] = it["classAllowlist"]
         out.append({"id": it["id"], "name": it["name"], "q": it.get("quality"), "slot": slot, "type": {"en": typ[0], "fr": typ[1]}, "req": it.get("reqLvl"),
-                    "lvl": so.get("ilvl"), "icon": it.get("icon"), "st": st, "src": [], "zone_id": None, **src})
+                    "lvl": so.get("ilvl"), "icon": it.get("icon") or WH_ICONS.get(str(it["id"])), "st": st, "src": [], "zone_id": None, **src})
     return out
 
 

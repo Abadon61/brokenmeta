@@ -396,7 +396,7 @@ def bis_view(lang, spec_id, gear, zone_fr, zone_path, fight=180):
                 src, path = zone_fr(zn, lang), zone_path(zn)
             lst.append({"ref": False, "name": (fr_names.get(x["id"]) or nm) if lang == "fr" else nm, "id": x["id"], "q": x.get("q") or 1,
                         "icon": ICON.format(x["icon"]) if x.get("icon") else None, "src": src, "path": path,
-                        "extra": ", ".join(x.get("src") or []), "delta": x["delta"],
+                        "extra": ", ".join(x.get("src") or []), "delta": x["delta"], "kind": x.get("zone_kind"), "icon_name": x.get("icon"),
                         "en": nm, "rep": x.get("zone_kind") == "rep", "n_rep": (x["zone"]["en"].split(", ")[0] if x.get("zone_kind") == "rep" else None)})
             if x["delta"] > 0:
                 n_better += 1

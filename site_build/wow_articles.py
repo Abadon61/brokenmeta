@@ -2477,3 +2477,6 @@ def page_for(url):
                 return a
     return None
 
+from wow_articles_bis import BIS_ARTICLE  # noqa: E402  (best BiS items per spec, 2026-12-11, data from wow_bis_slots.json)
+ARTICLES.insert(0, BIS_ARTICLE)
+check()

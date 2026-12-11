@@ -57,6 +57,7 @@ import wow_rank_texts  # noqa: E402
 import wow_tierlist  # noqa: E402
 import wow_tierlist_ws  # noqa: E402 -- the DPS ranking from the WoWSims Forever engine
 import wow_rank_ws  # noqa: E402 -- its spec pages (/wow-forever/classement/<spec>/)
+import wow_article_bis  # noqa: E402 -- the "best BiS items per spec" article (2026-12-11)
 import wow_launch  # noqa: E402
 import wow_guide_seo  # noqa: E402
 import wow_guide_leveling  # noqa: E402
@@ -8630,6 +8631,7 @@ def main() -> None:
                 _afaq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a_}} for q, a_ in _atx.get("faq", [])]} if _atx.get("faq") else None
                 render("wow_article.html", _apath, lang, active_nav="wow", active_sub="wow-news", art=_atx, draft=bool(_a.get("draft")), faq_schema=_afaq,
+                       bislab=(wow_article_bis.build(lang, _wow_ranking, zone_fr, zone_path) if _a.get("bislab") else None),
                        noindex=not wow_articles.indexable(_a), fmt=_a.get("format", "article"),
                        format_label=wow_articles.FORMAT_LABEL[_a.get("format", "article")][0 if lang == "fr" else 1],
                        date=_a["date"], updated=_a["updated"], date_label=_news_date(_a["date"], lang), updated_label=_news_date(_a["updated"], lang),
