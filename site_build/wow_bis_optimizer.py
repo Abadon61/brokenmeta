@@ -76,7 +76,7 @@ WEAPON_PROFICIENCY = {
     "hunter": {"Axes", "Two-Handed Axes", "Swords", "Two-Handed Swords", "Polearms", "Staves",
                "Daggers", "Fist Weapons", "Bows", "Crossbows", "Guns"},  # no Maces
     "rogue": {"Axes", "Swords", "Maces", "Daggers", "Fist Weapons", "Bows", "Crossbows", "Guns", "Thrown"},  # one-handed only
-    "shaman": {"Axes", "Two-Handed Axes", "Maces", "Two-Handed Maces", "Polearms", "Staves", "Daggers", "Fist Weapons"},  # no Swords
+    "shaman": {"Axes", "Two-Handed Axes", "Maces", "Two-Handed Maces", "Staves", "Daggers", "Fist Weapons"},  # no Swords, no Polearms (WoWSims class table from the Forever client, checked 2026-12-11)
     "mage": {"Swords", "Daggers", "Staves", "Wands"},
     "priest": {"Maces", "Daggers", "Staves", "Wands"},  # one-handed maces only
     "warlock": {"Swords", "Daggers", "Staves", "Wands"},
@@ -112,15 +112,15 @@ WEAPON_STRUCTURE = {
     "rogue_subtlety": {"main": "1h", "off": "1h"},
     "paladin_retribution": {"main": "2h", "off": None},
     "paladin_protection": {"main": "1h", "off": "shield"},
-    "shaman_enhancement": {"main": "1h", "off": None},  # real dual-wield not modeled by the sim (see ROTATIONS); matched here, not "fixed"
+    "shaman_enhancement": {"main": "2h", "off": None},  # two-hander only (user, 2026-12-11: one-handers and fist weapons are not worth it for Enhancement; WoWSims preset = The Unstoppable Force)
     "shaman_elemental": {"main": "caster", "off": None},  # Shaman has no Wand proficiency
     "mage_fire": {"main": "caster", "off": None, "wand": True},
     "mage_arcane": {"main": "caster", "off": None, "wand": True},
     "mage_frost": {"main": "caster", "off": None, "wand": True},
     "priest_shadow": {"main": "caster", "off": None, "wand": True},
     "druid_balance": {"main": "caster", "off": None},  # Druid has no Wand proficiency
-    "druid_feral": {"main": "1h", "off": None},
-    "druid_feral_tank": {"main": "1h", "off": None},
+    "druid_feral": {"main": "2h", "off": None},       # a two-hander for its stats (WoWSims Cat/Bear presets, 2026-12-11)
+    "druid_feral_tank": {"main": "2h", "off": None},
     "warlock_affliction": {"main": "caster", "off": None, "wand": True},
     "warlock_demonology": {"main": "caster", "off": None, "wand": True},
     "warlock_destruction": {"main": "caster", "off": None, "wand": True},
@@ -460,6 +460,9 @@ def _usable_slots(spec_id, class_id, min_level):
     if min_level >= 40:
         armor |= {"warrior": {"Plate Mail"}, "paladin": {"Plate Mail"}, "hunter": {"Mail"}, "shaman": {"Mail"}}.get(class_id, set())
     weapons = WEAPON_PROFICIENCY.get(class_id, set())
+    if class_id == "shaman":
+        # Shamans can wield fist weapons but do not play them (user, 2026-12-11): never advised, Elemental included
+        weapons = weapons - {"Fist Weapons"}
     if spec_id in ("rogue_assassination", "rogue_subtlety"):
         # Backstab / Ambush need a dagger (Classic rule, assumed in Forever); the sim gives the three
         # rogue specs the same weapon profile, so the dagger requirement is applied here.
@@ -525,6 +528,12 @@ def dungeon_picks(spec_id, items, min_level, race_base_stats, class_bonus_stats,
         # request, 2026-10-10). Stamina, Spirit and the other secondary stats are not part of this test.
         if any(it.get("st", {}).get(p) and _score(w["stats"], _item_stat_contribution(spec_id, {"st": {p: it["st"][p]}})) <= PRIMARY_USEFUL_MIN
                for p in ("str", "agi", "int")):
+            continue
+        # A caster item (spell power or Intelligence, with no Strength / Agility / attack power) is never advised to a physical
+        # spec, Retribution included: the tiny spell-power weight of poisons, shocks or seals let healer maces, spell cloaks and
+        # Intelligence gloves through (user, 2026-12-11). Hybrids (Strength + spell power) stay.
+        _st = it.get("st", {})
+        if not caster and any(_st.get(k) for k in ("spldmg", "splpwr", "int")) and not any(_st.get(k) for k in ("str", "agi", "atkpwr")):
             continue
         # Druid forms (cat/bear) hit with the form's own damage, not the weapon's (Classic rule, assumed
         # unchanged in Forever): a feral druid's weapon only counts for its stats.
