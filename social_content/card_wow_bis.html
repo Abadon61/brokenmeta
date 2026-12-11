@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>WoW Forever — meilleurs objets BiS par spé (carrousel)</title>
+<!-- Carousel of 4 cards (?s=1..4) for the article /wow-forever/actualites/meilleurs-objets-bis-wow-forever-par-spe-gain-dps/ (2026-12-11).
+     Direction: "arcane scanner", same tokens as the article (site Arcane theme); the radar is the one spectacle, on the cover.
+     Data: read from the built article (site_build/dist), so the card always matches the page (bxData JSON + source legend).
+     Hierarchy (composition rules): 1 the number / title, 2 the radar or the board, 3 one line of context, 4 brand + swipe. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cal+Sans&family=Afacad+Flux:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+:root {
+  --bg: #100b26; --bg-deep: #0a0719; --surface: #171133; --surface-2: #1f1842;
+  --line: rgba(170, 150, 255, .16); --line-2: rgba(170, 150, 255, .30);
+  --t1: #efeaff; --t2: #a69fc6; --t3: #857dab;
+  --acc: #5ef2ff; --gold: #ffc867; --up: #6dffb0;
+  --k-raid: #5ef2ff; --k-rep: #ffc867; --k-craft: #b69cff; --k-dungeon: #857dab;
+  --display: 'Cal Sans', system-ui, sans-serif; --body: 'Afacad Flux', system-ui, sans-serif; --mono: 'Space Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #050310; font-family: var(--body); }
+.card { position: relative; width: 1080px; height: 1350px; overflow: hidden; color: var(--t1);
+  background: radial-gradient(70% 50% at 50% 42%, rgba(94, 242, 255, .10), transparent 70%), linear-gradient(180deg, #140d31 0%, var(--bg) 45%, var(--bg-deep) 100%); }
+.grid { position: absolute; inset: 0; opacity: .55;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 54px 54px; }
+.grid::after { content: ""; position: absolute; inset: 0; background: radial-gradient(75% 60% at 50% 45%, transparent 30%, var(--bg-deep) 85%); }
+.corner { position: absolute; width: 34px; height: 34px; border: 3px solid var(--acc); opacity: .75; }
+.corner.tl { top: 30px; left: 30px; border-right: 0; border-bottom: 0; } .corner.tr { top: 30px; right: 30px; border-left: 0; border-bottom: 0; }
+.corner.bl { bottom: 30px; left: 30px; border-right: 0; border-top: 0; } .corner.br { bottom: 30px; right: 30px; border-left: 0; border-top: 0; }
+.in { position: absolute; inset: 64px 70px 60px; display: flex; flex-direction: column; }
+.hud { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 19px; letter-spacing: .16em; color: var(--t3); padding-bottom: 18px; border-bottom: 1px dashed var(--line-2); }
+.hud b { color: var(--acc); font-weight: 400; }
+.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 22px; border-top: 1px dashed var(--line-2); }
+.wm { font-family: var(--display); font-size: 34px; letter-spacing: .02em; text-transform: uppercase; display: inline-flex; align-items: baseline; gap: 0; }
+.wm .b1 { color: var(--t1); } .wm .b2 { color: var(--acc); } .wm .b3 { color: var(--t3); font-family: var(--mono); font-size: 17px; text-transform: none; margin-left: 3px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand img { width: 46px; height: 46px; }
+.swipe { font-family: var(--mono); font-size: 20px; letter-spacing: .14em; color: var(--acc); }
+.credit { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 13px; color: var(--t3); opacity: .8; }
+.kicker { font-family: var(--mono); font-size: 22px; letter-spacing: .2em; color: var(--acc); margin-top: 34px; }
+h1 { font-family: var(--display); font-weight: 400; font-size: 76px; line-height: 1.0; letter-spacing: -.01em; margin-top: 14px; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--acc); }
+.sub { font-size: 30px; line-height: 1.3; color: var(--t2); margin-top: 18px; }
+.sub b { color: var(--t1); font-weight: 600; }
+.q2 { color: #1eff00; } .q3 { color: #4aa3ff; } .q4 { color: #c77bff; } .q5 { color: #ff8000; }
+
+/* ---- slide 1: radar cover */
+.cover-radar { position: relative; margin: 18px auto 0; width: 660px; height: 660px; }
+.cover-radar canvas { width: 660px; height: 660px; display: block; }
+.readout { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; }
+.readout .k { font-family: var(--mono); font-size: 16px; letter-spacing: .2em; color: var(--t3); }
+.readout .v { font-family: var(--display); font-size: 74px; line-height: 1; color: var(--t1); margin: 6px 0 2px; }
+.readout .u { font-family: var(--mono); font-size: 16px; letter-spacing: .2em; color: var(--t3); }
+.tag1 { display: grid; grid-template-columns: 72px 1fr auto; gap: 18px; align-items: center; margin-top: 10px; padding: 16px 22px; border: 1px solid var(--line-2); border-radius: 16px; background: rgba(23, 17, 51, .88); border-left: 6px solid var(--c); }
+.tag1 img { width: 72px; height: 72px; border-radius: 12px; box-shadow: 0 0 0 2px var(--c); display: block; }
+.tag1 .g { font-family: var(--display); font-size: 52px; color: var(--acc); }
+.tag1 .k { font-family: var(--mono); font-size: 15px; letter-spacing: .16em; color: var(--gold); }
+.tag1 .n { font-family: var(--display); font-size: 34px; line-height: 1.1; margin-top: 4px; color: var(--c); }
+.tag1 .s { font-size: 21px; color: var(--t2); margin-top: 2px; line-height: 1.25; }
+
+/* ---- slides 2-3: board */
+.board { display: flex; flex-direction: column; gap: 8px; margin-top: 26px; }
+.row { display: grid; grid-template-columns: 48px 56px minmax(0, 1fr) 140px; gap: 16px; align-items: center; padding: 10px 18px 10px 14px; border-radius: 12px;
+  background: rgba(23, 17, 51, .82); border: 1px solid var(--line); border-left: 6px solid var(--c); }
+.row .rk { font-family: var(--mono); font-size: 24px; color: var(--t3); text-align: center; }
+.row:first-child .rk { color: var(--gold); }
+.row img { width: 56px; height: 56px; border-radius: 10px; box-shadow: 0 0 0 2px var(--c); display: block; }
+.row .sp { font-family: var(--display); font-size: 27px; line-height: 1.05; color: var(--c); }
+.row .it { font-size: 21px; line-height: 1.2; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .it small { color: var(--t3); font-size: 19px; }
+.row .bar { height: 6px; border-radius: 3px; background: var(--line); margin-top: 7px; overflow: hidden; }
+.row .bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, rgba(94, 242, 255, .25), var(--acc)); }
+.row .v { font-family: var(--display); font-size: 42px; line-height: 1; color: var(--acc); text-align: right; }
+.row .v small { display: block; font-family: var(--mono); font-size: 13px; letter-spacing: .14em; color: var(--t3); margin-top: 2px; }
+.row.none .v { color: var(--t3); }
+
+/* ---- slide 4: sources + takeaways */
+.split { margin-top: 52px; }
+.split-bar { display: flex; gap: 6px; height: 40px; border-radius: 15px; overflow: hidden; }
+.leg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 20px; }
+.leg div { padding: 20px 20px; border-radius: 14px; background: rgba(23, 17, 51, .82); border: 1px solid var(--line); }
+.leg i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 8px; }
+.leg b { display: block; font-family: var(--display); font-weight: 400; font-size: 72px; line-height: 1; margin-top: 8px; }
+.leg span { font-size: 22px; color: var(--t2); }
+.leg em { font-style: normal; font-family: var(--mono); font-size: 17px; color: var(--t3); }
+.facts { display: flex; flex-direction: column; gap: 18px; margin-top: 52px; }
+.fact { display: grid; grid-template-columns: 88px 1fr; gap: 22px; align-items: center; padding: 22px 24px; border-radius: 14px; background: rgba(23, 17, 51, .82); border: 1px solid var(--line); border-left: 6px solid var(--fc, var(--acc)); }
+.fact img { width: 88px; height: 88px; border-radius: 12px; box-shadow: 0 0 0 2px var(--fc, var(--acc)); }
+.fact p { font-size: 28px; line-height: 1.3; color: var(--t2); }
+.fact p b { color: var(--t1); font-weight: 600; } .fact p em { font-style: normal; color: var(--up); font-family: var(--mono); font-size: 23px; }
+.cta { margin-top: 52px; display: flex; align-items: center; justify-content: space-between; padding: 22px 26px; border-radius: 16px; border: 2px solid var(--acc); background: rgba(94, 242, 255, .07); }
+.cta b { font-family: var(--display); font-weight: 400; font-size: 34px; } .cta span { font-family: var(--mono); font-size: 20px; color: var(--acc); letter-spacing: .08em; }
+</style>
+</head>
+<body>
+<div class="card" id="card" data-filename="carrousel-bis-wow-forever-01-couverture">
+  <div class="grid"></div>
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+  <div class="in" id="in"></div>
+  <div class="credit">Icônes © Blizzard Entertainment — BrokenMeta.gg n'est pas affilié à Blizzard.</div>
+</div>
+<div style="padding:24px;font-family:sans-serif"><button id="exportBtn" style="font-size:18px;padding:10px 20px;cursor:pointer">Exporter en PNG</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="export.js"></script>
+<script>
+var ART = '/site_build/dist/wow-forever/actualites/meilleurs-objets-bis-wow-forever-par-spe-gain-dps/index.html';
+var SLIDE = +(new URLSearchParams(location.search).get('s') || 1);
+var NAMES = ['01-couverture', '02-top-10', '03-specs-11-a-20', '04-sources'];
+document.getElementById('card').dataset.filename = 'carrousel-bis-wow-forever-' + NAMES[SLIDE - 1];
+var BRAND = '<div class="brand"><img src="../logo/couponicone-clair-carre.png" alt=""><span class="wm"><span class="b1">Broken</span><span class="b2">Meta</span><span class="b3">.gg</span></span></div>';
+function hud(right) { return '<div class="hud"><span><b>BIS-SCAN</b> // WOW: FOREVER</span><span>' + right + '</span></div>'; }
+function foot(txt) { return '<div class="foot">' + BRAND + '<span class="swipe">' + txt + '</span></div>'; }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function num(s) { return parseFloat(String(s).replace('+', '').replace(',', '.')) || 0; }
+function loadImg(src) { return new Promise(function (ok) { var i = new Image(); i.crossOrigin = 'anonymous'; i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
+
+function radar(S, canvas) {                       // the article's radar, frozen on spec #1 (the beam has just swept it)
+  var W = 660, dpr = 2, c = canvas.getContext('2d'); canvas.width = W * dpr; canvas.height = W * dpr; c.scale(dpr, dpr);
+  var cx = W / 2, cy = W / 2, R0 = 104, R1 = 284, N = S.length, top = num(S[0].gain);
+  var ang = function (i) { return -Math.PI / 2 + i * 2 * Math.PI / N; };
+  var g = c.createRadialGradient(cx, cy, 0, cx, cy, 340); g.addColorStop(0, 'rgba(94,242,255,.14)'); g.addColorStop(1, 'rgba(94,242,255,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(cx, cy, 340, 0, 7); c.fill();
+  c.setLineDash([3, 7]); c.strokeStyle = 'rgba(170,150,255,.32)'; c.lineWidth = 1.2;
+  [5, 10, 15].forEach(function (v) { c.beginPath(); c.arc(cx, cy, R0 + (R1 - R0) * v / top, 0, 7); c.stroke(); });
+  c.setLineDash([]);
+  for (var k = 0; k < 72; k++) { var a = k * Math.PI / 36, maj = k % 6 === 0; c.strokeStyle = maj ? 'rgba(94,242,255,.55)' : 'rgba(170,150,255,.3)'; c.lineWidth = maj ? 2 : 1;
+    c.beginPath(); c.moveTo(cx + Math.cos(a) * 322, cy + Math.sin(a) * 322); c.lineTo(cx + Math.cos(a) * (maj ? 310 : 315), cy + Math.sin(a) * (maj ? 310 : 315)); c.stroke(); }
+  // beam: trailing wedge behind spoke #1
+  var a0 = ang(0); for (var s = 0; s < 40; s++) { var aa = a0 - s * 0.012; c.strokeStyle = 'rgba(94,242,255,' + (0.28 * (1 - s / 40)).toFixed(3) + ')'; c.lineWidth = 6;
+    c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(aa) * 318, cy + Math.sin(aa) * 318); c.stroke(); }
+  return Promise.all(S.map(function (x) { return x.icon ? loadImg(x.icon) : Promise.resolve(null); })).then(function (imgs) {
+    S.forEach(function (x, i) {
+      var a = ang(i), len = R0 + (R1 - R0) * num(x.gain) / top, on = i === 0, tipR = on ? 25 : 20;
+      c.strokeStyle = x.color; c.globalAlpha = on ? 1 : .6; c.lineWidth = on ? 7 : 4; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(cx + Math.cos(a) * R0, cy + Math.sin(a) * R0); c.lineTo(cx + Math.cos(a) * (len - (imgs[i] ? tipR : 0)), cy + Math.sin(a) * (len - (imgs[i] ? tipR : 0))); c.stroke();
+      c.globalAlpha = 1;
+      var tx = cx + Math.cos(a) * len, ty = cy + Math.sin(a) * len;
+      if (imgs[i]) {
+        if (on) { c.shadowColor = x.color; c.shadowBlur = 24; }
+        c.fillStyle = '#0a0719'; c.beginPath(); c.arc(tx, ty, tipR + 3, 0, 7); c.fill(); c.shadowBlur = 0;
+        c.save(); c.beginPath(); c.arc(tx, ty, tipR, 0, 7); c.clip(); c.globalAlpha = on ? 1 : .85; c.drawImage(imgs[i], tx - tipR, ty - tipR, tipR * 2, tipR * 2); c.restore(); c.globalAlpha = 1;
+        c.strokeStyle = x.color; c.lineWidth = on ? 4 : 2.5; c.beginPath(); c.arc(tx, ty, tipR + 2, 0, 7); c.stroke();
+      } else { c.fillStyle = x.color; c.globalAlpha = .5; c.beginPath(); c.arc(tx, ty, 7, 0, 7); c.fill(); c.globalAlpha = 1; }
+    });
+    c.fillStyle = '#0d0922'; c.strokeStyle = 'rgba(94,242,255,.4)'; c.lineWidth = 1.5; c.beginPath(); c.arc(cx, cy, R0 - 16, 0, 7); c.fill(); c.stroke();
+  });
+}
+
+function where(src) {                            // "Main droite · Réputation : Ligue d'Arathor, Exalté (Alliance) — ou ..." -> "Réputation Exalté"
+  var p = src.split(' · ').slice(1).join(' · ');
+  if (p.indexOf('Réputation') === 0) { var m = p.match(/, ([^,(]+?) \(/) || p.match(/, ([^,—]+)/); return 'Réputation ' + (m ? m[1].trim() : ''); }
+  if (p.indexOf('Artisanat') === 0) return p.split(' — ')[0];
+  return p.split(' — ')[0];
+}
+function row(x, i, max) {
+  var none = !x.icon;
+  return '<div class="row' + (none ? ' none' : '') + '" style="--c:' + x.color + '"><span class="rk">' + String(i + 1).padStart(2, '0') + '</span>' +
+    (none ? '<span></span>' : '<img src="' + x.icon + '" crossorigin="anonymous" alt="">') +
+    '<div><div class="sp">' + esc(x.spec) + '</div><div class="it">' + esc(x.item) + (none ? '' : ' <small>· ' + esc(where(x.src)) + '</small>') + '</div>' +
+    '<div class="bar"><i style="width:' + (num(x.gain) / max * 100).toFixed(1) + '%"></i></div></div>' +
+    '<span class="v">' + esc(x.gain) + '<small>DPS</small></span></div>';
+}
+
+window.__ready = fetch(ART).then(function (r) { return r.text(); }).then(function (html) {
+  var doc = new DOMParser().parseFromString(html, 'text/html');
+  var S = JSON.parse(doc.getElementById('bxData').textContent);
+  var src = [].map.call(doc.querySelectorAll('.bisx-src-leg > div'), function (d) { return { k: d.className.replace('bx-k-', ''), n: +d.querySelector('b').textContent, label: d.querySelector('span').textContent, pct: d.querySelector('em').textContent }; });
+  var total = src.reduce(function (a, b) { return a + b.n; }, 0), max = num(S[0].gain), el = document.getElementById('in');
+  if (SLIDE === 1) {
+    var x = S[0];
+    el.innerHTML = hud(S.length + ' SPÉS · ' + total + ' OBJETS') +
+      '<div class="kicker">SIMULATION WOWSIMS · 11 DÉC. 2026</div>' +
+      '<h1>Le meilleur objet BiS de <em>ta spé</em>, en DPS</h1>' +
+      '<div class="cover-radar"><canvas id="rd"></canvas>' +
+      '<div class="readout"><div class="k">N°1</div><div class="v">' + esc(x.gain) + '</div><div class="u">DPS</div></div>' +
+      '</div><div class="tag1" style="--c:' + x.color + '"><img src="' + x.icon + '" crossorigin="anonymous" alt=""><div><div class="k">LE PLUS GROS GAIN</div><div class="n">' + esc(x.item) + '</div><div class="s">' + esc(x.spec) + ' · ' + esc(where(x.src)) + '</div></div><span class="g" style="font-size:22px;font-family:var(--mono);letter-spacing:.14em;color:var(--gold)">N°1 / 20</span></div>' +
+      '<p class="sub"><b>' + total + ' objets</b> font mieux que les builds Pre-BiS. Un rayon = une spé.</p>' +
+      foot('SWIPE →');
+    return radar(S, document.getElementById('rd'));
+  }
+  if (SLIDE === 2 || SLIDE === 3) {
+    var part = SLIDE === 2 ? S.slice(0, 10) : S.slice(10);
+    el.innerHTML = hud(SLIDE === 2 ? 'TOP 1 → 10' : 'TOP 11 → 20') +
+      '<h1 style="margin-top:24px;font-size:56px">' + (SLIDE === 2 ? 'Le meilleur objet de chaque spé <em>(1-10)</em>' : 'La suite du classement <em>(11-20)</em>') + '</h1>' +
+      '<div class="board">' + part.map(function (x, i) { return row(x, i + (SLIDE === 2 ? 0 : 10), max); }).join('') + '</div>' +
+      foot(SLIDE === 2 ? 'SWIPE →' : 'SWIPE →');
+    return;
+  }
+  var by = {}; S.forEach(function (x) { if (x.icon) { var k = x.item; (by[k] = by[k] || []).push(x); } });
+  var iron = by['Ironbark Staff'] || [], ironGains = iron.map(function (x) { return num(x.gain); });
+  var fury = S.find(function (x) { return x.item === 'Shoulders of Glory'; });
+  var frost = S.find(function (x) { return !x.icon; });
+  el.innerHTML = hud('SOURCES · ' + total + ' OBJETS') +
+    '<h1 style="margin-top:30px;font-size:62px">D\'où viennent les <em>objets BiS</em> ?</h1>' +
+    '<div class="split"><div class="split-bar">' + src.map(function (s) { return '<span style="flex:' + s.n + ';background:var(--k-' + s.k + ')"></span>'; }).join('') + '</div>' +
+    '<div class="leg">' + src.map(function (s) { return '<div><span><i style="background:var(--k-' + s.k + ')"></i>' + esc(s.label) + '</span><b>' + s.n + '</b><em>' + esc(s.pct) + '</em></div>'; }).join('') + '</div></div>' +
+    '<div class="facts">' +
+      '<div class="fact" style="--fc:var(--gold)"><img src="' + iron[0].icon + '" crossorigin="anonymous" alt=""><p><b>Ironbark Staff</b> (réputation Exalté, Ligue d\'Arathor ou Profanateurs) : meilleur objet de <b>' + iron.length + ' spés de lanceur de sorts</b>, de <em>+' + String(Math.min.apply(0, ironGains)).replace('.', ',') + '</em> à <em>+' + String(Math.max.apply(0, ironGains)).replace('.', ',') + ' DPS</em>.</p></div>' +
+      (fury ? '<div class="fact" style="--fc:var(--k-craft)"><img src="' + fury.icon + '" crossorigin="anonymous" alt=""><p><b>Shoulders of Glory</b> (Forge) : meilleur objet du <b>' + esc(fury.spec) + '</b>, <em>' + esc(fury.gain) + ' DPS</em>.</p></div>' : '') +
+      (frost ? '<div class="fact" style="--fc:var(--t3)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_frostbolt02.jpg" crossorigin="anonymous" alt=""><p><b>' + esc(frost.spec) + '</b> : aucun objet ne bat son build simulé.</p></div>' : '') +
+    '</div>' +
+    '<div class="cta"><b>Toutes les améliorations, spé par spé</b><span>BROKENMETA.GG →</span></div>' +
+    foot('LIEN EN BIO');
+});
+</script>
+</body>
+</html>
