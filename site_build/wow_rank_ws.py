@@ -351,14 +351,14 @@ BIS = PROJECT / "data" / "wow_bis_slots.json"
 BIS_SLOT = {"finger1": "ring1", "trinket1": "trinket1", "main_hand": "mh", "off_hand": "oh", "ranged": "rng"}
 BIS_TX = {
     "fr": {"h2": "Classement BiS par emplacement : combien de DPS apporte chaque objet",
-           "p": "Pour chaque emplacement, nous avons mis chaque objet de donjon et de raid à la place de celui du build simulé, puis relancé le combat avec le moteur WoWSims. Le chiffre est l'écart de DPS avec le build : positif, l'objet fait mieux ; négatif, la pièce du build reste meilleure.",
-           "build": "Build", "ref": "pièce du build", "none": "Aucun objet de donjon ou de raid ne fait mieux que la pièce du build.",
-           "method": "{n} combats de {fight} s par essai, même graine aléatoire pour tous les essais (les écarts de moins de {noise} DPS ne sont pas significatifs). Candidats : objets de niveau requis 55 ou plus de nos pages donjon et raid, filtrés par les armes et armures de la classe, les {top} meilleurs par emplacement selon nos poids de stats. L'enchantement de l'emplacement est conservé. Anneaux et bijoux : essayés aux deux places, la meilleure est gardée.",
+           "p": "Pour chaque emplacement, nous avons mis chaque objet de donjon, de raid, d'artisanat et de réputation à la place de celui du build simulé, puis relancé le combat avec le moteur WoWSims. Le chiffre est l'écart de DPS avec le build : positif, l'objet fait mieux ; négatif, la pièce du build reste meilleure.",
+           "build": "Build", "ref": "pièce du build", "none": "Aucun objet testé ne fait mieux que la pièce du build.",
+           "method": "{n} combats de {fight} s par essai, même graine aléatoire pour tous les essais (les écarts de moins de {noise} DPS ne sont pas significatifs). Candidats : objets de niveau requis 55 ou plus de nos pages donjon et raid, plus les objets d'artisanat et de réputation disponibles aujourd'hui (base d'objets WoWSims), filtrés par les armes et armures de la classe, les {top} meilleurs par emplacement selon nos poids de stats. L'enchantement de l'emplacement est conservé. Anneaux et bijoux : essayés aux deux places, la meilleure est gardée.",
            "better": "{n} objets font mieux que le build", "better1": "1 objet fait mieux que le build", "slot_n": "objets testés"},
     "en": {"h2": "BiS ranking per slot: how much DPS each item brings",
-           "p": "For each slot, we put every dungeon and raid item in place of the simulated build's item and ran the fight again with the WoWSims engine. The number is the DPS gap with the build: positive, the item does better; negative, the build's piece stays better.",
-           "build": "Build", "ref": "build piece", "none": "No dungeon or raid item beats the build's piece.",
-           "method": "{n} fights of {fight} s per try, the same random seed for every try (gaps under {noise} DPS are not significant). Candidates: items with a required level of 55 or more from our dungeon and raid pages, filtered by the class's weapons and armor, the {top} best per slot by our stat weights. The slot's enchantment is kept. Rings and trinkets: tried in both places, the better one is kept.",
+           "p": "For each slot, we put every dungeon, raid, crafted and reputation item in place of the simulated build's item and ran the fight again with the WoWSims engine. The number is the DPS gap with the build: positive, the item does better; negative, the build's piece stays better.",
+           "build": "Build", "ref": "build piece", "none": "No tested item beats the build's piece.",
+           "method": "{n} fights of {fight} s per try, the same random seed for every try (gaps under {noise} DPS are not significant). Candidates: items with a required level of 55 or more from our dungeon and raid pages, plus the crafted and reputation items available today (WoWSims item database), filtered by the class's weapons and armor, the {top} best per slot by our stat weights. The slot's enchantment is kept. Rings and trinkets: tried in both places, the better one is kept.",
            "better": "{n} items beat the build", "better1": "1 item beats the build", "slot_n": "items tested"},
 }
 
@@ -389,11 +389,40 @@ def bis_view(lang, spec_id, gear, zone_fr, zone_path, fight=180):
         for x in rows:
             zn = x["zone"]["en"] if isinstance(x["zone"], dict) else x["zone"]
             nm = x["name"]["en"] if isinstance(x["name"], dict) else x["name"]
+            if x.get("zone_kind") in ("craft", "rep"):          # crafted / reputation item (WoWSims item database): profession page or faction
+                src, path = (x["zone"][lang] if isinstance(x["zone"], dict) else zn), x.get("path")
+                src = (("Artisanat : " if lang == "fr" else "Crafted: ") if x["zone_kind"] == "craft" else ("Réputation : " if lang == "fr" else "Reputation: ")) + src
+            else:
+                src, path = zone_fr(zn, lang), zone_path(zn)
             lst.append({"ref": False, "name": (fr_names.get(x["id"]) or nm) if lang == "fr" else nm, "id": x["id"], "q": x.get("q") or 1,
-                        "icon": ICON.format(x["icon"]) if x.get("icon") else None, "src": zone_fr(zn, lang), "path": zone_path(zn),
-                        "extra": ", ".join(x.get("src") or []), "delta": x["delta"]})
+                        "icon": ICON.format(x["icon"]) if x.get("icon") else None, "src": src, "path": path,
+                        "extra": ", ".join(x.get("src") or []), "delta": x["delta"],
+                        "en": nm, "rep": x.get("zone_kind") == "rep", "n_rep": (x["zone"]["en"].split(", ")[0] if x.get("zone_kind") == "rep" else None)})
             if x["delta"] > 0:
                 n_better += 1
+        # reputation twins (Alliance / Horde faction, or two names of one reward): same stats, same gap -> one row naming both
+        merged, seen = [], {}
+        for y in lst:
+            k = (round(y["delta"], 1), y["src"].split(",")[-1].strip(" ()").split(" (")[0]) if y.get("rep") else None
+            if k and k in seen:
+                first = seen[k]
+                fac = y["src"].split(" : ", 1)[-1].rsplit(",", 1)[0]
+                side = y["src"].rsplit("(", 1)[-1].rstrip(")") if "(" in y["src"] else ""
+                if y.get("en") == first.get("en"):
+                    first["alt"].append(f"{fac} ({side})" if side else fac)
+                elif y["n_rep"] != first["n_rep"]:
+                    first["alt"].append(f"{y['name']} — {fac}" + (f" ({side})" if side else ""))
+                else:
+                    first["alt"].append(y["name"])
+                continue
+            if k:
+                y["alt"] = []
+                seen[k] = y
+            merged.append(y)
+        for y in merged:
+            if y.get("alt"):
+                y["extra"] = (("ou " if lang == "fr" else "or ") + ", ".join(dict.fromkeys(y["alt"])))
+        lst = merged
         lst.sort(key=lambda y: -y["delta"])
         label = (gear and next((g["slot"] for g in worn), None)) or wow_rank_texts.SLOTS[lang].get(gkey, gkey)
         if gkey == "ring1":
