@@ -1,0 +1,712 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6W1LN5BM4N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Google Consent Mode v2: everything denied until the visitor chooses (js/consent.js), the stored choice (6 months) is applied right away
+  gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
+  try {
+    var bmc = JSON.parse(localStorage.getItem('bm_consent'));
+    if (bmc && bmc.v === 1 && bmc.s && Date.now() - bmc.t < 15552000000) {
+      var bma = bmc.s.analytics ? 'granted' : 'denied', bmd = bmc.s.ads ? 'granted' : 'denied';
+      gtag('consent', 'update', {analytics_storage: bma, ad_storage: bmd, ad_user_data: bmd, ad_personalization: bmd});
+      window.bmConsent = {analytics: !!bmc.s.analytics, ads: !!bmc.s.ads};
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6W1LN5BM4N');
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TKTX2HNH');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- AdSense site connection (ownership only, no cookie, no ad script; the ads load later, behind the consent banner) -->
+<meta name="google-adsense-account" content="ca-pub-4788078780190427">
+<!-- Warm the connection to Google Fonts as early as possible -- the
+     stylesheet below is render-blocking and lives on a third-party origin,
+     so the DNS+TLS handshake it needs is pure dead time if it only starts
+     once the browser reaches that <link> (SEO/perf audit, 2026-09-16).
+     fonts.gstatic.com (the actual font FILES, fetched with CORS once the
+     CSS resolves them) needs crossorigin on its preconnect or the browser
+     opens a second, separate connection for the real font request. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<title>WoW Forever hotfixes Dec 8-10: pets +25% health</title>
+<meta name="description" content="Hotfixes of December 8-10: pets +25% health but -20% melee damage, Healthstones +25%, world buffs in every capital city, Hunter traps fixed.">
+<link rel="canonical" href="https://brokenmeta.gg/en/wow-forever/actualites/correctifs-8-10-decembre-familiers-buffs-mondiaux-wow-forever/">
+<link rel="alternate" hreflang="en" href="https://brokenmeta.gg/en/wow-forever/actualites/correctifs-8-10-decembre-familiers-buffs-mondiaux-wow-forever/">
+<link rel="alternate" hreflang="fr" href="https://brokenmeta.gg/wow-forever/actualites/correctifs-8-10-decembre-familiers-buffs-mondiaux-wow-forever/">
+<link rel="alternate" hreflang="x-default" href="https://brokenmeta.gg/wow-forever/actualites/correctifs-8-10-decembre-familiers-buffs-mondiaux-wow-forever/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BrokenMeta.gg">
+<meta property="og:title" content="WoW Forever hotfixes Dec 8-10: pets +25% health">
+<meta property="og:description" content="Hotfixes of December 8-10: pets +25% health but -20% melee damage, Healthstones +25%, world buffs in every capital city, Hunter traps fixed.">
+<meta property="og:url" content="https://brokenmeta.gg/en/wow-forever/actualites/correctifs-8-10-decembre-familiers-buffs-mondiaux-wow-forever/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://brokenmeta.gg/assets/img/wow-class/forever.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WoW Forever hotfixes Dec 8-10: pets +25% health">
+<meta name="twitter:description" content="Hotfixes of December 8-10: pets +25% health but -20% melee damage, Healthstones +25%, world buffs in every capital city, Hunter traps fixed.">
+<meta name="twitter:image" content="https://brokenmeta.gg/assets/img/wow-class/forever.jpg">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg?v=2fb1f7015e">
+<link rel="icon" type="image/png" sizes="512x512" href="../../../../favicon-google.png?v=2fb1f7015e">
+<!-- PWA: installable "Add to Home Screen" -- manifest.webmanifest + sw.js
+     live at the site root (see build_site.py) so one registration covers
+     both FR and /en/ pages. -->
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<meta name="theme-color" content="#100b26">
+<link rel="apple-touch-icon" href="../../../../assets/img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Afacad+Flux:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../../../assets/css/style.css?v=2fb1f7015e">
+
+<!-- Wowhead's own tooltip widget (https://www.wowhead.com/tooltips): hovering any wowhead.com/forever/... link
+     on this page shows Wowhead's live tooltip (icon, real stats, quality colour) fetched straight from Wowhead
+     by the visitor's browser. Our own <img> icons stay as-is, so icons are not duplicated. -->
+<script>const whTooltips = {colorLinks: true, iconizeLinks: false};</script>
+<script src="https://wow.zamimg.com/js/tooltips.js"></script>
+
+
+
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:modified_time" content="2026-12-11">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "World of Warcraft: Forever", "item": "https://brokenmeta.gg/en/"}, {"@type": "ListItem", "position": 2, "name": "WoW: Forever News", "item": "https://brokenmeta.gg/en/wow-forever/actualites/"}, {"@type": "ListItem", "position": 3, "name": "WoW Forever hotfixes, December 8-10: pets, healing and world buffs", "item": "https://brokenmeta.gg/en/wow-forever/actualites/correctifs-8-10-decembre-familiers-buffs-mondiaux-wow-forever/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "WoW Forever hotfixes Dec 8-10: pets +25% health", "description": "Hotfixes of December 8-10: pets +25% health but -20% melee damage, Healthstones +25%, world buffs in every capital city, Hunter traps fixed.", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "inLanguage": "en", "image": ["https://brokenmeta.gg/assets/img/wow-class/forever.jpg"], "mainEntityOfPage": {"@type": "WebPage", "@id": "https://brokenmeta.gg/en/wow-forever/actualites/correctifs-8-10-decembre-familiers-buffs-mondiaux-wow-forever/"}, "keywords": "", "author": {"@type": "Organization", "name": "BrokenMeta.gg", "url": "https://brokenmeta.gg/"}, "publisher": {"@type": "Organization", "name": "BrokenMeta.gg", "logo": {"@type": "ImageObject", "url": "https://brokenmeta.gg/assets/img/icon-512.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Were Hunter pets nerfed in WoW Forever?", "acceptedAnswer": {"@type": "Answer", "text": "Their auto-attack damage drops by 20% (a bug fix), but their health goes up 25%, since the December 8, 2026 hotfix."}}, {"@type": "Question", "name": "Where do you get world buffs in WoW Forever?", "acceptedAnswer": {"@type": "Answer", "text": "In all six capital cities since December 9, 2026; they no longer apply in the human and orc starting zones."}}]}</script>
+
+</head>
+<body class="g-wow">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKTX2HNH"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="topbar">
+  <a class="wordmark" href="../../../" style="text-decoration:none"><img class="wordmark-logo" src="../../../../assets/img/logo-mark.svg" alt="BrokenMeta.gg" width="30" height="30" loading="eager"><span class="broken">Broken</span><span class="meta">Meta</span><span class="gg">.gg</span></a>
+  <div class="game-toggle" role="group" aria-label="Games">
+    <a class="game-toggle-btn" href="../../../" data-active="true" title="WoW: Forever"><img class="game-toggle-icon game-toggle-icon--wow" src="../../../../assets/img/game-wow-forever.png" alt="WoW: Forever" width="37" height="30" loading="eager"><span class="game-toggle-label">WoW: Forever</span></a>
+    <a class="game-toggle-btn" href="../../../tft/" title="Teamfight Tactics"><img class="game-toggle-icon" src="../../../../assets/img/game-tft.png" alt="Teamfight Tactics" width="24" height="24" loading="eager"><span class="game-toggle-label">TFT</span></a>
+    <a class="game-toggle-btn" href="../../../league/" title="League of Legends"><img class="game-toggle-icon" src="../../../../assets/img/game-lol.png" alt="League of Legends" width="24" height="24" loading="eager"><span class="game-toggle-label">LoL</span></a>
+  </div>
+  <div class="topbar-right">
+    <a class="favorites-topbar-link" href="../../../favoris/" aria-label="My Favorites" title="My Favorites">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M12 2.5l2.97 6.28 6.93.7-5.13 4.75 1.4 6.87L12 17.9l-6.17 3.2 1.4-6.87-5.13-4.75 6.93-.7z"/></svg>
+    </a>
+    <div class="site-search-wrap">
+      <button type="button" class="site-search-toggle" id="siteSearchToggle" aria-label="Search a champion, item, comp…" aria-expanded="false" title="Search a champion, item, comp…">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+      </button>
+      <div id="siteSearchPanel" class="site-search-panel" hidden>
+        <div class="search-row">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+          <input type="search" id="siteSearchInput" class="search-input" placeholder="Search a champion, item, comp…" autocomplete="off">
+        </div>
+        <div id="siteSearchResults" class="site-search-results"></div>
+      </div>
+    </div>
+    <div class="social-links">
+      <a class="social-icon" href="https://x.com/BrokenMetagg" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a class="social-icon" href="https://www.instagram.com/brokenmeta.gg/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"></rect><circle cx="12" cy="12" r="4.4"></circle><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"></circle></svg>
+      </a>
+    </div>
+    <div class="lang-toggle">
+      <a class="lang-btn" href="https://brokenmeta.gg/wow-forever/actualites/correctifs-8-10-decembre-familiers-buffs-mondiaux-wow-forever/" data-active="false">FR</a>
+      <a class="lang-btn" href="https://brokenmeta.gg/en/wow-forever/actualites/correctifs-8-10-decembre-familiers-buffs-mondiaux-wow-forever/" data-active="true">EN</a>
+    </div>
+    <!-- Lives here (not inside .navbar below) so the pink nav bar can
+         collapse away entirely on mobile instead of showing empty --
+         see .navbar's max-width:780px rule and the site-audit note there. -->
+    <details class="mobile-nav">
+      <summary class="mobile-nav-toggle" aria-label="Menu"><span></span><span></span><span></span></summary>
+      <div class="mobile-nav-panel">
+        <nav class="mobile-nav-links">
+
+
+<div class="mobile-nav-group-title">Games</div>
+<a class="nav-link mobile-nav-sublink" href="../../../" data-active="true">World of Warcraft: Forever</a>
+<a class="nav-link mobile-nav-sublink" href="../../../tft/" >Teamfight Tactics</a>
+<a class="nav-link mobile-nav-sublink" href="../../../league/" >League of Legends</a>
+
+<div class="mobile-nav-group-title">Forever</div>
+<a class="nav-link mobile-nav-sublink" href="../../../" >Overview</a>
+<a class="nav-link mobile-nav-sublink" href="../../sortie/" >Release</a>
+<a class="nav-link mobile-nav-sublink" href="../../editions/" >Editions &amp; prices</a>
+<a class="nav-link mobile-nav-sublink" href="../../classes/" >Classes &amp; races</a>
+
+
+<div class="mobile-nav-group-title">Professions</div>
+<a class="nav-link mobile-nav-sublink" href="../../professions/alchemy/" >Alchemy</a>
+<a class="nav-link mobile-nav-sublink" href="../../professions/blacksmithing/" >Blacksmithing</a>
+<a class="nav-link mobile-nav-sublink" href="../../professions/enchanting/" >Enchanting</a>
+<a class="nav-link mobile-nav-sublink" href="../../professions/engineering/" >Engineering</a>
+<a class="nav-link mobile-nav-sublink" href="../../professions/leatherworking/" >Leatherworking</a>
+<a class="nav-link mobile-nav-sublink" href="../../professions/tailoring/" >Tailoring</a>
+<a class="nav-link mobile-nav-sublink" href="../../professions/cooking/" >Cooking</a>
+<a class="nav-link mobile-nav-sublink" href="../../professions/first-aid/" >First Aid</a>
+
+<div class="mobile-nav-group-title">Dungeons</div>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/" >All dungeons</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/ragefire-chasm/">Ragefire Chasm</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/deadmines/">Deadmines</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/wailing-caverns/">Wailing Caverns</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/shadowfang-keep/">Shadowfang Keep</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/blackfathom-deeps/">Blackfathom Deeps</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/stockade/">Stormwind Stockade</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/gnomeregan/">Gnomeregan</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/scarlet-monastery/">Scarlet Monastery</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/razorfen-kraul/">Razorfen Kraul</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/razorfen-downs/">Razorfen Downs</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/uldaman/">Uldaman</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/zulfarrak/">Zul&#39;Farrak</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/maraudon/">Maraudon</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/sunken-temple/">Sunken Temple</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/blackrock-depths/">Blackrock Depths</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/dire-maul/">Dire Maul</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/stratholme/">Stratholme</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/scholomance/">Scholomance</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/ruins-of-lordaeron/">Ruins of Lordaeron</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/hall-of-thanes/">The Hall of Thanes</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/alcaz-prison/">Alcaz Prison</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/blackmaw-hold/">Blackmaw Hold</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/excavation-site-wetlands/">Excavation Site: Wetlands</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/city-of-dalaran/">City of Dalaran</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/drowned-city/">The Drowned City</a>
+<a class="nav-link mobile-nav-sublink" href="../../dungeons/kroldok-stronghold/">Krol&#39;dok Stronghold</a>
+
+<div class="mobile-nav-group-title">Raids</div>
+<a class="nav-link mobile-nav-sublink" href="../../raids/" >All raids</a>
+<a class="nav-link mobile-nav-sublink" href="../../raids/barrow-deeps/">The Barrow Deeps</a>
+<a class="nav-link mobile-nav-sublink" href="../../raids/hyjal-summit/">Hyjal Summit</a>
+<a class="nav-link mobile-nav-sublink" href="../../raids/onyxias-lair/">Onyxia&#39;s Lair</a>
+<a class="nav-link mobile-nav-sublink" href="../../raids/molten-core/">Molten Core</a>
+
+<div class="mobile-nav-group-title">Theorycraft</div>
+<a class="nav-link mobile-nav-sublink" href="../../talents/" >Talent calculator</a>
+<a class="nav-link mobile-nav-sublink" href="../../optimisation/" >Item builder</a>
+<a class="nav-link mobile-nav-sublink" href="../../logs/" >BrokenLogs</a>
+<a class="nav-link mobile-nav-sublink" href="../../simulateur-dps/" >DPS simulator</a>
+
+<a class="nav-link" data-ico="tier-list" href="../../tier-list/" >Tier list</a>
+<a class="nav-link" data-ico="leveling" href="../../leveling/" >Leveling 1-60</a>
+<a class="nav-link" data-ico="races" href="../../races/" >Which race</a>
+<a class="nav-link" data-ico="glossaire" href="../../glossaire/" >Spell glossary</a>
+<a class="nav-link" data-ico="transmogrification" href="../../transmogrification/" >Transmog</a>
+<a class="nav-link" data-ico="faq" href="../../faq/" >FAQ</a>
+<a class="nav-link" data-ico="artisans" href="../../artisans/" >Crafters</a>
+
+
+
+</nav>
+        <div class="mobile-nav-actions">
+
+<a class="nav-cta-button" href="../../addon/" >
+  <svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+  BrokenMeta addon
+</a>
+
+</div>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="navbar navbar--center">
+  <a class="title" href="../../">World of Warcraft: Forever</a>
+  <div class="navbar-right">
+    <nav class="nav-menu">
+      
+
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="forever">Forever</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../">Overview</a>
+    <a href="../../sortie/">Release</a>
+    <a href="../../editions/">Editions &amp; prices</a>
+    <a href="../../classes/">Classes &amp; races</a>
+    
+  </div>
+</details>
+<a class="nav-link" data-ico="news" href="../" data-active="true">News</a>
+
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="professions">Professions</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../professions/">All professions</a>
+    <a href="../../professions/alchemy/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_alchemy.jpg" alt="Alchemy" width="20" height="20" loading="lazy"><span>Alchemy</span></a><a href="../../professions/blacksmithing/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_blacksmithing.jpg" alt="Blacksmithing" width="20" height="20" loading="lazy"><span>Blacksmithing</span></a><a href="../../professions/enchanting/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engraving.jpg" alt="Enchanting" width="20" height="20" loading="lazy"><span>Enchanting</span></a><a href="../../professions/engineering/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engineering.jpg" alt="Engineering" width="20" height="20" loading="lazy"><span>Engineering</span></a><a href="../../professions/leatherworking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_leatherworking.jpg" alt="Leatherworking" width="20" height="20" loading="lazy"><span>Leatherworking</span></a><a href="../../professions/tailoring/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_tailoring.jpg" alt="Tailoring" width="20" height="20" loading="lazy"><span>Tailoring</span></a><a href="../../professions/cooking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_food_15.jpg" alt="Cooking" width="20" height="20" loading="lazy"><span>Cooking</span></a><a href="../../professions/first-aid/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_sealofsacrifice.jpg" alt="First Aid" width="20" height="20" loading="lazy"><span>First Aid</span></a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="dungeons">Dungeons</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../dungeons/">All dungeons</a>
+    <a href="../../dungeons/ragefire-chasm/"><span>Ragefire Chasm</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../../dungeons/deadmines/"><span>Deadmines</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../../dungeons/wailing-caverns/"><span>Wailing Caverns</span><span class="nav-sub-lvl nums">17-27</span></a><a href="../../dungeons/shadowfang-keep/"><span>Shadowfang Keep</span><span class="nav-sub-lvl nums">22-30</span></a><a href="../../dungeons/blackfathom-deeps/"><span>Blackfathom Deeps</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../../dungeons/stockade/"><span>Stormwind Stockade</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../../dungeons/gnomeregan/"><span>Gnomeregan</span><span class="nav-sub-lvl nums">26-36</span></a><a href="../../dungeons/scarlet-monastery/"><span>Scarlet Monastery</span><span class="nav-sub-lvl nums">26-45</span></a><a href="../../dungeons/razorfen-kraul/"><span>Razorfen Kraul</span><span class="nav-sub-lvl nums">32-42</span></a><a href="../../dungeons/razorfen-downs/"><span>Razorfen Downs</span><span class="nav-sub-lvl nums">37-47</span></a><a href="../../dungeons/uldaman/"><span>Uldaman</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../../dungeons/zulfarrak/"><span>Zul&#39;Farrak</span><span class="nav-sub-lvl nums">46-56</span></a><a href="../../dungeons/maraudon/"><span>Maraudon</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../../dungeons/sunken-temple/"><span>Sunken Temple</span><span class="nav-sub-lvl nums">50-60</span></a><a href="../../dungeons/blackrock-depths/"><span>Blackrock Depths</span><span class="nav-sub-lvl nums">52-60</span></a><a href="../../dungeons/dire-maul/"><span>Dire Maul</span><span class="nav-sub-lvl nums">44-54</span></a><a href="../../dungeons/stratholme/"><span>Stratholme</span><span class="nav-sub-lvl nums">48-58</span></a><a href="../../dungeons/scholomance/"><span>Scholomance</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../../dungeons/ruins-of-lordaeron/"><span>Ruins of Lordaeron</span></a><a href="../../dungeons/hall-of-thanes/"><span>The Hall of Thanes</span></a><a href="../../dungeons/alcaz-prison/"><span>Alcaz Prison</span><span class="nav-sub-lvl nums">48-53</span></a><a href="../../dungeons/blackmaw-hold/"><span>Blackmaw Hold</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../../dungeons/excavation-site-wetlands/"><span>Excavation Site: Wetlands</span><span class="nav-sub-lvl nums">26-32</span></a><a href="../../dungeons/city-of-dalaran/"><span>City of Dalaran</span><span class="nav-sub-lvl nums">28-34</span></a><a href="../../dungeons/drowned-city/"><span>The Drowned City</span><span class="nav-sub-lvl nums">35-42</span></a><a href="../../dungeons/kroldok-stronghold/"><span>Krol&#39;dok Stronghold</span><span class="nav-sub-lvl nums">40-45</span></a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="raids">Raids</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../raids/">All raids</a>
+    <a href="../../raids/barrow-deeps/">The Barrow Deeps</a><a href="../../raids/hyjal-summit/">Hyjal Summit</a><a href="../../raids/onyxias-lair/">Onyxia&#39;s Lair</a><a href="../../raids/molten-core/">Molten Core</a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="theorycraft">Theorycraft</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../talents/">Talent calculator</a>
+    <a href="../../optimisation/">Item builder</a>
+    <a href="../../logs/">BrokenLogs</a>
+    <a href="../../simulateur-dps/">DPS simulator</a>
+    
+  </div>
+</details>
+<a class="nav-link" data-ico="tier-list" href="../../tier-list/" >Tier list</a>
+<a class="nav-link" data-ico="leveling" href="../../leveling/" >Leveling 1-60</a>
+<a class="nav-link" data-ico="races" href="../../races/" >Which race</a>
+<a class="nav-link" data-ico="glossaire" href="../../glossaire/" >Spell glossary</a>
+<a class="nav-link" data-ico="transmogrification" href="../../transmogrification/" >Transmog</a>
+<a class="nav-link" data-ico="faq" href="../../faq/" >FAQ</a>
+<a class="nav-link" data-ico="artisans" href="../../artisans/" >Crafters</a>
+
+
+
+    </nav>
+    
+
+<a class="nav-cta-button" href="../../addon/" >
+  <svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+  BrokenMeta addon
+</a>
+
+
+  </div>
+</div>
+
+
+<nav class="axc" id="axc" aria-label="Class guides">
+  <div class="axc-in">
+    <ul class="axc-list">
+    
+      
+      <li class="axc-cls" style="--cc: #ff7c0a">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-druid"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_druid.jpg" alt="" width="30" height="30" loading="lazy"><span>Druid</span></button>
+        <div class="axc-panel" id="axc-druid">
+          <p class="axc-head"><span class="ax-mono">Druid · specialization guides</span><a href="../../talents/druid/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../guides/druid/balance/">
+              <img src="../../../../assets/img/spec/druid-balance.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Balance</b><small>Ranged DPS</small></span>
+              <em>#18<small>890 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../guides/druid/feral-combat/">
+              <img src="../../../../assets/img/spec/druid-feral-combat.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Feral Combat</b><small>Melee DPS and tank</small></span>
+              <em>#4<small>1,025 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../guides/druid/restoration/">
+              <img src="../../../../assets/img/spec/druid-restoration.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Restoration</b><small>Healer</small></span>
+              
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #aad372">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-hunter"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_hunter.jpg" alt="" width="30" height="30" loading="lazy"><span>Hunter</span></button>
+        <div class="axc-panel" id="axc-hunter">
+          <p class="axc-head"><span class="ax-mono">Hunter · specialization guides</span><a href="../../talents/hunter/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../guides/hunter/beast-mastery/">
+              <img src="../../../../assets/img/spec/hunter-beast-mastery.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Beast Mastery</b><small>Ranged DPS</small></span>
+              <em>#10<small>968 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../guides/hunter/marksmanship/">
+              <img src="../../../../assets/img/spec/hunter-marksmanship.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Marksmanship</b><small>Ranged DPS</small></span>
+              <em>#7<small>986 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../guides/hunter/survival/">
+              <img src="../../../../assets/img/spec/hunter-survival.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Survival</b><small>Melee DPS</small></span>
+              <em>#2<small>1,075 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #3fc7eb">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-mage"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_mage.jpg" alt="" width="30" height="30" loading="lazy"><span>Mage</span></button>
+        <div class="axc-panel" id="axc-mage">
+          <p class="axc-head"><span class="ax-mono">Mage · specialization guides</span><a href="../../talents/mage/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../guides/mage/arcane/">
+              <img src="../../../../assets/img/spec/mage-arcane.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Arcane</b><small>Ranged DPS</small></span>
+              <em>#14<small>933 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../guides/mage/fire/">
+              <img src="../../../../assets/img/spec/mage-fire.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Fire</b><small>Ranged DPS</small></span>
+              <em>#13<small>946 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../guides/mage/frost/">
+              <img src="../../../../assets/img/spec/mage-frost.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Frost</b><small>Ranged DPS</small></span>
+              <em>#19<small>876 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #f48cba">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-paladin"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_paladin.jpg" alt="" width="30" height="30" loading="lazy"><span>Paladin</span></button>
+        <div class="axc-panel" id="axc-paladin">
+          <p class="axc-head"><span class="ax-mono">Paladin · specialization guides</span><a href="../../talents/paladin/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../guides/paladin/holy/">
+              <img src="../../../../assets/img/spec/paladin-holy.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Holy</b><small>Healer</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../guides/paladin/protection/">
+              <img src="../../../../assets/img/spec/paladin-protection.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Protection</b><small>Tank</small></span>
+              <em>#3<small>927 TPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../guides/paladin/retribution/">
+              <img src="../../../../assets/img/spec/paladin-retribution.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Retribution</b><small>Melee DPS</small></span>
+              <em>#9<small>972 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #ffffff">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-priest"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_priest.jpg" alt="" width="30" height="30" loading="lazy"><span>Priest</span></button>
+        <div class="axc-panel" id="axc-priest">
+          <p class="axc-head"><span class="ax-mono">Priest · specialization guides</span><a href="../../talents/priest/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../guides/priest/discipline/">
+              <img src="../../../../assets/img/spec/priest-discipline.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Discipline</b><small>Healer</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../guides/priest/holy/">
+              <img src="../../../../assets/img/spec/priest-holy.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Holy</b><small>Healer</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../guides/priest/shadow/">
+              <img src="../../../../assets/img/spec/priest-shadow.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Shadow</b><small>Ranged DPS</small></span>
+              <em>#17<small>906 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #fff468">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-rogue"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_rogue.jpg" alt="" width="30" height="30" loading="lazy"><span>Rogue</span></button>
+        <div class="axc-panel" id="axc-rogue">
+          <p class="axc-head"><span class="ax-mono">Rogue · specialization guides</span><a href="../../talents/rogue/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../guides/rogue/assassination/">
+              <img src="../../../../assets/img/spec/rogue-assassination.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Assassination</b><small>Melee DPS</small></span>
+              <em>#3<small>1,062 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../guides/rogue/combat/">
+              <img src="../../../../assets/img/spec/rogue-combat.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Combat</b><small>Melee DPS</small></span>
+              <em>#5<small>1,023 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../guides/rogue/subtlety/">
+              <img src="../../../../assets/img/spec/rogue-subtlety.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Subtlety</b><small>Melee DPS</small></span>
+              <em class="is-top">#1<small>1,126 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #0070dd">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-shaman"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_shaman.jpg" alt="" width="30" height="30" loading="lazy"><span>Shaman</span></button>
+        <div class="axc-panel" id="axc-shaman">
+          <p class="axc-head"><span class="ax-mono">Shaman · specialization guides</span><a href="../../talents/shaman/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../guides/shaman/elemental/">
+              <img src="../../../../assets/img/spec/shaman-elemental.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Elemental</b><small>Ranged DPS</small></span>
+              <em>#20<small>873 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../guides/shaman/enhancement/">
+              <img src="../../../../assets/img/spec/shaman-enhancement.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Enhancement</b><small>Melee DPS</small></span>
+              <em>#6<small>1,007 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../guides/shaman/restoration/">
+              <img src="../../../../assets/img/spec/shaman-restoration.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Restoration</b><small>Healer</small></span>
+              
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #8788ee">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-warlock"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_warlock.jpg" alt="" width="30" height="30" loading="lazy"><span>Warlock</span></button>
+        <div class="axc-panel" id="axc-warlock">
+          <p class="axc-head"><span class="ax-mono">Warlock · specialization guides</span><a href="../../talents/warlock/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../guides/warlock/affliction/">
+              <img src="../../../../assets/img/spec/warlock-affliction.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Affliction</b><small>Ranged DPS</small></span>
+              <em>#12<small>958 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../guides/warlock/demonology/">
+              <img src="../../../../assets/img/spec/warlock-demonology.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Demonology</b><small>Ranged DPS</small></span>
+              <em>#11<small>960 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../guides/warlock/destruction/">
+              <img src="../../../../assets/img/spec/warlock-destruction.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Destruction</b><small>Ranged DPS</small></span>
+              <em>#16<small>909 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #c69b6d">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-warrior"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_warrior.jpg" alt="" width="30" height="30" loading="lazy"><span>Warrior</span></button>
+        <div class="axc-panel" id="axc-warrior">
+          <p class="axc-head"><span class="ax-mono">Warrior · specialization guides</span><a href="../../talents/warrior/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../guides/warrior/arms/">
+              <img src="../../../../assets/img/spec/warrior-arms.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Arms</b><small>Melee DPS</small></span>
+              <em>#15<small>914 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../guides/warrior/fury/">
+              <img src="../../../../assets/img/spec/warrior-fury.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Fury</b><small>Melee DPS</small></span>
+              <em>#8<small>973 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../guides/warrior/protection/">
+              <img src="../../../../assets/img/spec/warrior-protection.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Protection</b><small>Tank</small></span>
+              <em class="is-top">#1<small>2,375 TPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+    </ul>
+  </div>
+</nav>
+<div class="page">
+
+<nav class="crumbs" aria-label="Breadcrumb"><ol>
+<li><a href="../../../../en/">World of Warcraft: Forever</a></li><li><a href="../../../../en/wow-forever/actualites/">WoW: Forever News</a></li><li><span aria-current="page">WoW Forever hotfixes, December 8-10: pets, healing and world buffs</span></li>
+</ol></nav>
+
+
+
+
+<article class="art art2">
+  <figure class="art-banner"><img src="../../../../assets/img/wow-class/forever.jpg" alt="WoW Forever hotfixes, December 8-10: pets, healing and world buffs" width="1200" height="630" fetchpriority="high"><figcaption>Illustration : © Blizzard Entertainment</figcaption></figure>
+  <section class="gh-hero is-flat" style="--cc: #8a6cff">
+    <div class="gh-in">
+      <img class="pf-hero-ico gl-ico" src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_beasttaming.jpg" alt="" width="84" height="84">
+      <div class="gh-main">
+        <div class="fiche-kicker"><span class="fmt-tag fmt-brief">Brief</span> <span class="news-tag" data-tag="tuning">Patch changes</span> · World of Warcraft: Forever</div>
+        <h1 class="gh-title">WoW Forever hotfixes, December 8-10: pets, healing and world buffs</h1>
+        <p class="art2-meta">By BrokenMeta.gg · <time datetime="2026-12-11">December 11, 2026</time></p>
+      </div>
+    </div>
+  </section>
+  <div class="art2-layout">
+  <div class="art2-main">
+  <p class="art2-lede"><strong>WoW Forever</strong> hotfixes from <strong>December 8 to 10, 2026</strong> compensate for the Stamina increase: <strong>+25% health</strong> for Hunter and Warlock pets, <strong>+25% healing</strong> from Healthstones and several consumables. <strong>World buffs</strong> now apply in <strong>every capital city</strong>.</p>
+  <section class="art2-sum" aria-label="Key takeaways"><h2>Key takeaways</h2><ul><li><img class="art-ico" src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_beasttaming.jpg" alt="" width="20" height="20" loading="lazy"> Pets: <span class="t-up">+25% health</span>, but <span class="t-nerf">-20% auto-attack damage</span> (a bug fix).</li><li><img class="art-ico" src="https://wow.zamimg.com/images/wow/icons/large/inv_stone_04.jpg" alt="" width="20" height="20" loading="lazy"> Healthstones and several healing items: <span class="t-up">+25%</span>.</li><li>World buffs: <span class="t-eq">every capital city</span>, no longer the human and orc starting zones.</li><li>Hunter traps fixed, Drakkisath reset trick removed, Warsong Gulch: 180 honor per flag.</li></ul></section>
+  <div class="art2-body">
+  
+  
+    <h2 class="fiche-section-title" id="s1">Hunter and Warlock: pet changes</h2>
+    
+  
+    <ul class="gd-list art-list"><li><span class="chg chg-up">UP</span> Pet base health and health scaling: <span class="t-up">+25%</span>. <strong>Mend Pet</strong> and <strong>Health Funnel</strong> heal <span class="t-up">25% more</span>.</li><li><span class="chg chg-nerf">NERF</span> Pet auto-attack damage: <span class="t-nerf">-20%</span>. Blizzard calls it a bug that gave them too much damage.</li><li><span class="chg chg-nerf">NERF</span> Hunter: pets now take their <strong>hit chance</strong> from the Hunter&#39;s ranged hit (they had too much).</li><li><span class="chg chg-up">UP</span> Hunter, December 10: <strong>Explosive Trap</strong> hits reliably again, triggers <strong>Entrapment</strong>, and several Hunters can keep their Explosive or Frost Trap on the same target.</li></ul>
+    
+  
+    <h2 class="fiche-section-title" id="s2">Healing and items</h2>
+    
+  
+    <ul class="gd-list art-list"><li>Healthstones (all ranks), Whipper Root Tuber, Manna Biscuits, Ankh of Life and Recombobulators: <span class="t-up">+25% healing</span>. Lesser Arcanum of Constitution: +50% health.</li><li>The <strong>Revelation</strong> enchant is no longer wrongly consumed by <strong>Holy Shock</strong> and <strong>Light&#39;s Vigil</strong>: both can crit again.</li><li>Enchant Bracer - Lesser Deflection and Enchant Necklace - Deflection finally give <strong>+5 Defense</strong> (was +2).</li><li><strong>Darkmoon Faire Decks</strong> work since December 9.</li></ul>
+    
+  
+    <h2 class="fiche-section-title" id="s3">World buffs in every capital city</h2>
+    
+  
+    <p class="art-p"><strong>Warchief&#39;s Blessing</strong>, <strong>Might of Stormwind</strong> and <strong>Rallying Cry of the Dragonslayer</strong> now apply in <strong>all six capitals</strong>. The first two no longer reach Durotar, The Barrens, Elwynn Forest, Westfall or Redridge Mountains, so low-level characters no longer level with them.</p>
+    
+  
+    <h2 class="fiche-section-title" id="s4">Dungeons and PvP</h2>
+    
+  
+    <ul class="gd-list art-list"><li>Blackrock Spire: Rend Blackhand, Pyroguard Emberseer and Lord Valthalak are now <strong>Elite</strong>. Chromatic Elite Guards respawn with General Drakkisath, which removes the boss reset trick.</li><li>Stratholme: Premium Grimm Tobacco always spawns Ezra Grimm, Dathrohan always transforms at 40%.</li><li>Warsong Gulch: a flag capture gives <span class="t-up">180 honor</span> (was 80).</li></ul>
+    
+  
+    <h2 class="fiche-section-title" id="s5">What it means for you</h2>
+    
+  
+    <ul class="gd-list art-list"><li>Hunter or Warlock: your pet survives better but hits less. Our DPS ranking does not include the 20% cut yet; it will be recomputed.</li><li>Before a raid, stop in <strong>any capital city</strong> for world buffs.</li><li>Keep Healthstones in raids: they heal 25% more.</li></ul>
+    
+  
+  </div>
+  
+  
+  <section class="gs-tile art2-faq" id="faq"><div class="gs-th"><h2 class="gs-h2">Frequently asked questions</h2></div>
+  <details class="fq-item"><summary>Were Hunter pets nerfed in WoW Forever?</summary><p>Their auto-attack damage drops by 20% (a bug fix), but their health goes up 25%, since the December 8, 2026 hotfix.</p></details><details class="fq-item"><summary>Where do you get world buffs in WoW Forever?</summary><p>In all six capital cities since December 9, 2026; they no longer apply in the human and orc starting zones.</p></details></section>
+  
+  </div>
+  <aside class="art2-side">
+    <section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">On this page</h2></div>
+    <nav class="art2-toc"><a href="#s1">Hunter and Warlock: pet changes</a><a href="#s2">Healing and items</a><a href="#s3">World buffs in every capital city</a><a href="#s4">Dungeons and PvP</a><a href="#s5">What it means for you</a><a href="#faq">Frequently asked questions</a></nav></section>
+    
+    <section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">Go further</h2></div>
+    <div class="lh-cards"><a class="lh-card" href="../../guides/hunter/beast-mastery/"><span class="lh-card-k">BrokenMeta.gg</span><b>Beast Mastery Hunter guide</b></a><a class="lh-card" href="../../guides/warlock/demonology/"><span class="lh-card-k">BrokenMeta.gg</span><b>Demonology Warlock guide</b></a><a class="lh-card" href="../../tier-list/"><span class="lh-card-k">BrokenMeta.gg</span><b>WoW Forever tier list</b></a><a class="lh-card" href="../../dungeons/"><span class="lh-card-k">BrokenMeta.gg</span><b>All dungeons</b></a></div></section>
+    
+    <details class="gs-more gs-sources"><summary>Sources</summary>
+    <ul class="gd-list wow-sources"><li><a href="https://www.wowhead.com/forever/news/buffs-to-pet-health-and-changes-to-writs-wow-forever-hotfixes-for-december-8-384153" rel="noopener nofollow" target="_blank">Blizzard via Wowhead : Buffs to Pet Health and Changes to Writs - Hotfixes for December 8 (8 déc. 2026)</a></li><li><a href="https://www.wowhead.com/forever/news/world-buffs-apply-in-all-capital-cities-wow-forever-hotfixes-for-december-9th-384166" rel="noopener nofollow" target="_blank">Blizzard via Wowhead : World Buffs Apply in All Capital Cities - Hotfixes for December 9th (9 déc. 2026)</a></li><li><a href="https://www.wowhead.com/forever/news/reset-cheese-fixed-on-drakkisath-in-ubrs-wow-forever-hotfixes-for-december-10th-384192" rel="noopener nofollow" target="_blank">Blizzard via Wowhead : Reset Cheese Fixed on Drakkisath in UBRS - Hotfixes for December 10th (10 déc. 2026)</a></li></ul></details>
+    <a class="wh-btn wh-btn-ghost" href="../">All news <span aria-hidden="true">→</span></a>
+  </aside>
+  </div>
+</article>
+
+</div>
+<footer>
+  <div class="footer-top">
+    <nav class="footer-nav">
+      <a href="../../../tft/">Comp List</a>
+      <a href="../../../champions/">Champion List</a>
+      <a href="../../../glossaire/">Glossary</a>
+      <a href="../../../patch-notes/">Patch Notes</a>
+      <a href="../../../leaderboard/">Leaderboard</a>
+      <a href="../../../metascope/">Analyze your profile</a>
+      <a href="../../../team-builder/">Team Builder</a>
+      <a href="../../../discord/">Discord Alerts</a>
+      <a href="../../../methodologie/">Methodology</a>
+      <a href="../../../confidentialite/">Privacy</a>
+      <a href="../../../cgu/">Terms</a>
+      <a href="../../../confidentialite/#cookies" data-bm-consent>Manage cookies</a>
+      <a href="../../../../sitemap.xml">sitemap</a>
+    </nav>
+    <span class="footer-generated">Generated on 2026-12-07 · Set TFTSet19</span>
+  </div>
+  <p class="footer-disclaimer">World of Warcraft, Warcraft and Blizzard Entertainment are trademarks of Blizzard Entertainment, Inc. BrokenMeta.gg is an independent site: it is not affiliated with, endorsed or sponsored by Blizzard.</p>
+</footer>
+<div id="tooltip" data-visible="false"></div>
+
+
+<script src="../../../../assets/js/bm-arcane.js?v=462c603965" defer></script>
+<script src="../../../../assets/js/bm-tft.js?v=ce89648e8e" defer></script>
+<script>
+/* Menus déroulants (<details class="nav-dropdown">) : un seul ouvert à la fois, fermeture au clic ailleurs et à Échap. */
+(function () {
+  var menus = document.querySelectorAll('.nav-dropdown');
+  if (!menus.length) return;
+  function closeAll(except) { menus.forEach(function (m) { if (m !== except) m.removeAttribute('open'); }); }
+  menus.forEach(function (m) {
+    m.addEventListener('toggle', function () { if (m.open) closeAll(m); });
+  });
+  document.addEventListener('click', function (e) {
+    var inside = e.target.closest && e.target.closest('.nav-dropdown');
+    closeAll(inside);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var open = document.querySelector('.nav-dropdown[open] summary');
+      closeAll(null);
+      if (open) open.focus();
+    }
+  });
+})();
+</script>
+<script>window.BM_ROOT = "../../../../";</script>
+<script src="../../../../assets/js/copy-comp.js?v=2fb1f7015e" defer></script>
+<script src="../../../../assets/js/champ-icons.js?v=2fb1f7015e" defer></script>
+<script src="../../../../assets/js/site-search.js?v=2fb1f7015e" defer></script>
+<script src="../../../../assets/js/favorites.js?v=2fb1f7015e" defer></script>
+<script src="../../../../assets/js/consent.js?v=bd19999519" defer></script>
+
+<script>
+  // sw.js sits at the site root (see build_site.py) regardless of the
+  // current page's own depth, so it's registered with an absolute path
+  // rather than the relative "root" prefix every other asset link uses.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+</script>
+</body>
+</html>
