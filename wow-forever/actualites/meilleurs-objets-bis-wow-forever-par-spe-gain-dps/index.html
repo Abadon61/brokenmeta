@@ -1,0 +1,1264 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6W1LN5BM4N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Google Consent Mode v2: everything denied until the visitor chooses (js/consent.js), the stored choice (6 months) is applied right away
+  gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
+  try {
+    var bmc = JSON.parse(localStorage.getItem('bm_consent'));
+    if (bmc && bmc.v === 1 && bmc.s && Date.now() - bmc.t < 15552000000) {
+      var bma = bmc.s.analytics ? 'granted' : 'denied', bmd = bmc.s.ads ? 'granted' : 'denied';
+      gtag('consent', 'update', {analytics_storage: bma, ad_storage: bmd, ad_user_data: bmd, ad_personalization: bmd});
+      window.bmConsent = {analytics: !!bmc.s.analytics, ads: !!bmc.s.ads};
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6W1LN5BM4N');
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TKTX2HNH');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- AdSense site connection (ownership only, no cookie, no ad script; the ads load later, behind the consent banner) -->
+<meta name="google-adsense-account" content="ca-pub-4788078780190427">
+<!-- Warm the connection to Google Fonts as early as possible -- the
+     stylesheet below is render-blocking and lives on a third-party origin,
+     so the DNS+TLS handshake it needs is pure dead time if it only starts
+     once the browser reaches that <link> (SEO/perf audit, 2026-09-16).
+     fonts.gstatic.com (the actual font FILES, fetched with CORS once the
+     CSS resolves them) needs crossorigin on its preconnect or the browser
+     opens a second, separate connection for the real font request. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<title>Meilleurs objets BiS WoW Forever par spé : gain DPS</title>
+<meta name="description" content="126 objets battent les builds Pre-BiS : jusqu&#39;à +17,7 DPS (Strataspike). Le meilleur objet de chaque spé, simulé avec le moteur WoWSims.">
+<link rel="canonical" href="https://brokenmeta.gg/wow-forever/actualites/meilleurs-objets-bis-wow-forever-par-spe-gain-dps/">
+<link rel="alternate" hreflang="fr" href="https://brokenmeta.gg/wow-forever/actualites/meilleurs-objets-bis-wow-forever-par-spe-gain-dps/">
+<link rel="alternate" hreflang="en" href="https://brokenmeta.gg/en/wow-forever/actualites/meilleurs-objets-bis-wow-forever-par-spe-gain-dps/">
+<link rel="alternate" hreflang="x-default" href="https://brokenmeta.gg/wow-forever/actualites/meilleurs-objets-bis-wow-forever-par-spe-gain-dps/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BrokenMeta.gg">
+<meta property="og:title" content="Meilleurs objets BiS WoW Forever par spé : gain DPS">
+<meta property="og:description" content="126 objets battent les builds Pre-BiS : jusqu&#39;à +17,7 DPS (Strataspike). Le meilleur objet de chaque spé, simulé avec le moteur WoWSims.">
+<meta property="og:url" content="https://brokenmeta.gg/wow-forever/actualites/meilleurs-objets-bis-wow-forever-par-spe-gain-dps/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://brokenmeta.gg/assets/img/wow-class/forever.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meilleurs objets BiS WoW Forever par spé : gain DPS">
+<meta name="twitter:description" content="126 objets battent les builds Pre-BiS : jusqu&#39;à +17,7 DPS (Strataspike). Le meilleur objet de chaque spé, simulé avec le moteur WoWSims.">
+<meta name="twitter:image" content="https://brokenmeta.gg/assets/img/wow-class/forever.jpg">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=f1be75859b">
+<link rel="icon" type="image/png" sizes="512x512" href="../../../favicon-google.png?v=f1be75859b">
+<!-- PWA: installable "Add to Home Screen" -- manifest.webmanifest + sw.js
+     live at the site root (see build_site.py) so one registration covers
+     both FR and /en/ pages. -->
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#100b26">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Afacad+Flux:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=f1be75859b">
+
+<!-- Wowhead's own tooltip widget (https://www.wowhead.com/tooltips): hovering any wowhead.com/forever/... link
+     on this page shows Wowhead's live tooltip (icon, real stats, quality colour) fetched straight from Wowhead
+     by the visitor's browser. Our own <img> icons stay as-is, so icons are not duplicated. -->
+<script>const whTooltips = {colorLinks: true, iconizeLinks: false};</script>
+<script src="https://wow.zamimg.com/js/tooltips.js"></script>
+
+
+<link rel="stylesheet" href="../../../assets/css/wow-article-bis.css?v=b3fe4f4d2b">
+
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:modified_time" content="2026-12-11">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "World of Warcraft: Forever", "item": "https://brokenmeta.gg/"}, {"@type": "ListItem", "position": 2, "name": "Actualit\u00e9s WoW: Forever", "item": "https://brokenmeta.gg/wow-forever/actualites/"}, {"@type": "ListItem", "position": 3, "name": "Meilleurs objets BiS de WoW Forever par sp\u00e9 : combien de DPS chaque objet apporte", "item": "https://brokenmeta.gg/wow-forever/actualites/meilleurs-objets-bis-wow-forever-par-spe-gain-dps/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Meilleurs objets BiS WoW Forever par sp\u00e9 : gain DPS", "description": "126 objets battent les builds Pre-BiS : jusqu'\u00e0 +17,7 DPS (Strataspike). Le meilleur objet de chaque sp\u00e9, simul\u00e9 avec le moteur WoWSims.", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "inLanguage": "fr", "image": ["https://brokenmeta.gg/assets/img/wow-class/forever.jpg"], "mainEntityOfPage": {"@type": "WebPage", "@id": "https://brokenmeta.gg/wow-forever/actualites/meilleurs-objets-bis-wow-forever-par-spe-gain-dps/"}, "keywords": "", "author": {"@type": "Organization", "name": "BrokenMeta.gg", "url": "https://brokenmeta.gg/"}, "publisher": {"@type": "Organization", "name": "BrokenMeta.gg", "logo": {"@type": "ImageObject", "url": "https://brokenmeta.gg/assets/img/icon-512.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le meilleur objet BiS de WoW Forever ?", "acceptedAnswer": {"@type": "Answer", "text": "En gain de DPS sur un build Pre-BiS, c'est Strataspike (The Barrow Deeps) pour le Chasseur Survie : +17,7 DPS. Viennent ensuite Ring of Violet Diamonds pour le Paladin Vindicte (+15,9) et Ironbark Staff pour le D\u00e9moniste Affliction (+13,4)."}}, {"@type": "Question", "name": "Faut-il monter la r\u00e9putation de la Ligue d'Arathor ou des Profanateurs ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui pour les lanceurs de sorts : leur Ironbark Staff au rang Exalt\u00e9 est le meilleur objet de 6 sp\u00e9s, de +2,4 \u00e0 +13,4 DPS, devant le b\u00e2ton d'Onyxia."}}, {"@type": "Question", "name": "Quels objets d'artisanat sont BiS dans WoW Forever ?", "acceptedAnswer": {"@type": "Answer", "text": "Shoulders of Glory (Forge) pour les Guerriers Fureur et Armes, Titanic Leggings pour le Guerrier, Demonheart Spaulders pour les D\u00e9monistes."}}, {"@type": "Question", "name": "Pourquoi le Mage Givre n'a aucun objet BiS ?", "acceptedAnswer": {"@type": "Answer", "text": "Aucun objet test\u00e9 ne fait mieux que les pi\u00e8ces de son build Pre-BiS : le build WoWSims est d\u00e9j\u00e0 le meilleur avec les objets disponibles aujourd'hui."}}]}</script>
+
+</head>
+<body class="g-wow">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKTX2HNH"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="topbar">
+  <a class="wordmark" href="../../../" style="text-decoration:none"><img class="wordmark-logo" src="../../../assets/img/logo-mark.svg" alt="BrokenMeta.gg" width="30" height="30" loading="eager"><span class="broken">Broken</span><span class="meta">Meta</span><span class="gg">.gg</span></a>
+  <div class="game-toggle" role="group" aria-label="Jeux">
+    <a class="game-toggle-btn" href="../../../" data-active="true" title="WoW: Forever"><img class="game-toggle-icon game-toggle-icon--wow" src="../../../assets/img/game-wow-forever.png" alt="WoW: Forever" width="37" height="30" loading="eager"><span class="game-toggle-label">WoW: Forever</span></a>
+    <a class="game-toggle-btn" href="../../../tft/" title="Teamfight Tactics"><img class="game-toggle-icon" src="../../../assets/img/game-tft.png" alt="Teamfight Tactics" width="24" height="24" loading="eager"><span class="game-toggle-label">TFT</span></a>
+    <a class="game-toggle-btn" href="../../../league/" title="League of Legends"><img class="game-toggle-icon" src="../../../assets/img/game-lol.png" alt="League of Legends" width="24" height="24" loading="eager"><span class="game-toggle-label">LoL</span></a>
+  </div>
+  <div class="topbar-right">
+    <a class="favorites-topbar-link" href="../../../favoris/" aria-label="Mes favoris" title="Mes favoris">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M12 2.5l2.97 6.28 6.93.7-5.13 4.75 1.4 6.87L12 17.9l-6.17 3.2 1.4-6.87-5.13-4.75 6.93-.7z"/></svg>
+    </a>
+    <div class="site-search-wrap">
+      <button type="button" class="site-search-toggle" id="siteSearchToggle" aria-label="Rechercher un champion, un objet, une comp…" aria-expanded="false" title="Rechercher un champion, un objet, une comp…">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+      </button>
+      <div id="siteSearchPanel" class="site-search-panel" hidden>
+        <div class="search-row">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+          <input type="search" id="siteSearchInput" class="search-input" placeholder="Rechercher un champion, un objet, une comp…" autocomplete="off">
+        </div>
+        <div id="siteSearchResults" class="site-search-results"></div>
+      </div>
+    </div>
+    <div class="social-links">
+      <a class="social-icon" href="https://x.com/BrokenMetagg" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a class="social-icon" href="https://www.instagram.com/brokenmeta.gg/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"></rect><circle cx="12" cy="12" r="4.4"></circle><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"></circle></svg>
+      </a>
+    </div>
+    <div class="lang-toggle">
+      <a class="lang-btn" href="https://brokenmeta.gg/wow-forever/actualites/meilleurs-objets-bis-wow-forever-par-spe-gain-dps/" data-active="true">FR</a>
+      <a class="lang-btn" href="https://brokenmeta.gg/en/wow-forever/actualites/meilleurs-objets-bis-wow-forever-par-spe-gain-dps/" data-active="false">EN</a>
+    </div>
+    <!-- Lives here (not inside .navbar below) so the pink nav bar can
+         collapse away entirely on mobile instead of showing empty --
+         see .navbar's max-width:780px rule and the site-audit note there. -->
+    <details class="mobile-nav">
+      <summary class="mobile-nav-toggle" aria-label="Menu"><span></span><span></span><span></span></summary>
+      <div class="mobile-nav-panel">
+        <nav class="mobile-nav-links">
+
+
+<div class="mobile-nav-group-title">Jeux</div>
+<a class="nav-link mobile-nav-sublink" href="../../../" data-active="true">World of Warcraft: Forever</a>
+<a class="nav-link mobile-nav-sublink" href="../../../tft/" >Teamfight Tactics</a>
+<a class="nav-link mobile-nav-sublink" href="../../../league/" >League of Legends</a>
+
+<div class="mobile-nav-group-title">Forever</div>
+<a class="nav-link mobile-nav-sublink" href="../../../" >Aperçu</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/sortie/" >Sortie</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/editions/" >Éditions et prix</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/classes/" >Classes et races</a>
+
+
+<div class="mobile-nav-group-title">Professions</div>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/professions/alchemy/" >Alchimie</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/professions/blacksmithing/" >Forge</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/professions/enchanting/" >Enchantement</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/professions/engineering/" >Ingénierie</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/professions/leatherworking/" >Travail du cuir</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/professions/tailoring/" >Couture</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/professions/cooking/" >Cuisine</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/professions/first-aid/" >Secourisme</a>
+
+<div class="mobile-nav-group-title">Donjons</div>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/" >Tous les donjons</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/ragefire-chasm/">Gouffre de Ragefeu</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/deadmines/">Mortemines</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/wailing-caverns/">Cavernes des Lamentations</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/shadowfang-keep/">Donjon d&#39;Ombrecroc</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/blackfathom-deeps/">Profondeurs de Brassenoire</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/stockade/">Prison de Stormwind</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/gnomeregan/">Gnomeregan</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/scarlet-monastery/">Monastère écarlate</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/razorfen-kraul/">Kraal de Tranchebauge</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/razorfen-downs/">Souilles de Tranchebauge</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/uldaman/">Uldaman</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/zulfarrak/">Zul&#39;Farrak</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/maraudon/">Maraudon</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/sunken-temple/">Temple englouti</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/blackrock-depths/">Profondeurs de Blackrock</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/dire-maul/">Hache-tripes</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/stratholme/">Stratholme</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/scholomance/">Scholomance</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/ruins-of-lordaeron/">Ruines de Lordaeron</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/hall-of-thanes/">La salle des Thanes</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/alcaz-prison/">Prison d&#39;Alcaz</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/blackmaw-hold/">Repaire des Noiregueules</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/excavation-site-wetlands/">Excavations : les Paluns</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/city-of-dalaran/">Cité de Dalaran</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/drowned-city/">La cité Submergée</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/kroldok-stronghold/">Bastion Krol&#39;dok</a>
+
+<div class="mobile-nav-group-title">Raids</div>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/raids/" >Tous les raids</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/raids/onyxias-lair/">Repaire d&#39;Onyxia</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/raids/molten-core/">Cœur du Magma</a>
+
+<div class="mobile-nav-group-title">Theorycraft</div>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/talents/" >Calculateur de talents</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/optimisation/" >Item builder</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/logs/" >BrokenLogs</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/simulateur-dps/" >Simulateur DPS</a>
+
+<a class="nav-link" data-ico="tier-list" href="../../../wow-forever/tier-list/" >Tier list</a>
+<a class="nav-link" data-ico="leveling" href="../../../wow-forever/leveling/" >Leveling 1-60</a>
+<a class="nav-link" data-ico="races" href="../../../wow-forever/races/" >Quelle race</a>
+<a class="nav-link" data-ico="glossaire" href="../../../wow-forever/glossaire/" >Glossaire des sorts</a>
+<a class="nav-link" data-ico="transmogrification" href="../../../wow-forever/transmogrification/" >Transmogrification</a>
+<a class="nav-link" data-ico="faq" href="../../../wow-forever/faq/" >FAQ</a>
+<a class="nav-link" data-ico="artisans" href="../../../wow-forever/artisans/" >Artisans</a>
+
+
+
+</nav>
+        <div class="mobile-nav-actions">
+
+<a class="nav-cta-button" href="../../../wow-forever/addon/" >
+  <svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+  Addon BrokenMeta
+</a>
+
+</div>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="navbar navbar--center">
+  <a class="title" href="../../../wow-forever/">World of Warcraft: Forever</a>
+  <div class="navbar-right">
+    <nav class="nav-menu">
+      
+
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="forever">Forever</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../">Aperçu</a>
+    <a href="../../../wow-forever/sortie/">Sortie</a>
+    <a href="../../../wow-forever/editions/">Éditions et prix</a>
+    <a href="../../../wow-forever/classes/">Classes et races</a>
+    
+  </div>
+</details>
+<a class="nav-link" data-ico="news" href="../../../wow-forever/actualites/" data-active="true">Actualités</a>
+
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="professions">Professions</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../wow-forever/professions/">Toutes les professions</a>
+    <a href="../../../wow-forever/professions/alchemy/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_alchemy.jpg" alt="Alchimie" width="20" height="20" loading="lazy"><span>Alchimie</span></a><a href="../../../wow-forever/professions/blacksmithing/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_blacksmithing.jpg" alt="Forge" width="20" height="20" loading="lazy"><span>Forge</span></a><a href="../../../wow-forever/professions/enchanting/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engraving.jpg" alt="Enchantement" width="20" height="20" loading="lazy"><span>Enchantement</span></a><a href="../../../wow-forever/professions/engineering/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engineering.jpg" alt="Ingénierie" width="20" height="20" loading="lazy"><span>Ingénierie</span></a><a href="../../../wow-forever/professions/leatherworking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_leatherworking.jpg" alt="Travail du cuir" width="20" height="20" loading="lazy"><span>Travail du cuir</span></a><a href="../../../wow-forever/professions/tailoring/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_tailoring.jpg" alt="Couture" width="20" height="20" loading="lazy"><span>Couture</span></a><a href="../../../wow-forever/professions/cooking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_food_15.jpg" alt="Cuisine" width="20" height="20" loading="lazy"><span>Cuisine</span></a><a href="../../../wow-forever/professions/first-aid/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_sealofsacrifice.jpg" alt="Secourisme" width="20" height="20" loading="lazy"><span>Secourisme</span></a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="dungeons">Donjons</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../wow-forever/dungeons/">Tous les donjons</a>
+    <a href="../../../wow-forever/dungeons/ragefire-chasm/"><span>Gouffre de Ragefeu</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../../../wow-forever/dungeons/deadmines/"><span>Mortemines</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../../../wow-forever/dungeons/wailing-caverns/"><span>Cavernes des Lamentations</span><span class="nav-sub-lvl nums">17-27</span></a><a href="../../../wow-forever/dungeons/shadowfang-keep/"><span>Donjon d&#39;Ombrecroc</span><span class="nav-sub-lvl nums">22-30</span></a><a href="../../../wow-forever/dungeons/blackfathom-deeps/"><span>Profondeurs de Brassenoire</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../../../wow-forever/dungeons/stockade/"><span>Prison de Stormwind</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../../../wow-forever/dungeons/gnomeregan/"><span>Gnomeregan</span><span class="nav-sub-lvl nums">26-36</span></a><a href="../../../wow-forever/dungeons/scarlet-monastery/"><span>Monastère écarlate</span><span class="nav-sub-lvl nums">26-45</span></a><a href="../../../wow-forever/dungeons/razorfen-kraul/"><span>Kraal de Tranchebauge</span><span class="nav-sub-lvl nums">32-42</span></a><a href="../../../wow-forever/dungeons/razorfen-downs/"><span>Souilles de Tranchebauge</span><span class="nav-sub-lvl nums">37-47</span></a><a href="../../../wow-forever/dungeons/uldaman/"><span>Uldaman</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../../../wow-forever/dungeons/zulfarrak/"><span>Zul&#39;Farrak</span><span class="nav-sub-lvl nums">46-56</span></a><a href="../../../wow-forever/dungeons/maraudon/"><span>Maraudon</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../../../wow-forever/dungeons/sunken-temple/"><span>Temple englouti</span><span class="nav-sub-lvl nums">50-60</span></a><a href="../../../wow-forever/dungeons/blackrock-depths/"><span>Profondeurs de Blackrock</span><span class="nav-sub-lvl nums">52-60</span></a><a href="../../../wow-forever/dungeons/dire-maul/"><span>Hache-tripes</span><span class="nav-sub-lvl nums">44-54</span></a><a href="../../../wow-forever/dungeons/stratholme/"><span>Stratholme</span><span class="nav-sub-lvl nums">48-58</span></a><a href="../../../wow-forever/dungeons/scholomance/"><span>Scholomance</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../../../wow-forever/dungeons/ruins-of-lordaeron/"><span>Ruines de Lordaeron</span></a><a href="../../../wow-forever/dungeons/hall-of-thanes/"><span>La salle des Thanes</span></a><a href="../../../wow-forever/dungeons/alcaz-prison/"><span>Prison d&#39;Alcaz</span><span class="nav-sub-lvl nums">48-53</span></a><a href="../../../wow-forever/dungeons/blackmaw-hold/"><span>Repaire des Noiregueules</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../../../wow-forever/dungeons/excavation-site-wetlands/"><span>Excavations : les Paluns</span><span class="nav-sub-lvl nums">26-32</span></a><a href="../../../wow-forever/dungeons/city-of-dalaran/"><span>Cité de Dalaran</span><span class="nav-sub-lvl nums">28-34</span></a><a href="../../../wow-forever/dungeons/drowned-city/"><span>La cité Submergée</span><span class="nav-sub-lvl nums">35-42</span></a><a href="../../../wow-forever/dungeons/kroldok-stronghold/"><span>Bastion Krol&#39;dok</span><span class="nav-sub-lvl nums">40-45</span></a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="raids">Raids</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../wow-forever/raids/">Tous les raids</a>
+    <a href="../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a><a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a><a href="../../../wow-forever/raids/onyxias-lair/">Repaire d&#39;Onyxia</a><a href="../../../wow-forever/raids/molten-core/">Cœur du Magma</a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="theorycraft">Theorycraft</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../wow-forever/talents/">Calculateur de talents</a>
+    <a href="../../../wow-forever/optimisation/">Item builder</a>
+    <a href="../../../wow-forever/logs/">BrokenLogs</a>
+    <a href="../../../wow-forever/simulateur-dps/">Simulateur DPS</a>
+    
+  </div>
+</details>
+<a class="nav-link" data-ico="tier-list" href="../../../wow-forever/tier-list/" >Tier list</a>
+<a class="nav-link" data-ico="leveling" href="../../../wow-forever/leveling/" >Leveling 1-60</a>
+<a class="nav-link" data-ico="races" href="../../../wow-forever/races/" >Quelle race</a>
+<a class="nav-link" data-ico="glossaire" href="../../../wow-forever/glossaire/" >Glossaire des sorts</a>
+<a class="nav-link" data-ico="transmogrification" href="../../../wow-forever/transmogrification/" >Transmogrification</a>
+<a class="nav-link" data-ico="faq" href="../../../wow-forever/faq/" >FAQ</a>
+<a class="nav-link" data-ico="artisans" href="../../../wow-forever/artisans/" >Artisans</a>
+
+
+
+    </nav>
+    
+
+<a class="nav-cta-button" href="../../../wow-forever/addon/" >
+  <svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+  Addon BrokenMeta
+</a>
+
+
+  </div>
+</div>
+
+
+<nav class="axc" id="axc" aria-label="Guides de classe">
+  <div class="axc-in">
+    <ul class="axc-list">
+    
+      
+      <li class="axc-cls" style="--cc: #ff7c0a">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-druid"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_druid.jpg" alt="" width="30" height="30" loading="lazy"><span>Druide</span></button>
+        <div class="axc-panel" id="axc-druid">
+          <p class="axc-head"><span class="ax-mono">Druide · guides de spécialisation</span><a href="../../../wow-forever/talents/druid/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/druid/balance/">
+              <img src="../../../assets/img/spec/druid-balance.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Equilibre</b><small>DPS à distance</small></span>
+              <em>N°18<small>882 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/druid/feral-combat/">
+              <img src="../../../assets/img/spec/druid-feral-combat.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Combat farouche</b><small>DPS au corps à corps et tank</small></span>
+              <em>N°6<small>1 025 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/druid/restoration/">
+              <img src="../../../assets/img/spec/druid-restoration.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Restauration</b><small>Soigneur</small></span>
+              
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #aad372">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-hunter"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_hunter.jpg" alt="" width="30" height="30" loading="lazy"><span>Chasseur</span></button>
+        <div class="axc-panel" id="axc-hunter">
+          <p class="axc-head"><span class="ax-mono">Chasseur · guides de spécialisation</span><a href="../../../wow-forever/talents/hunter/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/hunter/beast-mastery/">
+              <img src="../../../assets/img/spec/hunter-beast-mastery.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Maîtrise des bêtes</b><small>DPS à distance</small></span>
+              <em>N°12<small>952 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/hunter/marksmanship/">
+              <img src="../../../assets/img/spec/hunter-marksmanship.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Précision</b><small>DPS à distance</small></span>
+              <em>N°9<small>972 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/hunter/survival/">
+              <img src="../../../assets/img/spec/hunter-survival.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Survie</b><small>DPS au corps à corps</small></span>
+              <em>N°3<small>1 071 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #3fc7eb">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-mage"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_mage.jpg" alt="" width="30" height="30" loading="lazy"><span>Mage</span></button>
+        <div class="axc-panel" id="axc-mage">
+          <p class="axc-head"><span class="ax-mono">Mage · guides de spécialisation</span><a href="../../../wow-forever/talents/mage/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/mage/arcane/">
+              <img src="../../../assets/img/spec/mage-arcane.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Arcanes</b><small>DPS à distance</small></span>
+              <em>N°15<small>909 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/mage/fire/">
+              <img src="../../../assets/img/spec/mage-fire.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Feu</b><small>DPS à distance</small></span>
+              <em>N°13<small>942 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/mage/frost/">
+              <img src="../../../assets/img/spec/mage-frost.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Givre</b><small>DPS à distance</small></span>
+              <em>N°20<small>868 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #f48cba">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-paladin"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_paladin.jpg" alt="" width="30" height="30" loading="lazy"><span>Paladin</span></button>
+        <div class="axc-panel" id="axc-paladin">
+          <p class="axc-head"><span class="ax-mono">Paladin · guides de spécialisation</span><a href="../../../wow-forever/talents/paladin/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/paladin/holy/">
+              <img src="../../../assets/img/spec/paladin-holy.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Sacré</b><small>Soigneur</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/paladin/protection/">
+              <img src="../../../assets/img/spec/paladin-protection.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Protection</b><small>Tank</small></span>
+              <em>N°3<small>927 TPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/paladin/retribution/">
+              <img src="../../../assets/img/spec/paladin-retribution.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Vindicte</b><small>DPS au corps à corps</small></span>
+              <em>N°8<small>972 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #ffffff">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-priest"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_priest.jpg" alt="" width="30" height="30" loading="lazy"><span>Prêtre</span></button>
+        <div class="axc-panel" id="axc-priest">
+          <p class="axc-head"><span class="ax-mono">Prêtre · guides de spécialisation</span><a href="../../../wow-forever/talents/priest/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/priest/discipline/">
+              <img src="../../../assets/img/spec/priest-discipline.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Discipline</b><small>Soigneur</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/priest/holy/">
+              <img src="../../../assets/img/spec/priest-holy.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Sacré</b><small>Soigneur</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/priest/shadow/">
+              <img src="../../../assets/img/spec/priest-shadow.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Ombre</b><small>DPS à distance</small></span>
+              <em>N°17<small>906 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #fff468">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-rogue"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_rogue.jpg" alt="" width="30" height="30" loading="lazy"><span>Voleur</span></button>
+        <div class="axc-panel" id="axc-rogue">
+          <p class="axc-head"><span class="ax-mono">Voleur · guides de spécialisation</span><a href="../../../wow-forever/talents/rogue/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/rogue/assassination/">
+              <img src="../../../assets/img/spec/rogue-assassination.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Assassinat</b><small>DPS au corps à corps</small></span>
+              <em>N°2<small>1 098 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/rogue/combat/">
+              <img src="../../../assets/img/spec/rogue-combat.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Combat</b><small>DPS au corps à corps</small></span>
+              <em>N°5<small>1 045 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/rogue/subtlety/">
+              <img src="../../../assets/img/spec/rogue-subtlety.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Finesse</b><small>DPS au corps à corps</small></span>
+              <em class="is-top">N°1<small>1 156 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #0070dd">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-shaman"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_shaman.jpg" alt="" width="30" height="30" loading="lazy"><span>Chaman</span></button>
+        <div class="axc-panel" id="axc-shaman">
+          <p class="axc-head"><span class="ax-mono">Chaman · guides de spécialisation</span><a href="../../../wow-forever/talents/shaman/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/shaman/elemental/">
+              <img src="../../../assets/img/spec/shaman-elemental.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Elémentaire</b><small>DPS à distance</small></span>
+              <em>N°19<small>879 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/shaman/enhancement/">
+              <img src="../../../assets/img/spec/shaman-enhancement.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Amélioration</b><small>DPS au corps à corps</small></span>
+              <em>N°4<small>1 055 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/shaman/restoration/">
+              <img src="../../../assets/img/spec/shaman-restoration.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Restauration</b><small>Soigneur</small></span>
+              
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #8788ee">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-warlock"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_warlock.jpg" alt="" width="30" height="30" loading="lazy"><span>Démoniste</span></button>
+        <div class="axc-panel" id="axc-warlock">
+          <p class="axc-head"><span class="ax-mono">Démoniste · guides de spécialisation</span><a href="../../../wow-forever/talents/warlock/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/warlock/affliction/">
+              <img src="../../../assets/img/spec/warlock-affliction.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Affliction</b><small>DPS à distance</small></span>
+              <em>N°10<small>958 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/warlock/demonology/">
+              <img src="../../../assets/img/spec/warlock-demonology.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Démonologie</b><small>DPS à distance</small></span>
+              <em>N°11<small>956 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/warlock/destruction/">
+              <img src="../../../assets/img/spec/warlock-destruction.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Destruction</b><small>DPS à distance</small></span>
+              <em>N°16<small>908 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #c69b6d">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-warrior"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_warrior.jpg" alt="" width="30" height="30" loading="lazy"><span>Guerrier</span></button>
+        <div class="axc-panel" id="axc-warrior">
+          <p class="axc-head"><span class="ax-mono">Guerrier · guides de spécialisation</span><a href="../../../wow-forever/talents/warrior/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/warrior/arms/">
+              <img src="../../../assets/img/spec/warrior-arms.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Armes</b><small>DPS au corps à corps</small></span>
+              <em>N°14<small>937 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/warrior/fury/">
+              <img src="../../../assets/img/spec/warrior-fury.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Fureur</b><small>DPS au corps à corps</small></span>
+              <em>N°7<small>997 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/warrior/protection/">
+              <img src="../../../assets/img/spec/warrior-protection.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Protection</b><small>Tank</small></span>
+              <em class="is-top">N°1<small>2 375 TPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+    </ul>
+  </div>
+</nav>
+<div class="page">
+
+<nav class="crumbs" aria-label="Fil d&#39;Ariane"><ol>
+<li><a href="../../../">World of Warcraft: Forever</a></li><li><a href="../../../wow-forever/actualites/">Actualités WoW: Forever</a></li><li><span aria-current="page">Meilleurs objets BiS de WoW Forever par spé : combien de DPS chaque objet apporte</span></li>
+</ol></nav>
+
+
+
+
+<article class="art art2">
+  <figure class="art-banner"><img src="../../../assets/img/wow-class/forever.jpg" alt="Meilleurs objets BiS de WoW Forever par spé : combien de DPS chaque objet apporte" width="1200" height="630" fetchpriority="high"><figcaption>Illustration : © Blizzard Entertainment</figcaption></figure>
+  <section class="gh-hero is-flat" style="--cc: #8a6cff">
+    <div class="gh-in">
+      <img class="pf-hero-ico gl-ico" src="https://wow.zamimg.com/images/wow/icons/large/inv_polearm_2h_raidbarrowc60_d_01.jpg" alt="" width="84" height="84">
+      <div class="gh-main">
+        <div class="fiche-kicker"><span class="fmt-tag fmt-guide">Guide</span> <span class="news-tag" data-tag="news">Actualités</span> · World of Warcraft: Forever</div>
+        <h1 class="gh-title">Meilleurs objets BiS de WoW Forever par spé : combien de DPS chaque objet apporte</h1>
+        <p class="art2-meta">Par BrokenMeta.gg · <time datetime="2026-12-11">11 décembre 2026</time></p>
+      </div>
+    </div>
+  </section>
+  <div class="art2-layout">
+  <div class="art2-main">
+  <p class="art2-lede">Nous avons essayé chaque objet de donjon, de raid, d&#39;artisanat et de réputation de niveau 55 et plus à la place des pièces du build Pre-BiS de <strong>WoWSims</strong>, pour les <strong>20 spés DPS</strong> de <strong>WoW Forever</strong>. Résultat au 11 décembre : <strong>126 objets</strong> font mieux que le build, et le plus gros gain est <span class="t-up">+17,7 DPS</span> avec <strong>Strataspike</strong> pour le Chasseur Survie.</p>
+  <section class="art2-sum" aria-label="L&#39;essentiel"><h2>L&#39;essentiel</h2><ul><li><strong>Strataspike</strong> (The Barrow Deeps) : <span class="t-up">+17,7 DPS</span> pour le Chasseur Survie, le plus gros gain de toutes les spés.</li><li><strong>Ironbark Staff</strong> (réputation Exalté, Ligue d&#39;Arathor ou Profanateurs) est le meilleur objet de <strong>6 spés de lanceur de sorts</strong>, de <span class="t-up">+2,4</span> à <span class="t-up">+13,4 DPS</span>.</li><li><strong>58 %</strong> des améliorations viennent des raids, <strong>27 %</strong> de la réputation, <strong>13 %</strong> de l&#39;artisanat et <strong>2 %</strong> des donjons.</li><li>Le <strong>Mage Givre</strong> est la seule spé où <span class="t-eq">aucun objet ne bat le build</span> simulé.</li></ul></section>
+  <div class="art2-body">
+  
+  
+    
+
+<section class="bisx bisx-hero" aria-label="Radar des meilleurs objets par spé">
+  <span class="bisx-corner tl"></span><span class="bisx-corner tr"></span><span class="bisx-corner bl"></span><span class="bisx-corner br"></span>
+  <div class="bisx-hud-top"><span>BIS-SCAN // WOWSIMS 1d4cfda</span><span>20 SPÉS · 126 AMÉLIORATIONS</span></div>
+  <div class="bisx-grid">
+    <div class="bisx-radar-wrap">
+      <svg class="bisx-radar" viewBox="0 0 600 600" role="img" aria-label="Gain de DPS du meilleur objet de chaque spé, en rayon">
+        <defs>
+          <radialGradient id="bxGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--bx-acc)" stop-opacity=".16"/><stop offset="1" stop-color="var(--bx-acc)" stop-opacity="0"/></radialGradient>
+          <clipPath id="bxTip"><circle r="15"/></clipPath>
+        </defs>
+        <circle cx="300" cy="300" r="290" fill="url(#bxGlow)"/>
+        
+        <circle class="bisx-ring" cx="300" cy="300" r="140.0"/>
+        <text class="bisx-ring-t" x="324.9" y="158.7">+5</text>
+        <circle class="bisx-ring" cx="300" cy="300" r="188.0"/>
+        <text class="bisx-ring-t" x="332.4" y="111.3">+10</text>
+        <circle class="bisx-ring" cx="300" cy="300" r="236.1"/>
+        <text class="bisx-ring-t" x="339.9" y="63.8">+15</text>
+        <circle class="bisx-ring bisx-ring-core" cx="300" cy="300" r="92"/>
+        <line class="bisx-tick is-major" x1="300" y1="16" x2="300" y2="24" transform="rotate(0 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(5 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(10 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(15 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(20 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(25 300 300)"/><line class="bisx-tick is-major" x1="300" y1="16" x2="300" y2="24" transform="rotate(30 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(35 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(40 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(45 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(50 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(55 300 300)"/><line class="bisx-tick is-major" x1="300" y1="16" x2="300" y2="24" transform="rotate(60 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(65 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(70 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(75 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(80 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(85 300 300)"/><line class="bisx-tick is-major" x1="300" y1="16" x2="300" y2="24" transform="rotate(90 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(95 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(100 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(105 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(110 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(115 300 300)"/><line class="bisx-tick is-major" x1="300" y1="16" x2="300" y2="24" transform="rotate(120 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(125 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(130 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(135 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(140 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(145 300 300)"/><line class="bisx-tick is-major" x1="300" y1="16" x2="300" y2="24" transform="rotate(150 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(155 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(160 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(165 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(170 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(175 300 300)"/><line class="bisx-tick is-major" x1="300" y1="16" x2="300" y2="24" transform="rotate(180 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(185 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(190 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(195 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(200 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(205 300 300)"/><line class="bisx-tick is-major" x1="300" y1="16" x2="300" y2="24" transform="rotate(210 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(215 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(220 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(225 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(230 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(235 300 300)"/><line class="bisx-tick is-major" x1="300" y1="16" x2="300" y2="24" transform="rotate(240 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(245 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(250 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(255 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(260 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(265 300 300)"/><line class="bisx-tick is-major" x1="300" y1="16" x2="300" y2="24" transform="rotate(270 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(275 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(280 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(285 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(290 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(295 300 300)"/><line class="bisx-tick is-major" x1="300" y1="16" x2="300" y2="24" transform="rotate(300 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(305 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(310 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(315 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(320 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(325 300 300)"/><line class="bisx-tick is-major" x1="300" y1="16" x2="300" y2="24" transform="rotate(330 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(335 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(340 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(345 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(350 300 300)"/><line class="bisx-tick" x1="300" y1="16" x2="300" y2="20" transform="rotate(355 300 300)"/>
+        <g class="bisx-beam" id="bxBeam"><path d="M300 300 L300 12 A288 288 0 0 1 398.5 29.4 Z" fill="url(#bxBeamG)"/><line x1="300" y1="300" x2="300" y2="12" class="bisx-beam-edge"/></g>
+        <defs><linearGradient id="bxBeamG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--bx-acc)" stop-opacity=".30"/><stop offset="1" stop-color="var(--bx-acc)" stop-opacity="0"/></linearGradient></defs>
+        
+        <g class="bisx-spoke" data-i="0" tabindex="0" role="button" aria-label="Chasseur Survie : Strataspike +17,7 DPS" style="--c: #aad372" transform="rotate(0.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="38.0"/>
+          <g transform="translate(300 21.0) rotate(-0.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_polearm_2h_raidbarrowc60_d_01.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="1" tabindex="0" role="button" aria-label="Paladin Vindicte : Ring of Violet Diamonds +15,9 DPS" style="--c: #f48cba" transform="rotate(18.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="55.3"/>
+          <g transform="translate(300 38.3) rotate(-18.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_09.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="2" tabindex="0" role="button" aria-label="Démoniste Affliction : Ironbark Staff +13,4 DPS" style="--c: #8788ee" transform="rotate(36.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="79.3"/>
+          <g transform="translate(300 62.3) rotate(-36.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="3" tabindex="0" role="button" aria-label="Mage Arcanes : Ancient Cornerstone Grimoire +13,3 DPS" style="--c: #3fc7eb" transform="rotate(54.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="80.3"/>
+          <g transform="translate(300 63.3) rotate(-54.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_book_07.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="4" tabindex="0" role="button" aria-label="Prêtre Ombre : Ironbark Staff +13,3 DPS" style="--c: #ffffff" transform="rotate(72.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="80.3"/>
+          <g transform="translate(300 63.3) rotate(-72.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="5" tabindex="0" role="button" aria-label="Druide Equilibre : Ironbark Staff +12,7 DPS" style="--c: #ff7c0a" transform="rotate(90.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="86.0"/>
+          <g transform="translate(300 69.0) rotate(-90.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="6" tabindex="0" role="button" aria-label="Chaman Elémentaire : Ironbark Staff +11,9 DPS" style="--c: #0070dd" transform="rotate(108.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="93.7"/>
+          <g transform="translate(300 76.7) rotate(-108.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="7" tabindex="0" role="button" aria-label="Chasseur Précision : Crystalstring Hornbow +11,8 DPS" style="--c: #aad372" transform="rotate(126.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="94.7"/>
+          <g transform="translate(300 77.7) rotate(-126.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_bow_1h_raidbarrowc60_d_01.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="8" tabindex="0" role="button" aria-label="Chasseur Maîtrise des bêtes : Crystalstring Hornbow +11,6 DPS" style="--c: #aad372" transform="rotate(144.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="96.6"/>
+          <g transform="translate(300 79.6) rotate(-144.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_bow_1h_raidbarrowc60_d_01.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="9" tabindex="0" role="button" aria-label="Démoniste Destruction : Ironbark Staff +10,2 DPS" style="--c: #8788ee" transform="rotate(162.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="110.0"/>
+          <g transform="translate(300 93.0) rotate(-162.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="10" tabindex="0" role="button" aria-label="Chaman Amélioration : Abysswalker Greathammer +10,0 DPS" style="--c: #0070dd" transform="rotate(180.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="112.0"/>
+          <g transform="translate(300 95.0) rotate(-180.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_mace_2h_raidbarrowc60_d_01.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="11" tabindex="0" role="button" aria-label="Voleur Combat : Rumination +9,8 DPS" style="--c: #fff468" transform="rotate(198.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="113.9"/>
+          <g transform="translate(300 96.9) rotate(-198.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_sword_1h_raidhyjalc60_d_01.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="12" tabindex="0" role="button" aria-label="Démoniste Démonologie : Wildweave Pants +9,5 DPS" style="--c: #8788ee" transform="rotate(216.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="116.8"/>
+          <g transform="translate(300 99.8) rotate(-216.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_pants_07.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="13" tabindex="0" role="button" aria-label="Guerrier Fureur : Shoulders of Glory +8,0 DPS" style="--c: #c69b6d" transform="rotate(234.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="131.2"/>
+          <g transform="translate(300 114.2) rotate(-234.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_plate_raidwarriorhyjalc60_d_01.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="14" tabindex="0" role="button" aria-label="Druide Combat farouche : Abysswalker Greathammer +6,5 DPS" style="--c: #ff7c0a" transform="rotate(252.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="145.6"/>
+          <g transform="translate(300 128.6) rotate(-252.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_mace_2h_raidbarrowc60_d_01.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="15" tabindex="0" role="button" aria-label="Guerrier Armes : Shoulders of Glory +5,5 DPS" style="--c: #c69b6d" transform="rotate(270.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="155.2"/>
+          <g transform="translate(300 138.2) rotate(-270.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_plate_raidwarriorhyjalc60_d_01.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="16" tabindex="0" role="button" aria-label="Voleur Finesse : Seed of Unreason +4,1 DPS" style="--c: #fff468" transform="rotate(288.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="168.6"/>
+          <g transform="translate(300 151.6) rotate(-288.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_01.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="17" tabindex="0" role="button" aria-label="Voleur Assassinat : Seed of Unreason +3,8 DPS" style="--c: #fff468" transform="rotate(306.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="171.5"/>
+          <g transform="translate(300 154.5) rotate(-306.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_01.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke" data-i="18" tabindex="0" role="button" aria-label="Mage Feu : Ironbark Staff +2,4 DPS" style="--c: #3fc7eb" transform="rotate(324.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="184.9"/>
+          <g transform="translate(300 167.9) rotate(-324.0)">
+            <circle class="bisx-tip-ring" r="17"/><image href="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#bxTip)" preserveAspectRatio="xMidYMid slice"/>
+            
+          </g>
+        </g>
+        <g class="bisx-spoke is-empty" data-i="19" tabindex="0" role="button" aria-label="Mage Givre : aucun objet ne bat le build 0 DPS" style="--c: #3fc7eb" transform="rotate(342.0 300 300)">
+          <line class="bisx-spoke-l" x1="300" y1="208" x2="300" y2="208.0"/>
+          <g transform="translate(300 208.0) rotate(-342.0)">
+            <circle class="bisx-tip-ring" r="6"/>
+          </g>
+        </g>
+        <circle class="bisx-core" cx="300" cy="300" r="78"/>
+        <text class="bisx-core-k" x="300" y="284" text-anchor="middle">MEILLEUR OBJET</text>
+        <text class="bisx-core-v" x="300" y="318" text-anchor="middle" id="bxCoreV">+17,7</text>
+        <text class="bisx-core-k" x="300" y="340" text-anchor="middle">DPS</text>
+      </svg>
+    </div>
+    <div class="bisx-panel" id="bxPanel" aria-live="polite">
+      <div class="bisx-panel-k"><span id="bxIdx">01</span>/20 · <span>LECTURE</span></div>
+      
+      <a class="bisx-spec" id="bxSpec" href="../../../wow-forever/guides/hunter/survival/" style="--c: #aad372">Chasseur Survie</a>
+      <div class="bisx-item">
+        <span class="bisx-item-ico"><img id="bxIco" src="https://wow.zamimg.com/images/wow/icons/medium/inv_polearm_2h_raidbarrowc60_d_01.jpg" alt="" width="56" height="56"></span>
+        <span class="bisx-item-b"><b id="bxName">Strataspike</b><span id="bxSrc">Main droite · The Barrow Deeps</span></span>
+      </div>
+      <div class="bisx-gain"><span id="bxGain">+17,7</span><em>DPS</em></div>
+      <div class="bisx-rel" id="bxRel">+1,7 % sur 1 071,2 DPS du build</div>
+      <p class="bisx-hint">Survolez ou touchez un rayon pour lire une spé.</p>
+    </div>
+  </div>
+  <script type="application/json" id="bxData">[{"spec": "Chasseur Survie", "color": "#aad372", "guide": "/wow-forever/guides/hunter/survival/", "item": "Strataspike", "src": "Main droite · The Barrow Deeps — Amethrax", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_polearm_2h_raidbarrowc60_d_01.jpg", "gain": "+17,7", "rel": "+1,7 % sur 1 071,2 DPS du build"}, {"spec": "Paladin Vindicte", "color": "#f48cba", "guide": "/wow-forever/guides/paladin/retribution/", "item": "Ring of Violet Diamonds", "src": "Anneaux · The Barrow Deeps — Amethrax", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_09.jpg", "gain": "+15,9", "rel": "+1,6 % sur 972,3 DPS du build"}, {"spec": "Démoniste Affliction", "color": "#8788ee", "guide": "/wow-forever/guides/warlock/affliction/", "item": "Ironbark Staff", "src": "Main droite · Réputation : Ligue d'Arathor, Exalté (Alliance) — ou Les Profanateurs (Horde)", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg", "gain": "+13,4", "rel": "+1,4 % sur 957,5 DPS du build"}, {"spec": "Mage Arcanes", "color": "#3fc7eb", "guide": "/wow-forever/guides/mage/arcane/", "item": "Ancient Cornerstone Grimoire", "src": "Main gauche · Repaire d'Onyxia — Onyxia", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_misc_book_07.jpg", "gain": "+13,3", "rel": "+1,5 % sur 910,4 DPS du build"}, {"spec": "Prêtre Ombre", "color": "#ffffff", "guide": "/wow-forever/guides/priest/shadow/", "item": "Ironbark Staff", "src": "Main droite · Réputation : Ligue d'Arathor, Exalté (Alliance) — ou Les Profanateurs (Horde)", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg", "gain": "+13,3", "rel": "+1,5 % sur 906,1 DPS du build"}, {"spec": "Druide Equilibre", "color": "#ff7c0a", "guide": "/wow-forever/guides/druid/balance/", "item": "Ironbark Staff", "src": "Main droite · Réputation : Ligue d'Arathor, Exalté (Alliance) — ou Les Profanateurs (Horde)", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg", "gain": "+12,7", "rel": "+1,4 % sur 882,5 DPS du build"}, {"spec": "Chaman Elémentaire", "color": "#0070dd", "guide": "/wow-forever/guides/shaman/elemental/", "item": "Ironbark Staff", "src": "Main droite · Réputation : Ligue d'Arathor, Exalté (Alliance) — ou Les Profanateurs (Horde)", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg", "gain": "+11,9", "rel": "+1,4 % sur 878,7 DPS du build"}, {"spec": "Chasseur Précision", "color": "#aad372", "guide": "/wow-forever/guides/hunter/marksmanship/", "item": "Crystalstring Hornbow", "src": "Distance · The Barrow Deeps — Chillhowl", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_bow_1h_raidbarrowc60_d_01.jpg", "gain": "+11,8", "rel": "+1,2 % sur 971,9 DPS du build"}, {"spec": "Chasseur Maîtrise des bêtes", "color": "#aad372", "guide": "/wow-forever/guides/hunter/beast-mastery/", "item": "Crystalstring Hornbow", "src": "Distance · The Barrow Deeps — Chillhowl", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_bow_1h_raidbarrowc60_d_01.jpg", "gain": "+11,6", "rel": "+1,2 % sur 951,9 DPS du build"}, {"spec": "Démoniste Destruction", "color": "#8788ee", "guide": "/wow-forever/guides/warlock/destruction/", "item": "Ironbark Staff", "src": "Main droite · Réputation : Ligue d'Arathor, Exalté (Alliance) — ou Les Profanateurs (Horde)", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg", "gain": "+10,2", "rel": "+1,1 % sur 907,7 DPS du build"}, {"spec": "Chaman Amélioration", "color": "#0070dd", "guide": "/wow-forever/guides/shaman/enhancement/", "item": "Abysswalker Greathammer", "src": "Main droite · Hyjal Summit — Gharalis the Abyssal", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_mace_2h_raidbarrowc60_d_01.jpg", "gain": "+10,0", "rel": "+0,9 % sur 1 055,0 DPS du build"}, {"spec": "Voleur Combat", "color": "#fff468", "guide": "/wow-forever/guides/rogue/combat/", "item": "Rumination", "src": "Main gauche · Hyjal Summit — Time-Lost Battalion", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_sword_1h_raidhyjalc60_d_01.jpg", "gain": "+9,8", "rel": "+0,9 % sur 1 044,8 DPS du build"}, {"spec": "Démoniste Démonologie", "color": "#8788ee", "guide": "/wow-forever/guides/warlock/demonology/", "item": "Wildweave Pants", "src": "Jambes · Hyjal Summit — Tracker Stillwind", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_pants_07.jpg", "gain": "+9,5", "rel": "+1,0 % sur 956,6 DPS du build"}, {"spec": "Guerrier Fureur", "color": "#c69b6d", "guide": "/wow-forever/guides/warrior/fury/", "item": "Shoulders of Glory", "src": "Épaules · Artisanat : Forge", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_plate_raidwarriorhyjalc60_d_01.jpg", "gain": "+8,0", "rel": "+0,8 % sur 997,1 DPS du build"}, {"spec": "Druide Combat farouche", "color": "#ff7c0a", "guide": "/wow-forever/guides/druid/feral-combat/", "item": "Abysswalker Greathammer", "src": "Main droite · Hyjal Summit — Gharalis the Abyssal", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_mace_2h_raidbarrowc60_d_01.jpg", "gain": "+6,5", "rel": "+0,6 % sur 1 024,9 DPS du build"}, {"spec": "Guerrier Armes", "color": "#c69b6d", "guide": "/wow-forever/guides/warrior/arms/", "item": "Shoulders of Glory", "src": "Épaules · Artisanat : Forge", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_plate_raidwarriorhyjalc60_d_01.jpg", "gain": "+5,5", "rel": "+0,6 % sur 936,3 DPS du build"}, {"spec": "Voleur Finesse", "color": "#fff468", "guide": "/wow-forever/guides/rogue/subtlety/", "item": "Seed of Unreason", "src": "Cou · Hyjal Summit — Ancient of Decay", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_01.jpg", "gain": "+4,1", "rel": "+0,4 % sur 1 155,0 DPS du build"}, {"spec": "Voleur Assassinat", "color": "#fff468", "guide": "/wow-forever/guides/rogue/assassination/", "item": "Seed of Unreason", "src": "Cou · Hyjal Summit — Ancient of Decay", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_01.jpg", "gain": "+3,8", "rel": "+0,3 % sur 1 097,6 DPS du build"}, {"spec": "Mage Feu", "color": "#3fc7eb", "guide": "/wow-forever/guides/mage/fire/", "item": "Ironbark Staff", "src": "Main droite · Réputation : Ligue d'Arathor, Exalté (Alliance) — ou Les Profanateurs (Horde)", "icon": "https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg", "gain": "+2,4", "rel": "+0,3 % sur 942,7 DPS du build"}, {"spec": "Mage Givre", "color": "#3fc7eb", "guide": "/wow-forever/guides/mage/frost/", "item": "Aucun objet ne bat le build", "src": "Le build simulé reste le meilleur", "icon": "", "gain": "0", "rel": "868,9 DPS"}]</script>
+</section>
+
+    
+  
+    <h2 class="fiche-section-title" id="s1">Le meilleur objet BiS de chaque spé dans WoW Forever</h2>
+    
+  
+    <p class="art-p">Le classement ci-dessous donne, pour chaque spé, l&#39;objet qui rapporte le plus de DPS quand il remplace une pièce du build simulé. La barre est proportionnelle au gain ; le chiffre est l&#39;écart avec le build en DPS.</p>
+    
+  
+    
+<div class="bisx bisx-board">
+  
+  <div class="bisx-row bx-reveal" style="--c: #aad372; --w: 100.0%">
+    <span class="bisx-rk">01</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/hunter/survival/">Chasseur <b>Survie</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_polearm_2h_raidbarrowc60_d_01.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=278614" rel="noopener nofollow" target="_blank" class="q4">Strataspike</a><small>Main droite · Raid</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+17,7</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #f48cba; --w: 89.8%">
+    <span class="bisx-rk">02</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/paladin/retribution/">Paladin <b>Vindicte</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_09.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=278921" rel="noopener nofollow" target="_blank" class="q4">Ring of Violet Diamonds</a><small>Anneaux · Raid</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+15,9</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #8788ee; --w: 75.7%">
+    <span class="bisx-rk">03</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/warlock/affliction/">Démoniste <b>Affliction</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=20069" rel="noopener nofollow" target="_blank" class="q4">Ironbark Staff</a><small>Main droite · Réputation</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+13,4</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #3fc7eb; --w: 75.1%">
+    <span class="bisx-rk">04</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/mage/arcane/">Mage <b>Arcanes</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_book_07.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=17067" rel="noopener nofollow" target="_blank" class="q4">Ancient Cornerstone Grimoire</a><small>Main gauche · Raid</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+13,3</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #ffffff; --w: 75.1%">
+    <span class="bisx-rk">05</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/priest/shadow/">Prêtre <b>Ombre</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=20069" rel="noopener nofollow" target="_blank" class="q4">Ironbark Staff</a><small>Main droite · Réputation</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+13,3</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #ff7c0a; --w: 71.8%">
+    <span class="bisx-rk">06</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/druid/balance/">Druide <b>Equilibre</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=20069" rel="noopener nofollow" target="_blank" class="q4">Ironbark Staff</a><small>Main droite · Réputation</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+12,7</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #0070dd; --w: 67.2%">
+    <span class="bisx-rk">07</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/shaman/elemental/">Chaman <b>Elémentaire</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=20069" rel="noopener nofollow" target="_blank" class="q4">Ironbark Staff</a><small>Main droite · Réputation</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+11,9</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #aad372; --w: 66.7%">
+    <span class="bisx-rk">08</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/hunter/marksmanship/">Chasseur <b>Précision</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_bow_1h_raidbarrowc60_d_01.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=278666" rel="noopener nofollow" target="_blank" class="q4">Crystalstring Hornbow</a><small>Distance · Raid</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+11,8</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #aad372; --w: 65.5%">
+    <span class="bisx-rk">09</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/hunter/beast-mastery/">Chasseur <b>Maîtrise des bêtes</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_bow_1h_raidbarrowc60_d_01.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=278666" rel="noopener nofollow" target="_blank" class="q4">Crystalstring Hornbow</a><small>Distance · Raid</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+11,6</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #8788ee; --w: 57.6%">
+    <span class="bisx-rk">10</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/warlock/destruction/">Démoniste <b>Destruction</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=20069" rel="noopener nofollow" target="_blank" class="q4">Ironbark Staff</a><small>Main droite · Réputation</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+10,2</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #0070dd; --w: 56.5%">
+    <span class="bisx-rk">11</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/shaman/enhancement/">Chaman <b>Amélioration</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_mace_2h_raidbarrowc60_d_01.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=280206" rel="noopener nofollow" target="_blank" class="q4">Abysswalker Greathammer</a><small>Main droite · Raid</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+10,0</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #fff468; --w: 55.4%">
+    <span class="bisx-rk">12</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/rogue/combat/">Voleur <b>Combat</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_sword_1h_raidhyjalc60_d_01.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=278218" rel="noopener nofollow" target="_blank" class="q4">Rumination</a><small>Main gauche · Raid</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+9,8</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #8788ee; --w: 53.7%">
+    <span class="bisx-rk">13</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/warlock/demonology/">Démoniste <b>Démonologie</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_pants_07.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=278389" rel="noopener nofollow" target="_blank" class="q4">Wildweave Pants</a><small>Jambes · Raid</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+9,5</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #c69b6d; --w: 45.2%">
+    <span class="bisx-rk">14</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/warrior/fury/">Guerrier <b>Fureur</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_plate_raidwarriorhyjalc60_d_01.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=273946" rel="noopener nofollow" target="_blank" class="q4">Shoulders of Glory</a><small>Épaules · Artisanat</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+8,0</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #ff7c0a; --w: 36.7%">
+    <span class="bisx-rk">15</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/druid/feral-combat/">Druide <b>Combat farouche</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_mace_2h_raidbarrowc60_d_01.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=280206" rel="noopener nofollow" target="_blank" class="q4">Abysswalker Greathammer</a><small>Main droite · Raid</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+6,5</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #c69b6d; --w: 31.1%">
+    <span class="bisx-rk">16</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/warrior/arms/">Guerrier <b>Armes</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_plate_raidwarriorhyjalc60_d_01.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=273946" rel="noopener nofollow" target="_blank" class="q4">Shoulders of Glory</a><small>Épaules · Artisanat</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+5,5</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #fff468; --w: 23.2%">
+    <span class="bisx-rk">17</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/rogue/subtlety/">Voleur <b>Finesse</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_01.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=278271" rel="noopener nofollow" target="_blank" class="q4">Seed of Unreason</a><small>Cou · Raid</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+4,1</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #fff468; --w: 21.5%">
+    <span class="bisx-rk">18</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/rogue/assassination/">Voleur <b>Assassinat</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_01.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=278271" rel="noopener nofollow" target="_blank" class="q4">Seed of Unreason</a><small>Cou · Raid</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+3,8</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #3fc7eb; --w: 13.6%">
+    <span class="bisx-rk">19</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/mage/fire/">Mage <b>Feu</b></a>
+    
+    <span class="bisx-row-it"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" alt="" width="28" height="28" loading="lazy"><a href="https://www.wowhead.com/forever/item=20069" rel="noopener nofollow" target="_blank" class="q4">Ironbark Staff</a><small>Main droite · Réputation</small></span>
+    <span class="bisx-row-bar"><i></i></span>
+    <span class="bisx-row-v">+2,4</span>
+    
+  </div>
+  <div class="bisx-row bx-reveal" style="--c: #3fc7eb; --w: 0%">
+    <span class="bisx-rk">20</span>
+    <a class="bisx-row-spec" href="../../../wow-forever/guides/mage/frost/">Mage <b>Givre</b></a>
+    
+    <span class="bisx-row-it bisx-none">Aucun objet ne bat le build actuel</span><span class="bisx-row-bar"></span><span class="bisx-row-v">0</span>
+    
+  </div>
+</div>
+
+    
+  
+    <p class="art-p">Les gains restent modestes : <strong>1,7 % au maximum</strong> du DPS du build. Les builds Pre-BiS publiés par WoWSims sont déjà très optimisés ; un objet de raid ne vaut le coup que s&#39;il bat la pièce que vous portez déjà.</p>
+    
+  
+    <h2 class="fiche-section-title" id="s2">Raid, réputation ou artisanat : d&#39;où viennent les objets BiS ?</h2>
+    
+  
+    
+<div class="bisx bisx-src bx-reveal">
+  <div class="bisx-src-bar" role="img" aria-label="Raid 73, Réputation 34, Artisanat 16, Donjon 3"><span class="bx-k-raid" style="flex: 73"></span><span class="bx-k-rep" style="flex: 34"></span><span class="bx-k-craft" style="flex: 16"></span><span class="bx-k-dungeon" style="flex: 3"></span></div>
+  <div class="bisx-src-leg"><div class="bx-k-raid"><i></i><b>73</b><span>Raid</span><em>57,9 %</em></div><div class="bx-k-rep"><i></i><b>34</b><span>Réputation</span><em>27,0 %</em></div><div class="bx-k-craft"><i></i><b>16</b><span>Artisanat</span><em>12,7 %</em></div><div class="bx-k-dungeon"><i></i><b>3</b><span>Donjon</span><em>2,4 %</em></div></div>
+</div>
+
+    
+  
+    <ul class="gd-list art-list"><li><strong>Raids</strong> : les armes font la différence. Strataspike et Crystalstring Hornbow (The Barrow Deeps) pour les Chasseurs, <strong>Abysswalker Greathammer</strong> (Hyjal Summit) pour le Chaman Amélioration (<span class="t-up">+10 DPS</span>) et le Druide farouche (<span class="t-up">+6,5</span>), <strong>Ancient Cornerstone Grimoire</strong> (Onyxia) pour le Mage Arcanes (<span class="t-up">+13,3</span>).</li><li><strong>Réputation</strong> : <strong>Ironbark Staff</strong> au rang Exalté auprès de la Ligue d&#39;Arathor (Alliance) ou des Profanateurs (Horde) bat même <strong>Key to the Kingdom</strong> d&#39;Onyxia pour le Prêtre Ombre, le Druide Équilibre, le Chaman Élémentaire et les Démonistes. Les épaulières Exalté de Theramore ou des Darkspear valent <span class="t-up">+10,6 à +10,9 DPS</span> aux Chasseurs Précision et Maîtrise des bêtes.</li><li><strong>Artisanat</strong> : la Forge fournit <strong>Shoulders of Glory</strong>, meilleur objet du Guerrier Fureur (<span class="t-up">+8 DPS</span>) et du Guerrier Armes (<span class="t-up">+5,5</span>). Les Démonistes gagnent <span class="t-up">+7 à +9 DPS</span> avec <strong>Demonheart Spaulders</strong>.</li><li><strong>Donjons</strong> : seulement 3 améliorations sur 126. Les pièces de donjon sont déjà dans les builds Pre-BiS.</li></ul>
+    
+  
+    <h2 class="fiche-section-title" id="s3">Toutes les améliorations, spé par spé</h2>
+    
+  
+    <p class="art-p">Chaque carte liste les objets qui font mieux que le build de la spé, du plus gros gain au plus petit, avec l&#39;emplacement et la source. Le guide de chaque spé détaille aussi les objets qui font moins bien.</p>
+    
+  
+    
+<div class="bisx bisx-cards">
+  
+  <section class="bisx-card bx-reveal" style="--c: #aad372">
+    <header><a href="../../../wow-forever/guides/hunter/survival/">Chasseur Survie</a><span>build 1 071,2 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_polearm_2h_raidbarrowc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278614" rel="noopener nofollow" target="_blank">Strataspike</a><small>Main droite · <a href="../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a> — Amethrax</small></span><b>+17,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278271" rel="noopener nofollow" target="_blank">Seed of Unreason</a><small>Cou · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Ancient of Decay</small></span><b>+3,2</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_cape_leather_raidroguehyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278259" rel="noopener nofollow" target="_blank">Phantom Commander Cloak</a><small>Dos · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Time-Lost Battalion</small></span><b>+2,8</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_bracer_leather_raidroguehyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278435" rel="noopener nofollow" target="_blank">Bands of the Abyss</a><small>Poignets · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Gharalis the Abyssal</small></span><b>+2,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_06.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=271955" rel="noopener nofollow" target="_blank">Theramore Pauldrons</a><small>Épaules · Réputation : Theramore Expeditionary Force, Exalté (Alliance) — ou Theramore Epaulets, Darkspear Pauldrons — Darkspear Raiders (Horde), Épaulettes sombrelances — Darkspear Raiders (Horde)</small></span><b>+1,4</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #f48cba">
+    <header><a href="../../../wow-forever/guides/paladin/retribution/">Paladin Vindicte</a><span>build 972,3 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_09.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278921" rel="noopener nofollow" target="_blank">Ring of Violet Diamonds</a><small>Anneaux · <a href="../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a> — Amethrax</small></span><b>+15,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_34.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278311" rel="noopener nofollow" target="_blank">Ring of Last Light</a><small>Anneaux · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Anara Chillwind</small></span><b>+4,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_mace_2h_raidbarrowc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=280206" rel="noopener nofollow" target="_blank">Abysswalker Greathammer</a><small>Main droite · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Gharalis the Abyssal</small></span><b>+3,8</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278271" rel="noopener nofollow" target="_blank">Seed of Unreason</a><small>Cou · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Ancient of Decay</small></span><b>+2,0</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_cape_plate_raidwarriorhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278412" rel="noopener nofollow" target="_blank">Cloak of the Unerring</a><small>Dos · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Tracker Stillwind</small></span><b>+1,6</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_12.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278475" rel="noopener nofollow" target="_blank">Gorget of Remorse</a><small>Cou · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Nythus the Dreambound</small></span><b>+0,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_29.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278933" rel="noopener nofollow" target="_blank">Riptide Pendant</a><small>Cou · <a href="../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a> — Well of Sorrow</small></span><b>+0,8</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #8788ee">
+    <header><a href="../../../wow-forever/guides/warlock/affliction/">Démoniste Affliction</a><span>build 957,5 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=20069" rel="noopener nofollow" target="_blank">Ironbark Staff</a><small>Main droite · Réputation : Ligue d&#39;Arathor, Exalté (Alliance) — ou Les Profanateurs (Horde)</small></span><b>+13,4</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_cloth_raidwarlockhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=273942" rel="noopener nofollow" target="_blank">Demonheart Spaulders</a><small>Épaules · <a href="../../../wow-forever/professions/tailoring/">Artisanat : Couture</a></small></span><b>+6,8</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_09.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=275982" rel="noopener nofollow" target="_blank">Warden&#39;s Signet of Brilliance</a><small>Anneaux · Réputation : The Watchers, Exalté</small></span><b>+5,6</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_19.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q3" href="https://www.wowhead.com/forever/item=19050" rel="noopener nofollow" target="_blank">Mantelet des Grumegueules</a><small>Épaules · <a href="../../../wow-forever/professions/tailoring/">Artisanat : Couture</a></small></span><b>+4,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_key_15.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=228166" rel="noopener nofollow" target="_blank">Key to the Kingdom</a><small>Main droite · <a href="../../../wow-forever/raids/onyxias-lair/">Repaire d&#39;Onyxia</a> — Onyxia</small></span><b>+4,4</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_09.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=275977" rel="noopener nofollow" target="_blank">Watcher&#39;s Signet of Brilliance</a><small>Anneaux · Réputation : The Watchers, Révéré</small></span><b>+3,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_bracer_07.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278210" rel="noopener nofollow" target="_blank">Moonwake Bands</a><small>Poignets · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Bandalar</small></span><b>+2,5</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_staff_2h_raidhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278229" rel="noopener nofollow" target="_blank">Soulrip Staff</a><small>Main droite · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Kathris the Haunted</small></span><b>+1,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_pants_07.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278389" rel="noopener nofollow" target="_blank">Wildweave Pants</a><small>Jambes · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Tracker Stillwind</small></span><b>+1,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_23.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q2" href="https://www.wowhead.com/forever/item=14112" rel="noopener nofollow" target="_blank">Felcloth Shoulders</a><small>Épaules · <a href="../../../wow-forever/professions/tailoring/">Artisanat : Couture</a></small></span><b>+0,6</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_gauntlets_06.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=14146" rel="noopener nofollow" target="_blank">Gants de maîtrise magique</a><small>Mains · <a href="../../../wow-forever/professions/tailoring/">Artisanat : Couture</a></small></span><b>+0,5</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #3fc7eb">
+    <header><a href="../../../wow-forever/guides/mage/arcane/">Mage Arcanes</a><span>build 910,4 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_book_07.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=17067" rel="noopener nofollow" target="_blank">Ancient Cornerstone Grimoire</a><small>Main gauche · <a href="../../../wow-forever/raids/onyxias-lair/">Repaire d&#39;Onyxia</a> — Onyxia</small></span><b>+13,3</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #ffffff">
+    <header><a href="../../../wow-forever/guides/priest/shadow/">Prêtre Ombre</a><span>build 906,1 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=20069" rel="noopener nofollow" target="_blank">Ironbark Staff</a><small>Main droite · Réputation : Ligue d&#39;Arathor, Exalté (Alliance) — ou Les Profanateurs (Horde)</small></span><b>+13,3</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_key_15.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=228166" rel="noopener nofollow" target="_blank">Key to the Kingdom</a><small>Main droite · <a href="../../../wow-forever/raids/onyxias-lair/">Repaire d&#39;Onyxia</a> — Onyxia</small></span><b>+9,2</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_pants_07.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278389" rel="noopener nofollow" target="_blank">Wildweave Pants</a><small>Jambes · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Tracker Stillwind</small></span><b>+2,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_staff_2h_raidhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278229" rel="noopener nofollow" target="_blank">Soulrip Staff</a><small>Main droite · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Kathris the Haunted</small></span><b>+1,8</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #ff7c0a">
+    <header><a href="../../../wow-forever/guides/druid/balance/">Druide Equilibre</a><span>build 882,5 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=20069" rel="noopener nofollow" target="_blank">Ironbark Staff</a><small>Main droite · Réputation : Ligue d&#39;Arathor, Exalté (Alliance) — ou Les Profanateurs (Horde)</small></span><b>+12,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_key_15.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=228166" rel="noopener nofollow" target="_blank">Key to the Kingdom</a><small>Main droite · <a href="../../../wow-forever/raids/onyxias-lair/">Repaire d&#39;Onyxia</a> — Onyxia</small></span><b>+10,3</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_bracer_09.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278542" rel="noopener nofollow" target="_blank">Dreamsap Wristguards</a><small>Poignets · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Elder Minderel</small></span><b>+6,1</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_09.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=275982" rel="noopener nofollow" target="_blank">Warden&#39;s Signet of Brilliance</a><small>Anneaux · Réputation : The Watchers, Exalté</small></span><b>+2,4</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_staff_2h_raidhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278229" rel="noopener nofollow" target="_blank">Soulrip Staff</a><small>Main droite · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Kathris the Haunted</small></span><b>+2,3</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_09.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=275977" rel="noopener nofollow" target="_blank">Watcher&#39;s Signet of Brilliance</a><small>Anneaux · Réputation : The Watchers, Révéré</small></span><b>+0,8</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #0070dd">
+    <header><a href="../../../wow-forever/guides/shaman/elemental/">Chaman Elémentaire</a><span>build 878,7 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=20069" rel="noopener nofollow" target="_blank">Ironbark Staff</a><small>Main droite · Réputation : Ligue d&#39;Arathor, Exalté (Alliance) — ou Les Profanateurs (Horde)</small></span><b>+11,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_key_15.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=228166" rel="noopener nofollow" target="_blank">Key to the Kingdom</a><small>Main droite · <a href="../../../wow-forever/raids/onyxias-lair/">Repaire d&#39;Onyxia</a> — Onyxia</small></span><b>+9,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_staff_2h_raidhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278229" rel="noopener nofollow" target="_blank">Soulrip Staff</a><small>Main droite · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Kathris the Haunted</small></span><b>+1,8</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #aad372">
+    <header><a href="../../../wow-forever/guides/hunter/marksmanship/">Chasseur Précision</a><span>build 971,9 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_bow_1h_raidbarrowc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278666" rel="noopener nofollow" target="_blank">Crystalstring Hornbow</a><small>Distance · <a href="../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a> — Chillhowl</small></span><b>+11,8</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_06.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=271955" rel="noopener nofollow" target="_blank">Theramore Pauldrons</a><small>Épaules · Réputation : Theramore Expeditionary Force, Exalté (Alliance) — ou Theramore Epaulets, Darkspear Pauldrons — Darkspear Raiders (Horde), Épaulettes sombrelances — Darkspear Raiders (Horde)</small></span><b>+10,6</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_cape_leather_raidroguehyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278259" rel="noopener nofollow" target="_blank">Phantom Commander Cloak</a><small>Dos · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Time-Lost Battalion</small></span><b>+2,8</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_24.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=20059" rel="noopener nofollow" target="_blank">Highlander&#39;s Leather Shoulders</a><small>Épaules · Réputation : Ligue d&#39;Arathor, Exalté (Alliance) — ou Defiler&#39;s Leather Shoulders — Les Profanateurs (Horde)</small></span><b>+1,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_boots_chain_05.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278919" rel="noopener nofollow" target="_blank">Pulsewalker Boots</a><small>Pieds · <a href="../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a> — Amethrax</small></span><b>+1,6</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278271" rel="noopener nofollow" target="_blank">Seed of Unreason</a><small>Cou · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Ancient of Decay</small></span><b>+1,3</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_bracer_leather_raidroguehyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278435" rel="noopener nofollow" target="_blank">Bands of the Abyss</a><small>Poignets · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Gharalis the Abyssal</small></span><b>+1,0</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #aad372">
+    <header><a href="../../../wow-forever/guides/hunter/beast-mastery/">Chasseur Maîtrise des bêtes</a><span>build 951,9 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_bow_1h_raidbarrowc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278666" rel="noopener nofollow" target="_blank">Crystalstring Hornbow</a><small>Distance · <a href="../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a> — Chillhowl</small></span><b>+11,6</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_06.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=271955" rel="noopener nofollow" target="_blank">Theramore Pauldrons</a><small>Épaules · Réputation : Theramore Expeditionary Force, Exalté (Alliance) — ou Theramore Epaulets, Darkspear Pauldrons — Darkspear Raiders (Horde), Épaulettes sombrelances — Darkspear Raiders (Horde)</small></span><b>+10,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_cape_leather_raidroguehyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278259" rel="noopener nofollow" target="_blank">Phantom Commander Cloak</a><small>Dos · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Time-Lost Battalion</small></span><b>+2,6</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_24.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=20059" rel="noopener nofollow" target="_blank">Highlander&#39;s Leather Shoulders</a><small>Épaules · Réputation : Ligue d&#39;Arathor, Exalté (Alliance) — ou Defiler&#39;s Leather Shoulders — Les Profanateurs (Horde)</small></span><b>+2,5</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_bracer_leather_raidroguehyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278435" rel="noopener nofollow" target="_blank">Bands of the Abyss</a><small>Poignets · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Gharalis the Abyssal</small></span><b>+1,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_boots_chain_05.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278919" rel="noopener nofollow" target="_blank">Pulsewalker Boots</a><small>Pieds · <a href="../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a> — Amethrax</small></span><b>+1,2</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278271" rel="noopener nofollow" target="_blank">Seed of Unreason</a><small>Cou · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Ancient of Decay</small></span><b>+0,9</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #8788ee">
+    <header><a href="../../../wow-forever/guides/warlock/destruction/">Démoniste Destruction</a><span>build 907,7 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=20069" rel="noopener nofollow" target="_blank">Ironbark Staff</a><small>Main droite · Réputation : Ligue d&#39;Arathor, Exalté (Alliance) — ou Les Profanateurs (Horde)</small></span><b>+10,2</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_cloth_raidwarlockhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=273942" rel="noopener nofollow" target="_blank">Demonheart Spaulders</a><small>Épaules · <a href="../../../wow-forever/professions/tailoring/">Artisanat : Couture</a></small></span><b>+7,8</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_pants_07.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278389" rel="noopener nofollow" target="_blank">Wildweave Pants</a><small>Jambes · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Tracker Stillwind</small></span><b>+7,8</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_19.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q3" href="https://www.wowhead.com/forever/item=19050" rel="noopener nofollow" target="_blank">Mantelet des Grumegueules</a><small>Épaules · <a href="../../../wow-forever/professions/tailoring/">Artisanat : Couture</a></small></span><b>+4,5</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_pant_cloth_raidwarlockhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=273940" rel="noopener nofollow" target="_blank">Demonheart Leggings</a><small>Jambes · <a href="../../../wow-forever/professions/tailoring/">Artisanat : Couture</a></small></span><b>+3,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_pants_cloth_12.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278520" rel="noopener nofollow" target="_blank">Moonscribe Trousers</a><small>Jambes · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Time-Lost Battalion</small></span><b>+3,3</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_bracer_07.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278210" rel="noopener nofollow" target="_blank">Moonwake Bands</a><small>Poignets · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Bandalar</small></span><b>+2,8</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_key_15.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=228166" rel="noopener nofollow" target="_blank">Key to the Kingdom</a><small>Main droite · <a href="../../../wow-forever/raids/onyxias-lair/">Repaire d&#39;Onyxia</a> — Onyxia</small></span><b>+2,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_staff_2h_raidhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278229" rel="noopener nofollow" target="_blank">Soulrip Staff</a><small>Main droite · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Kathris the Haunted</small></span><b>+2,3</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_09.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=275982" rel="noopener nofollow" target="_blank">Warden&#39;s Signet of Brilliance</a><small>Anneaux · Réputation : The Watchers, Exalté</small></span><b>+2,0</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_13.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q3" href="https://www.wowhead.com/forever/item=19059" rel="noopener nofollow" target="_blank">Argent Shoulders</a><small>Épaules · <a href="../../../wow-forever/professions/tailoring/">Artisanat : Couture</a></small></span><b>+1,3</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_pants_13.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278934" rel="noopener nofollow" target="_blank">Dreadspun Legwraps</a><small>Jambes · <a href="../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a> — Khalith the Dreadspinner</small></span><b>+0,6</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_09.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=275977" rel="noopener nofollow" target="_blank">Watcher&#39;s Signet of Brilliance</a><small>Anneaux · Réputation : The Watchers, Révéré</small></span><b>+0,5</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #0070dd">
+    <header><a href="../../../wow-forever/guides/shaman/enhancement/">Chaman Amélioration</a><span>build 1 055,0 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_mace_2h_raidbarrowc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=280206" rel="noopener nofollow" target="_blank">Abysswalker Greathammer</a><small>Main droite · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Gharalis the Abyssal</small></span><b>+10,0</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #fff468">
+    <header><a href="../../../wow-forever/guides/rogue/combat/">Voleur Combat</a><span>build 1 044,8 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_sword_1h_raidhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278218" rel="noopener nofollow" target="_blank">Rumination</a><small>Main gauche · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Time-Lost Battalion</small></span><b>+9,8</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278271" rel="noopener nofollow" target="_blank">Seed of Unreason</a><small>Cou · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Ancient of Decay</small></span><b>+3,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_08.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278426" rel="noopener nofollow" target="_blank">Gloomrunner&#39;s Ring</a><small>Anneaux · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Old Gloomlurker</small></span><b>+3,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_25.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=275981" rel="noopener nofollow" target="_blank">Warden&#39;s Signet of Ferocity</a><small>Anneaux · Réputation : The Watchers, Exalté</small></span><b>+2,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_cape_leather_raidroguehyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278259" rel="noopener nofollow" target="_blank">Phantom Commander Cloak</a><small>Dos · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Time-Lost Battalion</small></span><b>+2,6</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_cape_20.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q3" href="https://www.wowhead.com/forever/item=13340" rel="noopener nofollow" target="_blank">Cape of the Black Baron</a><small>Dos · <a href="../../../wow-forever/dungeons/stratholme/">Stratholme</a> — Baron Rivendare</small></span><b>+1,4</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_25.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=275976" rel="noopener nofollow" target="_blank">Watcher&#39;s Signet of Ferocity</a><small>Anneaux · Réputation : The Watchers, Révéré</small></span><b>+1,3</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #8788ee">
+    <header><a href="../../../wow-forever/guides/warlock/demonology/">Démoniste Démonologie</a><span>build 956,6 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_pants_07.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278389" rel="noopener nofollow" target="_blank">Wildweave Pants</a><small>Jambes · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Tracker Stillwind</small></span><b>+9,5</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_cloth_raidwarlockhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=273942" rel="noopener nofollow" target="_blank">Demonheart Spaulders</a><small>Épaules · <a href="../../../wow-forever/professions/tailoring/">Artisanat : Couture</a></small></span><b>+8,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=20069" rel="noopener nofollow" target="_blank">Ironbark Staff</a><small>Main droite · Réputation : Ligue d&#39;Arathor, Exalté (Alliance) — ou Les Profanateurs (Horde)</small></span><b>+8,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_pant_cloth_raidwarlockhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=273940" rel="noopener nofollow" target="_blank">Demonheart Leggings</a><small>Jambes · <a href="../../../wow-forever/professions/tailoring/">Artisanat : Couture</a></small></span><b>+5,3</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_19.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q3" href="https://www.wowhead.com/forever/item=19050" rel="noopener nofollow" target="_blank">Mantelet des Grumegueules</a><small>Épaules · <a href="../../../wow-forever/professions/tailoring/">Artisanat : Couture</a></small></span><b>+3,8</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_key_15.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=228166" rel="noopener nofollow" target="_blank">Key to the Kingdom</a><small>Main droite · <a href="../../../wow-forever/raids/onyxias-lair/">Repaire d&#39;Onyxia</a> — Onyxia</small></span><b>+3,1</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_staff_2h_raidhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278229" rel="noopener nofollow" target="_blank">Soulrip Staff</a><small>Main droite · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Kathris the Haunted</small></span><b>+2,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_bracer_07.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278210" rel="noopener nofollow" target="_blank">Moonwake Bands</a><small>Poignets · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Bandalar</small></span><b>+2,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_pants_cloth_12.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278520" rel="noopener nofollow" target="_blank">Moonscribe Trousers</a><small>Jambes · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Time-Lost Battalion</small></span><b>+1,3</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #c69b6d">
+    <header><a href="../../../wow-forever/guides/warrior/fury/">Guerrier Fureur</a><span>build 997,1 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_plate_raidwarriorhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=273946" rel="noopener nofollow" target="_blank">Shoulders of Glory</a><small>Épaules · <a href="../../../wow-forever/professions/blacksmithing/">Artisanat : Forge</a></small></span><b>+8,0</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_pants_04.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=22385" rel="noopener nofollow" target="_blank">Titanic Leggings</a><small>Jambes · <a href="../../../wow-forever/professions/blacksmithing/">Artisanat : Forge</a></small></span><b>+6,6</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_34.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278311" rel="noopener nofollow" target="_blank">Ring of Last Light</a><small>Anneaux · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Anara Chillwind</small></span><b>+5,6</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_cape_plate_raidwarriorhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278412" rel="noopener nofollow" target="_blank">Cloak of the Unerring</a><small>Dos · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Tracker Stillwind</small></span><b>+5,5</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=20057" rel="noopener nofollow" target="_blank">Highlander&#39;s Plate Spaulders</a><small>Épaules · Réputation : Ligue d&#39;Arathor, Exalté (Alliance) — ou Defiler&#39;s Plate Spaulders — Les Profanateurs (Horde)</small></span><b>+5,3</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_09.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278921" rel="noopener nofollow" target="_blank">Ring of Violet Diamonds</a><small>Anneaux · <a href="../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a> — Amethrax</small></span><b>+5,2</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278271" rel="noopener nofollow" target="_blank">Seed of Unreason</a><small>Cou · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Ancient of Decay</small></span><b>+3,3</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_15.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278394" rel="noopener nofollow" target="_blank">Drake Root Pauldrons</a><small>Épaules · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Nythus the Dreambound</small></span><b>+3,1</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_24.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=20059" rel="noopener nofollow" target="_blank">Highlander&#39;s Leather Shoulders</a><small>Épaules · Réputation : Ligue d&#39;Arathor, Exalté (Alliance) — ou Defiler&#39;s Leather Shoulders — Les Profanateurs (Horde)</small></span><b>+3,0</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_25.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=275981" rel="noopener nofollow" target="_blank">Warden&#39;s Signet of Ferocity</a><small>Anneaux · Réputation : The Watchers, Exalté</small></span><b>+2,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_08.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278426" rel="noopener nofollow" target="_blank">Gloomrunner&#39;s Ring</a><small>Anneaux · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Old Gloomlurker</small></span><b>+2,6</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_boot_plate_raidwarriorhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=273947" rel="noopener nofollow" target="_blank">Greaves of Glory</a><small>Pieds · <a href="../../../wow-forever/professions/blacksmithing/">Artisanat : Forge</a></small></span><b>+1,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_22.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=271959" rel="noopener nofollow" target="_blank">Theramore Spaulders</a><small>Épaules · Réputation : Theramore Expeditionary Force, Exalté (Alliance)</small></span><b>+1,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_25.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=275976" rel="noopener nofollow" target="_blank">Watcher&#39;s Signet of Ferocity</a><small>Anneaux · Réputation : The Watchers, Révéré</small></span><b>+1,6</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_29.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278933" rel="noopener nofollow" target="_blank">Riptide Pendant</a><small>Cou · <a href="../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a> — Well of Sorrow</small></span><b>+0,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_belt_plate_raidwarriorhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278303" rel="noopener nofollow" target="_blank">Shattering Star Girdle</a><small>Taille · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Anara Chillwind</small></span><b>+0,5</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #ff7c0a">
+    <header><a href="../../../wow-forever/guides/druid/feral-combat/">Druide Combat farouche</a><span>build 1 024,9 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_mace_2h_raidbarrowc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=280206" rel="noopener nofollow" target="_blank">Abysswalker Greathammer</a><small>Main droite · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Gharalis the Abyssal</small></span><b>+6,5</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_cape_plate_raidwarriorhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278412" rel="noopener nofollow" target="_blank">Cloak of the Unerring</a><small>Dos · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Tracker Stillwind</small></span><b>+3,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_gauntlets_27.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=271948" rel="noopener nofollow" target="_blank">Theramore Gloves</a><small>Mains · Réputation : Theramore Expeditionary Force, Exalté (Alliance) — ou Gants de chevaucheur — Darkspear Raiders (Horde)</small></span><b>+3,0</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_cape_leather_raidroguehyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278259" rel="noopener nofollow" target="_blank">Phantom Commander Cloak</a><small>Dos · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Time-Lost Battalion</small></span><b>+2,2</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_08.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278426" rel="noopener nofollow" target="_blank">Gloomrunner&#39;s Ring</a><small>Anneaux · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Old Gloomlurker</small></span><b>+2,1</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_34.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278311" rel="noopener nofollow" target="_blank">Ring of Last Light</a><small>Anneaux · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Anara Chillwind</small></span><b>+1,2</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #c69b6d">
+    <header><a href="../../../wow-forever/guides/warrior/arms/">Guerrier Armes</a><span>build 936,3 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_plate_raidwarriorhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=273946" rel="noopener nofollow" target="_blank">Shoulders of Glory</a><small>Épaules · <a href="../../../wow-forever/professions/blacksmithing/">Artisanat : Forge</a></small></span><b>+5,5</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_pants_04.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=22385" rel="noopener nofollow" target="_blank">Titanic Leggings</a><small>Jambes · <a href="../../../wow-forever/professions/blacksmithing/">Artisanat : Forge</a></small></span><b>+5,4</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_cape_plate_raidwarriorhyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278412" rel="noopener nofollow" target="_blank">Cloak of the Unerring</a><small>Dos · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Tracker Stillwind</small></span><b>+4,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=20057" rel="noopener nofollow" target="_blank">Highlander&#39;s Plate Spaulders</a><small>Épaules · Réputation : Ligue d&#39;Arathor, Exalté (Alliance) — ou Defiler&#39;s Plate Spaulders — Les Profanateurs (Horde)</small></span><b>+4,4</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_15.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278394" rel="noopener nofollow" target="_blank">Drake Root Pauldrons</a><small>Épaules · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Nythus the Dreambound</small></span><b>+2,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278271" rel="noopener nofollow" target="_blank">Seed of Unreason</a><small>Cou · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Ancient of Decay</small></span><b>+2,7</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_25.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=275981" rel="noopener nofollow" target="_blank">Warden&#39;s Signet of Ferocity</a><small>Anneaux · Réputation : The Watchers, Exalté</small></span><b>+2,4</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_24.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=20059" rel="noopener nofollow" target="_blank">Highlander&#39;s Leather Shoulders</a><small>Épaules · Réputation : Ligue d&#39;Arathor, Exalté (Alliance) — ou Defiler&#39;s Leather Shoulders — Les Profanateurs (Horde)</small></span><b>+2,1</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_25.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=275976" rel="noopener nofollow" target="_blank">Watcher&#39;s Signet of Ferocity</a><small>Anneaux · Réputation : The Watchers, Révéré</small></span><b>+1,3</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_shoulder_22.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=271959" rel="noopener nofollow" target="_blank">Theramore Spaulders</a><small>Épaules · Réputation : Theramore Expeditionary Force, Exalté (Alliance)</small></span><b>+1,1</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_29.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278933" rel="noopener nofollow" target="_blank">Riptide Pendant</a><small>Cou · <a href="../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a> — Well of Sorrow</small></span><b>+0,5</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #fff468">
+    <header><a href="../../../wow-forever/guides/rogue/subtlety/">Voleur Finesse</a><span>build 1 155,0 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278271" rel="noopener nofollow" target="_blank">Seed of Unreason</a><small>Cou · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Ancient of Decay</small></span><b>+4,1</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_cape_leather_raidroguehyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278259" rel="noopener nofollow" target="_blank">Phantom Commander Cloak</a><small>Dos · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Time-Lost Battalion</small></span><b>+3,4</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_25.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=275981" rel="noopener nofollow" target="_blank">Warden&#39;s Signet of Ferocity</a><small>Anneaux · Réputation : The Watchers, Exalté</small></span><b>+2,6</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_08.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278426" rel="noopener nofollow" target="_blank">Gloomrunner&#39;s Ring</a><small>Anneaux · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Old Gloomlurker</small></span><b>+2,2</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_cape_20.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q3" href="https://www.wowhead.com/forever/item=13340" rel="noopener nofollow" target="_blank">Cape of the Black Baron</a><small>Dos · <a href="../../../wow-forever/dungeons/stratholme/">Stratholme</a> — Baron Rivendare</small></span><b>+1,8</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_25.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=275976" rel="noopener nofollow" target="_blank">Watcher&#39;s Signet of Ferocity</a><small>Anneaux · Réputation : The Watchers, Révéré</small></span><b>+1,0</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #fff468">
+    <header><a href="../../../wow-forever/guides/rogue/assassination/">Voleur Assassinat</a><span>build 1 097,6 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278271" rel="noopener nofollow" target="_blank">Seed of Unreason</a><small>Cou · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Ancient of Decay</small></span><b>+3,8</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_08.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278426" rel="noopener nofollow" target="_blank">Gloomrunner&#39;s Ring</a><small>Anneaux · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Old Gloomlurker</small></span><b>+2,8</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_cape_leather_raidroguehyjalc60_d_01.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=278259" rel="noopener nofollow" target="_blank">Phantom Commander Cloak</a><small>Dos · <a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> — Time-Lost Battalion</small></span><b>+2,2</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_ring_25.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=275981" rel="noopener nofollow" target="_blank">Warden&#39;s Signet of Ferocity</a><small>Anneaux · Réputation : The Watchers, Exalté</small></span><b>+1,9</b></li><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_cape_20.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q3" href="https://www.wowhead.com/forever/item=13340" rel="noopener nofollow" target="_blank">Cape of the Black Baron</a><small>Dos · <a href="../../../wow-forever/dungeons/stratholme/">Stratholme</a> — Baron Rivendare</small></span><b>+0,6</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #3fc7eb">
+    <header><a href="../../../wow-forever/guides/mage/fire/">Mage Feu</a><span>build 942,7 DPS</span></header>
+    <ol><li><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_wand_04.jpg" alt="" width="24" height="24" loading="lazy"><span class="bisx-card-b"><a class="q4" href="https://www.wowhead.com/forever/item=20069" rel="noopener nofollow" target="_blank">Ironbark Staff</a><small>Main droite · Réputation : Ligue d&#39;Arathor, Exalté (Alliance) — ou Les Profanateurs (Horde)</small></span><b>+2,4</b></li></ol>
+    
+  </section>
+  <section class="bisx-card bx-reveal" style="--c: #3fc7eb">
+    <header><a href="../../../wow-forever/guides/mage/frost/">Mage Givre</a><span>build 868,9 DPS</span></header>
+    <p class="bisx-none">Aucun objet de donjon, de raid, d&#39;artisanat ou de réputation ne fait mieux que le build simulé.</p>
+  </section>
+</div>
+
+    
+  
+    <h2 class="fiche-section-title" id="s4">Comment nous avons calculé le gain de chaque objet</h2>
+    
+  
+    <p class="art-p">Pour chaque spé, nous partons du meilleur build <strong>Pre-BiS</strong> publié par WoWSims (talents, équipement, enchantements, consommables, buffs de raid). Pour chaque emplacement, nous remplaçons la pièce par un candidat en gardant l&#39;enchantement, puis nous relançons <strong>5 000 combats de 180 secondes</strong> contre un boss de raid, avec la même graine aléatoire que le build.</p>
+    
+  
+    <ul class="gd-list art-list"><li>Candidats : objets de niveau requis 55 ou plus de nos pages donjon et raid, plus les objets d&#39;artisanat et de réputation disponibles aujourd&#39;hui (base d&#39;objets WoWSims). Les récompenses de la Progéniture de Nozdormu sont exclues, elles arrivent avec Ahn&#39;Qiraj.</li><li>Les 10 meilleurs candidats par emplacement selon nos poids de stats, filtrés par les armes et armures de la classe (pas d&#39;arme d&#39;hast ni de pugilat pour le Chaman, deux-mains seulement en Amélioration et en farouche).</li><li>Anneaux et bijoux : essayés aux deux places, la meilleure est gardée.</li><li>Les gains <span class="t-eq">ne s&#39;additionnent pas</span> : deux objets qui donnent du toucher peuvent dépasser le plafond ensemble. Un écart de moins de 1 DPS n&#39;est pas significatif.</li></ul>
+    
+  
+    <p class="wow-note art-note">Moteur WoWSims Forever, commit 1d4cfda du 11 décembre 2026 ; builds Pre-BiS exportés de wowsims.com le même jour ; combat à Hyjal Summit. Les tanks et les soigneurs ne sont pas classés ici.</p>
+    
+  
+  </div>
+  
+  
+  <section class="gs-tile art2-faq" id="faq"><div class="gs-th"><h2 class="gs-h2">Questions fréquentes</h2></div>
+  <details class="fq-item"><summary>Quel est le meilleur objet BiS de WoW Forever ?</summary><p>En gain de DPS sur un build Pre-BiS, c&#39;est Strataspike (The Barrow Deeps) pour le Chasseur Survie : +17,7 DPS. Viennent ensuite Ring of Violet Diamonds pour le Paladin Vindicte (+15,9) et Ironbark Staff pour le Démoniste Affliction (+13,4).</p></details><details class="fq-item"><summary>Faut-il monter la réputation de la Ligue d&#39;Arathor ou des Profanateurs ?</summary><p>Oui pour les lanceurs de sorts : leur Ironbark Staff au rang Exalté est le meilleur objet de 6 spés, de +2,4 à +13,4 DPS, devant le bâton d&#39;Onyxia.</p></details><details class="fq-item"><summary>Quels objets d&#39;artisanat sont BiS dans WoW Forever ?</summary><p>Shoulders of Glory (Forge) pour les Guerriers Fureur et Armes, Titanic Leggings pour le Guerrier, Demonheart Spaulders pour les Démonistes.</p></details><details class="fq-item"><summary>Pourquoi le Mage Givre n&#39;a aucun objet BiS ?</summary><p>Aucun objet testé ne fait mieux que les pièces de son build Pre-BiS : le build WoWSims est déjà le meilleur avec les objets disponibles aujourd&#39;hui.</p></details></section>
+  
+  </div>
+  <aside class="art2-side">
+    <section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">Sur cette page</h2></div>
+    <nav class="art2-toc"><a href="#s1">Le meilleur objet BiS de chaque spé dans WoW Forever</a><a href="#s2">Raid, réputation ou artisanat : d&#39;où viennent les objets BiS ?</a><a href="#s3">Toutes les améliorations, spé par spé</a><a href="#s4">Comment nous avons calculé le gain de chaque objet</a><a href="#faq">Questions fréquentes</a></nav></section>
+    
+    <section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">Pour aller plus loin</h2></div>
+    <div class="lh-cards"><a class="lh-card" href="../../../wow-forever/tier-list/"><span class="lh-card-k">BrokenMeta.gg</span><b>Tier list WoW Forever : meilleures classes</b></a><a class="lh-card" href="../../../wow-forever/raids/"><span class="lh-card-k">BrokenMeta.gg</span><b>Tous les raids de WoW Forever</b></a><a class="lh-card" href="../../../wow-forever/classes/"><span class="lh-card-k">BrokenMeta.gg</span><b>Guides des classes et spés WoW Forever</b></a><a class="lh-card" href="../../../wow-forever/professions/"><span class="lh-card-k">BrokenMeta.gg</span><b>Métiers WoW Forever</b></a></div></section>
+    
+    <details class="gs-more gs-sources"><summary>Sources</summary>
+    <ul class="gd-list wow-sources"><li><a href="https://github.com/wowsims/forever" rel="noopener nofollow" target="_blank">WoWSims Forever (moteur de simulation, licence MIT), commit 1d4cfda du 11 déc. 2026</a></li><li><a href="https://www.wowsims.com/forever/" rel="noopener nofollow" target="_blank">WoWSims Forever : builds Pre-BiS publiés par spé (exportés le 11 déc. 2026)</a></li><li><a href="https://www.wowhead.com/forever/news/forever-raid-compendium-barrow-deeps-onyxias-lair-and-hyjal-summit-384159" rel="noopener nofollow" target="_blank">Wowhead : guides de butin des raids Forever (9 déc. 2026)</a></li></ul></details>
+    <a class="wh-btn wh-btn-ghost" href="../../../wow-forever/actualites/">Toutes les actualités <span aria-hidden="true">→</span></a>
+  </aside>
+  </div>
+</article>
+
+<script>
+(function () {
+  var data = document.getElementById('bxData'); if (!data) return;
+  var S = JSON.parse(data.textContent), N = S.length;
+  var beam = document.getElementById('bxBeam'), spokes = [].slice.call(document.querySelectorAll('.bisx-spoke'));
+  var el = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = -1, hold = 0, scr = 0;
+  function scramble(node, text) {                      // the number "decrypts" for 320 ms, then settles on the real value
+    if (reduce) { node.textContent = text; return; }
+    var t0 = performance.now(), id = node._scr = (node._scr || 0) + 1;
+    (function step(t) {
+      if (id !== node._scr) return;
+      var k = (t - t0) / 320;
+      if (k >= 1) { node.textContent = text; return; }
+      node.textContent = text.replace(/\d/g, function () { return Math.floor(Math.random() * 10); });
+      requestAnimationFrame(step);
+    })(t0);
+  }
+  function show(i) {
+    if (i === cur) return; cur = i;
+    var x = S[i];
+    spokes.forEach(function (s, j) { s.classList.toggle('is-on', j === i); });
+    el('bxIdx').textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
+    var a = el('bxSpec'); a.textContent = x.spec; a.href = x.guide; a.style.setProperty('--c', x.color);
+    el('bxName').textContent = x.item; el('bxSrc').textContent = x.src;
+    var ico = el('bxIco'); ico.style.visibility = x.icon ? 'visible' : 'hidden'; if (x.icon) ico.src = x.icon;
+    scramble(el('bxGain'), x.gain); scramble(el('bxCoreV'), x.gain);
+    el('bxRel').textContent = x.rel;
+  }
+  spokes.forEach(function (s, j) {
+    var pick = function () { hold = performance.now() + 6000; show(j); };
+    s.addEventListener('mouseenter', pick); s.addEventListener('focus', pick); s.addEventListener('click', pick);
+  });
+  show(0);
+  if (reduce || !beam) return;
+  var PERIOD = 26000, t0 = performance.now(), visible = true, raf = 0, last = performance.now();
+  function frame(t) {                                   // one loop: rotates the beam and reads the spec it just swept
+    raf = 0;
+    if (!visible || document.hidden) return;
+    var dt = t - last; last = t;
+    if (t < hold) { t0 += dt; }
+    var a = ((t - t0) % PERIOD) / PERIOD * 360;
+    beam.setAttribute('transform', 'rotate(' + a.toFixed(2) + ' 300 300)');
+    if (t >= hold) show(Math.floor(((a + 360 / N / 2) % 360) / (360 / N)) % N);
+    raf = requestAnimationFrame(frame);
+  }
+  function go() { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  new IntersectionObserver(function (e) { visible = e[0].isIntersecting; go(); }).observe(beam.closest('svg'));
+  document.addEventListener('visibilitychange', go);
+  go();
+})();
+(function () {
+  var els = document.querySelectorAll('.bx-reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+  var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+
+
+</div>
+<footer>
+  <div class="footer-top">
+    <nav class="footer-nav">
+      <a href="../../../tft/">Compo List</a>
+      <a href="../../../champions/">Champion List</a>
+      <a href="../../../glossaire/">Glossaire</a>
+      <a href="../../../patch-notes/">Patch Notes</a>
+      <a href="../../../leaderboard/">Leaderboard</a>
+      <a href="../../../metascope/">Analyse ton profil</a>
+      <a href="../../../team-builder/">Team Builder</a>
+      <a href="../../../discord/">Alertes Discord</a>
+      <a href="../../../methodologie/">Méthodologie</a>
+      <a href="../../../confidentialite/">Confidentialité</a>
+      <a href="../../../cgu/">CGU</a>
+      <a href="../../../confidentialite/#cookies" data-bm-consent>Gérer les cookies</a>
+      <a href="../../../sitemap.xml">sitemap</a>
+    </nav>
+    <span class="footer-generated">Généré le 2026-12-07 · Set TFTSet19</span>
+  </div>
+  <p class="footer-disclaimer">World of Warcraft, Warcraft et Blizzard Entertainment sont des marques de Blizzard Entertainment, Inc. BrokenMeta.gg est un site indépendant : il n&#39;est ni affilié à Blizzard, ni approuvé ou sponsorisé par elle.</p>
+</footer>
+<div id="tooltip" data-visible="false"></div>
+
+
+<script src="../../../assets/js/bm-arcane.js?v=462c603965" defer></script>
+<script src="../../../assets/js/bm-tft.js?v=ce89648e8e" defer></script>
+<script>
+/* Menus déroulants (<details class="nav-dropdown">) : un seul ouvert à la fois, fermeture au clic ailleurs et à Échap. */
+(function () {
+  var menus = document.querySelectorAll('.nav-dropdown');
+  if (!menus.length) return;
+  function closeAll(except) { menus.forEach(function (m) { if (m !== except) m.removeAttribute('open'); }); }
+  menus.forEach(function (m) {
+    m.addEventListener('toggle', function () { if (m.open) closeAll(m); });
+  });
+  document.addEventListener('click', function (e) {
+    var inside = e.target.closest && e.target.closest('.nav-dropdown');
+    closeAll(inside);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var open = document.querySelector('.nav-dropdown[open] summary');
+      closeAll(null);
+      if (open) open.focus();
+    }
+  });
+})();
+</script>
+<script>window.BM_ROOT = "../../../";</script>
+<script src="../../../assets/js/copy-comp.js?v=f1be75859b" defer></script>
+<script src="../../../assets/js/champ-icons.js?v=f1be75859b" defer></script>
+<script src="../../../assets/js/site-search.js?v=f1be75859b" defer></script>
+<script src="../../../assets/js/favorites.js?v=f1be75859b" defer></script>
+<script src="../../../assets/js/consent.js?v=bd19999519" defer></script>
+
+<script>
+  // sw.js sits at the site root (see build_site.py) regardless of the
+  // current page's own depth, so it's registered with an absolute path
+  // rather than the relative "root" prefix every other asset link uses.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+</script>
+</body>
+</html>
