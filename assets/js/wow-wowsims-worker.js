@@ -15,7 +15,7 @@ self.onmessage = async (e) => {
   }
   try {
     await ready;
-    self.postMessage({ id: d.id, out: self.raidSimJson(JSON.stringify(d.req)) });
+    self.postMessage({ id: d.id, out: (d.stats ? self.computeStatsJson : self.raidSimJson)(JSON.stringify(d.req)) });
   } catch (err) {
     self.postMessage({ id: d.id, error: String(err && err.message || err) });
   }

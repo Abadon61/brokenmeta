@@ -1,0 +1,667 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6W1LN5BM4N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Google Consent Mode v2: everything denied until the visitor chooses (js/consent.js), the stored choice (6 months) is applied right away
+  gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
+  try {
+    var bmc = JSON.parse(localStorage.getItem('bm_consent'));
+    if (bmc && bmc.v === 1 && bmc.s && Date.now() - bmc.t < 15552000000) {
+      var bma = bmc.s.analytics ? 'granted' : 'denied', bmd = bmc.s.ads ? 'granted' : 'denied';
+      gtag('consent', 'update', {analytics_storage: bma, ad_storage: bmd, ad_user_data: bmd, ad_personalization: bmd});
+      window.bmConsent = {analytics: !!bmc.s.analytics, ads: !!bmc.s.ads};
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6W1LN5BM4N');
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TKTX2HNH');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- AdSense site connection (ownership only, no cookie, no ad script; the ads load later, behind the consent banner) -->
+<meta name="google-adsense-account" content="ca-pub-4788078780190427">
+<!-- Warm the connection to Google Fonts as early as possible -- the
+     stylesheet below is render-blocking and lives on a third-party origin,
+     so the DNS+TLS handshake it needs is pure dead time if it only starts
+     once the browser reaches that <link> (SEO/perf audit, 2026-09-16).
+     fonts.gstatic.com (the actual font FILES, fetched with CORS once the
+     CSS resolves them) needs crossorigin on its preconnect or the browser
+     opens a second, separate connection for the real font request. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<title>Mon personnage WoW Forever : analyse, DPS et stuff</title>
+<meta name="description" content="Connecte Battle.net ou cherche ton personnage WoW Forever : DPS simulé, objets à viser, enchantements, plafond de toucher et talents.">
+<link rel="canonical" href="https://brokenmeta.gg/wow-forever/mon-personnage/">
+<link rel="alternate" hreflang="fr" href="https://brokenmeta.gg/wow-forever/mon-personnage/">
+<link rel="alternate" hreflang="en" href="https://brokenmeta.gg/en/wow-forever/mon-personnage/">
+<link rel="alternate" hreflang="x-default" href="https://brokenmeta.gg/wow-forever/mon-personnage/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrokenMeta.gg">
+<meta property="og:title" content="Mon personnage WoW Forever : analyse, DPS et stuff">
+<meta property="og:description" content="Connecte Battle.net ou cherche ton personnage WoW Forever : DPS simulé, objets à viser, enchantements, plafond de toucher et talents.">
+<meta property="og:url" content="https://brokenmeta.gg/wow-forever/mon-personnage/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://brokenmeta.gg/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mon personnage WoW Forever : analyse, DPS et stuff">
+<meta name="twitter:description" content="Connecte Battle.net ou cherche ton personnage WoW Forever : DPS simulé, objets à viser, enchantements, plafond de toucher et talents.">
+<meta name="twitter:image" content="https://brokenmeta.gg/assets/img/og-image.png">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=4aa08536dc">
+<link rel="icon" type="image/png" sizes="512x512" href="../../favicon-google.png?v=4aa08536dc">
+<!-- PWA: installable "Add to Home Screen" -- manifest.webmanifest + sw.js
+     live at the site root (see build_site.py) so one registration covers
+     both FR and /en/ pages. -->
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#100b26">
+<link rel="apple-touch-icon" href="../../assets/img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Afacad+Flux:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css?v=4aa08536dc">
+
+<!-- Wowhead's own tooltip widget (https://www.wowhead.com/tooltips): hovering any wowhead.com/forever/... link
+     on this page shows Wowhead's live tooltip (icon, real stats, quality colour) fetched straight from Wowhead
+     by the visitor's browser. Our own <img> icons stay as-is, so icons are not duplicated. -->
+<script>const whTooltips = {colorLinks: true, iconizeLinks: false};</script>
+<script src="https://wow.zamimg.com/js/tooltips.js"></script>
+
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "World of Warcraft: Forever", "item": "https://brokenmeta.gg/"}, {"@type": "ListItem", "position": 2, "name": "Mon personnage", "item": "https://brokenmeta.gg/wow-forever/mon-personnage/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mon personnage", "description": "Connecte Battle.net ou cherche ton personnage WoW Forever : DPS simul\u00e9, objets \u00e0 viser, enchantements, plafond de toucher et talents.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://brokenmeta.gg/wow-forever/mon-personnage/"}, "author": {"@type": "Organization", "name": "BrokenMeta.gg"}, "publisher": {"@type": "Organization", "name": "BrokenMeta.gg"}}</script>
+<link rel="stylesheet" href="../../assets/css/wow-talent-matrix.css?v=329dc05f64">
+<link rel="stylesheet" href="../../assets/css/wow-character.css?v=e4ded35187">
+
+</head>
+<body class="g-wow">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKTX2HNH"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="topbar">
+  <a class="wordmark" href="../../" style="text-decoration:none"><img class="wordmark-logo" src="../../assets/img/logo-mark.svg" alt="BrokenMeta.gg" width="30" height="30" loading="eager"><span class="broken">Broken</span><span class="meta">Meta</span><span class="gg">.gg</span></a>
+  <div class="game-toggle" role="group" aria-label="Jeux">
+    <a class="game-toggle-btn" href="../../" data-active="true" title="WoW: Forever"><img class="game-toggle-icon game-toggle-icon--wow" src="../../assets/img/game-wow-forever.png" alt="WoW: Forever" width="37" height="30" loading="eager"><span class="game-toggle-label">WoW: Forever</span></a>
+    <a class="game-toggle-btn" href="../../tft/" title="Teamfight Tactics"><img class="game-toggle-icon" src="../../assets/img/game-tft.png" alt="Teamfight Tactics" width="24" height="24" loading="eager"><span class="game-toggle-label">TFT</span></a>
+    <a class="game-toggle-btn" href="../../league/" title="League of Legends"><img class="game-toggle-icon" src="../../assets/img/game-lol.png" alt="League of Legends" width="24" height="24" loading="eager"><span class="game-toggle-label">LoL</span></a>
+  </div>
+  <div class="topbar-right">
+    <a class="favorites-topbar-link" href="../../favoris/" aria-label="Mes favoris" title="Mes favoris">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M12 2.5l2.97 6.28 6.93.7-5.13 4.75 1.4 6.87L12 17.9l-6.17 3.2 1.4-6.87-5.13-4.75 6.93-.7z"/></svg>
+    </a>
+    <div class="site-search-wrap">
+      <button type="button" class="site-search-toggle" id="siteSearchToggle" aria-label="Rechercher un champion, un objet, une comp…" aria-expanded="false" title="Rechercher un champion, un objet, une comp…">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+      </button>
+      <div id="siteSearchPanel" class="site-search-panel" hidden>
+        <div class="search-row">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+          <input type="search" id="siteSearchInput" class="search-input" placeholder="Rechercher un champion, un objet, une comp…" autocomplete="off">
+        </div>
+        <div id="siteSearchResults" class="site-search-results"></div>
+      </div>
+    </div>
+    <div class="social-links">
+      <a class="social-icon" href="https://x.com/BrokenMetagg" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a class="social-icon" href="https://www.instagram.com/brokenmeta.gg/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"></rect><circle cx="12" cy="12" r="4.4"></circle><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"></circle></svg>
+      </a>
+    </div>
+    <div class="lang-toggle">
+      <a class="lang-btn" href="https://brokenmeta.gg/wow-forever/mon-personnage/" data-active="true">FR</a>
+      <a class="lang-btn" href="https://brokenmeta.gg/en/wow-forever/mon-personnage/" data-active="false">EN</a>
+    </div>
+    <!-- Lives here (not inside .navbar below) so the pink nav bar can
+         collapse away entirely on mobile instead of showing empty --
+         see .navbar's max-width:780px rule and the site-audit note there. -->
+    <details class="mobile-nav">
+      <summary class="mobile-nav-toggle" aria-label="Menu"><span></span><span></span><span></span></summary>
+      <div class="mobile-nav-panel">
+        <nav class="mobile-nav-links">
+
+
+<div class="mobile-nav-group-title">Jeux</div>
+<a class="nav-link mobile-nav-sublink" href="../../" data-active="true">World of Warcraft: Forever</a>
+<a class="nav-link mobile-nav-sublink" href="../../tft/" >Teamfight Tactics</a>
+<a class="nav-link mobile-nav-sublink" href="../../league/" >League of Legends</a>
+
+<div class="mobile-nav-group-title">Forever</div>
+<a class="nav-link mobile-nav-sublink" href="../../" >Aperçu</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/sortie/" >Sortie</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/editions/" >Éditions et prix</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/classes/" >Classes et races</a>
+
+
+<div class="mobile-nav-group-title">Professions</div>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/professions/alchemy/" >Alchimie</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/professions/blacksmithing/" >Forge</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/professions/enchanting/" >Enchantement</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/professions/engineering/" >Ingénierie</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/professions/leatherworking/" >Travail du cuir</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/professions/tailoring/" >Couture</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/professions/cooking/" >Cuisine</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/professions/first-aid/" >Secourisme</a>
+
+<div class="mobile-nav-group-title">Donjons</div>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/" >Tous les donjons</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/ragefire-chasm/">Gouffre de Ragefeu</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/deadmines/">Mortemines</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/wailing-caverns/">Cavernes des Lamentations</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/shadowfang-keep/">Donjon d&#39;Ombrecroc</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/blackfathom-deeps/">Profondeurs de Brassenoire</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/stockade/">Prison de Stormwind</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/gnomeregan/">Gnomeregan</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/scarlet-monastery/">Monastère écarlate</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/razorfen-kraul/">Kraal de Tranchebauge</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/razorfen-downs/">Souilles de Tranchebauge</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/uldaman/">Uldaman</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/zulfarrak/">Zul&#39;Farrak</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/maraudon/">Maraudon</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/sunken-temple/">Temple englouti</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/blackrock-depths/">Profondeurs de Blackrock</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/dire-maul/">Hache-tripes</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/stratholme/">Stratholme</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/scholomance/">Scholomance</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/ruins-of-lordaeron/">Ruines de Lordaeron</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/hall-of-thanes/">La salle des Thanes</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/alcaz-prison/">Prison d&#39;Alcaz</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/blackmaw-hold/">Repaire des Noiregueules</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/excavation-site-wetlands/">Excavations : les Paluns</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/city-of-dalaran/">Cité de Dalaran</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/drowned-city/">La cité Submergée</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/dungeons/kroldok-stronghold/">Bastion Krol&#39;dok</a>
+
+<div class="mobile-nav-group-title">Raids</div>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/raids/" >Tous les raids</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/raids/onyxias-lair/">Repaire d&#39;Onyxia</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/raids/molten-core/">Cœur du Magma</a>
+
+<div class="mobile-nav-group-title">Theorycraft</div>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/mon-personnage/" data-active="true">Mon personnage</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/talents/" >Calculateur de talents</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/optimisation/" >Item builder</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/logs/" >BrokenLogs</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/simulateur-dps/" >Simulateur DPS</a>
+<a class="nav-link mobile-nav-sublink" href="../../wow-forever/addon/" >Addon BrokenMeta</a>
+
+<a class="nav-link" data-ico="tier-list" href="../../wow-forever/tier-list/" >Tier list</a>
+<a class="nav-link" data-ico="races" href="../../wow-forever/races/" >Quelle race</a>
+<a class="nav-link" data-ico="glossaire" href="../../wow-forever/glossaire/" >Glossaire des sorts</a>
+<a class="nav-link" data-ico="transmogrification" href="../../wow-forever/transmogrification/" >Transmogrification</a>
+<a class="nav-link" data-ico="faq" href="../../wow-forever/faq/" >FAQ</a>
+<a class="nav-link" data-ico="artisans" href="../../wow-forever/artisans/" >Artisans</a>
+
+
+
+</nav>
+        <div class="mobile-nav-actions">
+
+
+<a class="nav-cta-button" href="../../wow-forever/mon-personnage/" data-bnet data-page="/wow-forever/mon-personnage/" data-in="Mon personnage" data-active="true">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
+  <span>Connexion Battle.net</span>
+</a>
+
+</div>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="navbar navbar--center">
+  <a class="title" href="../../wow-forever/">World of Warcraft: Forever</a>
+  <div class="navbar-right">
+    <nav class="nav-menu">
+      
+
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="forever">Forever</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../">Aperçu</a>
+    <a href="../../wow-forever/sortie/">Sortie</a>
+    <a href="../../wow-forever/editions/">Éditions et prix</a>
+    <a href="../../wow-forever/classes/">Classes et races</a>
+    
+  </div>
+</details>
+<a class="nav-link" data-ico="news" href="../../wow-forever/actualites/" >Actualités</a>
+
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="professions">Professions</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../wow-forever/professions/">Toutes les professions</a>
+    <a href="../../wow-forever/professions/alchemy/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_alchemy.jpg" alt="Alchimie" width="20" height="20" loading="lazy"><span>Alchimie</span></a><a href="../../wow-forever/professions/blacksmithing/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_blacksmithing.jpg" alt="Forge" width="20" height="20" loading="lazy"><span>Forge</span></a><a href="../../wow-forever/professions/enchanting/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engraving.jpg" alt="Enchantement" width="20" height="20" loading="lazy"><span>Enchantement</span></a><a href="../../wow-forever/professions/engineering/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engineering.jpg" alt="Ingénierie" width="20" height="20" loading="lazy"><span>Ingénierie</span></a><a href="../../wow-forever/professions/leatherworking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_leatherworking.jpg" alt="Travail du cuir" width="20" height="20" loading="lazy"><span>Travail du cuir</span></a><a href="../../wow-forever/professions/tailoring/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_tailoring.jpg" alt="Couture" width="20" height="20" loading="lazy"><span>Couture</span></a><a href="../../wow-forever/professions/cooking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_food_15.jpg" alt="Cuisine" width="20" height="20" loading="lazy"><span>Cuisine</span></a><a href="../../wow-forever/professions/first-aid/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_sealofsacrifice.jpg" alt="Secourisme" width="20" height="20" loading="lazy"><span>Secourisme</span></a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="dungeons">Donjons</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../wow-forever/dungeons/">Tous les donjons</a>
+    <a href="../../wow-forever/dungeons/ragefire-chasm/"><span>Gouffre de Ragefeu</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../../wow-forever/dungeons/deadmines/"><span>Mortemines</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../../wow-forever/dungeons/wailing-caverns/"><span>Cavernes des Lamentations</span><span class="nav-sub-lvl nums">17-27</span></a><a href="../../wow-forever/dungeons/shadowfang-keep/"><span>Donjon d&#39;Ombrecroc</span><span class="nav-sub-lvl nums">22-30</span></a><a href="../../wow-forever/dungeons/blackfathom-deeps/"><span>Profondeurs de Brassenoire</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../../wow-forever/dungeons/stockade/"><span>Prison de Stormwind</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../../wow-forever/dungeons/gnomeregan/"><span>Gnomeregan</span><span class="nav-sub-lvl nums">26-36</span></a><a href="../../wow-forever/dungeons/scarlet-monastery/"><span>Monastère écarlate</span><span class="nav-sub-lvl nums">26-45</span></a><a href="../../wow-forever/dungeons/razorfen-kraul/"><span>Kraal de Tranchebauge</span><span class="nav-sub-lvl nums">32-42</span></a><a href="../../wow-forever/dungeons/razorfen-downs/"><span>Souilles de Tranchebauge</span><span class="nav-sub-lvl nums">37-47</span></a><a href="../../wow-forever/dungeons/uldaman/"><span>Uldaman</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../../wow-forever/dungeons/zulfarrak/"><span>Zul&#39;Farrak</span><span class="nav-sub-lvl nums">46-56</span></a><a href="../../wow-forever/dungeons/maraudon/"><span>Maraudon</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../../wow-forever/dungeons/sunken-temple/"><span>Temple englouti</span><span class="nav-sub-lvl nums">50-60</span></a><a href="../../wow-forever/dungeons/blackrock-depths/"><span>Profondeurs de Blackrock</span><span class="nav-sub-lvl nums">52-60</span></a><a href="../../wow-forever/dungeons/dire-maul/"><span>Hache-tripes</span><span class="nav-sub-lvl nums">44-54</span></a><a href="../../wow-forever/dungeons/stratholme/"><span>Stratholme</span><span class="nav-sub-lvl nums">48-58</span></a><a href="../../wow-forever/dungeons/scholomance/"><span>Scholomance</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../../wow-forever/dungeons/ruins-of-lordaeron/"><span>Ruines de Lordaeron</span></a><a href="../../wow-forever/dungeons/hall-of-thanes/"><span>La salle des Thanes</span></a><a href="../../wow-forever/dungeons/alcaz-prison/"><span>Prison d&#39;Alcaz</span><span class="nav-sub-lvl nums">48-53</span></a><a href="../../wow-forever/dungeons/blackmaw-hold/"><span>Repaire des Noiregueules</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../../wow-forever/dungeons/excavation-site-wetlands/"><span>Excavations : les Paluns</span><span class="nav-sub-lvl nums">26-32</span></a><a href="../../wow-forever/dungeons/city-of-dalaran/"><span>Cité de Dalaran</span><span class="nav-sub-lvl nums">28-34</span></a><a href="../../wow-forever/dungeons/drowned-city/"><span>La cité Submergée</span><span class="nav-sub-lvl nums">35-42</span></a><a href="../../wow-forever/dungeons/kroldok-stronghold/"><span>Bastion Krol&#39;dok</span><span class="nav-sub-lvl nums">40-45</span></a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="raids">Raids</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../wow-forever/raids/">Tous les raids</a>
+    <a href="../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a><a href="../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a><a href="../../wow-forever/raids/onyxias-lair/">Repaire d&#39;Onyxia</a><a href="../../wow-forever/raids/molten-core/">Cœur du Magma</a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="theorycraft">Theorycraft</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../wow-forever/mon-personnage/">Mon personnage</a>
+    <a href="../../wow-forever/talents/">Calculateur de talents</a>
+    <a href="../../wow-forever/optimisation/">Item builder</a>
+    <a href="../../wow-forever/logs/">BrokenLogs</a>
+    <a href="../../wow-forever/simulateur-dps/">Simulateur DPS</a>
+    <a href="../../wow-forever/addon/">Addon BrokenMeta</a>
+    
+  </div>
+</details>
+<a class="nav-link" data-ico="tier-list" href="../../wow-forever/tier-list/" >Tier list</a>
+<a class="nav-link" data-ico="races" href="../../wow-forever/races/" >Quelle race</a>
+<a class="nav-link" data-ico="glossaire" href="../../wow-forever/glossaire/" >Glossaire des sorts</a>
+<a class="nav-link" data-ico="transmogrification" href="../../wow-forever/transmogrification/" >Transmogrification</a>
+<a class="nav-link" data-ico="faq" href="../../wow-forever/faq/" >FAQ</a>
+<a class="nav-link" data-ico="artisans" href="../../wow-forever/artisans/" >Artisans</a>
+
+
+
+    </nav>
+    
+
+
+<a class="nav-cta-button" href="../../wow-forever/mon-personnage/" data-bnet data-page="/wow-forever/mon-personnage/" data-in="Mon personnage" data-active="true">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
+  <span>Connexion Battle.net</span>
+</a>
+
+
+  </div>
+</div>
+
+
+<nav class="axc" id="axc" aria-label="Guides de classe">
+  <div class="axc-in">
+    <ul class="axc-list">
+    
+      
+      <li class="axc-cls" style="--cc: #ff7c0a">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-druid"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_druid.jpg" alt="" width="30" height="30" loading="lazy"><span>Druide</span></button>
+        <div class="axc-panel" id="axc-druid">
+          <p class="axc-head"><span class="ax-mono">Druide · guides de spécialisation</span><a href="../../wow-forever/talents/druid/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../wow-forever/guides/druid/balance/">
+              <img src="../../assets/img/spec/druid-balance.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Equilibre</b><small>DPS à distance</small></span>
+              <em>N°18<small>882 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/druid/feral-combat/">
+              <img src="../../assets/img/spec/druid-feral-combat.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Combat farouche</b><small>DPS au corps à corps et tank</small></span>
+              <em>N°6<small>1 025 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/druid/restoration/">
+              <img src="../../assets/img/spec/druid-restoration.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Restauration</b><small>Soigneur</small></span>
+              
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #aad372">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-hunter"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_hunter.jpg" alt="" width="30" height="30" loading="lazy"><span>Chasseur</span></button>
+        <div class="axc-panel" id="axc-hunter">
+          <p class="axc-head"><span class="ax-mono">Chasseur · guides de spécialisation</span><a href="../../wow-forever/talents/hunter/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../wow-forever/guides/hunter/beast-mastery/">
+              <img src="../../assets/img/spec/hunter-beast-mastery.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Maîtrise des bêtes</b><small>DPS à distance</small></span>
+              <em>N°12<small>952 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/hunter/marksmanship/">
+              <img src="../../assets/img/spec/hunter-marksmanship.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Précision</b><small>DPS à distance</small></span>
+              <em>N°9<small>972 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/hunter/survival/">
+              <img src="../../assets/img/spec/hunter-survival.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Survie</b><small>DPS au corps à corps</small></span>
+              <em>N°3<small>1 071 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #3fc7eb">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-mage"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_mage.jpg" alt="" width="30" height="30" loading="lazy"><span>Mage</span></button>
+        <div class="axc-panel" id="axc-mage">
+          <p class="axc-head"><span class="ax-mono">Mage · guides de spécialisation</span><a href="../../wow-forever/talents/mage/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../wow-forever/guides/mage/arcane/">
+              <img src="../../assets/img/spec/mage-arcane.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Arcanes</b><small>DPS à distance</small></span>
+              <em>N°15<small>909 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/mage/fire/">
+              <img src="../../assets/img/spec/mage-fire.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Feu</b><small>DPS à distance</small></span>
+              <em>N°13<small>942 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/mage/frost/">
+              <img src="../../assets/img/spec/mage-frost.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Givre</b><small>DPS à distance</small></span>
+              <em>N°20<small>868 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #f48cba">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-paladin"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_paladin.jpg" alt="" width="30" height="30" loading="lazy"><span>Paladin</span></button>
+        <div class="axc-panel" id="axc-paladin">
+          <p class="axc-head"><span class="ax-mono">Paladin · guides de spécialisation</span><a href="../../wow-forever/talents/paladin/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../wow-forever/guides/paladin/holy/">
+              <img src="../../assets/img/spec/paladin-holy.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Sacré</b><small>Soigneur</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/paladin/protection/">
+              <img src="../../assets/img/spec/paladin-protection.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Protection</b><small>Tank</small></span>
+              <em>N°3<small>927 TPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/paladin/retribution/">
+              <img src="../../assets/img/spec/paladin-retribution.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Vindicte</b><small>DPS au corps à corps</small></span>
+              <em>N°8<small>972 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #ffffff">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-priest"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_priest.jpg" alt="" width="30" height="30" loading="lazy"><span>Prêtre</span></button>
+        <div class="axc-panel" id="axc-priest">
+          <p class="axc-head"><span class="ax-mono">Prêtre · guides de spécialisation</span><a href="../../wow-forever/talents/priest/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../wow-forever/guides/priest/discipline/">
+              <img src="../../assets/img/spec/priest-discipline.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Discipline</b><small>Soigneur</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/priest/holy/">
+              <img src="../../assets/img/spec/priest-holy.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Sacré</b><small>Soigneur</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/priest/shadow/">
+              <img src="../../assets/img/spec/priest-shadow.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Ombre</b><small>DPS à distance</small></span>
+              <em>N°17<small>906 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #fff468">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-rogue"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_rogue.jpg" alt="" width="30" height="30" loading="lazy"><span>Voleur</span></button>
+        <div class="axc-panel" id="axc-rogue">
+          <p class="axc-head"><span class="ax-mono">Voleur · guides de spécialisation</span><a href="../../wow-forever/talents/rogue/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../wow-forever/guides/rogue/assassination/">
+              <img src="../../assets/img/spec/rogue-assassination.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Assassinat</b><small>DPS au corps à corps</small></span>
+              <em>N°2<small>1 098 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/rogue/combat/">
+              <img src="../../assets/img/spec/rogue-combat.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Combat</b><small>DPS au corps à corps</small></span>
+              <em>N°5<small>1 045 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/rogue/subtlety/">
+              <img src="../../assets/img/spec/rogue-subtlety.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Finesse</b><small>DPS au corps à corps</small></span>
+              <em class="is-top">N°1<small>1 156 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #0070dd">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-shaman"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_shaman.jpg" alt="" width="30" height="30" loading="lazy"><span>Chaman</span></button>
+        <div class="axc-panel" id="axc-shaman">
+          <p class="axc-head"><span class="ax-mono">Chaman · guides de spécialisation</span><a href="../../wow-forever/talents/shaman/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../wow-forever/guides/shaman/elemental/">
+              <img src="../../assets/img/spec/shaman-elemental.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Elémentaire</b><small>DPS à distance</small></span>
+              <em>N°19<small>879 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/shaman/enhancement/">
+              <img src="../../assets/img/spec/shaman-enhancement.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Amélioration</b><small>DPS au corps à corps</small></span>
+              <em>N°4<small>1 055 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/shaman/restoration/">
+              <img src="../../assets/img/spec/shaman-restoration.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Restauration</b><small>Soigneur</small></span>
+              
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #8788ee">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-warlock"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_warlock.jpg" alt="" width="30" height="30" loading="lazy"><span>Démoniste</span></button>
+        <div class="axc-panel" id="axc-warlock">
+          <p class="axc-head"><span class="ax-mono">Démoniste · guides de spécialisation</span><a href="../../wow-forever/talents/warlock/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../wow-forever/guides/warlock/affliction/">
+              <img src="../../assets/img/spec/warlock-affliction.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Affliction</b><small>DPS à distance</small></span>
+              <em>N°10<small>958 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/warlock/demonology/">
+              <img src="../../assets/img/spec/warlock-demonology.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Démonologie</b><small>DPS à distance</small></span>
+              <em>N°11<small>956 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/warlock/destruction/">
+              <img src="../../assets/img/spec/warlock-destruction.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Destruction</b><small>DPS à distance</small></span>
+              <em>N°16<small>908 DPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #c69b6d">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-warrior"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_warrior.jpg" alt="" width="30" height="30" loading="lazy"><span>Guerrier</span></button>
+        <div class="axc-panel" id="axc-warrior">
+          <p class="axc-head"><span class="ax-mono">Guerrier · guides de spécialisation</span><a href="../../wow-forever/talents/warrior/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../wow-forever/guides/warrior/arms/">
+              <img src="../../assets/img/spec/warrior-arms.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Armes</b><small>DPS au corps à corps</small></span>
+              <em>N°14<small>937 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/warrior/fury/">
+              <img src="../../assets/img/spec/warrior-fury.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Fureur</b><small>DPS au corps à corps</small></span>
+              <em>N°7<small>997 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../wow-forever/guides/warrior/protection/">
+              <img src="../../assets/img/spec/warrior-protection.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Protection</b><small>Tank</small></span>
+              <em class="is-top">N°1<small>2 375 TPS</small></em>
+            </a>
+          
+          </div>
+        </div>
+      </li>
+    
+    </ul>
+  </div>
+</nav>
+<div class="page">
+
+<nav class="crumbs" aria-label="Fil d&#39;Ariane"><ol>
+<li><a href="../../">World of Warcraft: Forever</a></li><li><span aria-current="page">Mon personnage</span></li>
+</ol></nav>
+
+
+
+<div class="mc" id="mc" data-root="../../" data-lang="fr" data-v="16c9c47795" data-engine="cb2c2f3fce" data-worker="../../assets/js/wow-wowsims-worker.js?v=525dbb07b0" data-page="/wow-forever/mon-personnage/">
+  <section class="mc-door" id="mcDoor">
+    <div class="mc-dt">
+      <h1>Mon personnage</h1>
+      <p class="mc-lede">Ton équipement, tes talents et ta fiche, lus sur Battle.net puis simulés. Tu vois ce qui te ferait gagner le plus de DPS, dans l&#39;ordre.</p>
+      <div id="mcMine"><button type="button" class="mc-btn is-main" id="mcLogin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Se connecter avec Battle.net</button>
+        <p class="mc-fine">Tu choisis ensuite l&#39;un de tes personnages. Nous ne voyons ni ton mot de passe ni ton adresse e-mail.</p></div>
+      <form class="mc-find" id="mcFind" autocomplete="off"><p>ou cherche un personnage</p>
+        <label class="mc-reg"><span>Région</span><select name="region"><option value="eu">EU</option><option value="us">US</option><option value="kr">KR</option><option value="tw">TW</option></select></label>
+        <label class="mc-nm"><span>Prénom et nom du personnage</span><input name="name" type="text" maxlength="40" required placeholder="ex. Judgement Judy" spellcheck="false"></label>
+        <button type="submit" class="mc-btn">Analyser</button></form>
+      <p class="mc-msg" id="mcMsg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="mc-pad" aria-hidden="true"><svg viewBox="0 0 400 400"><g class="r1"><circle cx="200" cy="200" r="168" pathLength="60" stroke-dasharray=".7 .3"/></g><g class="r2"><circle cx="200" cy="200" r="138" pathLength="4" stroke-dasharray=".62 .38"/></g><circle class="r3" cx="200" cy="200" r="104"/>
+      <path class="bd" d="M200 118a24 24 0 1 1 0 48a24 24 0 1 1 0-48M152 286c0-66 16-104 48-104s48 38 48 104z"/></svg></div>
+  </section>
+  <div id="mcView" hidden></div>
+  <section class="mc-about" id="mcAbout">
+    <div><h2>Ce que tu obtiens</h2><dl><dt>Ton DPS simulé</dt><dd>Des milliers de combats contre un boss niveau 63, avec ton équipement et tes talents, comparés au build de référence.</dd><dt>Les objets qui comptent</dt><dd>Chaque objet de donjon, de raid, d&#39;artisanat ou de réputation testé sur ton personnage, avec le DPS gagné et où le trouver.</dd><dt>Enchantements et talents</dt><dd>Les enchantements qui manquent et les points de talent qui s&#39;écartent du build de référence.</dd><dt>Stats et plafonds</dt><dd>Ce que vaut chaque stat pour toi, et combien de toucher il te manque avant le plafond.</dd></dl></div>
+    <div><h2>Avant de chercher</h2><ul><li>Le personnage doit être au moins niveau 10 et s&#39;être déconnecté du jeu une fois.</li><li>Blizzard met les données à jour à la déconnexion : après un nouvel objet, déconnecte-toi puis relance l&#39;analyse.</li><li>Si ton personnage reste introuvable, active « Sites et applications de la communauté » dans la confidentialité de ton compte Battle.net.</li></ul><p class="mc-fine">Données : API officielle de Blizzard. Calculs : moteur open source WoWSims Forever, dans ton navigateur.</p></div>
+  </section>
+</div>
+
+</div>
+<footer>
+  <div class="footer-top">
+    <nav class="footer-nav">
+      <a href="../../tft/">Compo List</a>
+      <a href="../../champions/">Champion List</a>
+      <a href="../../glossaire/">Glossaire</a>
+      <a href="../../patch-notes/">Patch Notes</a>
+      <a href="../../leaderboard/">Leaderboard</a>
+      <a href="../../metascope/">Analyse ton profil</a>
+      <a href="../../team-builder/">Team Builder</a>
+      <a href="../../discord/">Alertes Discord</a>
+      <a href="../../methodologie/">Méthodologie</a>
+      <a href="../../confidentialite/">Confidentialité</a>
+      <a href="../../cgu/">CGU</a>
+      <a href="../../confidentialite/#cookies" data-bm-consent>Gérer les cookies</a>
+      <a href="../../sitemap.xml">sitemap</a>
+    </nav>
+    <span class="footer-generated">Généré le 2026-12-07 · Set TFTSet19</span>
+  </div>
+  <p class="footer-disclaimer"></p>
+</footer>
+<div id="tooltip" data-visible="false"></div>
+
+<script src="../../assets/js/bm-bnet.js?v=087b02143f" defer></script>
+<script src="../../assets/js/wow-character.js?v=4fe1be6faa" defer></script>
+<script src="../../assets/js/bm-arcane.js?v=14b02df57d" defer></script>
+<script src="../../assets/js/bm-tft.js?v=ce89648e8e" defer></script>
+<script>
+/* Menus déroulants (<details class="nav-dropdown">) : un seul ouvert à la fois, fermeture au clic ailleurs et à Échap. */
+(function () {
+  var menus = document.querySelectorAll('.nav-dropdown');
+  if (!menus.length) return;
+  function closeAll(except) { menus.forEach(function (m) { if (m !== except) m.removeAttribute('open'); }); }
+  menus.forEach(function (m) {
+    m.addEventListener('toggle', function () { if (m.open) closeAll(m); });
+  });
+  document.addEventListener('click', function (e) {
+    var inside = e.target.closest && e.target.closest('.nav-dropdown');
+    closeAll(inside);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var open = document.querySelector('.nav-dropdown[open] summary');
+      closeAll(null);
+      if (open) open.focus();
+    }
+  });
+})();
+</script>
+<script>window.BM_ROOT = "../../";</script>
+<script src="../../assets/js/copy-comp.js?v=4aa08536dc" defer></script>
+<script src="../../assets/js/champ-icons.js?v=4aa08536dc" defer></script>
+<script src="../../assets/js/site-search.js?v=4aa08536dc" defer></script>
+<script src="../../assets/js/favorites.js?v=4aa08536dc" defer></script>
+<script src="../../assets/js/consent.js?v=bd19999519" defer></script>
+
+<script>
+  // sw.js sits at the site root (see build_site.py) regardless of the
+  // current page's own depth, so it's registered with an absolute path
+  // rather than the relative "root" prefix every other asset link uses.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+</script>
+</body>
+</html>

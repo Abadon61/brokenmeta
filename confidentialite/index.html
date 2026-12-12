@@ -61,8 +61,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:title" content="Politique de confidentialité | BrokenMeta.gg">
 <meta name="twitter:description" content="Quelles données BrokenMeta.gg collecte, pourquoi, et comment les exercer -- Google Analytics, l&#39;API Riot Games, MetaScope.">
 <meta name="twitter:image" content="https://brokenmeta.gg/assets/img/og-image.png">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=b932fb39d6">
-<link rel="icon" type="image/png" sizes="512x512" href="../favicon-google.png?v=b932fb39d6">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=4aa08536dc">
+<link rel="icon" type="image/png" sizes="512x512" href="../favicon-google.png?v=4aa08536dc">
 <!-- PWA: installable "Add to Home Screen" -- manifest.webmanifest + sw.js
      live at the site root (see build_site.py) so one registration covers
      both FR and /en/ pages. -->
@@ -72,7 +72,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Afacad+Flux:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=b932fb39d6">
+<link rel="stylesheet" href="../assets/css/style.css?v=4aa08536dc">
 
 
 </head>
@@ -286,22 +286,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <li><strong>Retrait</strong> : colle ta fiche ou ton code de suppression dans « Retirer ma fiche » sur la page de l'annuaire, ou écris-nous (voir « Contact »). Nous retirons aussi toute fiche abusive ou publiée au nom d'un autre joueur, sur simple signalement.</li>
 </ul>
 
+<h2 class="fiche-section-title" id="battlenet">Connexion Battle.net et page « Mon personnage »</h2>
+<p>La page <a href="../wow-forever/mon-personnage/">Mon personnage</a> lit un personnage WoW: Forever dans l'API officielle de Blizzard. Tu peux chercher un personnage par son nom, sans compte, ou te connecter avec Battle.net pour retrouver les tiens.</p>
+<ul>
+  <li><strong>Recherche par nom</strong> : les données du personnage viennent de l'API publique de Blizzard. Elles ne sont pas enregistrées, seulement gardées 5 minutes en mémoire tampon. Les calculs se font dans ton navigateur.</li>
+  <li><strong>Connexion</strong> (facultative) : elle se passe sur le site de Blizzard. Nous ne recevons ni ton mot de passe ni ton adresse e-mail. Base légale : ton consentement, donné en te connectant.</li>
+  <li><strong>Données conservées</strong> : une empreinte chiffrée à sens unique de ton identifiant de compte, la liste de tes personnages WoW: Forever (région, nom, niveau, classe, race, faction), tes objectifs et l'historique de ton DPS simulé. Rien n'est publié ni transmis à un tiers.</li>
+  <li><strong>Durée</strong> : la session dure 30 jours. Les données sont supprimées après 12 mois sans visite.</li>
+  <li><strong>Suppression</strong> : le bouton « Effacer mes données » de la page efface tout immédiatement. Sans connexion, tes objectifs et ton historique restent dans ton navigateur.</li>
+  <li><strong>Ton personnage ne doit pas être consultable ?</strong> Désactive « Sites et applications de la communauté » dans la confidentialité de ton compte Battle.net : Blizzard cesse alors de le partager avec tous les sites.</li>
+</ul>
+
 <h2 class="fiche-section-title">Sous-traitants et services tiers</h2>
 <ul>
   <li><strong>Hostinger</strong> -- hébergement du site.</li>
-  <li><strong>Cloudflare</strong> -- exécution des services MetaScope et WoW (Workers), stockage des données partagées depuis l'addon (D1).</li>
+  <li><strong>Cloudflare</strong> -- exécution des services MetaScope et WoW (Workers), stockage des données partagées depuis l'addon et des comptes « Mon personnage » (D1).</li>
   <li><strong>Google</strong> -- Analytics, Tag Manager (avec ton accord), AdSense (publicité, avec ton accord), polices Google Fonts.</li>
   <li><strong>Riot Games</strong> -- source des données de jeu (API officielle).</li>
 </ul>
 
 <h2 class="fiche-section-title">Durée de conservation</h2>
-<p>Les données d'audience (Google Analytics) sont conservées selon la configuration standard de Google Analytics. Ton choix de cookies est conservé 6 mois sur ton appareil. Les recherches MetaScope ne sont pas conservées (voir plus haut). Le site ne fait fonctionner aucune base de données de comptes ou de profils utilisateurs. Les données partagées depuis l'addon WoW sont conservées 24 mois (voir la section dédiée).</p>
+<p>Les données d'audience (Google Analytics) sont conservées selon la configuration standard de Google Analytics. Ton choix de cookies est conservé 6 mois sur ton appareil. Les recherches MetaScope ne sont pas conservées (voir plus haut). Les données liées à la connexion Battle.net sont supprimées après 12 mois sans visite, ou tout de suite à ta demande. Les données partagées depuis l'addon WoW sont conservées 24 mois (voir la section dédiée).</p>
 
 <h2 class="fiche-section-title">Tes droits</h2>
 <p>Si tu es dans l'Union européenne, le Règlement général sur la protection des données (RGPD) te donne le droit d'accéder à tes données, de les rectifier, de les faire effacer, de t'opposer à leur traitement, et de les récupérer (portabilité). Pour l'exercer, contacte-nous (voir ci-dessous) ou adresse une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
 
 <h2 class="fiche-section-title">Sécurité</h2>
-<p>Le site est servi en HTTPS. N'étant pas un site à compte utilisateur, il ne stocke ni mot de passe ni moyen de paiement.</p>
+<p>Le site est servi en HTTPS. Il ne stocke ni mot de passe ni moyen de paiement : la connexion Battle.net se fait chez Blizzard.</p>
 
 <h2 class="fiche-section-title">Modifications</h2>
 <p>Cette politique peut évoluer avec le site (nouvelles fonctionnalités, nouveaux outils tiers). La date de dernière mise à jour en haut de page reflète la version en vigueur.</p>
@@ -362,10 +373,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script>window.BM_ROOT = "../";</script>
-<script src="../assets/js/copy-comp.js?v=b932fb39d6" defer></script>
-<script src="../assets/js/champ-icons.js?v=b932fb39d6" defer></script>
-<script src="../assets/js/site-search.js?v=b932fb39d6" defer></script>
-<script src="../assets/js/favorites.js?v=b932fb39d6" defer></script>
+<script src="../assets/js/copy-comp.js?v=4aa08536dc" defer></script>
+<script src="../assets/js/champ-icons.js?v=4aa08536dc" defer></script>
+<script src="../assets/js/site-search.js?v=4aa08536dc" defer></script>
+<script src="../assets/js/favorites.js?v=4aa08536dc" defer></script>
 <script src="../assets/js/consent.js?v=bd19999519" defer></script>
 
 <script>
