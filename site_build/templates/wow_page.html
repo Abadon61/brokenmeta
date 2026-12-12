@@ -86,7 +86,7 @@
 {% if wow_slug and not page.faq %}</div>
 <aside class="ct-side">
   <section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">World of Warcraft: Forever</h2></div>
-  <nav class="ct-nav">{% for sl, lf, le in (('sortie', 'Sortie', 'Release'), ('editions', 'Éditions et prix', 'Editions & prices'), ('classes', 'Classes et races', 'Classes & races'), ('progression', 'Progression 1-60', 'Leveling 1-60'), ('faq', 'FAQ', 'FAQ')) %}<a href="{{ root }}wow-forever/{{ sl }}/"{% if sl == wow_slug %} class="is-on" aria-current="page"{% endif %}>{{ lf if fr else le }}</a>{% endfor %}</nav></section>
+  <nav class="ct-nav">{% for sl, lf, le in (('sortie', 'Sortie', 'Release'), ('editions', 'Éditions et prix', 'Editions & prices'), ('classes', 'Classes et races', 'Classes & races'), ('faq', 'FAQ', 'FAQ')) %}<a href="{{ root }}wow-forever/{{ sl }}/"{% if sl == wow_slug %} class="is-on" aria-current="page"{% endif %}>{{ lf if fr else le }}</a>{% endfor %}</nav></section>
   <details class="gs-more gs-sources"><summary>{{ wow_ui.sources }}</summary>
   <p class="profile-section-note" style="display:block">{{ wow_ui.sources_note }}</p>
   <ul class="gd-list wow-sources">{% for label, url in wow_sources %}<li><a href="{{ url }}" rel="noopener nofollow" target="_blank">{{ label }}</a></li>{% endfor %}</ul></details>
@@ -168,5 +168,5 @@
 })();
 </script>
 {% endif %}
-{{ rel.related(root, lang == 'fr', ['launch', 'tier', 'races', 'leveling']) }}
+{{ rel.related(root, lang == 'fr', ['launch', 'tier', 'races']) }}
 {% endblock %}

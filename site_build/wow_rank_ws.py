@@ -153,21 +153,20 @@ def sets_view(sets, lang):
 def talent_view(lang, d, cls_name):
     """WoWSims trees in the shape of wow_talent_macros.trees (the guides' read-only tree)."""
     trees, points = [], {}
+    f = PROJECT / "data" / "wow_talents" / f"{str(d.get('class')).lower()}.json"          # effect texts per rank (client tables), only for a talent whose name and number of ranks still match
+    ours = {t["name"]["en"].lower(): t for sp in json.loads(f.read_text(encoding="utf-8"))["specs"] for t in sp["talents"]} if f.exists() else {}
     for tr in d["talents"]:
         name = tr["name"][lang]
-        flags, talents, cells = {}, [], []
+        talents, cells = [], []
         ids = {(c["row"], c["col"]): f"r{c['row']}c{c['col']}" for c in tr["cells"]}
         for c in tr["cells"]:
             tid = ids[(c["row"], c["col"])]
-            t = {"id": tid, "row": c["row"] + 1, "col": c["col"] + 1, "name": c["name"], "max_rank": c["max"], "icon": ICON.format(c["icon"]) if c.get("icon") else None,
+            t = {"id": tid, "row": c["row"] + 1, "col": c["col"] + 1, "name": c["name"], "max_rank": c["max"], "icon": ICON.format(c["icon"]) if c.get("icon") else None, "sid": c["sid"],
+                 "desc": (o["desc"] if (o := ours.get(c["name"]["en"].lower())) and o["max_rank"] == c["max"] else None),
                  "gates": [{"points": 5 * c["row"]}], "requires": ids.get(tuple(c["pre"])) if c.get("pre") else None}
             talents.append(t)
-            if c["points"]:
-                flags[tid] = True
             cells.append({"t": t, "mark": "reco" if c["points"] else None, "points": c["points"] or None})
-        sp = {"talents": talents}
-        trees.append({"spec": {"name": tr["name"]}, "cells": sorted(cells, key=lambda x: (x["t"]["row"], x["t"]["col"])), "rows": max(t["row"] for t in talents),
-                      "svg": wow_guides._tree_svg(sp, flags), "pts": tr["points"]})
+        trees.append({"spec": {"name": tr["name"]}, "cells": sorted(cells, key=lambda x: (x["t"]["row"], x["t"]["col"])), "rows": max(t["row"] for t in talents), "pts": tr["points"]})
         points[name] = tr["points"]
     trees.sort(key=lambda t: -t["pts"])
     return {"tpl": {"trees": trees}, "points": points, "tx": {"legend": TX[lang]["legend"], "points": TX[lang]["points"]}}
@@ -297,29 +296,6 @@ def guide_block(lang, r, rlist, zone_path, prof_info, zone_fr):
     pg["trees_txt"] = ", ".join(pts.keys())
     pg["g_p"] = t["g_p"].format(cls=r["class_name"], spec=r["spec_name"])
     return pg
-
-
-def guide_talents(spec_id, pl, pl_en):
-    """The simulated build as (talent payload, {talent id: points}, linkable). The site's own trees are used when every talent of the build is in them
-    (the leveling steps then link the calculator); otherwise WoWSims' trees are used and the steps carry no link."""
-    d = load()[0].get(spec_id)
-    if not d:
-        return None
-    cells = [(i, c) for i, tr in enumerate(d["talents"]) for c in tr["cells"]]
-    ids = {pt["name"]: t for sp, spt in zip(pl_en["specs"], pl["specs"]) for pt, t in zip(sp["talents"], spt["talents"])}
-    taken = [c for _, c in cells if c["points"]]
-    if all(c["name"]["en"] in ids and c["points"] <= ids[c["name"]["en"]]["max_rank"] for c in taken):
-        return pl, {ids[c["name"]["en"]]["id"]: c["points"] for c in taken}, True
-    key = lambda i, row, col: f"s{i}r{row}c{col}"
-    by = {key(i, c["row"], c["col"]): c for i, c in cells}
-    specs = [{"talents": []} for _ in d["talents"]]
-    for i, c in cells:
-        t = {"id": key(i, c["row"], c["col"]), "name": c["name"][pl["lang"]], "row": c["row"] + 1, "col": c["col"] + 1}
-        if c.get("pre"):
-            p = key(i, *c["pre"])
-            t["requires"] = {"id": p, "rank": by[p]["max"]}
-        specs[i]["talents"].append(t)
-    return {"rev": "", "lang": pl["lang"], "specs": specs}, {key(i, c["row"], c["col"]): c["points"] for i, c in cells if c["points"]}, False
 
 
 def guide_quick(lang, quick, pg, r, leader, n, fight, cls_name, spec_name):

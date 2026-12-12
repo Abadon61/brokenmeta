@@ -27,5 +27,5 @@
   {% endfor %}
 </div></section>
 <details class="gs-more gs-sources"><summary>{{ 'À savoir' if lang == 'fr' else 'Good to know' }}</summary><p class="wow-note">{{ tx.note }}</p></details>
-{{ rel.related(root, lang == 'fr', ['leveling', 'tier']) }}
+{{ rel.related(root, lang == 'fr', ['tier']) }}
 {% endblock %}

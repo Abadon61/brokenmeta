@@ -63,39 +63,6 @@ def spec_facts(spec: dict) -> dict:
             "single": [t for t in sorted(ts, key=lambda t: (t["row"], t["col"])) if t["max_rank"] == 1], "rows": rows}
 
 
-# geometry of the static talent tree (SVG units; the CSS scales everything with one variable)
-TW, TH, GX, GY, ICON, RW = 44, 44, 8, 8, 40, 34
-
-
-def _as_list(v):
-    return v if isinstance(v, list) else ([v] if v else [])
-
-
-def _tree_svg(sp: dict, flags: dict) -> Markup:
-    """Background of a tree: tier rail (tier number + points needed), prerequisite links between talents."""
-    rows = max(t["row"] for t in sp["talents"])
-    w, h = RW + GX + 4 * TW + 3 * GX, rows * TH + (rows - 1) * GY      # the grid gap sits between the tier rail and column 1
-    pos = {t["id"]: (RW + GX + (t["col"] - 1) * (TW + GX) + TW / 2, (t["row"] - 1) * (TH + GY) + ICON / 2) for t in sp["talents"]}
-    parts = [f'<svg class="wg-svg" viewBox="0 0 {w} {h}" aria-hidden="true" focusable="false">']
-    for r in range(1, rows + 1):
-        need = max([g["points"] for t in sp["talents"] if t["row"] == r for g in (t.get("gates") or [])] or [0])
-        y = (r - 1) * (TH + GY) + ICON / 2
-        parts.append(f'<text class="wg-rail-t" x="{RW - 8}" y="{y - 1:.0f}" text-anchor="end">{r}</text>')
-        parts.append(f'<text class="wg-rail-p" x="{RW - 8}" y="{y + 9:.0f}" text-anchor="end">{need}</text>')
-    for t in sp["talents"]:
-        for key in ("requires", "requires_any"):
-            for req in _as_list(t.get(key)):
-                src = req["id"] if isinstance(req, dict) else req
-                if src not in pos:
-                    continue
-                (x1, y1), (x2, y2) = pos[src], pos[t["id"]]
-                hot = " is-hot" if (src in flags and t["id"] in flags) else ""
-                dash = " is-any" if key == "requires_any" else ""
-                parts.append(f'<line class="wg-link{hot}{dash}" x1="{x1:.0f}" y1="{y1 + ICON / 2 - 2:.0f}" x2="{x2:.0f}" y2="{y2 - ICON / 2 + 2:.0f}"/>')
-    parts.append("</svg>")
-    return Markup("".join(parts))
-
-
 def template_tree(cls: dict, spec: dict, build: dict) -> dict:
     """Static, read-only trees with the recommended talents flagged. A build may use talents of several trees of the class
     (e.g. a Holy Priest guide names Discipline and Shadow talents): one tree is returned per spec that holds at least one, the guide's own spec first."""
@@ -111,7 +78,7 @@ def template_tree(cls: dict, spec: dict, build: dict) -> dict:
         for t in sorted(sp["talents"], key=lambda t: (t["row"], t["col"])):
             f = flags.get(t["id"])
             cells.append({"t": t, "mark": None if not f else ("option" if f.get("option") else "reco"), "points": (f or {}).get("points")})
-        trees.append({"spec": sp, "cells": cells, "rows": max(t["row"] for t in sp["talents"]), "svg": _tree_svg(sp, flags), "own": sid == spec["id"]})
+        trees.append({"spec": sp, "cells": cells, "rows": max(t["row"] for t in sp["talents"]), "own": sid == spec["id"]})
     items = []
     for f in build["talents"]:
         sp, t = where[f["id"]]

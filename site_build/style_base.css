@@ -2212,31 +2212,7 @@
   .wg-rotation-body a:hover b { color: var(--cyan); }
   .wg-rotation-kind { font-size: 12.5px; color: var(--text-dim); }
 
-  .wg-tree-title { margin: 16px 0 6px; font-family: 'Cal Sans', sans-serif; font-size: 15px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--cream); }
-  .wg-tree + .wg-tree-title { margin-top: 20px; }
 
-  /* static talent trees: compact, frameless. Tier rail + prerequisite links in one SVG, talents as small icon tiles. */
-  .wg-trees { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 34px; margin: 14px 0 10px; }
-  .wg-tree-wrap { min-width: 0; display: flex; flex-direction: column; align-items: center; }
-  .wg-tree-title { margin: 0 0 8px; font-family: 'Cal Sans', sans-serif; font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); }
-  .wg-own { margin-left: 6px; padding: 1px 6px; font: 700 9.5px 'Space Mono', monospace; letter-spacing: 0.05em; color: #14102a; background: var(--cyan); }
-  .wg-tree { --k: 1; position: relative; display: grid; grid-template-columns: calc(34px * var(--k)) repeat(4, calc(44px * var(--k))); grid-template-rows: repeat(var(--rows), calc(44px * var(--k))); gap: calc(8px * var(--k)); width: max-content; max-width: 100%; }
-  .wg-svg { position: absolute; left: 0; top: 0; width: calc((34px + 4 * 44px + 4 * 8px) * var(--k)); height: auto; overflow: visible; pointer-events: none; }
-  .wg-rail-t { font: 700 12px 'Space Mono', monospace; fill: var(--text-dim); }
-  .wg-rail-p { font: 700 8px 'Space Mono', monospace; fill: var(--text-faint); }
-  .wg-link { stroke: var(--border-bright); stroke-width: 2; opacity: 0.45; }
-  .wg-link.is-hot { stroke: var(--cyan); opacity: 1; }
-  .wg-link.is-any { stroke-dasharray: 3 3; }
-  .wg-cell { position: relative; z-index: 1; }
-  .wg-ico { position: relative; display: block; width: calc(40px * var(--k)); height: calc(40px * var(--k)); margin: 0 auto; border: 2px solid var(--border); background: var(--bg); }
-  .wg-ico img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); opacity: 0.38; }
-  .wg-badge { position: absolute; right: -3px; bottom: -3px; padding: 0 3px; font: 700 9px/13px 'Space Mono', monospace; color: var(--text-faint); background: var(--bg); border: 1px solid var(--border); }
-  .wg-cell.is-reco .wg-ico { border-color: var(--cyan); }
-  .wg-cell.is-option .wg-ico { border-color: #f3d94a; }
-  .wg-cell.is-reco .wg-ico img, .wg-cell.is-option .wg-ico img { filter: none; opacity: 1; }
-  .wg-cell.is-reco .wg-badge { color: #14102a; background: var(--cyan); border-color: var(--cyan); }
-  .wg-cell.is-option .wg-badge { color: #14102a; background: #f3d94a; border-color: #f3d94a; }
-  @media (max-width: 520px) { .wg-trees { gap: 18px 20px; } }
   .pf-risk { margin-left: 3px; color: #f3d94a; font-weight: 700; cursor: help; }
 
   /* ---------- WoW: dungeon loot ---------- */
@@ -2938,7 +2914,6 @@ footer { border-top: 1px solid var(--border); background: transparent; }
   .gs-more[open] > summary::after { content: '▴'; }
   .gs-more > *:not(summary) { margin-top: 10px; }
   .gs-sources { margin-top: 18px; }
-  .gs-tile .wg-trees { margin: 10px 0 4px; }
   .gs-tile .alt-details { margin: 14px 0 0; border-radius: 12px; }
   .gs-tile .wow-note { margin: 10px 0 0; }
   .gs-sc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 26px; align-items: start; }
@@ -3160,15 +3135,6 @@ footer { border-top: 1px solid var(--border); background: transparent; }
   .rpk-n { margin: 0 0 6px; font: 12px 'Space Mono', monospace; color: var(--text-dim); }
   .rpk-spec { font-weight: 600; }
 
-  /* ---------- Guide de leveling 1-60 (2026-10-13) ---------- */
-  .lvg-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 4px; }
-  .lvg-col .gs-sub { margin-top: 12px; }
-  .lvg-col .gs-sub:first-child { margin-top: 0; }
-  .lvg-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-  .lvg-list li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-2); font-size: 14px; }
-  .lvg-list em { font: 12px 'Space Mono', monospace; font-style: normal; color: var(--text-faint); white-space: nowrap; }
-  .lvg-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--text-dim); }
-  @media (max-width: 800px) { .lvg-cols { grid-template-columns: 1fr; } }
 
   /* ---------- Guides: "Au lancement" tile (2026-10-13) ---------- */
   .lch-tile { margin-top: 14px; border-top: 3px solid var(--cc, var(--magenta)); }

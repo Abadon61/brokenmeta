@@ -80,7 +80,6 @@ LAUNCH_ARTICLE = {
             ("list", [
                 "La **tier list niveau 60** classe les spécialisations par DPS simulé.",
                 "**Quelle race choisir** donne, classe par classe, les racials du client et l'écart de DPS qu'ils entraînent (de 0 à 2,5 % environ).",
-                "Le **guide de leveling 1-60** liste les zones, les donjons et les rangs de métiers par tranche de niveau, en signalant ce qui vient de Classic.",
                 "Le **calculateur de talents** et les guides de spécialisation donnent un build niveau 60 et un équipement de pré-raid.",
             ]),
             ("h2", "Ce qui n'est pas confirmé"),
@@ -107,7 +106,6 @@ LAUNCH_ARTICLE = {
             ("Éditions et prix", "wow-forever/editions/"),
             ("Tier list niveau 60", "wow-forever/tier-list/"),
             ("Quelle race choisir", "wow-forever/races/"),
-            ("Guide de leveling 1-60", "wow-forever/leveling/"),
             ("Donjons par niveau", "wow-forever/dungeons/"),
             ("Calculateur de talents", "wow-forever/talents/"),
         ],
@@ -167,7 +165,6 @@ LAUNCH_ARTICLE = {
             ("list", [
                 "The **level 60 tier list** ranks specs by simulated DPS.",
                 "**Which race to pick** gives, class by class, the client's racials and the DPS gap they create (about 0 to 2.5%).",
-                "The **1-60 leveling guide** lists zones, dungeons and profession ranks by level band, flagging what comes from Classic.",
                 "The **talent calculator** and the spec guides give a level 60 build and pre-raid gear.",
             ]),
             ("h2", "What is not confirmed"),
@@ -194,7 +191,6 @@ LAUNCH_ARTICLE = {
             ("Editions and prices", "wow-forever/editions/"),
             ("Level 60 tier list", "wow-forever/tier-list/"),
             ("Which race to pick", "wow-forever/races/"),
-            ("1-60 leveling guide", "wow-forever/leveling/"),
             ("Dungeons by level", "wow-forever/dungeons/"),
             ("Talent calculator", "wow-forever/talents/"),
         ],

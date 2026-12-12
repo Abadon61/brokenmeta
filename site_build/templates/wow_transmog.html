@@ -57,5 +57,5 @@
   <section><h2 class="gs-h2">{{ tx.h_limits }}</h2><ul>{% for s in tx.limits %}<li>{{ s }}</li>{% endfor %}</ul></section>
 </div>
 <p class="tm-source">{{ tx.source }}</p>
-{{ rel.related(root, lang == 'fr', ['tier', 'races', 'leveling']) }}
+{{ rel.related(root, lang == 'fr', ['tier', 'races']) }}
 {% endblock %}

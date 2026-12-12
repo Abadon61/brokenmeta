@@ -5,6 +5,7 @@
 {% block description %}{{ pg.desc }}{% endblock %}
 {% block og_type %}article{% endblock %}
 {% block extra_head %}
+<link rel="stylesheet" href="{{ root }}assets/css/wow-talent-matrix.css?v={{ page_css_v('wow-talent-matrix.css') }}">
 <link rel="stylesheet" href="{{ root }}assets/css/wow-rank-ws.css?v={{ page_css_v('wow-rank-ws.css') }}">
 <script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
 <script type="application/ld+json">{{ article_schema|tojson }}</script>
@@ -159,5 +160,6 @@
   }
 })();
 </script>
-{{ rel.related(root, fr, ['tier', 'races', 'sets', 'leveling', 'sim'], r.class_id, r.class_name) }}
+{{ rel.related(root, fr, ['tier', 'races', 'sets', 'sim'], r.class_id, r.class_name) }}
 {% endblock %}
+{% block extra_body %}<script src="{{ root }}assets/js/wow-talent-matrix.js?v={{ js_v('wow-talent-matrix.js') }}" defer></script>{% endblock %}

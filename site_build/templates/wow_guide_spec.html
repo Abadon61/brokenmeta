@@ -6,6 +6,7 @@
 {% block description %}{{ g_desc }}{% endblock %}
 {% block og_type %}article{% endblock %}
 {% block extra_head %}
+<link rel="stylesheet" href="{{ root }}assets/css/wow-talent-matrix.css?v={{ page_css_v('wow-talent-matrix.css') }}">
 <script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
 <script type="application/ld+json">{{ article_schema|tojson }}</script>
 {% if faq_schema %}<script type="application/ld+json">{{ faq_schema|tojson }}</script>{% endif %}
@@ -61,7 +62,6 @@
 {% if content %}
 <nav class="gs-toc" aria-label="{{ 'Sommaire' if fr else 'Contents' }}">
   {% if wsb %}<a href="#gs-wsbuild">{{ 'Build simulé' if fr else 'Simulated build' }}</a>{% else %}<a href="#gs-talents">Talents</a>{% endif %}
-  {% if leveling %}<a href="#gs-leveling">Leveling</a>{% endif %}
   {% if launch and not wsb %}<a href="#gs-launch">{{ 'Au lancement' if fr else 'At launch' }}</a>{% endif %}
   <a href="#gs-stats">{{ 'Statistiques' if fr else 'Stats' }}</a>
   {% if lvl60.rot %}<a href="#gs-rotation">Rotation</a>{% endif %}
@@ -122,20 +122,10 @@
   <div class="gs-th"><h2 class="gs-h2">{{ tx.tpl_h2.format(level=content.build.level) }}</h2></div>
   {% if content.build.note %}<p class="gs-lede">{{ content.build.note[lang] }}</p>{% endif %}
   {% if rank_links %}<p class="gs-lede">{{ tx.rank_see }} {% for l in rank_links %}<a class="wg-link" href="{{ root }}{{ l.path }}">{{ l.label }}</a>{{ ' · ' if not loop.last }}{% endfor %} →</p>{% endif %}
+  {% import "wow_talent_macros.html" as tmx %}{{ tmx.matrix(tpl.trees, lang) }}
   <details class="gs-more"><summary>{{ 'Comment lire ces arbres' if fr else 'How to read these trees' }}</summary>
     <p class="gs-lede">{{ (tx.tpl_p60 if content.build.level == 60 else tx.tpl_p.format(level=content.build.level)) }}</p>
   </details>
-  <div class="wg-legend"><span class="wg-key is-reco"></span>{{ tx.tpl_reco }} <span class="wg-key is-option"></span>{{ tx.tpl_option }}</div>
-  <div class="wg-trees">
-  {% for tr in tpl.trees %}<div class="wg-tree-wrap">
-    <h3 class="wg-tree-title">{{ tr.spec.name[lang] }}{% if tr.own %} <span class="wg-own">{{ tx.tree_own }}</span>{% endif %}</h3>
-    <div class="wg-tree" style="--rows: {{ tr.rows }}">
-      {{ tr.svg }}
-      {% for c in tr.cells %}<div class="wg-cell{{ ' is-' ~ c.mark if c.mark }}" style="grid-row: {{ c.t.row }}; grid-column: {{ c.t.col + 1 }}" title="{{ c.t.name[lang] }} — {{ c.t.max_rank }} {{ tx.rank_word if c.t.max_rank == 1 else tx.ranks_word }}">
-        <span class="wg-ico">{% if c.t.icon %}<img src="{{ c.t.icon }}" alt="{{ c.t.name[lang] }}" width="40" height="40" loading="lazy">{% endif %}<span class="wg-badge nums">{% if c.points %}{{ c.points }}/{{ c.t.max_rank }}{% else %}{{ c.t.max_rank }}{% endif %}</span></span></div>{% endfor %}
-    </div>
-  </div>{% endfor %}
-  </div>
   <details class="gs-more"><summary>{{ 'Détail des talents du build' if fr else 'Talent details of the build' }} ({{ tpl['items']|length }})</summary>
     <div class="wg-talents">{% for i in tpl['items'] %}
       <div class="wg-talent{{ ' is-option' if i.option else '' }}">
@@ -151,28 +141,6 @@
 </section>
 {% endif %}
 </div>
-
-{% if leveling %}
-{# "Monter de 1 à 60" (2026-10-25, wow_guide_leveling.py): points per level are the client's rules; the ORDER of the talents is derived from the level-60 build and said so. #}
-<section class="gs-tile" id="gs-leveling">
-  <div class="gs-th"><h2 class="gs-h2">{{ leveling.h2 }}</h2></div>
-  <p class="gs-lede">{{ leveling.tx.intro }}</p>
-  <p class="wow-note">{{ leveling.note }}</p>
-  <p class="gs-lede">{{ leveling.tx.none }}</p>
-  {% for st in leveling.steps %}
-  <h3 class="gs-sub">{% if st.level == 60 %}{{ leveling.tx.step_h60.format(pts=st.points) }}{% else %}{{ leveling.tx.step_h.format(lv=st.level, pts=st.points, s=('s' if st.points > 1 else '')) }} {{ leveling.tx.step_levels.format(lo=st.level, hi=st.hi) }}{% endif %}</h3>
-  <p class="gs-lede">{{ leveling.tx.take.format(list=st.take_txt) }} {% if st.hash %}<a class="wg-link" href="{{ root }}wow-forever/talents/{{ leveling.cls }}/{{ st.hash }}">{{ leveling.tx.tree }} →</a>{% endif %}</p>
-  {% if st.level < 60 %}
-  {% set dl = leveling.bands.get(st.level) %}
-  {% if dl %}<details class="gs-more"><summary>{{ leveling.tx.dung }} ({{ dl[:6]|length }})</summary>
-  <div class="gh-chips">{% for d in dl[:6] %}<a class="gh-chip" href="{{ root }}{{ d.path }}">{{ d.name }}{% if d.abbr %} ({{ d.abbr }}){% endif %} · {{ leveling.tx.lvl.format(lo=d.range.split('-')[0], hi=d.range.split('-')[-1]) }}</a>{% if d.best %}<a class="gh-chip is-gold" href="https://www.wowhead.com/forever/item={{ d.best.id }}" rel="noopener nofollow" target="_blank">{{ leveling.tx.best }} : {{ d.best.name }}</a>{% endif %}{% endfor %}</div></details>
-  {% else %}<p class="gs-lede">{{ leveling.tx.no_dung }}</p>{% endif %}
-  <p class="gs-lede"><a class="wg-link" href="{{ root }}{{ st.hub }}">{{ leveling.tx.dung_all }} →</a></p>
-  {% endif %}
-  {% endfor %}
-  <div class="gh-chips"><a class="gh-chip" href="{{ root }}wow-forever/leveling/">{{ leveling.tx.guide }}</a><a class="gh-chip" href="{{ root }}wow-forever/talents/{{ leveling.cls }}/">{{ leveling.tx.calc_all }}</a></div>
-</section>
-{% endif %}
 
 {% if launch and not wsb %}
 {# "Au lancement" (2026-10-13): the short answer, every figure from the simulator's pre-raid run (wow_launch.py). #}
@@ -241,29 +209,32 @@
     </div>
     <details class="gs-more"><summary>{{ 'Tableau détaillé' if fr else 'Detailed table' }}</summary>
       <div class="rs-table-wrap"><table class="rs-table">
-        <thead><tr><th>{{ g60.w_stat }}</th><th class="nums">{{ g60.w_per }}</th><th class="nums">{{ g60.w_rel }}</th></tr></thead>
-        <tbody>{% for x in wb.rows %}<tr><td>{{ x.label }} <span class="rs-hint">{{ x.unit }}</span></td><td class="nums">{{ x.per }}</td><td class="nums">{{ g60.w_none if x.none else x.rel }}</td></tr>{% endfor %}</tbody>
+        <thead><tr><th>{{ g60.w_stat }}</th><th class="nums">{{ wb.btx.t_now }}</th><th class="nums">{{ g60.w_per }}</th><th class="nums">{{ g60.w_rel }}</th></tr></thead>
+        <tbody>{% for x in wb.rows %}<tr><td>{{ x.label }} <span class="rs-hint">{{ x.unit }}{% if x.rate %}, {{ x.rate }}{% endif %}</span></td><td class="nums">{{ x.now }}</td><td class="nums">{{ x.per }}</td><td class="nums">{{ g60.w_none if x.none else x.rel }}</td></tr>{% endfor %}</tbody>
       </table></div>
     </details>
     {% if wb.bench %}
-    {# B. injection bench: add points of a stat, read the DPS gained and see the cap #}
+    {# B. injection bench (2026-12-12): the slider adds points; each column reads the character sheet total, the DPS gained and, for hit, the cap #}
     <h3 class="gs-sub">{{ g60.w_chart_h }}</h3>
-    <div class="bn" data-ymax="{{ wb.bench.ymax }}" data-cap="{{ 'plafond' if fr else 'cap' }}">
-      <label class="bn-ctl"><span>{{ 'Points ajoutés' if fr else 'Points added' }}</span><input type="range" min="0" max="{{ wb.bench.xmax }}" step="5" value="{{ wb.bench.start }}"><output>+{{ wb.bench.start }}</output></label>
+    {% if wb.cap_p %}<p class="bn-cap">{{ wb.cap_p }}</p>{% endif %}
+    <div class="bn" data-left="{{ wb.btx.left }}" data-full="{{ wb.btx.full }}">
+      <label class="bn-ctl"><span>{{ wb.btx.ctl }}</span><input type="range" min="0" max="{{ wb.bench.xmax }}" step="5" value="{{ wb.bench.start }}"><output>+{{ wb.bench.start }}</output></label>
       <ul class="bn-cols">{% for k in wb.bench.series %}
-        <li class="bn-col{{ ' is-cap' if k.capped }}{{ ' is-over' if k.over }}" style="--c: {{ k.color }}; --v: {{ k.fill }}" data-points="{{ k.points|tojson|forceescape }}"{% if k.cap is not none %} data-capat="{{ k.cap }}"{% endif %}>
+        <li class="bn-col{{ ' is-cap' if k.done }}" style="--c: {{ k.color }}; --v: {{ k.fill }}; --b: {{ k.base }}{% if k.line %}; --l: {{ k.line }}{% endif %}" data-points="{{ k.points|tojson|forceescape }}" data-t0="{{ k.t0 }}" data-per="{{ k.per }}" data-tmax="{{ k.tmax }}"{% if k.pct %} data-pct{% endif %}{% if k.cap %} data-capat="{{ k.cap }}"{% endif %}>
           <span class="bn-name">{{ k.label }}</span>
-          <span class="bn-tube"><i></i></span>
-          <span class="bn-val"><b class="nums">+{{ k.value }}</b> DPS</span>
-          <span class="bn-flag">{{ 'plafond' if fr else 'cap' }}</span>
+          <span class="bn-tot nums">{{ k.value }}</span>
+          <span class="bn-tube"><i></i><i class="b"></i>{% if k.line %}<em></em>{% endif %}</span>
+          <span class="bn-dps"><b class="nums">+{{ k.dps }}</b> DPS</span>
+          <span class="bn-from">{{ k.from }}</span>
+          {% if k.cap %}<span class="bn-flag">{{ k.cap_txt }}<b>{{ k.state }}</b></span>{% endif %}
         </li>{% endfor %}
       </ul>
-      <p class="bn-note">{{ '* au-delà des points mesurés pour cette statistique : la valeur reste à la dernière mesure.' if fr else '* past the points measured for this stat: the value stays at the last measure.' }}</p>
+      <p class="bn-note"><span><i></i>{{ wb.btx.key0 }}</span><span><i class="a"></i>{{ wb.btx.key1 }}</span><span><i class="l"></i>{{ wb.btx.key2 }}</span></p>
     </div>
     {% endif %}
     <details class="gs-more"><summary>{{ 'Comment lire ces mesures' if fr else 'How to read these measures' }}</summary>
-      <p class="gs-lede">{{ g60.w_p.format(main=wb.main) }}</p>
-      {% if wb.bench %}<p class="gs-lede">{{ g60.w_chart_p }}</p>{% endif %}
+      <p class="gs-lede">{{ wb.p }}</p>
+      <p class="gs-lede">{{ wb.chart_p }}</p>
     </details>
   </div>
   {% endfor %}
@@ -494,9 +465,9 @@
   <ul class="gd-list">{% for n in class_news %}<li><a class="wg-link" href="{{ root }}{{ n.path }}">{{ n.title }}</a> <span class="nums">· {{ n.date }}</span></li>{% endfor %}</ul>
 </section>
 {% endif %}
-{{ rel.related(root, lang == 'fr', ['tier', 'races', 'sets', 'leveling'] + (['sim_spec'] if sim_id else ['sim']) + ['dungeons_spec', 'dungeons'], cls.id, cls.name[lang], dg_spec_key, (cls.name[lang] ~ ' ' ~ spec.name[lang]) if lang == 'fr' else (spec.name[lang] ~ ' ' ~ cls.name[lang]), sim_id) }}
+{{ rel.related(root, lang == 'fr', ['tier', 'races', 'sets'] + (['sim_spec'] if sim_id else ['sim']) + ['dungeons_spec', 'dungeons'], cls.id, cls.name[lang], dg_spec_key, (cls.name[lang] ~ ' ' ~ spec.name[lang]) if lang == 'fr' else (spec.name[lang] ~ ' ' ~ cls.name[lang]), sim_id) }}
 </div>
 </div>
 </div>
 {% endblock %}
-{% block extra_body %}{% if wsb %}<script src="{{ root }}assets/js/bm-armory.js?v={{ js_v('bm-armory.js') }}" defer></script>{% endif %}{% endblock %}
+{% block extra_body %}<script src="{{ root }}assets/js/wow-talent-matrix.js?v={{ js_v('wow-talent-matrix.js') }}" defer></script>{% if wsb %}<script src="{{ root }}assets/js/bm-armory.js?v={{ js_v('bm-armory.js') }}" defer></script>{% endif %}{% endblock %}

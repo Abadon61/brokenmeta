@@ -795,7 +795,7 @@ ARTICLES = [
             "faq": [],
             "links": [
                 ("Bêta de WoW Forever", "wow-forever/sortie/"),
-                ("Progression de personnage", "wow-forever/progression/"),
+                ("Donjons de WoW Forever", "wow-forever/dungeons/"),
                 ("FAQ WoW Forever", "wow-forever/faq/"),
             ],
         },
@@ -816,7 +816,7 @@ ARTICLES = [
             "faq": [],
             "links": [
                 ("WoW Forever beta", "wow-forever/sortie/"),
-                ("Character progression", "wow-forever/progression/"),
+                ("WoW Forever dungeons", "wow-forever/dungeons/"),
                 ("WoW Forever FAQ", "wow-forever/faq/"),
             ],
         },
@@ -852,7 +852,7 @@ ARTICLES = [
             "faq": [],
             "links": [
                 ("Bêta de WoW Forever", "wow-forever/sortie/"),
-                ("Progression de personnage", "wow-forever/progression/"),
+                ("Donjons de WoW Forever", "wow-forever/dungeons/"),
                 ("FAQ WoW Forever", "wow-forever/faq/"),
             ],
         },
@@ -873,7 +873,7 @@ ARTICLES = [
             "faq": [],
             "links": [
                 ("WoW Forever beta", "wow-forever/sortie/"),
-                ("Character progression", "wow-forever/progression/"),
+                ("WoW Forever dungeons", "wow-forever/dungeons/"),
                 ("WoW Forever FAQ", "wow-forever/faq/"),
             ],
         },
@@ -1080,7 +1080,6 @@ ARTICLES = [
             "faq": [],
             "links": [
                 ("Donjons de WoW Forever", "wow-forever/dungeons/"),
-                ("Progression de personnage", "wow-forever/progression/"),
                 ("FAQ WoW Forever", "wow-forever/faq/"),
             ],
         },
@@ -1101,7 +1100,6 @@ ARTICLES = [
             "faq": [],
             "links": [
                 ("WoW Forever dungeons", "wow-forever/dungeons/"),
-                ("Character progression", "wow-forever/progression/"),
                 ("WoW Forever FAQ", "wow-forever/faq/"),
             ],
         },
@@ -1137,7 +1135,7 @@ ARTICLES = [
             "faq": [],
             "links": [
                 ("Bêta de WoW Forever", "wow-forever/sortie/"),
-                ("Progression de personnage", "wow-forever/progression/"),
+                ("Donjons de WoW Forever", "wow-forever/dungeons/"),
                 ("Date de sortie de WoW Forever", "wow-forever/sortie/"),
             ],
         },
@@ -1158,7 +1156,7 @@ ARTICLES = [
             "faq": [],
             "links": [
                 ("WoW Forever beta", "wow-forever/sortie/"),
-                ("Character progression", "wow-forever/progression/"),
+                ("WoW Forever dungeons", "wow-forever/dungeons/"),
                 ("WoW Forever release date", "wow-forever/sortie/"),
             ],
         },
@@ -1935,9 +1933,8 @@ ARTICLES = [
             ],
             "faq": [],
             "links": [
-                ("Guide de leveling", "wow-forever/leveling/"),
                 ("Raids de WoW Forever", "wow-forever/raids/"),
-                ("Progression par niveau", "wow-forever/progression/"),
+                ("Donjons par niveau", "wow-forever/dungeons/"),
             ],
         },
         "en": {
@@ -1956,9 +1953,8 @@ ARTICLES = [
             ],
             "faq": [],
             "links": [
-                ("Leveling guide", "wow-forever/leveling/"),
                 ("WoW Forever raids", "wow-forever/raids/"),
-                ("Progression by level", "wow-forever/progression/"),
+                ("Dungeons by level", "wow-forever/dungeons/"),
             ],
         },
     },

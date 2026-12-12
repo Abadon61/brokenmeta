@@ -1,16 +1,44 @@
-{% macro trees(tl, lang) %}
-<div class="wg-legend"><span class="wg-key is-reco"></span>{{ tl.tx.legend }}</div>
-<div class="wg-trees">
-{% for tr in tl.tpl.trees %}<div class="wg-tree-wrap">
-  <h3 class="wg-tree-title">{{ tr.spec.name[lang] }} <span class="nums">{{ tl.points.get(tr.spec.name[lang], 0) }} {{ tl.tx.points }}</span></h3>
-  <div class="wg-tree" style="--rows: {{ tr.rows }}">
-    {{ tr.svg }}
-    {% for c in tr.cells %}<div class="wg-cell{{ ' is-' ~ c.mark if c.mark }}" style="grid-row: {{ c.t.row }}; grid-column: {{ c.t.col + 1 }}" title="{{ c.t.name[lang] }} — {{ c.t.max_rank }}">
-      <span class="wg-ico">{% if c.t.icon %}<img src="{{ c.t.icon }}" alt="{{ c.t.name[lang] }}" width="40" height="40" loading="lazy">{% endif %}<span class="wg-badge nums">{% if c.points %}{{ c.points }}/{{ c.t.max_rank }}{% else %}{{ c.t.max_rank }}{% endif %}</span></span></div>{% endfor %}
+{# The holo matrix (2026-12-12, wow_talent_matrix.py). `talent_matrix` is a global of the environment: it turns the read-only trees into nodes, rings and conduits. #}
+{% macro matrix(trees, lang) %}
+{% set m = talent_matrix(trees, lang) %}{% set t = m.tx %}
+<div class="tm" data-matrix>
+  {% if m.total %}<div class="tm-dist">
+    <p class="tm-total"><b class="nums" data-to="{{ m.total }}">{{ m.total }}</b><span>{{ t.points }}</span></p>
+    <div class="tm-cells" role="img" aria-label="{{ t.dist }} : {% for x in m.trees %}{{ x.name }} {{ x.pts }}{{ ', ' if not loop.last }}{% endfor %}">{% for x in m.trees %}{% set ti = loop.index0 %}{% for i in range(x.pts) %}<i class="t{{ ti }}"></i>{% endfor %}{% endfor %}</div>
+    <ul class="tm-share">{% for x in m.trees %}<li class="t{{ loop.index0 }}{{ ' is-off' if not x.pts }}"><i></i>{{ x.name }} <b class="nums">{{ x.pts }}</b></li>{% endfor %}</ul>
+  </div>{% endif %}
+  <div class="tm-trees">
+  {% for x in m.trees %}{% set ti = loop.index0 %}
+    <section class="tm-tree{{ ' is-off' if not x.used }}" aria-label="{{ x.name }}">
+      <h3 class="tm-h"><span>{{ x.name }}</span><b class="nums">{{ x.pts if x.pts else ('0' if m.total else '') }}</b></h3>
+      <div class="tm-grid" style="aspect-ratio: {{ x.w }} / {{ x.h }}">
+        <svg class="tm-svg" viewBox="0 0 {{ x.w }} {{ x.h }}" aria-hidden="true" focusable="false">
+          <path class="tm-rail" d="M{{ x.rail }} {{ x.top }}V{{ x.top + (x.rows - 1) * 62 }}"/>
+          {% if x.deep %}<path class="tm-rail is-hot" pathLength="1" d="M{{ x.rail }} {{ x.top }}V{{ x.deep }}"/>{% endif %}
+          {% for r in x.tiers %}<text class="tm-gate{{ ' is-hot' if r.lit }}" x="{{ x.rail - 8 }}" y="{{ r.y + 4 }}" text-anchor="end">{{ r.gate }}</text><circle class="tm-dot{{ ' is-hot' if r.lit }}" cx="{{ x.rail }}" cy="{{ r.y }}" r="2.5"/>
+          {% if r.lit %}<path class="tm-beam" pathLength="1" style="--r: {{ r.row }}" d="M{{ x.rail }} {{ r.y }}H{{ r.x }}"/>{% endif %}{% endfor %}
+          {% for l in x.links %}<path class="tm-link{{ ' is-hot' if l.hot }}" d="{{ l.d }}"/>{% if l.hot %}<path class="tm-flow" d="{{ l.d }}"/>{% endif %}{% endfor %}
+        </svg>
+        {% for n in x.nodes %}<button type="button" class="tm-n{{ ' is-on' if n.on }}{{ ' is-opt' if n.opt }}{{ ' is-key' if n.cap }}" style="left: {{ n.x }}%; top: {{ n.y }}%; --r: {{ n.row }}"{% if not n.on %} tabindex="-1"{% endif %} aria-label="{{ n.name }}, {{ n.rank }}, {{ n.state }}" data-n="{{ n.name }}" data-k="{{ n.rank }}" data-s="{{ n.state }}" data-m="{{ n.tree }} · {{ n.meta }}"{% if n.desc %} data-a="{{ n.at }}" data-d="{{ n.desc }}"{% endif %}{% if n.sid %} data-sid="{{ n.sid }}"{% endif %}>
+          <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="b" cx="22" cy="22" r="20" pathLength="{{ n.max }}" stroke-dasharray="{{ n.base }}"/>{% if n.on %}<circle class="l" cx="22" cy="22" r="20" pathLength="{{ n.max }}" stroke-dasharray="{{ n.ring }}"/>{% endif %}</svg>
+          {% if n.icon %}<img src="{{ n.icon }}" alt="" width="36" height="36" loading="lazy">{% endif %}{% if n.on and n.pts %}<span class="tm-k nums">{{ n.pts }}</span>{% endif %}</button>{% endfor %}
+      </div>
+    </section>
+  {% endfor %}
   </div>
-</div>{% endfor %}
+  {% if m.first %}{% set f = m.first %}
+  <div class="tm-read" aria-live="off">
+    <span class="tm-ri">{% if f.icon %}<img src="{{ f.icon }}" alt="" width="64" height="64" loading="lazy">{% endif %}</span>
+    <div class="tm-rt"><p class="tm-rm">{{ f.tree }} · {{ f.meta }}</p>
+      <p class="tm-rn"><b>{{ f.name }}</b><span class="nums">{{ f.rank }}</span><em>{{ f.state }}</em></p>
+      <p class="tm-rd">{% if f.desc %}<i>{{ f.at }}</i> {{ f.desc }}{% endif %}</p></div>
+    <a class="tm-rw" href="{{ 'https://www.wowhead.com/forever/spell=' ~ f.sid if f.sid else '#' }}" rel="noopener nofollow" target="_blank"{% if not f.sid %} hidden{% endif %}>{{ t.wh }} ↗</a>
+  </div>{% endif %}
+  <p class="tm-foot"><span class="tm-key"><i class="is-on"></i>{{ t.on }}</span>{% if m.opt %}<span class="tm-key"><i class="is-opt"></i>{{ t.opt }}</span>{% endif %}<span class="tm-key"><i></i>{{ t.off }}</span><span>{{ t.hint }}{% if m.src %} {{ t.src }}{% endif %}</span></p>
 </div>
 {% endmacro %}
+
+{% macro trees(tl, lang) %}{{ matrix(tl.tpl.trees, lang) }}{% endmacro %}
 
 {% macro table(tl) %}
 <div class="rs-table-wrap"><table class="rs-table">

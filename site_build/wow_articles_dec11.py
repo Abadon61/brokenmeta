@@ -503,7 +503,7 @@ ZONE60_BRIEF = {
             ("Y aura-t-il du contenu en monde ouvert au niveau 60 dans WoW Forever ?", "Oui : une zone réservée au niveau 60, avec des zones élites, est annoncée pour le patch des changements Druide et Chaman. Aucune date n'est donnée."),
         ],
         "links": [
-            ("Progression 1-60 dans WoW Forever", "wow-forever/progression/"),
+            ("Donjons de WoW Forever", "wow-forever/dungeons/"),
             ("Raids de WoW Forever", "wow-forever/raids/"),
             ("Guide Druide Équilibre", "wow-forever/guides/druid/balance/"),
             ("Guide Chaman Amélioration", "wow-forever/guides/shaman/enhancement/"),
@@ -532,7 +532,7 @@ ZONE60_BRIEF = {
             ("Will WoW Forever get level 60 open-world content?", "Yes: a level 60-only zone with elite areas is announced for the patch with the Druid and Shaman changes. No date has been given."),
         ],
         "links": [
-            ("WoW Forever 1-60 progression", "wow-forever/progression/"),
+            ("WoW Forever dungeons", "wow-forever/dungeons/"),
             ("WoW Forever raids", "wow-forever/raids/"),
             ("Balance Druid guide", "wow-forever/guides/druid/balance/"),
             ("Enhancement Shaman guide", "wow-forever/guides/shaman/enhancement/"),

@@ -96,7 +96,6 @@ TX = {
         "style_labels": {"melee": "Au corps à corps", "ranged": "À distance", "caster": "Lanceur de sorts"},
         "choose_tank": "Tank", "choose_tank_p": "classé à la menace par seconde : la survie n'est pas encore simulée.",
         "choose_versa": "Polyvalence", "choose_versa_p": "{versatile} proposent à la fois une spécialisation DPS et une spécialisation tank dans nos mesures (les soins ne sont pas simulés).",
-        "choose_solo": "Solo et montée de niveau", "choose_solo_p": "nous ne simulons pas le jeu en solo ; voyez le", "choose_solo_link": "guide de leveling 1-60",
         "choose_dung": "Donjons", "choose_dung_p": "notre simulation porte sur une cible unique, sans dégâts de zone ; le butin et les boss sont dans les", "choose_dung_link": "pages des donjons",
         "choose_begin": "Débutant", "choose_begin_p": "nous ne classons pas la difficulté de jeu, faute de donnée fiable. Partez d'une classe des paliers S ou A qui vous plaît, puis lisez le guide de sa spécialisation.",
         "open_guide": "Guide", "guides_h": "Les guides de chaque spécialisation",
@@ -123,7 +122,7 @@ TX = {
             ("La tier list de WoW Forever va-t-elle changer ?", "Oui : le classement ne tient compte que des objets déjà datamined, beaucoup d'objets restent à découvrir, et les valeurs bougent avec les correctifs. La date de mise à jour et le build du jeu sont affichés en haut de page, et le simulateur est relancé à chaque changement important."),
             ("Pourquoi les soigneurs ne sont-ils pas classés ?", "Le simulateur ne modélise pas encore les soins sur un combat complet. Plutôt que d'afficher un chiffre inventé, nous les laissons hors classement pour l'instant."),
         ],
-        "links_h": "Aller plus loin", "l_sim": "Simulateur DPS", "l_calc": "Calculateur de talents", "l_dung": "Donjons", "l_races": "Quelle race choisir", "l_level": "Guide de leveling 1-60",
+        "links_h": "Aller plus loin", "l_sim": "Simulateur DPS", "l_calc": "Calculateur de talents", "l_dung": "Donjons", "l_races": "Quelle race choisir",
         "art_credit": "Illustrations : © Blizzard Entertainment",
         "chg_h": "Ce qui a changé depuis la version du {since}",
         "chg_p": "Ce qui a été recalculé : {reason}. Seuls les chiffres du simulateur ont bougé ; rien n'est retouché à la main.",
@@ -160,7 +159,6 @@ TX = {
         "style_labels": {"melee": "Melee", "ranged": "Ranged", "caster": "Spellcaster"},
         "choose_tank": "Tank", "choose_tank_p": "ranked by threat per second: survival is not simulated yet.",
         "choose_versa": "Versatility", "choose_versa_p": "{versatile} offer both a DPS spec and a tank spec in our measures (healing is not simulated).",
-        "choose_solo": "Solo and leveling", "choose_solo_p": "we do not simulate solo play; see the", "choose_solo_link": "1-60 leveling guide",
         "choose_dung": "Dungeons", "choose_dung_p": "our simulation is single target, with no area damage; loot and bosses are in the", "choose_dung_link": "dungeon pages",
         "choose_begin": "Beginner", "choose_begin_p": "we do not rank how hard a class is to play, for lack of reliable data. Start from an S or A tier class you like, then read its spec guide.",
         "open_guide": "Guide", "guides_h": "Guides for every spec",
@@ -185,7 +183,7 @@ TX = {
             ("Will the tier list change?", "Yes: the ranking only counts items that have already been datamined, many items are still undiscovered, and values move with patches. The update date and the game build are shown at the top of the page, and the simulator is rerun after every major change."),
             ("Why are healers not ranked?", "The simulator does not model healing over a full fight yet. Rather than show an invented number, we leave them out for now."),
         ],
-        "links_h": "Go further", "l_sim": "DPS simulator", "l_calc": "Talent calculator", "l_dung": "Dungeons", "l_races": "Which race to pick", "l_level": "1-60 leveling guide",
+        "links_h": "Go further", "l_sim": "DPS simulator", "l_calc": "Talent calculator", "l_dung": "Dungeons", "l_races": "Which race to pick",
         "art_credit": "Artwork: © Blizzard Entertainment",
         "chg_h": "What changed since the {since} version",
         "chg_p": "What was recomputed: {reason}. Only the simulator's numbers moved; nothing is edited by hand.",
@@ -261,7 +259,6 @@ def add_content(tl, lang, tx=None):
         choose.append({"h": tx["choose_tank"], "row": tank, "val": _num(tank["value"], lang), "unit": tx["unit_tps"], "p": tx["choose_tank_p"], "link": None})
     if versatile:
         choose.append({"h": tx["choose_versa"], "row": None, "p": tx["choose_versa_p"].format(**fmt), "link": None})
-    choose.append({"h": tx["choose_solo"], "row": None, "p": tx["choose_solo_p"], "link": ("wow-forever/leveling/", tx["choose_solo_link"])})
     choose.append({"h": tx["choose_dung"], "row": None, "p": tx["choose_dung_p"], "link": ("wow-forever/dungeons/", tx["choose_dung_link"])})
     choose.append({"h": tx["choose_begin"], "row": None, "p": tx["choose_begin_p"], "link": None})
     tl["choose"] = choose
@@ -279,21 +276,20 @@ def add_content(tl, lang, tx=None):
 
 # ---------------------------------------------------------------------------
 # Hub "tier list WoW Forever" (/wow-forever/tier-lists/): one entry point to the DPS and tank rankings (this module),
-# healers (not simulated), leveling, races and sets. Every number comes from build(); nothing is hand-placed.
+# healers (not simulated), races and sets. Every number comes from build(); nothing is hand-placed.
 # ---------------------------------------------------------------------------
 HUB_PATH = "/wow-forever/tier-lists/"
 HUB_TX = {
     "fr": {
-        "title": "Tier list WoW Forever : DPS, tanks, soins, leveling",
-        "desc": "Toutes les tier lists WoW Forever : DPS et tanks simulés au niveau 60, soins, leveling, races et ensembles. Mise à jour le {date}.",
-        "kicker": "TIER LISTS WOW FOREVER", "h1": "Tier list WoW Forever : DPS, tanks, soigneurs et leveling",
+        "title": "Tier list WoW Forever : DPS, tanks, soins et races",
+        "desc": "Toutes les tier lists WoW Forever : DPS et tanks simulés au niveau 60, soins, races et ensembles. Mise à jour le {date}.",
+        "kicker": "TIER LISTS WOW FOREVER", "h1": "Tier list WoW Forever : DPS, tanks, soigneurs et races",
         "intro": "Une seule page pour choisir la tier list dont vous avez besoin. Le classement DPS et tanks est simulé au niveau 60 avec la même méthode pour toutes les spécialisations ; pour le reste, nous disons clairement ce qui est mesuré et ce qui ne l'est pas encore.",
         "chips": ["Données du simulateur", "Build du jeu {build}", "Recalculé le {date}"],
         "cards_h": "Choisissez votre tier list",
         "c_dps": "DPS niveau 60", "c_dps_p": "{n} spécialisations simulées, de {top_name} ({top_dps} DPS) à {low_name} ({low_dps} DPS), en paliers S à D.", "c_dps_a": "Tier list DPS",
         "c_tank": "Tanks", "c_tank_p": "{n_tank} spécialisations classées à la menace par seconde : {tank_name} arrive en tête ({tank_val} TPS). La survie n'est pas simulée.", "c_tank_a": "Voir les tanks",
         "c_heal": "Soigneurs", "c_heal_p": "Pas de classement : le simulateur ne modélise pas encore les soins sur un combat complet, et nous n'affichons pas de chiffre inventé. Leurs guides existent.", "c_heal_a": "Guides des classes",
-        "c_lvl": "Leveling 1-60", "c_lvl_p": "Le parcours de montée de niveau, zone par zone. Nous ne simulons pas le jeu en solo, il n'y a donc pas de classement de vitesse de leveling.", "c_lvl_a": "Guide de leveling",
         "c_race": "Quelle race choisir", "c_race_p": "Pour chaque classe, les races classées d'après leurs racials lus dans le client et le DPS simulé.", "c_race_a": "Choisir sa race",
         "c_set": "Ensembles Sanctified", "c_set_p": "Les ensembles de classe et leurs bonus, avec l'effet simulé sur le DPS de chaque spécialisation.", "c_set_a": "Voir les ensembles",
         "top_h": "Le haut du classement DPS aujourd'hui", "top_all": "Classement DPS complet et méthode",
@@ -305,23 +301,22 @@ HUB_TX = {
             "Les limites sont affichées : combat sur une cible, sans déplacements ni mécaniques de boss, et seulement les objets déjà datamined. La méthode complète est en bas de la tier list DPS.",
         ],
         "faq_h": "Questions fréquentes", "faq": [
-            ("Où trouver la tier list de WoW Forever ?", "Sur cette page, qui renvoie vers chaque classement : DPS niveau 60 (simulé), tanks (menace par seconde), races, ensembles et guide de leveling. Les soigneurs ne sont pas encore classés."),
+            ("Où trouver la tier list de WoW Forever ?", "Sur cette page, qui renvoie vers chaque classement : DPS niveau 60 (simulé), tanks (menace par seconde), races et ensembles. Les soigneurs ne sont pas encore classés."),
             ("Quelle est la meilleure classe de WoW Forever ?", "Dans notre simulation, la spécialisation DPS la plus haute est {top_name} avec {top_dps} DPS (build {build}). Le palier S compte : {s_list}. Le classement complet est sur la tier list DPS."),
             ("Votre tier list est-elle à jour ?", "Elle a été recalculée le {date} avec le build {build} du jeu. Cette date vient du dernier recalcul du simulateur, pas de la date de la page : elle change quand les chiffres changent."),
             ("Y a-t-il une tier list pour les soigneurs ou le PvP ?", "Pas encore. Le simulateur ne modélise ni les soins ni le PvP, et nous préférons ne rien afficher plutôt qu'un chiffre inventé."),
         ],
     },
     "en": {
-        "title": "WoW Forever tier list: DPS, tanks, healers, leveling",
-        "desc": "Every WoW Forever tier list in one place: simulated level 60 DPS and tanks, healers, leveling, races and sets. Recomputed {date}.",
-        "kicker": "WOW FOREVER TIER LISTS", "h1": "WoW Forever tier list: DPS, tanks, healers and leveling",
+        "title": "WoW Forever tier list: DPS, tanks, healers, races",
+        "desc": "Every WoW Forever tier list in one place: simulated level 60 DPS and tanks, healers, races and sets. Recomputed {date}.",
+        "kicker": "WOW FOREVER TIER LISTS", "h1": "WoW Forever tier list: DPS, tanks, healers and races",
         "intro": "One page to pick the tier list you need. The DPS and tank ranking is simulated at level 60 with the same method for every spec; for the rest, we say plainly what is measured and what is not yet.",
         "chips": ["Simulator data", "Game build {build}", "Recomputed {date}"],
         "cards_h": "Pick your tier list",
         "c_dps": "Level 60 DPS", "c_dps_p": "{n} specs simulated, from {top_name} ({top_dps} DPS) to {low_name} ({low_dps} DPS), in S to D tiers.", "c_dps_a": "DPS tier list",
         "c_tank": "Tanks", "c_tank_p": "{n_tank} specs ranked by threat per second: {tank_name} comes first ({tank_val} TPS). Survivability is not simulated.", "c_tank_a": "See the tanks",
         "c_heal": "Healers", "c_heal_p": "Not ranked: the simulator does not model healing over a full fight yet, and we will not show an invented number. Their guides are available.", "c_heal_a": "Class guides",
-        "c_lvl": "Leveling 1-60", "c_lvl_p": "The leveling route, zone by zone. We do not simulate solo play, so there is no leveling speed ranking.", "c_lvl_a": "Leveling guide",
         "c_race": "Which race to pick", "c_race_p": "For each class, races ranked from the racials read in the client and the simulated DPS.", "c_race_a": "Pick a race",
         "c_set": "Sanctified sets", "c_set_p": "Class sets and their bonuses, with the simulated effect on each spec's DPS.", "c_set_a": "See the sets",
         "top_h": "Top of the DPS ranking today", "top_all": "Full DPS ranking and method",
@@ -333,7 +328,7 @@ HUB_TX = {
             "Limits are shown: a single-target fight with no movement or boss mechanics, and only items that have already been datamined. The full method is at the bottom of the DPS tier list.",
         ],
         "faq_h": "Frequently asked questions", "faq": [
-            ("Where is the WoW Forever tier list?", "On this page, which links to every ranking: level 60 DPS (simulated), tanks (threat per second), races, sets and the leveling guide. Healers are not ranked yet."),
+            ("Where is the WoW Forever tier list?", "On this page, which links to every ranking: level 60 DPS (simulated), tanks (threat per second), races and sets. Healers are not ranked yet."),
             ("What is the best class in WoW Forever?", "In our simulation the highest DPS spec is {top_name} with {top_dps} DPS (build {build}). S tier holds: {s_list}. The full ranking is on the DPS tier list."),
             ("Is your tier list up to date?", "It was recomputed on {date} with game build {build}. That date comes from the last simulator run, not from the page date: it changes when the numbers change."),
             ("Is there a healer or PvP tier list?", "Not yet. The simulator models neither healing nor PvP, and we would rather show nothing than an invented number."),

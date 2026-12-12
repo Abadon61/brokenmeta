@@ -48,7 +48,6 @@ RAIDS_BRIEF = {
             ("Peut-on tuer tous les boss de Barrow Deeps la première semaine ?", "Non : les trois derniers sont derrière une porte dont la clé demande une réputation. Blizzard s'attend à plus d'une semaine, donc cinq boss sur huit au début."),
         ],
         "links": [
-            ("Raids et donjons de WoW Forever", "wow-forever/progression/"),
             ("Tier list WoW Forever", "wow-forever/tier-list/"),
             ("Tous les donjons", "wow-forever/dungeons/"),
         ],
@@ -82,7 +81,6 @@ RAIDS_BRIEF = {
             ("Can you kill every Barrow Deeps boss in the first week?", "No: the last three are behind a door whose key needs a reputation. Blizzard expects it to take more than a week, so five of eight bosses at first."),
         ],
         "links": [
-            ("WoW Forever raids and dungeons", "wow-forever/progression/"),
             ("WoW Forever tier list", "wow-forever/tier-list/"),
             ("All dungeons", "wow-forever/dungeons/"),
         ],

@@ -208,7 +208,6 @@ NAV = [
     ("sortie", "Sortie", "Release"),
     ("editions", "Éditions et prix", "Editions & prices"),
     ("classes", "Classes et races", "Classes & races"),
-    ("progression", "Progression 1-60", "Leveling 1-60"),
     ("faq", "FAQ", "FAQ"),
 ]
 
@@ -277,11 +276,10 @@ PAGES_FR = {
                     ("sortie", "Date de sortie", "Le jour et l'heure du lancement, avec la conversion en heure de Paris."),
                     ("editions", "Éditions et prix", "Le contenu de chaque pack, et ce qui est inclus dans l'abonnement."),
                     ("classes", "Classes et races", "Les classes, les races et les nouvelles combinaisons."),
-                    ("progression", "Progression 1-60", "Les donjons par tranche de niveau, les zones et les raids."),
+                    ("dungeons", "Donjons", "Les donjons par niveau, avec les objets de chaque boss."),
                     ("actualites/lancement-wow-forever-heure-noms-serveurs", "Lancement : heure, noms, serveurs", "L'heure de sortie par fuseau, la réservation des noms, les serveurs et la FAQ du jour J."),
                     ("tier-list", "Tier list niveau 60", "Les spécialisations classées par DPS simulé, avec la méthode."),
                     ("races", "Quelle race choisir", "Les racials du client et l'écart de DPS, classe par classe."),
-                    ("leveling", "Guide de leveling 1-60", "Les zones, les donjons et les rangs de métiers par tranche de niveau."),
                     ("faq", "FAQ", "Les réponses aux questions les plus fréquentes."),
                 ]},
             ]},
@@ -388,45 +386,6 @@ PAGES_FR = {
         ],
         "sources": ["wikipedia", "warcraftwiki", "icyveins", "blizz_pre"],
     },
-    "progression": {
-        "title": "Progression 1-60 dans WoW: Forever : donjons et zones",
-        "description": "Les donjons de WoW: Forever par tranche de niveau, les nouvelles zones, les raids et le calendrier. Ce qui est sourcé pour monter de 1 à 60.",
-        "kicker": "World of Warcraft: Forever · Progression",
-        "h1": "Monter de 1 à 60 dans WoW: Forever",
-        "intro": "Le niveau maximum reste 60. Cette page rassemble ce qui est connu pour planifier la montée en niveau : donjons par tranche de niveau, nouvelles zones et raids. Un itinéraire de quêtes complet viendra après la sortie, quand il sera possible de le vérifier.",
-        "sections": [
-            {"h2": "Les neuf donjons, par niveau", "blocks": [
-                {"type": "table", "head": ["Donjon", "Lieu", "Niveaux", "Source"], "rows": FR_DUNGEONS},
-                {"type": "note", "text": "Blizzard confirme les deux premiers donjons et leurs niveaux. Les sept autres viennent de la Warcraft Wiki (source communautaire) : les noms de lieux sont ceux d'origine ou de la wiki, à confirmer au lancement."},
-            ]},
-            {"h2": "Les nouvelles zones", "blocks": [
-                {"type": "list", "items": [
-                    "Zephras Isle : la zone de départ des Skyborne, jouable dès le lancement (Blizzard).",
-                    "Mount Hyjal et Riverglades : deux autres nouvelles zones annoncées (Icy Veins, Wikipedia).",
-                ]},
-            ]},
-            {"h2": "Les raids", "blocks": [
-                {"type": "list", "items": [
-                    "The Barrow Deeps : raid à 10 joueurs, 8 rencontres, sous Mount Hyjal, avec des entrées reliées à Mount Hyjal, Winterspring et Blackmaw Hold (Blizzard, Wowhead).",
-                    "Hyjal Summit : raid à 20 joueurs, 13 rencontres, au sommet de Mount Hyjal près de Nordrassil ; plusieurs chemins possibles après le premier boss (Blizzard, Wowhead).",
-                    "Onyxia's Lair : raid à 40 joueurs dans le Marécage d'Âprefange. Il faut le Drakefire Amulet (harmonisation par chaîne de quêtes, différente pour l'Alliance et la Horde) et de la résistance au feu (Blizzard, Wowhead).",
-                ]},
-                {"type": "p", "text": "Réinitialisation hebdomadaire, à la même heure pour les trois raids d'une région : Europe le mercredi à 04:00 GMT, Amérique du Nord le mardi à 07:00 PST, Corée le jeudi à 08:00 KST, Taïwan le jeudi à 07:00 CST (Blizzard, 4 décembre 2026). Ouverture le 9 décembre 2026 à 23:00 PST, soit le 10 décembre au matin en Europe."},
-                {"type": "list", "items": [
-                    "Barrow Deeps : les trois derniers boss sont derrière une porte dont la clé se fabrique avec une réputation. Blizzard s'attend à ce qu'il faille plus d'une semaine pour l'ouvrir : la première semaine, cinq boss sur huit (podcast WoW: Forever, relayé par Wowhead).",
-                    "Onyxia n'est pas une copie exacte de 2004 : le combat est relevé pour Forever et des mécaniques comme le Souffle profond sont retouchées. Blizzard conseille de venir à 40 au début (podcast WoW: Forever, relayé par Wowhead).",
-                ]},
-                {"type": "p", "text": "Les trois raids sont ouverts depuis le 9 décembre 2026. Rencontres listées par les succès « Conqueror of the Deeps » et « Conqueror of the Wilds » de la base Wowhead Forever (ordre de la liste, pas un ordre de combat confirmé)."},
-                {"type": "table", "head": ["Raid", "Rencontres"], "rows": [
-                    ["The Barrow Deeps (10 joueurs)", "Chillhowl, Khalith the Dreadspinner, Amethrax, Ravus and Darlissa, Elder Tangleclaw, Well of Sorrow, Del'lynar Songwood, Sonya Darkhallow"],
-                    ["Hyjal Summit (20 joueurs)", "Bandalar, Time-Lost Battalion, Old Gloomlurker, Kathris the Haunted, Elder Minderel, Council of Thorns, The Wild King, Ancient of Decay, Sylvestris Dusksong, Gharalis the Abyssal, Anara Chillwind, Tracker Stillwind, Nythus the Dreambound"],
-                ]},
-                {"type": "note", "text": "Le butin par boss des trois raids, avec stats, niveau d'objet et taux de drop, est sur les pages Raids (rubrique Raids du menu WoW: Forever)."},
-                {"type": "p", "text": "Le calendrier des raids suivants, du printemps et de l'été 2027, est sur la page Sortie."},
-            ]},
-        ],
-        "sources": ["warcraftwiki", "icyveins", "wikipedia", "wowhead", "wowhead_raids"],
-    },
     "faq": {
         "title": "FAQ WoW: Forever : sortie, prix, différences",
         "description": "Réponses aux questions sur WoW: Forever : date de sortie, achat, niveau maximum, différences avec WoW Classic. Sources citées.",
@@ -514,11 +473,10 @@ PAGES_EN = {
                     ("sortie", "Release date", "Launch day and time, converted to your time zone."),
                     ("editions", "Editions & prices", "What each pack contains, and what the subscription includes."),
                     ("classes", "Classes & races", "Classes, races and the new combinations."),
-                    ("progression", "Leveling 1-60", "Dungeons by level range, zones and raids."),
+                    ("dungeons", "Dungeons", "Dungeons by level, with the loot of every boss."),
                     ("actualites/lancement-wow-forever-heure-noms-serveurs", "Launch: time, names, realms", "The launch time by time zone, name reservation, realms and the launch-day FAQ."),
                     ("tier-list", "Level 60 tier list", "Specs ranked by simulated DPS, with the method."),
                     ("races", "Which race to pick", "The client's racials and the DPS gap, class by class."),
-                    ("leveling", "1-60 leveling guide", "Zones, dungeons and profession ranks by level band."),
                     ("faq", "FAQ", "Answers to the most common questions."),
                 ]},
             ]},
@@ -624,45 +582,6 @@ PAGES_EN = {
             ]},
         ],
         "sources": ["wikipedia", "warcraftwiki", "icyveins", "blizz_pre"],
-    },
-    "progression": {
-        "title": "Leveling 1-60 in WoW: Forever: dungeons and zones",
-        "description": "WoW: Forever dungeons by level range, the new zones, raids and schedule. What is sourced for leveling from 1 to 60.",
-        "kicker": "World of Warcraft: Forever · Leveling",
-        "h1": "Leveling from 1 to 60 in WoW: Forever",
-        "intro": "The level cap stays at 60. This page gathers what is known to plan your leveling: dungeons by level range, new zones and raids. A full quest route will follow after launch, once it can be verified.",
-        "sections": [
-            {"h2": "The nine dungeons, by level", "blocks": [
-                {"type": "table", "head": ["Dungeon", "Location", "Levels", "Source"], "rows": EN_DUNGEONS},
-                {"type": "note", "text": "Blizzard confirms the first two dungeons and their levels. The other seven come from the Warcraft Wiki (a community source): to be confirmed at launch."},
-            ]},
-            {"h2": "The new zones", "blocks": [
-                {"type": "list", "items": [
-                    "Zephras Isle: the Skyborne starting zone, playable from launch (Blizzard).",
-                    "Mount Hyjal and Riverglades: two more announced new zones (Icy Veins, Wikipedia).",
-                ]},
-            ]},
-            {"h2": "The raids", "blocks": [
-                {"type": "list", "items": [
-                    "The Barrow Deeps: a 10-player raid, 8 encounters, beneath Mount Hyjal, with entrances connected to Mount Hyjal, Winterspring and Blackmaw Hold (Blizzard, Wowhead).",
-                    "Hyjal Summit: a 20-player raid, 13 encounters, at the summit of Mount Hyjal near Nordrassil; several paths open after the first boss (Blizzard, Wowhead).",
-                    "Onyxia's Lair: a 40-player raid in Dustwallow Marsh. Every player needs the Drakefire Amulet (a faction-specific attunement quest chain) and some fire resistance (Blizzard, Wowhead).",
-                ]},
-                {"type": "p", "text": "Weekly lockout, all raids of a region resetting together: Europe on Wednesdays at 04:00 GMT, North America on Tuesdays at 07:00 PST, Korea on Thursdays at 08:00 KST, Taiwan on Thursdays at 07:00 CST (Blizzard, December 4, 2026). The raids open on December 9, 2026 at 23:00 PST."},
-                {"type": "list", "items": [
-                    "Barrow Deeps: the last three bosses sit behind a door whose key is crafted with a reputation. Blizzard expects it to take more than a week to open, so five of the eight bosses in the first week (WoW: Forever podcast, via Wowhead).",
-                    "Onyxia is not a 1:1 copy of 2004: the fight is tuned up for Forever and mechanics such as Deep Breath were cleaned up. Blizzard advises bringing a full 40 early on (WoW: Forever podcast, via Wowhead).",
-                ]},
-                {"type": "p", "text": "All three raids have been open since December 9, 2026. Encounters are listed by the \"Conqueror of the Deeps\" and \"Conqueror of the Wilds\" achievements in the Wowhead Forever database (list order, not a confirmed fight order)."},
-                {"type": "table", "head": ["Raid", "Encounters"], "rows": [
-                    ["The Barrow Deeps (10-player)", "Chillhowl, Khalith the Dreadspinner, Amethrax, Ravus and Darlissa, Elder Tangleclaw, Well of Sorrow, Del'lynar Songwood, Sonya Darkhallow"],
-                    ["Hyjal Summit (20-player)", "Bandalar, Time-Lost Battalion, Old Gloomlurker, Kathris the Haunted, Elder Minderel, Council of Thorns, The Wild King, Ancient of Decay, Sylvestris Dusksong, Gharalis the Abyssal, Anara Chillwind, Tracker Stillwind, Nythus the Dreambound"],
-                ]},
-                {"type": "note", "text": "Loot per boss for all three raids, with stats, item level and drop rate, is on the Raids pages (Raids in the WoW: Forever menu)."},
-                {"type": "p", "text": "The schedule for the later raids, in spring and summer 2027, is on the Release page."},
-            ]},
-        ],
-        "sources": ["warcraftwiki", "icyveins", "wikipedia", "wowhead", "wowhead_raids"],
     },
     "faq": {
         "title": "WoW: Forever FAQ: release, price, differences",

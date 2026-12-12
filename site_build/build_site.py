@@ -57,12 +57,11 @@ import wow_rank_texts  # noqa: E402
 import wow_tierlist  # noqa: E402
 import wow_tierlist_ws  # noqa: E402 -- the DPS ranking from the WoWSims Forever engine
 import wow_rank_ws  # noqa: E402 -- its spec pages (/wow-forever/classement/<spec>/)
+import wow_stat_bench  # noqa: E402
+import wow_talent_matrix  # noqa: E402
 import wow_article_bis  # noqa: E402 -- the "best BiS items per spec" article (2026-12-11)
 import wow_launch  # noqa: E402
 import wow_guide_seo  # noqa: E402
-import wow_guide_leveling  # noqa: E402
-import wow_leveling  # noqa: E402
-import wow_leveling_class  # noqa: E402
 import wow_racepick  # noqa: E402
 import wow_racepick_tx  # noqa: E402
 import wow_sets  # noqa: E402
@@ -578,10 +577,10 @@ def _tank_duo(lang, r, fight=180, iters=6000):
 HEAL_CHAIN = {10623: [1, 0.5, 0.25]}
 
 
-STAT_COLORS = {"hitrtng": "#2de6c4", "critstrkrtng": "#ffc23c", "hastertng": "#ff6b8b", "atkpwr": "#9b82ff", "splpwr": "#9b82ff", "int": "#4da3ff", "spi": "#b7e36a", "str": "#ff8a3d", "agi": "#6be3ff"}
 _PROF_KEYS = [(("mining", "minage"), "mining"), (("blacksmith", "forge"), "blacksmithing"), (("engineer", "ingénierie"), "engineering"), (("cooking", "cuisine"), "cooking"),
               (("fishing", "pêche"), "fishing"), (("skinning", "dépeçage"), "skinning"), (("leatherworking", "travail du cuir"), "leatherworking"), (("herbalism", "herboristerie"), "herbalism"),
               (("alchemy", "alchimie"), "alchemy"), (("tailoring", "couture"), "tailoring"), (("enchanting", "enchantement"), "enchanting"), (("first aid", "premiers soins"), "first-aid")]
+EXTRA_LEVELS = {"hall-of-thanes": "13-18", "ruins-of-lordaeron": "15-20"}      # dungeon levels announced by Blizzard, absent from the client data
 _PROF_STATIC = {"mining": ({"fr": "Minage", "en": "Mining"}, "trade_mining"), "fishing": ({"fr": "Pêche", "en": "Fishing"}, "trade_fishing"),
                 "skinning": ({"fr": "Dépeçage", "en": "Skinning"}, "inv_misc_pelt_wolf_01"), "herbalism": ({"fr": "Herboristerie", "en": "Herbalism"}, "trade_herbalism")}
 _PROF_CACHE = {}
@@ -644,34 +643,6 @@ def _gear_items(lang, d, labels, order):
     return items
 
 
-def _stat_bench(gx, curves):
-    """The guides' "injection bench": for every stat with a measured curve, the DPS gained at each amount added, the estimated cap, and the value at
-    the starting position of the slider (server-rendered, so the figures are in the page without the script)."""
-    cs = [c for c in curves if len(c["points"]) > 2 and len(c["points"][0]) > 2]
-    if not cs:
-        return None
-    gain = lambda c, p: p[1] - c["points"][0][1]
-    xmax = max(p[2] for c in cs for p in c["points"]) or 1
-    ymax = max(gain(c, p) for c in cs for p in c["points"]) or 1
-    start = 100 if xmax >= 100 else int(xmax // 10 * 5)
-
-    def at(pts, x):
-        prev = pts[0]
-        for p in pts:
-            if p[0] >= x:
-                return p[1] if p[0] == prev[0] else prev[1] + (p[1] - prev[1]) * (x - prev[0]) / (p[0] - prev[0])
-            prev = p
-        return pts[-1][1]
-    series = []
-    for c in cs:
-        pts = [[p[2], round(gain(c, p), 1)] for p in c["points"]]
-        v, cap = at(pts, start), c.get("capAdd")
-        series.append({"stat": c["stat"], "label": gx["stats"][c["stat"]], "color": STAT_COLORS.get(c["stat"], "#bdb4cf"), "points": pts, "cap": cap,
-                       "value": round(v), "fill": round(max(0, v) / ymax, 4), "capped": cap is not None and start >= cap, "over": start > pts[-1][0]})
-    series.sort(key=lambda x: -x["points"][-1][1])
-    return {"series": series, "xmax": int(xmax), "ymax": round(ymax, 1), "start": start}
-
-
 def _guide_level60(lang, cls_id, spec_id, rows, cls=None):
     """Level-60 sections of a specialization guide: rotation (simulator vs Icy Veins), gear and stat weights from the ranking's simulation."""
     key = f"{cls_id}/{spec_id}"
@@ -701,16 +672,10 @@ def _guide_level60(lang, cls_id, spec_id, rows, cls=None):
         cats = [(t, rows_c) for t, rows_c in cats if rows_c]
         if cats:
             out["cons"].append({"label": r["spec_name"] if len(sim_rows) > 1 else None, "cats": cats})
-        w = d.get("weights")
+        # stats of the simulated build: values per point, character sheet totals and caps (wow_stat_bench.py, 2026-12-12; the sim60 weights used before came from another build)
+        w = wow_stat_bench.view(lang, r["spec_id"], gx["stats"], (gx["w_main_ap"], gx["w_main_sp"]), gx["w_unit_pt"], gx["w_unit_rating"])
         if w:
-            main = "splpwr" if any(x["stat"] == "splpwr" for x in w) else "atkpwr"
-            rating = {"critstrkrtng": 14, "hitrtng": 10, "hastertng": 10}       # rating points per 1%: every row is shown per point so the stats compare directly
-            rows_w = []
-            for x in w:
-                k = rating.get(x["stat"], 1)
-                rows_w.append({"stat": x["stat"], "color": STAT_COLORS.get(x["stat"], "#bdb4cf"), "label": gx["stats"][x["stat"]], "per": round(x["per"] / k, 3), "rel": round(x["rel"] / k, 2), "unit": gx["w_unit_rating"] if k > 1 else gx["w_unit_pt"], "none": abs(x["rel"] / k) < 0.02})
-            rows_w.sort(key=lambda y: -y["per"])
-            out["weights"].append({"label": r["spec_name"] if len(sim_rows) > 1 else None, "rows": rows_w, "main": gx["w_main_sp"] if main == "splpwr" else gx["w_main_ap"], "max": max(abs(y["per"]) for y in rows_w) or 1, "bench": _stat_bench(gx, d.get("curves") or [])})
+            out["weights"].append({"label": r["spec_name"] if len(sim_rows) > 1 else None, **w})
     out["has_weights"] = bool(out["weights"])
     return out
 
@@ -7598,7 +7563,7 @@ def main() -> None:
     env.globals["wow_raids_nav"] = wow_raids["raids"] if wow_raids else []
     wow_spell_classes = wow_spells.load_all()   # {class_id: parsed json} for every data/wow_spells/<id>.json present
     wow_spell_all = wow_spells.load_full_glossary()   # {class_id: every spell up to level 60} (data/wow_spells_all, wow_spell_glossary_build.py)
-    _wnav = [n for n in wow_content.NAV if n[0] != "progression"]   # "Progression 1-60" dropped from the menu 2026-10-02 (page still built)
+    _wnav = list(wow_content.NAV)
     if wt_classes:
         _wnav.insert([s for s, _, _ in _wnav].index("classes") + 1, ("talents", "Calculateur de talents", "Talent calculator"))
     if wow_spell_classes:
@@ -7610,7 +7575,6 @@ def main() -> None:
     # Transmog simulator (2026-10-30): 3D try-on of every level 1-60 appearance.
     _wnav.insert([s for s, _, _ in _wnav].index("faq"), ("transmogrification", "Transmogrification", "Transmog"))
     _wnav.insert([s for s, _, _ in _wnav].index("classes"), ("tier-list", "Tier list", "Tier list"))   # 2026-10-13
-    _wnav.insert([s for s, _, _ in _wnav].index("classes"), ("leveling", "Leveling 1-60", "Leveling 1-60"))
     _wnav.insert([s for s, _, _ in _wnav].index("classes"), ("races", "Quelle race", "Which race"))
     # Addon page (2026-09-27): BrokenMeta Hub, DPS + Profession sections, download button.
     _wnav.append(("simulateur-dps", "Simulateur DPS", "DPS simulator"))
@@ -7666,6 +7630,7 @@ def main() -> None:
     env.globals["addon_url"] = ADDON_CURSEFORGE_URL
     env.globals["addon_urls"] = ADDON_CURSEFORGE_URLS
     env.globals["js_v"] = lambda name: hashlib.sha256((ROOT / "js" / name).read_bytes()).hexdigest()[:10]
+    env.globals["talent_matrix"] = wow_talent_matrix.build
     env.globals["page_css_v"] = lambda name: hashlib.sha256((ROOT / "css" / name).read_bytes()).hexdigest()[:10]   # per-page stylesheets (css/), own cache-buster
     env.globals["css_v"] = hashlib.sha256(Path(__file__).read_bytes() + (ROOT / "style_base.css").read_bytes() + (ROOT / "theme_arcane.css").read_bytes() + (ROOT / "theme_tft.css").read_bytes() + (ROOT / "vendor" / "bm-charts.js").read_bytes()).hexdigest()[:10]
     # Ads (2026-10-28): off by default. BM_ADS=1 turns the placements on, and a placement only renders when it has an AdSense ad-unit id here (create the units in AdSense, paste the ids).
@@ -8675,10 +8640,7 @@ def main() -> None:
         if wt_classes and (wow_guide_list or wow_profs):
             _gx = wow_guides.TXT[lang]
             _gbase = [(_wow_ui["section"], canonical_for("/", lang))]
-            _pl_cache, _rp_cache, _pl_en_cache = {}, {}, {}          # per class: calculator payload (share links, English names for the simulator's talent values) and race tables, for the guides' "En bref" and leveling blocks
-            # (class id, guide spec id) -> the simulator's id of the spec, for the dungeon picks; tanks have no gear advice (the engine only simulates a tank's damage)
-            _SIM_BY_GUIDE = {(wow_dps_sim.ROTATIONS[_x].get("glossary", _x), wow_dps_sim.SPEC_ID_MAP[_x]): _x for _x in wow_dps_sim.ROTATIONS
-                             if _x not in ("warrior_protection", "paladin_protection", "druid_feral_tank") and wow_dps_sim.SPEC_ID_MAP.get(_x)}
+            _pl_cache, _rp_cache = {}, {}          # per class: calculator payload (share links) and race tables, for the guides' "En bref" block
             for _g in wow_guide_list:
                 _cls, _roles = _g["cls"], _g["roles"]
                 _cn = _cls["name"][lang]
@@ -8735,7 +8697,7 @@ def main() -> None:
                     _rk_file = PROJECT / "data" / "wow_ranking60.json"
                     _rk_data = json.loads(_rk_file.read_text(encoding="utf-8")) if _rk_file.exists() else {}
                     _rk_generated = _rk_data.get("generated")
-                    _quick = _leveling = None
+                    _quick = None
                     # simulator preset (?spec=) and the latest articles about the class, for the guide's links
                     _sim_page_id = next((r["spec_id"] for r in (_wow_ranking + _wow_ranking_tanks) if r["class_id"] == _cls["id"] and r["guide_spec"] == _s["id"]), None)
                     _class_news = [{"title": a[lang]["title"], "path": f"wow-forever/actualites/{a['slug']}/", "date": _news_date(a["date"], lang)}
@@ -8754,32 +8716,6 @@ def main() -> None:
                             _plc = _pl_cache.setdefault(_cls["id"], wow_talents.payload(_cls, lang))
                             _ppts = {t["id"]: t["points"] for t in _pbuild["talents"]}
                             _tal_href = f"wow-forever/talents/{_cls['id']}/#b=" + _plc["rev"] + "".join("." + "".join(str(_ppts.get(t["id"], 0)) for t in sorted(sp["talents"], key=lambda t: (t["row"], t["col"]))) for sp in _plc["specs"])
-                            # "Monter de 1 à 60" (wow_guide_leveling.py): the order of the build's points (derived, said so on the page), the dungeons of each level band and the best item for the spec
-                            _pen = _pl_en_cache.setdefault(_cls["id"], wow_talents.payload(_cls, "en"))
-                            _en_name = {t["id"]: t["name"] for sp in _pen["specs"] for t in sp["talents"]}
-                            _det = next((r["detail"] for r in _own_rows if r.get("detail")), None)
-                            _tvals = {}
-                            if _det:
-                                for _tid, _pts in _ppts.items():
-                                    _pv = (_det["talentValues"].get(_en_name.get(_tid)) or {}).get("pct", 0)
-                                    if _pv > 0:
-                                        _tvals[_tid] = _pv / max(1, _pts)
-                            _lv_steps = wow_guide_leveling.steps(lang, _plc, _ppts, _tvals)
-                            if _lv_steps:
-                                _sim_key = _SIM_BY_GUIDE.get((_cls["id"], _s["id"]))
-
-                                def _best_of(d, minlvl, _k=_sim_key):
-                                    if not _k:
-                                        return None
-                                    top = wow_bis_optimizer.dungeon_picks(_k, d["items"], minlvl, OP_RACE_BASE_STATS, OP_CLASS_BONUS_STATS)
-                                    return top[0][0] if top else None
-                                _lvx = wow_guide_leveling.TX[lang]
-                                for _st_ in _lv_steps:
-                                    _st_["take_txt"] = ", ".join(f"{n} ×{c}" if c > 1 else n for n, c in _st_["added"])
-                                    _st_["hub"] = f"wow-forever/dungeons/?niveau={_st_['level']}" + (f"&spec={_dg_spec_key}" if _dg_spec_key else "") + "#dfd"
-                                _leveling = {"steps": _lv_steps, "tx": _lvx, "cls": _cls["id"], "h2": _lvx["h2"].format(cls=_cn, spec=_sn), "note": _lvx["note_sim"] if _tvals else _lvx["note_rows"],
-                                             "bands": (wow_guide_leveling.dungeon_bands(wow_dungeons["dungeons"], lang, lambda d: d["levels"] or wow_leveling.EXTRA_LEVELS.get(d["id"], ""),
-                                                                                         DUNGEON_ABBR.get, _best_of) if wow_dungeons else {})}
                         _race_best = []
                         if wow_racepick.available() and _rank_info:
                             _rpd = _rp_cache.setdefault(_cls["id"], wow_racepick.build(lang, _cls, _wow_ranking + _wow_ranking_tanks))
@@ -8790,27 +8726,12 @@ def main() -> None:
                             lang, _cn, _sn, _rank_info, _leader, len(_qlist), _rk_data.get("fightLen", 180), _launch, _stat_names, _race_best,
                             {"talents": _tal_href, "gear": "#gs-gear" if _g["content"].get(_s["id"]) else None, "rot": "#gs-rotation" if _lvl60.get("rot") else None,
                              "race": f"wow-forever/races/{_cls['id']}/" if _race_best else None,
-                             "dung": (f"wow-forever/dungeons/?spec={_dg_spec_key}#dfd" if _dg_spec_key else "wow-forever/dungeons/")}, leveling=bool(_leveling))
+                             "dung": (f"wow-forever/dungeons/?spec={_dg_spec_key}#dfd" if _dg_spec_key else "wow-forever/dungeons/")})
                         _quick = _quick + wow_guide_seo.extra(lang, _cls["id"], _s["id"])          # questions seen in Search Console (librams...)
                     # the spec's simulated build (WoWSims, 2026-11-28): the guide shows the spec page's build and links to it; its old "at launch" block (sim60) is hidden
                     _wsr = next((r for r in _own_rows if r.get("ws")), None)
                     _wsb = wow_rank_ws.guide_block(lang, _wsr, _wow_ranking, zone_path, _prof_info, zone_fr) if _wsr else None
                     _bis = wow_rank_ws.bis_view(lang, _wsr["spec_id"], _wsb["gear"], zone_fr, zone_path) if _wsb else None      # BiS ranking per slot (bis_slots.py, 2026-12-11)
-                    if _wsb and _leveling:          # the leveling order follows the same (simulated) build as the rest of the guide
-                        _gt = wow_rank_ws.guide_talents(_wsr["spec_id"], _plc, _pen)
-                        if _gt:
-                            _wpl, _wpts, _linkable = _gt
-                            _val_by_name = {_en_name.get(t): v for t, v in _tvals.items()}
-                            _en_of = {t["id"]: e["name"] for sp, spe in zip(_wpl["specs"], _pen["specs"]) for t, e in zip(sp["talents"], spe["talents"])} if _linkable else {}
-                            _wvals = {t: _val_by_name[_en_of[t]] for t in _wpts if _en_of.get(t) in _val_by_name}
-                            _wsteps = wow_guide_leveling.steps(lang, _wpl, _wpts, _wvals)
-                            if _wsteps:
-                                for _st_, _old in zip(_wsteps, _leveling["steps"]):
-                                    _st_["take_txt"] = ", ".join(f"{n} ×{c}" if c > 1 else n for n, c in _st_["added"])
-                                    _st_["hub"] = _old["hub"]
-                                    if not _linkable:
-                                        _st_["hash"] = None
-                                _leveling.update(steps=_wsteps, note=_leveling["tx"]["note_sim" if _wvals else "note_ws"])
                     if _wsb and _quick:
                         _quick = wow_rank_ws.guide_quick(lang, _quick, _wsb, _wsr, _leader, len(_qlist), _rk_data.get("fightLen", 180), _cn, _sn)
                     _tkf = PROJECT / "data" / "wow_tanks_wowsims.json"          # tanks: WoWSims' threat next to ours in the "is it a good spec" answer (run_tanks.py)
@@ -8821,7 +8742,7 @@ def main() -> None:
                                            else f" With the WoWSims engine and its Pre-BiS presets: {_tkn} (other gear, not directly comparable).")
                     _duo_tank = next((_tank_duo(lang, r) for r in _own_rows if r["role"] == "tank" and r.get("aoe")), None)       # 1 enemy against 5 (sim60 ranking.mjs, 2026-11-28)
                     render("wow_guide_spec.html", _spath, lang, active_nav="wow", active_sub="wow-guides", tx=_gx, wow_ui=_wow_ui, cls=_cls, spec=_s, launch=_launch, lx=wow_launch.TX[lang], dg_spec_key=_dg_spec_key, sim_id=_sim_page_id, class_news=_class_news, duo_tank=_duo_tank,
-                           bis=_bis, quick=_quick, quick_h2=(wow_guide_seo.QA[lang]["h2"].format(cls=_cn, spec=_sn) if _quick else None), leveling=_leveling, wsb=_wsb, wstx=wow_rank_ws.TX[lang], wsr=_wsr,
+                           bis=_bis, quick=_quick, quick_h2=(wow_guide_seo.QA[lang]["h2"].format(cls=_cn, spec=_sn) if _quick else None), wsb=_wsb, wstx=wow_rank_ws.TX[lang], wsr=_wsr,
                            faq_schema=({"@context": "https://schema.org", "@type": "FAQPage",
                                         "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in _quick]} if _quick else None),
                            rank_info=_rank_info, rotation_steps=_rotation_steps,
@@ -8843,7 +8764,7 @@ def main() -> None:
                 _hub_rows = []
                 # dungeons in the order of their first level (ties by name): each page links the previous and the next one
                 def _dg_lv(_x):
-                    return _x["levels"] or wow_leveling.EXTRA_LEVELS.get(_x["id"], "")
+                    return _x["levels"] or EXTRA_LEVELS.get(_x["id"], "")
                 _dg_order = sorted(wow_dungeons["dungeons"], key=lambda _x: (int(str(_dg_lv(_x)).split("-")[0]) if _dg_lv(_x) else 60, _x["name"]["en"]))
                 for _d in wow_dungeons["dungeons"]:
                     _dpath = f"/wow-forever/dungeons/{_d['id']}/"
@@ -8851,7 +8772,7 @@ def main() -> None:
                     _dg_nb = {k: ({"name": _dg_order[_j]["name"][lang], "range": _dg_lv(_dg_order[_j]), "path": f"wow-forever/dungeons/{_dg_order[_j]['id']}/"} if 0 <= _j < len(_dg_order) else None)
                               for k, _j in (("prev", _oi - 1), ("next", _oi + 1))}
                     _dn = _d["name"][lang]
-                    _dlv = _d["levels"] or wow_leveling.EXTRA_LEVELS.get(_d["id"], "")      # Hall of Thanes / Ruins of Lordaeron: levels announced by Blizzard
+                    _dlv = _d["levels"] or EXTRA_LEVELS.get(_d["id"], "")      # Hall of Thanes / Ruins of Lordaeron: levels announced by Blizzard
                     # Search Console (2026-09-26): these pages sit around position 8-9 for
                     # "<dungeon> loot table wow forever" with ~0.3% CTR, so the snippet names
                     # the query words, the item count, the usual abbreviation and top bosses.
@@ -9271,7 +9192,7 @@ def main() -> None:
                 _hb["cards"] = [
                     ("c_dps", "wow-forever/tier-list/"),
                     *([("c_tank", "wow-forever/tier-list/#tanks")] if _hb["has_tank"] else []),
-                    ("c_heal", "wow-forever/classes/"), ("c_lvl", "wow-forever/leveling/"),
+                    ("c_heal", "wow-forever/classes/"),
                     ("c_race", "wow-forever/races/"), ("c_set", "wow-forever/sets/"),
                 ]
                 _hb["cards"] = [(k, p, _hx[k + "_p"].format(**_hb["fmt"])) for k, p in _hb["cards"]]
@@ -9327,43 +9248,6 @@ def main() -> None:
                 render("wow_sets_hub.html", "/wow-forever/sets/", lang, active_nav="wow", active_sub="wow-sets", tx=_sx, classes=_shub,
                        g_title=_sx["title"], g_desc=_shd, g_h1=_sx["h1"], g_intro=_sx["intro"], wow_disclaimer=wow_content.DISCLAIMER[lang],
                        breadcrumb_schema=breadcrumb_schema(_gbase + [(_sx["h1"], canonical_for("/wow-forever/sets/", lang))]))
-            _lvx = wow_leveling.texts(lang, wow_content.launched())
-            assert len(_lvx["title"]) <= 60 and len(_lvx["desc"]) <= 155, (len(_lvx["title"]), len(_lvx["desc"]))
-            _lvpath = "/wow-forever/leveling/"
-            _lv = wow_leveling.build(lang)
-            _lv["date_txt"] = _news_date(_lv["updated"], lang)
-            _lvfmt = dict(j=_lv["lev"]["journeyman"], e=_lv["lev"]["expert"], a=_lv["lev"]["artisan"])
-            # quick answers on top of the page (same wording in the FAQPage data); the links of the answers are paths of this site ("#..." = on this page)
-            _lv["quick"] = [(q, a.format(**_lvfmt), link) for q, a, link in _lvx["quick"]]
-            _lv["quick"][2:2] = wow_leveling.extra_quick(lang, _lv)          # GSC question queries (2026-11-27): 54 -> 60, level of each dungeon
-            _lv["quick_hrefs"] = {"dung": "wow-forever/dungeons/", "cls": "#lvg-classes", "best": "wow-forever/leveling/meilleure-classe/", "prof": "wow-forever/professions/"}
-            _lv["classes"] = [{"name": _g["cls"]["name"][lang], "color": _g["cls"].get("color"),
-                               "specs": [{"name": _s["name"][lang], "role": _g["roles"][_s["id"]]["role"][lang], "href": f"wow-forever/guides/{_g['cls']['id']}/{_s['id']}/#gs-leveling"} for _s in _g["cls"]["specs"]]}
-                              for _g in wow_guide_list]
-            _lv["news"] = [{"title": _a[lang]["title"], "path": f"wow-forever/actualites/{_a['slug']}/", "date": _news_date(_a["date"], lang)}
-                           for _sl in wow_leveling.NEWS_SLUGS for _a in wow_articles.ARTICLES if _a["slug"] == _sl and wow_articles.indexable(_a)]
-            _lvfaq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, _l in _lv["quick"]]}
-            render("wow_leveling.html", _lvpath, lang, active_nav="wow", active_sub="wow-leveling", tx=_lvx, lv=_lv,
-                   g_title=_lvx["title"], g_desc=_lvx["desc"], g_h1=_lvx["h1"], g_intro=_lvx["intro"], wow_disclaimer=wow_content.DISCLAIMER[lang], faq_schema=_lvfaq,
-                   article_schema=build_article_schema(_lvx["h1"], canonical_for(_lvpath, lang), _lvx["desc"], date_modified=_lv["updated"]),
-                   breadcrumb_schema=breadcrumb_schema(_gbase + [(_lvx["h1"], canonical_for(_lvpath, lang))]))
-            # "Which class levels fast?": what we measure kept apart from the opinions we cite (wow_leveling_class.py)
-            _bx = wow_leveling_class.TX[lang]
-            assert len(_bx["title"]) <= 60 and len(_bx["desc"]) <= 155, (len(_bx["title"]), len(_bx["desc"]))
-            _bpath = "/wow-forever/leveling/meilleure-classe/"
-            _brows = []
-            for _g in wow_guide_list:
-                _bc = _g["cls"]
-                _best = next((r for r in _wow_ranking if r["class_id"] == _bc["id"]), None)
-                _brows.append({"name": _bc["name"][lang], "roles": list(dict.fromkeys(_g["roles"][_s["id"]]["role"][lang] for _s in _bc["specs"])),
-                               "best": ({"spec": _best["spec_name"], "val": _fmt_int(_best["dps"]), "pos": _wow_ranking.index(_best) + 1, "path": _best["page_path"]} if _best else None),
-                               "lvl_href": f"wow-forever/guides/{_bc['id']}/{_bc['specs'][0]['id']}/#gs-leveling"})
-            _bviews = [{"name": s["name"], "url": s["url"], "text": _bx["views"][s["key"]].format(name=s["name"], date=_news_date(s["date"], lang) if s["date"] else "")} for s in wow_leveling_class.SOURCES]
-            _bfaq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _bx["faq"]]}
-            render("wow_leveling_class.html", _bpath, lang, active_nav="wow", active_sub="wow-leveling", tx=_bx, rows=_brows, views=_bviews, date_txt=_news_date(wow_leveling.UPDATED, lang),
-                   g_title=_bx["title"], g_desc=_bx["desc"], g_h1=_bx["h1"], g_intro=_bx["intro"], wow_disclaimer=wow_content.DISCLAIMER[lang], faq_schema=_bfaq,
-                   article_schema=build_article_schema(_bx["h1"], canonical_for(_bpath, lang), _bx["desc"], date_modified=wow_leveling.UPDATED),
-                   breadcrumb_schema=breadcrumb_schema(_gbase + [(_lvx["h1"], canonical_for(_lvpath, lang)), (_bx["h1"], canonical_for(_bpath, lang))]))
             _lgpath = "/wow-forever/logs/"
             assert len(_gx["lg_title"]) <= 60 and len(_gx["lg_desc"]) <= 155
             render("wow_logs.html", _lgpath, lang, active_nav="wow", active_sub="wow-logs", tx=_gx,
@@ -10306,7 +10190,7 @@ def main() -> None:
     (DIST / "assets" / "js" / "list-filters.js").write_text(LIST_FILTERS_JS, encoding="utf-8")
     if wt_classes:
         shutil.copy(ROOT / "js" / "wow-talents.js", DIST / "assets" / "js" / "wow-talents.js")
-    for _js in ("consent.js", "ads.js", "bm-arcane.js", "bm-armory.js", "bm-tft.js", "bm-raid.js"):
+    for _js in ("consent.js", "ads.js", "bm-arcane.js", "bm-armory.js", "bm-tft.js", "bm-raid.js", "wow-talent-matrix.js"):
         shutil.copy(ROOT / "js" / _js, DIST / "assets" / "js" / _js)
     if (ROOT / "js" / "wow-dungeons.js").exists():
         shutil.copy(ROOT / "js" / "wow-dungeons.js", DIST / "assets" / "js" / "wow-dungeons.js")
@@ -10470,6 +10354,10 @@ def main() -> None:
         _guide_redirects += f"RedirectMatch 301 ^{_pfx}/wow-forever/guides/$ {_pfx}/wow-forever/\n"
         for _gg in wow_guide_list:
             _guide_redirects += f"RedirectMatch 301 ^{_pfx}/wow-forever/guides/{_gg['cls']['id']}/$ {_pfx}/wow-forever/guides/{_gg['cls']['id']}/{_gg['cls']['specs'][0]['id']}/\n"
+    # Leveling pages removed 2026-12-12 (user decision: not good enough); the old "Progression 1-60" page with them.
+    for _pfx in ("", "/en"):
+        _guide_redirects += f"RedirectMatch 301 ^{_pfx}/wow-forever/leveling/meilleure-classe/?$ {_pfx}/wow-forever/classes/\n"
+        _guide_redirects += f"RedirectMatch 301 ^{_pfx}/wow-forever/(leveling|progression)(/.*)?$ {_pfx}/wow-forever/\n"
     _guide_redirects += "\n"
     (DIST / ".htaccess").write_text(
         "ErrorDocument 404 /404.html\n"
