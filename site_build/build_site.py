@@ -57,6 +57,7 @@ import wow_rank_texts  # noqa: E402
 import wow_tierlist  # noqa: E402
 import wow_tierlist_ws  # noqa: E402 -- the DPS ranking from the WoWSims Forever engine
 import wow_rank_ws  # noqa: E402 -- its spec pages (/wow-forever/classement/<spec>/)
+import wow_char  # noqa: E402
 import wow_stat_bench  # noqa: E402
 import wow_talent_matrix  # noqa: E402
 import wow_article_bis  # noqa: E402 -- the "best BiS items per spec" article (2026-12-11)
@@ -7579,7 +7580,9 @@ def main() -> None:
     # Addon page (2026-09-27): BrokenMeta Hub, DPS + Profession sections, download button.
     _wnav.append(("simulateur-dps", "Simulateur DPS", "DPS simulator"))
     _wnav.append(("artisans", "Artisans", "Crafters"))
-    # "addon" is no longer a menu link: the pink bar CTA (macros.nav_cta) points there since 2026-10-02.
+    # 2026-12-12 (user request): the bar CTA is now the Battle.net login, the addon page moved to the Theorycraft menu
+    _wnav.append(("mon-personnage", "Mon personnage", "My character"))
+    _wnav.append(("addon", "Addon BrokenMeta", "BrokenMeta addon"))
     env.globals["wow_nav"] = _wnav
     # News feed (2026-10-04): public RSS headlines (Wowhead Forever, MMO-Champion, Blizzard posts) kept as an archive in data/wow_news/news.json
     try:
@@ -7600,7 +7603,7 @@ def main() -> None:
     env.globals["wow_launched"] = wow_content.launched()
     # (profession pages: the level-30 asterisks and their notes only describe the beta's cap, wow_launched drops them)      # after the launch the menu group is just "Forever" (BM_FORCE_LAUNCHED=1 previews it)
     # "Theorycraft" menu (2026-09-26, user request): talent calculator, Item builder, simulate my character.
-    env.globals["wow_theorycraft_group"] = ["talents", "optimisation", "logs", "simulateur-dps"]
+    env.globals["wow_theorycraft_group"] = ["mon-personnage", "talents", "optimisation", "logs", "simulateur-dps", "addon"]
     env.globals["trait_label"] = trait_label
     env.globals["gameplan_tab_label"] = gameplan_tab_label
     env.globals["short_date"] = short_date
@@ -9114,6 +9117,14 @@ def main() -> None:
                    g_title=_tm["title"], g_desc=_tm["desc"], g_h1=_tm["h1"], g_intro=_tm["intro"],
                    breadcrumb_schema=breadcrumb_schema(_tmcrumb),
                    article_schema=build_article_schema(_tm["h1"], canonical_for(_tmpath, lang), _tm["desc"]))
+            # "Mon personnage" (2026-12-12): Battle.net character read by wow-worker, analysed in the browser (wow_char.py)
+            _mc = wow_char.TX[lang]
+            assert len(_mc["title"]) <= 60 and len(_mc["desc"]) <= 155, (lang, len(_mc["title"]), len(_mc["desc"]))
+            _mcgear = {_r["spec_id"]: (wow_rank_ws.page(lang, _r, _i, _wow_ranking, zone_path, _prof_info, zone_fr) or {}).get("gear") for _i, _r in enumerate(_wow_ranking) if _r.get("ws")}
+            _mcv = wow_char.payload(DIST / "assets" / "data" / "wow-char", lang, wt_classes, _wow_ranking, _mcgear, wow_guide_rotation.G60[lang]["stats"], zone_fr, zone_path)
+            render("wow_character.html", wow_char.PATH, lang, active_nav="wow", active_sub="wow-mon-personnage", tx=_mc, data_v=_mcv, engine_v=hashlib.sha256((ROOT / "wowsims_web" / "lib.wasm.gz").read_bytes()).hexdigest()[:10], g_title=_mc["title"], g_desc=_mc["desc"],
+                   breadcrumb_schema=breadcrumb_schema(_gbase + [(_mc["h1"], canonical_for(wow_char.PATH, lang))]),
+                   article_schema=build_article_schema(_mc["h1"], canonical_for(wow_char.PATH, lang), _mc["desc"]))
             # "Share my data" (2026-09-26): upload the addon's SavedVariables to wow-worker, with
             # consent + deletion code. Linked from the simulate page, the addon and /confidentialite/.
             _adroot = "/" if lang == "fr" else "/en/"
@@ -10190,7 +10201,7 @@ def main() -> None:
     (DIST / "assets" / "js" / "list-filters.js").write_text(LIST_FILTERS_JS, encoding="utf-8")
     if wt_classes:
         shutil.copy(ROOT / "js" / "wow-talents.js", DIST / "assets" / "js" / "wow-talents.js")
-    for _js in ("consent.js", "ads.js", "bm-arcane.js", "bm-armory.js", "bm-tft.js", "bm-raid.js", "wow-talent-matrix.js"):
+    for _js in ("consent.js", "ads.js", "bm-arcane.js", "bm-armory.js", "bm-tft.js", "bm-raid.js", "wow-talent-matrix.js", "bm-bnet.js", "wow-character.js"):
         shutil.copy(ROOT / "js" / _js, DIST / "assets" / "js" / _js)
     if (ROOT / "js" / "wow-dungeons.js").exists():
         shutil.copy(ROOT / "js" / "wow-dungeons.js", DIST / "assets" / "js" / "wow-dungeons.js")

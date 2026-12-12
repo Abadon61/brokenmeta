@@ -191,9 +191,10 @@
    (TFT) and "Overlay TFT" obviously doesn't apply to League. #}
 {% macro nav_cta(lang, root, active_nav, active_sub=None) %}
 {% if active_nav == 'wow' %}
-<a class="nav-cta-button" href="{{ root }}wow-forever/addon/" {% if active_sub == 'wow-addon' %}data-active="true"{% endif %}>
-  <svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
-  {{ 'Addon BrokenMeta' if lang == 'fr' else 'BrokenMeta addon' }}
+{# 2026-12-12 (user request): Battle.net login instead of the addon link. Without JavaScript it opens the page; js/bm-bnet.js starts the login, or shows "My character" once signed in. #}
+<a class="nav-cta-button" href="{{ root }}wow-forever/mon-personnage/" data-bnet data-page="{{ '/' if lang == 'fr' else '/en/' }}wow-forever/mon-personnage/" data-in="{{ 'Mon personnage' if lang == 'fr' else 'My character' }}" {% if active_sub == 'wow-mon-personnage' %}data-active="true"{% endif %}>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
+  <span>{{ 'Connexion Battle.net' if lang == 'fr' else 'Battle.net login' }}</span>
 </a>
 {% elif active_nav == 'league' %}
 <a class="nav-cta-button" href="{{ root }}league/" {% if active_sub == 'lol-profile' %}data-active="true"{% endif %}>

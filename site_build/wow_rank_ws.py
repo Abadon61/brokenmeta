@@ -339,7 +339,7 @@ BIS_TX = {
 }
 
 
-def bis_view(lang, spec_id, gear, zone_fr, zone_path, fight=180):
+def bis_view(lang, spec_id, gear, zone_fr, zone_path, fight=180, top=6, merge=True):
     """Per slot: the build's piece (gap 0) among the tested items, best first; None when the spec has no BiS data."""
     if "bis" not in _CACHE:
         _CACHE["bis"] = json.loads(BIS.read_text(encoding="utf-8")) if BIS.exists() else {"specs": {}}
@@ -379,7 +379,7 @@ def bis_view(lang, spec_id, gear, zone_fr, zone_path, fight=180):
         # reputation twins (Alliance / Horde faction, or two names of one reward): same stats, same gap -> one row naming both
         merged, seen = [], {}
         for y in lst:
-            k = (round(y["delta"], 1), y["src"].split(",")[-1].strip(" ()").split(" (")[0]) if y.get("rep") else None
+            k = (round(y["delta"], 1), y["src"].split(",")[-1].strip(" ()").split(" (")[0]) if merge and y.get("rep") else None
             if k and k in seen:
                 first = seen[k]
                 fac = y["src"].split(" : ", 1)[-1].rsplit(",", 1)[0]
@@ -408,7 +408,7 @@ def bis_view(lang, spec_id, gear, zone_fr, zone_path, fight=180):
         for y in lst:
             y["delta_txt"] = ("+" if y["delta"] > 0 else "") + num(y["delta"], lang) if not y["ref"] else t["ref"]
             y["cls"] = "up" if y["delta"] >= 0.5 and not y["ref"] else ("ref" if y["ref"] else ("eq" if y["delta"] > -0.5 else "down"))
-        slots.append({"label": label, "items": lst[:6], "n": len(rows), "best_up": any(y["delta"] >= 0.5 and not y["ref"] for y in lst)})
+        slots.append({"key": key, "label": label, "items": lst[:top], "n": len(rows), "best_up": any(y["delta"] >= 0.5 and not y["ref"] for y in lst)})
     order = {k: i for i, k in enumerate(wow_rank_texts.SLOT_ORDER)}
     noise = 1.0
     return {"h2": t["h2"], "p": t["p"], "slots": slots, "slot_n": t["slot_n"], "none": t["none"],

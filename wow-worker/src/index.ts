@@ -20,7 +20,10 @@
 //   GET    /v1/crafters     public crafters directory (cards updated in the last 60 days)
 //   GET    /v1/crafter?realm=&name=   one card with its recipes
 //   DELETE /v1/crafter      JSON { code } or { card } (the crafter), or { realm, name } with Bearer ADMIN_TOKEN (moderation)
+//   /v1/bnet/*              character lookup and Battle.net login, see bnet.ts
 //   cron   daily purge of uploads older than 24 months
+
+import { handleBnet, purgeBnet, type BnetEnv } from "./bnet";
 
 export interface Env {
   DB: D1Database;
@@ -70,7 +73,7 @@ class BadRequest extends Error {}
 function cors(origin: string): Record<string, string> {
   return {
     "Access-Control-Allow-Origin": origin,
-    "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Vary": "Origin",
   };
@@ -119,15 +122,15 @@ function cleanMeasurement(raw: any): Record<string, number | string> | null {
   return out;
 }
 
-async function rateLimited(request: Request, env: Env): Promise<boolean> {
+async function rateLimited(request: Request, env: Env, max = UPLOADS_PER_HOUR, scope = ""): Promise<boolean> {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const key = await sha256(`${env.IP_SALT}|${ip}`);
+  const key = await sha256(`${env.IP_SALT}|${scope}${ip}`);
   const window = Math.floor(Date.now() / 3_600_000);
   await env.DB.prepare("DELETE FROM rate WHERE window < ?").bind(window - 24).run();
   const row = await env.DB.prepare(
     "INSERT INTO rate (key, window, count) VALUES (?, ?, 1) ON CONFLICT(key, window) DO UPDATE SET count = count + 1 RETURNING count",
   ).bind(key, window).first<{ count: number }>();
-  return (row?.count ?? 0) > UPLOADS_PER_HOUR;
+  return (row?.count ?? 0) > max;
 }
 
 async function handleSubmit(request: Request, env: Env, origin: string): Promise<Response> {
@@ -372,6 +375,7 @@ async function purge(env: Env): Promise<void> {
     env.DB.prepare("DELETE FROM submissions WHERE received_at < ?").bind(cutoff),
     env.DB.prepare("DELETE FROM rate WHERE window < ?").bind(Math.floor(Date.now() / 3_600_000) - 24),
     env.DB.prepare("DELETE FROM crafters WHERE updated_at < ?").bind(Math.floor(Date.now() / 1000) - CRAFTER_DAYS * 86400),
+    ...purgeBnet(env),
   ]);
 }
 
@@ -393,6 +397,10 @@ export default {
       if (url.pathname === "/v1/crafter" && request.method === "GET") return await handleCrafterGet(url, env, origin);
       if (url.pathname === "/v1/crafter" && request.method === "DELETE") return await handleCrafterDelete(request, env, origin);
       if (url.pathname === "/v1/crafters" && request.method === "GET") return await handleCrafterList(env, origin);
+      if (url.pathname.startsWith("/v1/bnet/")) {
+        const res = await handleBnet(request, url, env as BnetEnv, (d, st, extra) => json(d, st, origin, { "Cache-Control": "no-store", ...extra }), (max) => rateLimited(request, env, max, `bnet|${url.pathname}|`));
+        if (res) return res;
+      }
       return json({ error: "not_found" }, 404, origin);
     } catch (e: any) {
       if (e instanceof BadRequest) return json({ error: e.message }, 400, origin);

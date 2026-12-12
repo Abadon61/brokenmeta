@@ -4,38 +4,73 @@
     {
       "name": "analyze",
       "runtimeExecutable": "C:/Users/Vincent/AppData/Local/Programs/Python/Python311/python.exe",
-      "runtimeArgs": ["analyze_app.py"],
+      "runtimeArgs": [
+        "analyze_app.py"
+      ],
       "port": 5055
     },
     {
       "name": "coremeta-overwolf-static",
       "runtimeExecutable": "py",
-      "runtimeArgs": ["-m", "http.server", "8973", "--directory", "D:/Site internet/coremeta-overwolf"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8973",
+        "--directory",
+        "D:/Site internet/coremeta-overwolf"
+      ],
       "port": 8973
     },
     {
       "name": "brokenmeta-dist",
       "runtimeExecutable": "py",
-      "runtimeArgs": ["-m", "http.server", "8947", "--directory", "D:/Site internet/comp-tracker-tft/site_build/dist"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8947",
+        "--directory",
+        "D:/Site internet/comp-tracker-tft/site_build/dist"
+      ],
       "port": 8947
     },
     {
       "name": "transmog-dist",
       "runtimeExecutable": "py",
-      "runtimeArgs": ["-m", "http.server", "8953", "--directory", "D:/Site internet/comp-tracker-tft/.claude/worktrees/wow-transmo-3d-simulator-76186a/site_build/dist"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8953",
+        "--directory",
+        "D:/Site internet/comp-tracker-tft/.claude/worktrees/wow-transmo-3d-simulator-76186a/site_build/dist"
+      ],
       "port": 8953
     },
     {
       "name": "transmog-proto",
       "runtimeExecutable": "py",
-      "runtimeArgs": ["D:/Site internet/comp-tracker-tft/.claude/worktrees/wow-transmo-3d-simulator-76186a/site_build/transmog_proto/serve.py", "8952"],
+      "runtimeArgs": [
+        "D:/Site internet/comp-tracker-tft/.claude/worktrees/wow-transmo-3d-simulator-76186a/site_build/transmog_proto/serve.py",
+        "8952"
+      ],
       "port": 8952
     },
     {
       "name": "social-content-studio",
       "runtimeExecutable": "py",
-      "runtimeArgs": ["D:/Site internet/comp-tracker-tft/social_content/serve.py", "8948"],
+      "runtimeArgs": [
+        "D:/Site internet/comp-tracker-tft/social_content/serve.py",
+        "8948"
+      ],
       "port": 8948
+    },
+    {
+      "name": "wow-worker-dev",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "cd /d wow-worker && npx wrangler dev --port 8787 --env-file ../.env --var CORS_ORIGIN:http://localhost:8947 --var IP_SALT:local-dev"
+      ],
+      "port": 8787
     }
   ]
 }

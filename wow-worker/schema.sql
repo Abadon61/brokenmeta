@@ -76,3 +76,17 @@ CREATE TABLE IF NOT EXISTS crafters (
   PRIMARY KEY (realm, name)
 );
 CREATE INDEX IF NOT EXISTS idx_crafters_updated ON crafters (updated_at);
+
+-- "Mon personnage" (2026-12-12, src/bnet.ts). id = SHA-256 of IP_SALT + the Battle.net account id: neither the id itself,
+-- nor the BattleTag, nor Blizzard's token is stored. chars = the account's Forever characters; state = goals and measures.
+CREATE TABLE IF NOT EXISTS bnet_users (
+  id          TEXT PRIMARY KEY,
+  chars       TEXT NOT NULL,
+  state       TEXT,
+  created_at  INTEGER NOT NULL,
+  seen_at     INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS bnet_sessions (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_bnet_sessions_user ON bnet_sessions (user_id);
+CREATE TABLE IF NOT EXISTS bnet_logins (id TEXT PRIMARY KEY, challenge TEXT NOT NULL, ret TEXT NOT NULL, created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS bnet_tickets (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, challenge TEXT NOT NULL, created_at INTEGER NOT NULL);

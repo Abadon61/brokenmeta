@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ g_title }}{% endblock %}
+{% block description %}{{ g_desc }}{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
+<script type="application/ld+json">{{ article_schema|tojson }}</script>
+<link rel="stylesheet" href="{{ root }}assets/css/wow-talent-matrix.css?v={{ page_css_v('wow-talent-matrix.css') }}">
+<link rel="stylesheet" href="{{ root }}assets/css/wow-character.css?v={{ page_css_v('wow-character.css') }}">
+{% endblock %}
+{% block content %}
+{# "Mon personnage" (2026-12-12, wow_char.py): this is the door; js/wow-character.js replaces it with the character's bay once one is chosen. #}
+<div class="mc" id="mc" data-root="{{ root }}" data-lang="{{ lang }}" data-v="{{ data_v }}" data-engine="{{ engine_v }}" data-worker="{{ root }}assets/js/wow-wowsims-worker.js?v={{ js_v('wow-wowsims-worker.js') }}" data-page="{{ '/' if lang == 'fr' else '/en/' }}wow-forever/mon-personnage/">
+  <section class="mc-door" id="mcDoor">
+    <div class="mc-dt">
+      <h1>{{ tx.h1 }}</h1>
+      <p class="mc-lede">{{ tx.lede }}</p>
+      <div id="mcMine"><button type="button" class="mc-btn is-main" id="mcLogin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>{{ tx.login }}</button>
+        <p class="mc-fine">{{ tx.login_p }}</p></div>
+      <form class="mc-find" id="mcFind" autocomplete="off"><p>{{ tx['or'] }}</p>
+        <label class="mc-reg"><span>{{ tx.region }}</span><select name="region"><option value="eu">EU</option><option value="us">US</option><option value="kr">KR</option><option value="tw">TW</option></select></label>
+        <label class="mc-nm"><span>{{ tx.name }}</span><input name="name" type="text" maxlength="40" required placeholder="{{ tx.ph }}" spellcheck="false"></label>
+        <button type="submit" class="mc-btn">{{ tx.go }}</button></form>
+      <p class="mc-msg" id="mcMsg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="mc-pad" aria-hidden="true"><svg viewBox="0 0 400 400"><g class="r1"><circle cx="200" cy="200" r="168" pathLength="60" stroke-dasharray=".7 .3"/></g><g class="r2"><circle cx="200" cy="200" r="138" pathLength="4" stroke-dasharray=".62 .38"/></g><circle class="r3" cx="200" cy="200" r="104"/>
+      <path class="bd" d="M200 118a24 24 0 1 1 0 48a24 24 0 1 1 0-48M152 286c0-66 16-104 48-104s48 38 48 104z"/></svg></div>
+  </section>
+  <div id="mcView" hidden></div>
+  <section class="mc-about" id="mcAbout">
+    <div><h2>{{ tx.how_h }}</h2><dl>{% for t, p in tx.how %}<dt>{{ t }}</dt><dd>{{ p }}</dd>{% endfor %}</dl></div>
+    <div><h2>{{ tx.need_h }}</h2><ul>{% for x in tx.need %}<li>{{ x }}</li>{% endfor %}</ul><p class="mc-fine">{{ tx.src }}</p></div>
+  </section>
+</div>
+{% endblock %}
+{% block extra_body %}<script src="{{ root }}assets/js/wow-character.js?v={{ js_v('wow-character.js') }}" defer></script>{% endblock %}
