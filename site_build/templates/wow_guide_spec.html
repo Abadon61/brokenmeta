@@ -2,11 +2,13 @@
 {% import "wow_related.html" as rel %}
 {% import "macros.html" as m %}
 {% import "wow_duo.html" as dm %}
+{% import "wow_race_box.html" as rb %}
 {% block title %}{{ g_title }}{% endblock %}
 {% block description %}{{ g_desc }}{% endblock %}
 {% block og_type %}article{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="{{ root }}assets/css/wow-talent-matrix.css?v={{ page_css_v('wow-talent-matrix.css') }}">
+{% if rbox %}<link rel="stylesheet" href="{{ root }}assets/css/wow-race-box.css?v={{ page_css_v('wow-race-box.css') }}">{% endif %}
 <script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
 <script type="application/ld+json">{{ article_schema|tojson }}</script>
 {% if faq_schema %}<script type="application/ld+json">{{ faq_schema|tojson }}</script>{% endif %}
@@ -63,6 +65,7 @@
 <nav class="gs-toc" aria-label="{{ 'Sommaire' if fr else 'Contents' }}">
   {% if wsb %}<a href="#gs-wsbuild">{{ 'Build simulé' if fr else 'Simulated build' }}</a>{% else %}<a href="#gs-talents">Talents</a>{% endif %}
   {% if launch and not wsb %}<a href="#gs-launch">{{ 'Au lancement' if fr else 'At launch' }}</a>{% endif %}
+  {% if rbox %}<a href="#gs-races">{{ rbox.t.nav }}</a>{% endif %}
   <a href="#gs-stats">{{ 'Statistiques' if fr else 'Stats' }}</a>
   {% if lvl60.rot %}<a href="#gs-rotation">Rotation</a>{% endif %}
   {% if duo_tank %}<a href="#gs-duo-tank">{{ '1 ou 5 ennemis' if fr else '1 or 5 enemies' }}</a>{% elif lvl60.heal_table and lvl60.heal_table.duo %}<a href="#gs-duo">{{ '1 ou 5 alliés' if fr else '1 or 5 allies' }}</a>{% endif %}
@@ -186,6 +189,8 @@
 {% endif %}
 
 <div class="gs-grid">
+
+{% if rbox %}{{ rb.box(rbox, root) }}{% endif %}
 
 {# ---------------------------------------------------------------- Stats : table + gain curves side by side #}
 <section class="gs-tile" id="gs-stats">

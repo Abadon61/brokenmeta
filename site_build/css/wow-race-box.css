@@ -1,0 +1,53 @@
+/* "Which race?" box of the spec guides (wow_racebox.py): the answer per faction, then every race on one scale */
+.rcb-p { margin: 0 0 18px; max-width: 78ch; }
+.rcb-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 22px; }
+.rcb-pick { --f: #5b9dff; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 16px 18px; border-radius: var(--r-md); border: 1px solid var(--line); background: linear-gradient(100deg, color-mix(in srgb, var(--f) 13%, transparent), transparent 62%); }
+.rcb-pick.is-horde { --f: #ff6161; }
+.rcb-pick img { width: 64px; height: 64px; border-radius: 10px; box-shadow: 0 0 0 2px var(--f); }
+.rcb-side { display: block; font: 11.5px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--f); }
+.rcb-name { display: block; font-family: var(--font-display); font-size: 23px; line-height: 1.15; color: var(--text); text-wrap: balance; }
+.rcb-tie { display: block; margin-top: 3px; font-size: 13.5px; color: var(--text-2); }
+.rcb-num { text-align: right; white-space: nowrap; }
+.rcb-num b { display: block; font-size: 23px; line-height: 1.1; color: var(--text); font-variant-numeric: tabular-nums; }
+.rcb-num span { font-size: 13px; color: var(--text-2); }
+.rcb-why { grid-column: 1 / -1; margin: 8px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; color: var(--text-2); }
+.rcb-why a, .rcb-r .rcb-w a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+.rcb-why a:hover, .rcb-r .rcb-w a:hover { color: var(--cyan); }
+.rcb-tab { --cols: minmax(210px, 1.1fr) minmax(180px, 1.5fr) 78px 74px; }
+.rcb-tab.has-mana { --cols: minmax(210px, 1.1fr) minmax(160px, 1.3fr) 78px 74px 76px; }
+.rcb-tab.no-val { --cols: minmax(210px, 1.1fr) minmax(180px, 1.5fr) 78px; }
+.rcb-head, .rcb-r { display: grid; grid-template-columns: var(--cols); gap: 0 18px; align-items: center; }
+.rcb-head { padding: 0 10px 6px; font: 11.5px var(--font-mono); color: var(--text-3); }
+.rcb-head > span:nth-child(n+3) { text-align: right; }
+.rcb-ax { position: relative; display: flex; justify-content: space-between; }
+.rcb-list { margin: 0; padding: 0; list-style: none; }
+.rcb-r { --f: #5b9dff; padding: 8px 10px; border-top: 1px solid var(--line); }
+.rcb-r.is-horde { --f: #ff6161; }
+.rcb-r.is-top { background: color-mix(in srgb, var(--cyan) 6%, transparent); }
+.rcb-id { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 11px; align-items: center; }
+.rcb-id img { width: 34px; height: 34px; border-radius: 7px; box-shadow: 0 0 0 1.5px var(--f); grid-row: span 2; }
+.rcb-id b { font-size: 15.5px; font-weight: 600; line-height: 1.2; color: var(--text); }
+.rcb-w { font-size: 12.5px; line-height: 1.3; color: var(--text-3); }
+.rcb-lane { position: relative; height: 22px; background: linear-gradient(var(--line-strong), var(--line-strong)) 100% 0 / 1px 100% no-repeat, linear-gradient(var(--line), var(--line)) 50% 0 / 1px 100% no-repeat, linear-gradient(var(--line), var(--line)) 0 0 / 1px 100% no-repeat; }
+.rcb-lane::before { content: ""; position: absolute; top: 10px; height: 2px; left: var(--x); right: 0; background: color-mix(in srgb, var(--f) 45%, transparent); }
+.rcb-lane::after { content: ""; position: absolute; top: 5px; left: var(--x); width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--f); box-shadow: 0 0 0 3px var(--surface); }
+.rcb-r.is-top .rcb-lane::after { box-shadow: 0 0 0 3px var(--surface), 0 0 0 4.5px var(--f); }
+.rcb-d, .rcb-v, .rcb-m { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 15px; color: var(--text); }
+.rcb-v, .rcb-m { color: var(--text-2); }
+.rcb-gap { margin: 14px 0 0; font-size: 15.5px; color: var(--text); }
+.rcb-notes { margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--text-2); }
+.rcb-notes li + li { margin-top: 4px; }
+.rcb-foot { margin: 14px 0 0; }
+.rcb-sub { margin: 26px 0 12px; }
+@media (max-width: 760px) {
+  .rcb-picks { grid-template-columns: 1fr; }
+  .rcb-pick { grid-template-columns: 52px minmax(0, 1fr); padding: 14px; gap: 6px 12px; }
+  .rcb-num { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: left; } .rcb-pick img { width: 52px; height: 52px; }
+  .rcb-name, .rcb-num b { font-size: 19px; }
+  .rcb-head { display: none; }
+  .rcb-tab, .rcb-tab.has-mana, .rcb-tab.no-val { --cols: minmax(0, 1fr) auto; }
+  .rcb-r { gap: 4px 12px; padding: 10px 0; }
+  .rcb-id { grid-column: 1; } .rcb-d { grid-column: 2; grid-row: 1; align-self: center; }
+  .rcb-v, .rcb-m { grid-column: 2; font-size: 13px; } .rcb-v { grid-row: 2; } .rcb-m { grid-row: 3; } .rcb-lane { grid-column: 1; grid-row: 2; }
+  .rcb-m::after { content: " " attr(data-u); } .rcb-v::after { content: " " attr(data-u); }
+}

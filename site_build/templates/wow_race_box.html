@@ -1,0 +1,35 @@
+{# "Which race?" box (wow_racebox.guide_box), one call per spec guide #}
+{% macro why(r, t) %}{% for s in r.why %}<a href="https://www.wowhead.com/forever/spell={{ s.id }}" rel="noopener nofollow" target="_blank">{{ s.name }}</a>{{ ', ' if not loop.last }}{% else %}{{ t.none }}{% endfor %}{% endmacro %}
+{% macro box(b, root) %}{% set t = b.t %}
+<section class="gs-tile rcb" id="gs-races">
+  <div class="gs-th"><h2 class="gs-h2">{{ b.h2 }}</h2></div>
+  <p class="gs-lede rcb-p">{{ b.p }}</p>
+  {% for k in b.blocks %}
+  {% if k.label %}<h3 class="gs-sub rcb-sub">{{ k.label }}</h3>{% endif %}
+  <div class="rcb-picks">{% for p in k.picks %}
+    <div class="rcb-pick is-{{ p.fac }}">
+      <img src="{{ p.r.icon }}" alt="" width="64" height="64" loading="lazy">
+      <div><span class="rcb-side">{{ p.side }}</span><b class="rcb-name">{{ p.r.name }}</b>{% if p.tie %}<span class="rcb-tie">{{ p.tie }}</span>{% endif %}</div>
+      <div class="rcb-num">{% if k.show_val %}<b>{{ p.r.v_txt }} {{ k.unit }}</b>{% endif %}<span>{{ p.state }}</span></div>
+      <p class="rcb-why">{{ t.why }}{{ ' : ' if t.method.startswith('Méthode') else ': ' }}{{ why(p.r, t) }}</p>
+    </div>{% endfor %}
+  </div>
+  <div class="rcb-tab{{ ' has-mana' if k.mana }}{{ ' no-val' if not k.show_val }}">
+    <div class="rcb-head" aria-hidden="true"><span>{{ t.axis }}</span><span class="rcb-ax"><i>−{{ k.scale }}</i><i>−{{ k.half }}</i><i>0</i></span><span></span>{% if k.show_val %}<span>{{ k.unit }}</span>{% endif %}{% if k.mana %}<span>{{ t.mana }}</span>{% endif %}</div>
+    <ol class="rcb-list">{% for r in k.rows %}
+      <li class="rcb-r is-{{ r.faction }}{{ ' is-top' if r.equiv }}">
+        <div class="rcb-id"><img src="{{ r.icon }}" alt="" width="34" height="34" loading="lazy"><b>{{ r.name }}</b><span class="rcb-w">{{ why(r, t) }}</span></div>
+        <div class="rcb-lane" style="--x: {{ r.pos }}%" aria-hidden="true"></div>
+        <span class="rcb-d">{% if loop.first %}{{ t.first }}{% elif r.equiv %}{{ t.eq }}{% else %}{{ r.d_txt }}{% endif %}</span>
+        {% if k.show_val %}<span class="rcb-v" data-u="{{ k.unit }}">{{ r.v_txt }}</span>{% endif %}
+        {% if k.mana %}<span class="rcb-m" data-u="{{ t.mana }}">{{ '{:,.0f}'.format(r.mana).replace(',', ' ' if t.method.startswith('Méthode') else ',') }}</span>{% endif %}
+      </li>{% endfor %}
+    </ol>
+  </div>
+  <p class="rcb-gap">{{ k.gap }}</p>
+  {% if k.notes %}<ul class="rcb-notes">{% for n in k.notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+  {% endfor %}
+  <details class="gs-more"><summary>{{ t.method }}</summary><ul class="gd-list">{% for m in b.method %}<li>{{ m|safe }}</li>{% endfor %}</ul></details>
+  <p class="rcb-foot"><a class="wg-link" href="{{ root }}{{ b.href }}">{{ b.all }} →</a></p>
+</section>
+{% endmacro %}

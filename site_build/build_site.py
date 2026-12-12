@@ -65,6 +65,7 @@ import wow_launch  # noqa: E402
 import wow_guide_seo  # noqa: E402
 import wow_racepick  # noqa: E402
 import wow_racepick_tx  # noqa: E402
+import wow_racebox  # noqa: E402
 import wow_sets  # noqa: E402
 import wow_dungeon_extras as dgx  # noqa: E402
 import wow_guide_rotation  # noqa: E402
@@ -7576,7 +7577,6 @@ def main() -> None:
     # Transmog simulator (2026-10-30): 3D try-on of every level 1-60 appearance.
     _wnav.insert([s for s, _, _ in _wnav].index("faq"), ("transmogrification", "Transmogrification", "Transmog"))
     _wnav.insert([s for s, _, _ in _wnav].index("classes"), ("tier-list", "Tier list", "Tier list"))   # 2026-10-13
-    _wnav.insert([s for s, _, _ in _wnav].index("classes"), ("races", "Quelle race", "Which race"))
     # Addon page (2026-09-27): BrokenMeta Hub, DPS + Profession sections, download button.
     _wnav.append(("simulateur-dps", "Simulateur DPS", "DPS simulator"))
     _wnav.append(("artisans", "Artisans", "Crafters"))
@@ -8743,9 +8743,17 @@ def main() -> None:
                         _tkn = ", ".join(f"{x['tps']:,.0f}".replace(",", " " if lang == "fr" else ",") + f" TPS ({(x['preset'] or '').replace('Pre-BiS - ', '')})" for x in _tkr)
                         _quick[0]["a"] += (f" Avec le moteur WoWSims et ses préréglages Pre-BiS : {_tkn} (autre équipement, chiffres non comparables directement)." if lang == "fr"
                                            else f" With the WoWSims engine and its Pre-BiS presets: {_tkn} (other gear, not directly comparable).")
+                    # "Which race?" box (2026-12-12): every race simulated on the guide's build; its answer also feeds the FAQ
+                    _rbox = wow_racebox.guide_box(lang, _cls, _s, wow_racepick.race_table(lang, _cls), _news_date(wow_racebox.load()["generated"], lang)) if wow_racebox.available() else None
+                    if _rbox and _rbox["qa"] and _quick:
+                        _rq = wow_guide_seo.QA[lang]["q_race"].format(cls=_cn, spec=_sn)
+                        _ri = next((i for i, x in enumerate(_quick) if x["q"] == _rq), None)
+                        _ra2 = {"q": _rq, "a": _rbox["qa"], "link": {"href": "#gs-races", "label": "Le détail par race" if lang == "fr" else "Race by race"}}
+                        _quick = [x for i, x in enumerate(_quick) if i != _ri]
+                        _quick.insert(_ri if _ri is not None else 4, _ra2)
                     _duo_tank = next((_tank_duo(lang, r) for r in _own_rows if r["role"] == "tank" and r.get("aoe")), None)       # 1 enemy against 5 (sim60 ranking.mjs, 2026-11-28)
                     render("wow_guide_spec.html", _spath, lang, active_nav="wow", active_sub="wow-guides", tx=_gx, wow_ui=_wow_ui, cls=_cls, spec=_s, launch=_launch, lx=wow_launch.TX[lang], dg_spec_key=_dg_spec_key, sim_id=_sim_page_id, class_news=_class_news, duo_tank=_duo_tank,
-                           bis=_bis, quick=_quick, quick_h2=(wow_guide_seo.QA[lang]["h2"].format(cls=_cn, spec=_sn) if _quick else None), wsb=_wsb, wstx=wow_rank_ws.TX[lang], wsr=_wsr,
+                           rbox=_rbox, bis=_bis, quick=_quick, quick_h2=(wow_guide_seo.QA[lang]["h2"].format(cls=_cn, spec=_sn) if _quick else None), wsb=_wsb, wstx=wow_rank_ws.TX[lang], wsr=_wsr,
                            faq_schema=({"@context": "https://schema.org", "@type": "FAQPage",
                                         "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in _quick]} if _quick else None),
                            rank_info=_rank_info, rotation_steps=_rotation_steps,
