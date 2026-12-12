@@ -61,8 +61,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:title" content="Veigar Combos (Patch 26.24) : touches et temps de recharge">
 <meta name="twitter:description" content="Combos Veigar (patch 26.24) : 3 enchaînements expliqués touche par touche, et le temps de recharge et le coût de chaque sort.">
 <meta name="twitter:image" content="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Veigar_0.jpg">
-<link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=4aa08536dc">
-<link rel="icon" type="image/png" sizes="512x512" href="../../../favicon-google.png?v=4aa08536dc">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=0b8ae888af">
+<link rel="icon" type="image/png" sizes="512x512" href="../../../favicon-google.png?v=0b8ae888af">
 <!-- PWA: installable "Add to Home Screen" -- manifest.webmanifest + sw.js
      live at the site root (see build_site.py) so one registration covers
      both FR and /en/ pages. -->
@@ -72,7 +72,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Afacad+Flux:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="../../../assets/css/style.css?v=4aa08536dc">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=0b8ae888af">
 
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://brokenmeta.gg/"}, {"@type": "ListItem", "position": 2, "name": "League of Legends", "item": "https://brokenmeta.gg/league/"}, {"@type": "ListItem", "position": 3, "name": "Combos", "item": "https://brokenmeta.gg/league/combos/"}, {"@type": "ListItem", "position": 4, "name": "Combos Veigar", "item": "https://brokenmeta.gg/league/combos/veigar/"}]}</script>
@@ -134,19 +134,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="nav-link mobile-nav-sublink" href="../../../tft/" >Teamfight Tactics</a>
 <a class="nav-link mobile-nav-sublink" href="../../../league/" data-active="true">League of Legends</a>
 
-<a class="nav-link" href="../../../league/tier-list/" >Tier List</a>
-<a class="nav-link" href="../../../league/guide/" >Guides</a>
-<a class="nav-link" href="../../../league/combos/" data-active="true">Combos</a>
-<a class="nav-link" href="../../../league/tendances/" >Tendances</a>
-<a class="nav-link" href="../../../league/changements/" >Changements</a>
-<a class="nav-link" href="../../../league/actualites/" >Actualités</a>
-<div class="mobile-nav-group-title">Glossaire</div>
+<a class="nav-link" data-ico="tier-list" href="../../../league/tier-list/" >Tier List</a>
+<a class="nav-link" data-ico="guides" href="../../../league/guide/" >Guides</a>
+<a class="nav-link" data-ico="combos" href="../../../league/combos/" data-active="true">Combos</a>
+<a class="nav-link" data-ico="meta" href="../../../league/tendances/" >Tendances</a>
+<a class="nav-link" data-ico="changes" href="../../../league/changements/" >Changements</a>
+<a class="nav-link" data-ico="news" href="../../../league/actualites/" >Actualités</a>
+<div class="mobile-nav-group-title" data-ico="glossaire">Glossaire</div>
 <a class="nav-link mobile-nav-sublink" href="../../../league/glossaire/objets/" >Objet</a>
 <a class="nav-link mobile-nav-sublink" href="../../../league/glossaire/champions/" >Champion</a>
 <a class="nav-link mobile-nav-sublink" href="../../../league/glossaire/runes/" >Runes</a>
-<a class="nav-link" href="../../../league/patch-notes/" >Patch Notes</a>
-<a class="nav-link" href="../../../league/leaderboard/" >Leaderboard</a>
-<a class="nav-link" href="../../../league/comparer/" >Comparateur de profil</a>
+<a class="nav-link" data-ico="patch" href="../../../league/patch-notes/" >Patch Notes</a>
+<a class="nav-link" data-ico="leaderboard" href="../../../league/leaderboard/" >Leaderboard</a>
+<a class="nav-link" data-ico="compare" href="../../../league/comparer/" >Comparateur de profil</a>
 
 
 </nav>
@@ -169,11 +169,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       
 
 
-<a class="nav-link" href="../../../league/tier-list/" >Tier List</a>
-<a class="nav-link" href="../../../league/guide/" >Guides</a>
-<a class="nav-link" href="../../../league/combos/" data-active="true">Combos</a>
+<a class="nav-link" data-ico="tier-list" href="../../../league/tier-list/" >Tier List</a>
+<a class="nav-link" data-ico="guides" href="../../../league/guide/" >Guides</a>
+<a class="nav-link" data-ico="combos" href="../../../league/combos/" data-active="true">Combos</a>
 <details class="nav-dropdown" >
-  <summary class="nav-link">Méta</summary>
+  <summary class="nav-link" data-ico="meta">Méta</summary>
   <div class="nav-dropdown-menu">
     <a href="../../../league/tendances/">Tendances</a>
     <a href="../../../league/changements/">Changements</a>
@@ -182,7 +182,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </details>
 <details class="nav-dropdown" >
-  <summary class="nav-link">Glossaire</summary>
+  <summary class="nav-link" data-ico="glossaire">Glossaire</summary>
   <div class="nav-dropdown-menu">
     <a href="../../../league/glossaire/objets/">Objet</a>
     <a href="../../../league/glossaire/champions/">Champion</a>
@@ -190,7 +190,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </details>
 <details class="nav-dropdown" >
-  <summary class="nav-link">Outils</summary>
+  <summary class="nav-link" data-ico="tools">Outils</summary>
   <div class="nav-dropdown-menu">
     <a href="../../../league/leaderboard/">Leaderboard</a>
     <a href="../../../league/comparer/">Comparateur de profil</a>
@@ -506,10 +506,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script>window.BM_ROOT = "../../../";</script>
-<script src="../../../assets/js/copy-comp.js?v=4aa08536dc" defer></script>
-<script src="../../../assets/js/champ-icons.js?v=4aa08536dc" defer></script>
-<script src="../../../assets/js/site-search.js?v=4aa08536dc" defer></script>
-<script src="../../../assets/js/favorites.js?v=4aa08536dc" defer></script>
+<script src="../../../assets/js/copy-comp.js?v=0b8ae888af" defer></script>
+<script src="../../../assets/js/champ-icons.js?v=0b8ae888af" defer></script>
+<script src="../../../assets/js/site-search.js?v=0b8ae888af" defer></script>
+<script src="../../../assets/js/favorites.js?v=0b8ae888af" defer></script>
 <script src="../../../assets/js/consent.js?v=bd19999519" defer></script>
 
 <script>
