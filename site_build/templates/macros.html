@@ -24,57 +24,57 @@
 <a class="nav-link mobile-nav-sublink" href="{{ root }}tft/" {% if active_nav not in ('league', 'wow') %}data-active="true"{% endif %}>Teamfight Tactics</a>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}league/" {% if active_nav == 'league' %}data-active="true"{% endif %}>League of Legends</a>
 {% if active_nav == 'wow' %}
-<div class="mobile-nav-group-title">Forever</div>
+<div class="mobile-nav-group-title" data-ico="forever">Forever</div>
 {% for want in wow_beta_group %}{% for slug, fr_label, en_label in wow_nav if slug == want %}<a class="nav-link mobile-nav-sublink" href="{{ root }}{{ 'wow-forever/' ~ slug ~ '/' if slug else ('' if root else './') }}" {% if active_sub == 'wow-' ~ (slug or 'index') %}data-active="true"{% endif %}>{{ fr_label if lang == 'fr' else en_label }}</a>
 {% endfor %}{% endfor %}
 {# 2026-10-02: no more "Guides de classe" group -- the spec banner (base.html .wow-specbar, also shown on mobile, scrolls sideways) links straight to every spec guide. #}
-{% if wow_profs_nav %}<div class="mobile-nav-group-title">Professions</div>
+{% if wow_profs_nav %}<div class="mobile-nav-group-title" data-ico="professions">Professions</div>
 {% for p in wow_profs_nav %}<a class="nav-link mobile-nav-sublink" href="{{ root }}wow-forever/professions/{{ p.id }}/" {% if active_sub == 'wow-professions' %}data-active="true"{% endif %}>{{ p.name[lang] }}</a>
 {% endfor %}{% endif %}
-{% if wow_dungeons_nav %}<div class="mobile-nav-group-title">{{ 'Donjons' if lang == 'fr' else 'Dungeons' }}</div>
+{% if wow_dungeons_nav %}<div class="mobile-nav-group-title" data-ico="dungeons">{{ 'Donjons' if lang == 'fr' else 'Dungeons' }}</div>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}wow-forever/dungeons/" {% if active_sub == 'wow-dungeons' %}data-active="true"{% endif %}>{{ 'Tous les donjons' if lang == 'fr' else 'All dungeons' }}</a>
 {% for d in wow_dungeons_nav %}<a class="nav-link mobile-nav-sublink" href="{{ root }}wow-forever/dungeons/{{ d.id }}/">{{ d.name[lang] }}</a>
 {% endfor %}{% endif %}
-{% if wow_raids_nav %}<div class="mobile-nav-group-title">{{ 'Raids' if lang == 'fr' else 'Raids' }}</div>
+{% if wow_raids_nav %}<div class="mobile-nav-group-title" data-ico="raids">{{ 'Raids' if lang == 'fr' else 'Raids' }}</div>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}wow-forever/raids/" {% if active_sub == 'wow-raids' %}data-active="true"{% endif %}>{{ 'Tous les raids' if lang == 'fr' else 'All raids' }}</a>
 {% for r in wow_raids_nav %}<a class="nav-link mobile-nav-sublink" href="{{ root }}wow-forever/raids/{{ r.id }}/">{{ r.name[lang] }}</a>
 {% endfor %}{% endif %}
-<div class="mobile-nav-group-title">Theorycraft</div>
+<div class="mobile-nav-group-title" data-ico="theorycraft">Theorycraft</div>
 {% for want in wow_theorycraft_group %}{% for slug, fr_label, en_label in wow_nav if slug == want %}<a class="nav-link mobile-nav-sublink" href="{{ root }}wow-forever/{{ slug }}/" {% if active_sub == 'wow-' ~ slug %}data-active="true"{% endif %}>{{ fr_label if lang == 'fr' else en_label }}</a>
 {% endfor %}{% endfor %}
 {% for slug, fr_label, en_label in wow_nav if slug not in wow_beta_group and slug not in wow_theorycraft_group %}<a class="nav-link" data-ico="{{ slug }}" href="{{ root }}{{ 'wow-forever/' ~ slug ~ '/' if slug else ('' if root else './') }}" {% if active_sub == 'wow-' ~ (slug or 'index') %}data-active="true"{% endif %}>{{ fr_label if lang == 'fr' else en_label }}</a>
 {% endfor %}
 {% elif active_nav == 'league' %}
-<a class="nav-link" href="{{ root }}league/tier-list/" {% if active_sub == 'lol-tier-list' %}data-active="true"{% endif %}>{{ t(lang, 'nav_lol_tier_list') }}</a>
-{% if lol_guide_slugs_by_lang[lang] %}<a class="nav-link" href="{{ root }}league/guide/" {% if active_sub == 'lol-guides' %}data-active="true"{% endif %}>Guides</a>{% endif %}
-{% if lol_guide_slugs_by_lang[lang] %}<a class="nav-link" href="{{ root }}league/combos/" {% if active_sub == 'lol-combos' %}data-active="true"{% endif %}>Combos</a>{% endif %}
-<a class="nav-link" href="{{ root }}league/tendances/" {% if active_sub == 'lol-trends' %}data-active="true"{% endif %}>{{ t(lang, 'nav_lol_trends') }}</a>
-<a class="nav-link" href="{{ root }}league/changements/" {% if active_sub == 'lol-changelog' %}data-active="true"{% endif %}>{{ t(lang, 'nav_lol_changelog') }}</a>
-<a class="nav-link" href="{{ root }}league/actualites/" {% if active_sub == 'lol-news' %}data-active="true"{% endif %}>{{ 'Actualités' if lang == 'fr' else 'News' }}</a>
-<div class="mobile-nav-group-title">{{ t(lang, 'nav_glossary') }}</div>
+<a class="nav-link" data-ico="tier-list" href="{{ root }}league/tier-list/" {% if active_sub == 'lol-tier-list' %}data-active="true"{% endif %}>{{ t(lang, 'nav_lol_tier_list') }}</a>
+{% if lol_guide_slugs_by_lang[lang] %}<a class="nav-link" data-ico="guides" href="{{ root }}league/guide/" {% if active_sub == 'lol-guides' %}data-active="true"{% endif %}>Guides</a>{% endif %}
+{% if lol_guide_slugs_by_lang[lang] %}<a class="nav-link" data-ico="combos" href="{{ root }}league/combos/" {% if active_sub == 'lol-combos' %}data-active="true"{% endif %}>Combos</a>{% endif %}
+<a class="nav-link" data-ico="meta" href="{{ root }}league/tendances/" {% if active_sub == 'lol-trends' %}data-active="true"{% endif %}>{{ t(lang, 'nav_lol_trends') }}</a>
+<a class="nav-link" data-ico="changes" href="{{ root }}league/changements/" {% if active_sub == 'lol-changelog' %}data-active="true"{% endif %}>{{ t(lang, 'nav_lol_changelog') }}</a>
+<a class="nav-link" data-ico="news" href="{{ root }}league/actualites/" {% if active_sub == 'lol-news' %}data-active="true"{% endif %}>{{ 'Actualités' if lang == 'fr' else 'News' }}</a>
+<div class="mobile-nav-group-title" data-ico="glossaire">{{ t(lang, 'nav_glossary') }}</div>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}league/glossaire/objets/" {% if active_sub == 'lol-glossary-items' %}data-active="true"{% endif %}>{{ t(lang, 'nav_lol_items') }}</a>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}league/glossaire/champions/" {% if active_sub == 'lol-glossary-champions' %}data-active="true"{% endif %}>{{ t(lang, 'nav_lol_champions') }}</a>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}league/glossaire/runes/" {% if active_sub == 'lol-glossary-runes' %}data-active="true"{% endif %}>{{ t(lang, 'nav_lol_runes') }}</a>
-<a class="nav-link" href="{{ root }}league/patch-notes/" {% if active_sub == 'lol-patchnotes' %}data-active="true"{% endif %}>{{ t(lang, 'nav_patchnotes') }}</a>
-<a class="nav-link" href="{{ root }}league/leaderboard/" {% if active_sub == 'lol-leaderboard' %}data-active="true"{% endif %}>{{ t(lang, 'nav_leaderboard') }}</a>
-<a class="nav-link" href="{{ root }}league/comparer/" {% if active_sub == 'lol-compare' %}data-active="true"{% endif %}>{{ t(lang, 'nav_lol_compare') }}</a>
+<a class="nav-link" data-ico="patch" href="{{ root }}league/patch-notes/" {% if active_sub == 'lol-patchnotes' %}data-active="true"{% endif %}>{{ t(lang, 'nav_patchnotes') }}</a>
+<a class="nav-link" data-ico="leaderboard" href="{{ root }}league/leaderboard/" {% if active_sub == 'lol-leaderboard' %}data-active="true"{% endif %}>{{ t(lang, 'nav_leaderboard') }}</a>
+<a class="nav-link" data-ico="compare" href="{{ root }}league/comparer/" {% if active_sub == 'lol-compare' %}data-active="true"{% endif %}>{{ t(lang, 'nav_lol_compare') }}</a>
 {% else %}
-<div class="mobile-nav-group-title">{{ t(lang, 'nav_tierlists') }}</div>
+<div class="mobile-nav-group-title" data-ico="tier-list">{{ t(lang, 'nav_tierlists') }}</div>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}tft/" {% if active_nav == 'comps' %}data-active="true"{% endif %}>{{ t(lang, 'nav_comps') }}</a>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}champions/" {% if active_nav == 'champions' %}data-active="true"{% endif %}>{{ t(lang, 'nav_champions') }}</a>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}objets/" {% if active_nav == 'items' %}data-active="true"{% endif %}>{{ t(lang, 'nav_items') }}</a>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}combos-objets/" {% if active_nav == 'combos' %}data-active="true"{% endif %}>{{ t(lang, 'nav_combos') }}</a>
-<a class="nav-link" href="{{ root }}patch-notes/" {% if active_nav == 'patchnotes' %}data-active="true"{% endif %}>{{ t(lang, 'nav_patchnotes') }}</a>
-<a class="nav-link" href="{{ root }}tft/actualites/" {% if active_nav == 'tnews' %}data-active="true"{% endif %}>{{ 'Actualités' if lang == 'fr' else 'News' }}</a>
-<a class="nav-link" href="{{ root }}leaderboard/" {% if active_nav == 'leaderboard' %}data-active="true"{% endif %}>{{ t(lang, 'nav_leaderboard') }}</a>
-<a class="nav-link" href="{{ root }}team-builder/" {% if active_nav == 'builder' %}data-active="true"{% endif %}>{{ t(lang, 'nav_builder') }}</a>
-<div class="mobile-nav-group-title">{{ t(lang, 'nav_tools') }}</div>
+<a class="nav-link" data-ico="patch" href="{{ root }}patch-notes/" {% if active_nav == 'patchnotes' %}data-active="true"{% endif %}>{{ t(lang, 'nav_patchnotes') }}</a>
+<a class="nav-link" data-ico="news" href="{{ root }}tft/actualites/" {% if active_nav == 'tnews' %}data-active="true"{% endif %}>{{ 'Actualités' if lang == 'fr' else 'News' }}</a>
+<a class="nav-link" data-ico="leaderboard" href="{{ root }}leaderboard/" {% if active_nav == 'leaderboard' %}data-active="true"{% endif %}>{{ t(lang, 'nav_leaderboard') }}</a>
+<a class="nav-link" data-ico="builder" href="{{ root }}team-builder/" {% if active_nav == 'builder' %}data-active="true"{% endif %}>{{ t(lang, 'nav_builder') }}</a>
+<div class="mobile-nav-group-title" data-ico="tools">{{ t(lang, 'nav_tools') }}</div>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}tendances/" {% if active_nav == 'trends' %}data-active="true"{% endif %}>{{ t(lang, 'nav_trends') }}</a>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}changements/" {% if active_nav == 'changelog' %}data-active="true"{% endif %}>{{ t(lang, 'nav_changelog') }}</a>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}contres/" {% if active_nav == 'counters' %}data-active="true"{% endif %}>{{ t(lang, 'nav_counters') }}</a>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}pepites-cachees/" {% if active_nav == 'sleepers' %}data-active="true"{% endif %}>{{ t(lang, 'nav_sleepers') }}</a>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}discord/" {% if active_nav == 'discord' %}data-active="true"{% endif %}>{{ t(lang, 'nav_discord') }}</a>
-<div class="mobile-nav-group-title">{{ t(lang, 'nav_glossary') }}</div>
+<div class="mobile-nav-group-title" data-ico="glossaire">{{ t(lang, 'nav_glossary') }}</div>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}glossaire/champions/" {% if active_nav == 'glossary' %}data-active="true"{% endif %}>{{ t(lang, 'nav_glossary_champions') }}</a>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}glossaire/familles/" {% if active_nav == 'glossary' %}data-active="true"{% endif %}>{{ t(lang, 'nav_glossary_families') }}</a>
 <a class="nav-link mobile-nav-sublink" href="{{ root }}glossaire/augments/" {% if active_nav == 'glossary' %}data-active="true"{% endif %}>{{ t(lang, 'nav_glossary_augments') }}</a>
@@ -118,15 +118,15 @@
     {% endfor %}{% endfor %}
   </div>
 </details>
-{% for slug, fr_label, en_label in wow_nav if slug not in wow_beta_group and slug not in wow_theorycraft_group %}<a class="nav-link" data-ico="{{ slug }}" href="{{ root }}{{ 'wow-forever/' ~ slug ~ '/' if slug else ('' if root else './') }}" {% if active_sub == 'wow-' ~ (slug or 'index') %}data-active="true"{% endif %}>{{ fr_label if lang == 'fr' else en_label }}</a>
+{% for slug, fr_label, en_label in wow_nav if slug not in wow_beta_group and slug not in wow_theorycraft_group %}<a class="nav-link" data-ico="{{ slug }}" href="{{ root }}{{ 'wow-forever/' ~ slug ~ '/' if slug else ('' if root else './') }}" {% if active_sub == 'wow-' ~ (slug or 'index') %}data-active="true"{% endif %}>{{ {'glossaire': 'Glossaire', 'transmogrification': 'Transmo'}.get(slug, fr_label) if lang == 'fr' else {'glossaire': 'Glossary'}.get(slug, en_label) }}</a>
 {% endfor %}
 {% elif active_nav == 'league' %}
 {# Menu rose du jeu actif. 5 entrées (au lieu de 9) : Tier list, Guides, puis 3 menus déroulants. #}
-<a class="nav-link" href="{{ root }}league/tier-list/" {% if active_sub == 'lol-tier-list' %}data-active="true"{% endif %}>{{ t(lang, 'nav_lol_tier_list') }}</a>
-{% if lol_guide_slugs_by_lang[lang] %}<a class="nav-link" href="{{ root }}league/guide/" {% if active_sub == 'lol-guides' %}data-active="true"{% endif %}>Guides</a>{% endif %}
-{% if lol_guide_slugs_by_lang[lang] %}<a class="nav-link" href="{{ root }}league/combos/" {% if active_sub == 'lol-combos' %}data-active="true"{% endif %}>Combos</a>{% endif %}
+<a class="nav-link" data-ico="tier-list" href="{{ root }}league/tier-list/" {% if active_sub == 'lol-tier-list' %}data-active="true"{% endif %}>{{ t(lang, 'nav_lol_tier_list') }}</a>
+{% if lol_guide_slugs_by_lang[lang] %}<a class="nav-link" data-ico="guides" href="{{ root }}league/guide/" {% if active_sub == 'lol-guides' %}data-active="true"{% endif %}>Guides</a>{% endif %}
+{% if lol_guide_slugs_by_lang[lang] %}<a class="nav-link" data-ico="combos" href="{{ root }}league/combos/" {% if active_sub == 'lol-combos' %}data-active="true"{% endif %}>Combos</a>{% endif %}
 <details class="nav-dropdown" {% if active_sub in ('lol-trends', 'lol-changelog', 'lol-patchnotes') %}data-active="true"{% endif %}>
-  <summary class="nav-link">{{ t(lang, 'nav_meta') }}</summary>
+  <summary class="nav-link" data-ico="meta">{{ t(lang, 'nav_meta') }}</summary>
   <div class="nav-dropdown-menu">
     <a href="{{ root }}league/tendances/">{{ t(lang, 'nav_lol_trends') }}</a>
     <a href="{{ root }}league/changements/">{{ t(lang, 'nav_lol_changelog') }}</a>
@@ -135,7 +135,7 @@
   </div>
 </details>
 <details class="nav-dropdown" {% if active_sub in ('lol-glossary-items', 'lol-glossary-champions', 'lol-glossary-runes') %}data-active="true"{% endif %}>
-  <summary class="nav-link">{{ t(lang, 'nav_glossary') }}</summary>
+  <summary class="nav-link" data-ico="glossaire">{{ t(lang, 'nav_glossary') }}</summary>
   <div class="nav-dropdown-menu">
     <a href="{{ root }}league/glossaire/objets/">{{ t(lang, 'nav_lol_items') }}</a>
     <a href="{{ root }}league/glossaire/champions/">{{ t(lang, 'nav_lol_champions') }}</a>
@@ -143,7 +143,7 @@
   </div>
 </details>
 <details class="nav-dropdown" {% if active_sub in ('lol-leaderboard', 'lol-compare') %}data-active="true"{% endif %}>
-  <summary class="nav-link">{{ t(lang, 'nav_tools') }}</summary>
+  <summary class="nav-link" data-ico="tools">{{ t(lang, 'nav_tools') }}</summary>
   <div class="nav-dropdown-menu">
     <a href="{{ root }}league/leaderboard/">{{ t(lang, 'nav_leaderboard') }}</a>
     <a href="{{ root }}league/comparer/">{{ t(lang, 'nav_lol_compare') }}</a>
@@ -151,7 +151,7 @@
 </details>
 {% else %}
 <details class="nav-dropdown" {% if active_nav in ('comps', 'champions', 'items', 'combos') %}data-active="true"{% endif %}>
-  <summary class="nav-link">{{ t(lang, 'nav_tierlists') }}</summary>
+  <summary class="nav-link" data-ico="tier-list">{{ t(lang, 'nav_tierlists') }}</summary>
   <div class="nav-dropdown-menu">
     <a href="{{ root }}tft/">{{ t(lang, 'nav_comps') }}</a>
     <a href="{{ root }}champions/">{{ t(lang, 'nav_champions') }}</a>
@@ -159,12 +159,12 @@
     <a href="{{ root }}combos-objets/">{{ t(lang, 'nav_combos') }}</a>
   </div>
 </details>
-<a class="nav-link" href="{{ root }}patch-notes/" {% if active_nav == 'patchnotes' %}data-active="true"{% endif %}>{{ t(lang, 'nav_patchnotes') }}</a>
-<a class="nav-link" href="{{ root }}tft/actualites/" {% if active_nav == 'tnews' %}data-active="true"{% endif %}>{{ 'Actualités' if lang == 'fr' else 'News' }}</a>
-<a class="nav-link" href="{{ root }}leaderboard/" {% if active_nav == 'leaderboard' %}data-active="true"{% endif %}>{{ t(lang, 'nav_leaderboard') }}</a>
-<a class="nav-link" href="{{ root }}team-builder/" {% if active_nav == 'builder' %}data-active="true"{% endif %}>{{ t(lang, 'nav_builder') }}</a>
+<a class="nav-link" data-ico="patch" href="{{ root }}patch-notes/" {% if active_nav == 'patchnotes' %}data-active="true"{% endif %}>{{ t(lang, 'nav_patchnotes') }}</a>
+<a class="nav-link" data-ico="news" href="{{ root }}tft/actualites/" {% if active_nav == 'tnews' %}data-active="true"{% endif %}>{{ 'Actualités' if lang == 'fr' else 'News' }}</a>
+<a class="nav-link" data-ico="leaderboard" href="{{ root }}leaderboard/" {% if active_nav == 'leaderboard' %}data-active="true"{% endif %}>{{ t(lang, 'nav_leaderboard') }}</a>
+<a class="nav-link" data-ico="builder" href="{{ root }}team-builder/" {% if active_nav == 'builder' %}data-active="true"{% endif %}>{{ t(lang, 'nav_builder') }}</a>
 <details class="nav-dropdown" {% if active_nav in ('trends', 'changelog', 'counters', 'sleepers', 'discord') %}data-active="true"{% endif %}>
-  <summary class="nav-link">{{ t(lang, 'nav_tools') }}</summary>
+  <summary class="nav-link" data-ico="tools">{{ t(lang, 'nav_tools') }}</summary>
   <div class="nav-dropdown-menu">
     <a href="{{ root }}tendances/">{{ t(lang, 'nav_trends') }}</a>
     <a href="{{ root }}changements/">{{ t(lang, 'nav_changelog') }}</a>
@@ -174,7 +174,7 @@
   </div>
 </details>
 <details class="nav-dropdown" {% if active_nav == 'glossary' %}data-active="true"{% endif %}>
-  <summary class="nav-link">{{ t(lang, 'nav_glossary') }}</summary>
+  <summary class="nav-link" data-ico="glossaire">{{ t(lang, 'nav_glossary') }}</summary>
   <div class="nav-dropdown-menu">
     <a href="{{ root }}glossaire/champions/">{{ t(lang, 'nav_glossary_champions') }}</a>
     <a href="{{ root }}glossaire/familles/">{{ t(lang, 'nav_glossary_families') }}</a>
