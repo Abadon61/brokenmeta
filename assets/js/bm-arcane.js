@@ -264,21 +264,28 @@
     rx.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') pick(null); });
   });
 
-  /* injection bench: the slider adds points, every column reads between its two nearest measures; it sweeps up once when first seen */
+  /* injection bench: the slider adds points of every stat; a column reads the character sheet total, the DPS between its two nearest measures and what is left
+     before the cap; it sweeps up once when first seen */
   $$('.axg .bn').forEach(function (bn) {
-    var input = $('input', bn), out = $('output', bn), ymax = +bn.getAttribute('data-ymax'), touched = false;
+    var input = $('input', bn), out = $('output', bn), touched = false, fr = document.documentElement.lang === 'fr';
+    var pct = function (v) { var s = (Math.round(v * 10) / 10).toString(); return fr ? s.replace('.', ',') + ' %' : s + '%'; };
     var cols = $$('.bn-col', bn).map(function (li) {
-      return { li: li, pts: JSON.parse(li.getAttribute('data-points')), cap: li.hasAttribute('data-capat') ? +li.getAttribute('data-capat') : null, b: $('.bn-val b', li) };
+      var n = function (k) { return +li.getAttribute('data-' + k); };
+      return { li: li, pts: JSON.parse(li.getAttribute('data-points')), t0: n('t0'), per: n('per'), max: n('tmax'), pct: li.hasAttribute('data-pct'), cap: li.hasAttribute('data-capat') ? n('capat') : null, t: $('.bn-tot', li), b: $('.bn-dps b', li), f: $('.bn-flag b', li) };
     });
     var set = function (x) {
       out.textContent = '+' + Math.round(x);
       cols.forEach(function (c) {
-        var p = c.pts, last = p[p.length - 1], v = last[1];
-        for (var i = 0; i < p.length; i++) if (p[i][0] >= x) { v = i && p[i][0] > p[i - 1][0] ? p[i - 1][1] + (p[i][1] - p[i - 1][1]) * (x - p[i - 1][0]) / (p[i][0] - p[i - 1][0]) : p[i][1]; break; }
-        c.li.style.setProperty('--v', (Math.max(0, v) / ymax).toFixed(4));
-        c.b.textContent = '+' + fmt(v);
-        c.li.classList.toggle('is-cap', c.cap !== null && x >= c.cap);
-        c.li.classList.toggle('is-over', x > last[0]);
+        var p = c.pts, v = p[p.length - 1][1], tot = c.t0 + c.per * x;
+        for (var i = 0; i < p.length; i++) if (p[i][0] >= x) { v = i ? p[i - 1][1] + (p[i][1] - p[i - 1][1]) * (x - p[i - 1][0]) / (p[i][0] - p[i - 1][0]) : p[i][1]; break; }
+        c.li.style.setProperty('--v', (tot / c.max).toFixed(4));
+        c.t.textContent = c.pct ? pct(tot) : fmt(tot);
+        c.b.textContent = '+' + fmt(Math.max(0, v));
+        if (c.cap !== null) {
+          var done = tot >= c.cap - 0.05;
+          c.li.classList.toggle('is-cap', done);
+          c.f.textContent = done ? bn.getAttribute('data-full') : bn.getAttribute('data-left').replace('{v}', pct(c.cap - tot));
+        }
       });
     };
     input.addEventListener('input', function () { touched = true; set(+input.value); });
