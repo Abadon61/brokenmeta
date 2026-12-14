@@ -66,6 +66,7 @@ import wow_guide_seo  # noqa: E402
 import wow_racepick  # noqa: E402
 import wow_racepick_tx  # noqa: E402
 import wow_racebox  # noqa: E402
+import wow_bis_plan  # noqa: E402
 import wow_sets  # noqa: E402
 import wow_dungeon_extras as dgx  # noqa: E402
 import wow_guide_rotation  # noqa: E402
@@ -8735,8 +8736,10 @@ def main() -> None:
                     _wsr = next((r for r in _own_rows if r.get("ws")), None)
                     _wsb = wow_rank_ws.guide_block(lang, _wsr, _wow_ranking, zone_path, _prof_info, zone_fr) if _wsr else None
                     _bis = wow_rank_ws.bis_view(lang, _wsr["spec_id"], _wsb["gear"], zone_fr, zone_path) if _wsb else None      # BiS ranking per slot (bis_slots.py, 2026-12-11)
+                    _plan = wow_bis_plan.view(lang, _wsr["spec_id"], zone_fr, zone_path, _prof_info, _wsb["gear"]) if _wsb else None      # transition set, final BiS set, road (bis_sets.py, 2026-12-13)
                     if _wsb and _quick:
                         _quick = wow_rank_ws.guide_quick(lang, _quick, _wsb, _wsr, _leader, len(_qlist), _rk_data.get("fightLen", 180), _cn, _sn)
+                        wow_bis_plan.faq(lang, _quick, _plan, _cn, _sn)
                     _tkf = PROJECT / "data" / "wow_tanks_wowsims.json"          # tanks: WoWSims' threat next to ours in the "is it a good spec" answer (run_tanks.py)
                     _tkr = [x for x in (json.loads(_tkf.read_text(encoding="utf-8"))["rows"] if _tkf.exists() else []) if any(r["spec_id"] == x["spec"] and r["role"] == "tank" for r in _own_rows)]
                     if _tkr and _quick:
@@ -8753,7 +8756,7 @@ def main() -> None:
                         _quick.insert(_ri if _ri is not None else 4, _ra2)
                     _duo_tank = next((_tank_duo(lang, r) for r in _own_rows if r["role"] == "tank" and r.get("aoe")), None)       # 1 enemy against 5 (sim60 ranking.mjs, 2026-11-28)
                     render("wow_guide_spec.html", _spath, lang, active_nav="wow", active_sub="wow-guides", tx=_gx, wow_ui=_wow_ui, cls=_cls, spec=_s, launch=_launch, lx=wow_launch.TX[lang], dg_spec_key=_dg_spec_key, sim_id=_sim_page_id, class_news=_class_news, duo_tank=_duo_tank,
-                           rbox=_rbox, bis=_bis, quick=_quick, quick_h2=(wow_guide_seo.QA[lang]["h2"].format(cls=_cn, spec=_sn) if _quick else None), wsb=_wsb, wstx=wow_rank_ws.TX[lang], wsr=_wsr,
+                           rbox=_rbox, bis=_bis, plan=_plan, quick=_quick, quick_h2=(wow_guide_seo.QA[lang]["h2"].format(cls=_cn, spec=_sn) if _quick else None), wsb=_wsb, wstx=wow_rank_ws.TX[lang], wsr=_wsr,
                            faq_schema=({"@context": "https://schema.org", "@type": "FAQPage",
                                         "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in _quick]} if _quick else None),
                            rank_info=_rank_info, rotation_steps=_rotation_steps,
@@ -9129,7 +9132,7 @@ def main() -> None:
             _mc = wow_char.TX[lang]
             assert len(_mc["title"]) <= 60 and len(_mc["desc"]) <= 155, (lang, len(_mc["title"]), len(_mc["desc"]))
             _mcgear = {_r["spec_id"]: (wow_rank_ws.page(lang, _r, _i, _wow_ranking, zone_path, _prof_info, zone_fr) or {}).get("gear") for _i, _r in enumerate(_wow_ranking) if _r.get("ws")}
-            _mcv = wow_char.payload(DIST / "assets" / "data" / "wow-char", lang, wt_classes, _wow_ranking, _mcgear, wow_guide_rotation.G60[lang]["stats"], zone_fr, zone_path)
+            _mcv = wow_char.payload(DIST / "assets" / "data" / "wow-char", lang, wt_classes, _wow_ranking, _mcgear, wow_guide_rotation.G60[lang]["stats"], zone_fr, zone_path, _prof_info)
             render("wow_character.html", wow_char.PATH, lang, active_nav="wow", active_sub="wow-mon-personnage", tx=_mc, data_v=_mcv, engine_v=hashlib.sha256((ROOT / "wowsims_web" / "lib.wasm.gz").read_bytes()).hexdigest()[:10], g_title=_mc["title"], g_desc=_mc["desc"],
                    breadcrumb_schema=breadcrumb_schema(_gbase + [(_mc["h1"], canonical_for(wow_char.PATH, lang))]),
                    article_schema=build_article_schema(_mc["h1"], canonical_for(wow_char.PATH, lang), _mc["desc"]))

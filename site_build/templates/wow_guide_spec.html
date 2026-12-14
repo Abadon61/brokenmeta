@@ -3,12 +3,14 @@
 {% import "macros.html" as m %}
 {% import "wow_duo.html" as dm %}
 {% import "wow_race_box.html" as rb %}
+{% import "wow_bis_plan.html" as bp %}
 {% block title %}{{ g_title }}{% endblock %}
 {% block description %}{{ g_desc }}{% endblock %}
 {% block og_type %}article{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="{{ root }}assets/css/wow-talent-matrix.css?v={{ page_css_v('wow-talent-matrix.css') }}">
-{% if rbox %}<link rel="stylesheet" href="{{ root }}assets/css/wow-race-box.css?v={{ page_css_v('wow-race-box.css') }}">{% endif %}
+{% if rbox %}<link rel="stylesheet" href="{{ root }}assets/css/wow-race-box.css?v={{ page_css_v('wow-race-box.css') }}">
+<link rel="stylesheet" href="{{ root }}assets/css/wow-bis-plan.css?v={{ page_css_v('wow-bis-plan.css') }}">{% endif %}
 <script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
 <script type="application/ld+json">{{ article_schema|tojson }}</script>
 {% if faq_schema %}<script type="application/ld+json">{{ faq_schema|tojson }}</script>{% endif %}
@@ -315,15 +317,18 @@
 
 {# ---------------------------------------------------------------- Gear #}
 <section class="gs-tile" id="gs-gear">
-  <div class="gs-th"><h2 class="gs-h2">{{ g60.gear_h2 }}</h2>{% if wsb %}<a class="wsr-ext" href="{{ root }}{{ wsr.page_path }}#rk-gear">{{ wstx.g_fiche }} →</a>{% endif %}</div>
+  <div class="gs-th"><h2 class="gs-h2">{{ plan.h2 if plan else g60.gear_h2 }}</h2>{% if wsb %}<a class="wsr-ext" href="{{ root }}{{ wsr.page_path }}#rk-gear">{{ wstx.g_fiche }} →</a>{% endif %}</div>
   {% if wsb %}
   <div class="wsr" style="--cc: {{ wsr.class_color or '#8a6cff' }}">
-  <p class="rs-hint">{{ wstx.g_gear_p }}</p>
+  {% if plan %}<p class="rs-hint">{{ plan.p }}</p>
+  <div class="bpl">{{ bp.stages(plan) }}</div>{% else %}<p class="rs-hint">{{ wstx.g_gear_p }}</p>{% endif %}
+  {% set plan_slots = ['Tête', 'Cou', 'Épaules', 'Dos', 'Torse', 'Poignets', 'Mains', 'Taille', 'Jambes', 'Pieds', 'Anneau 1', 'Anneau 2', 'Bijou 1', 'Bijou 2', 'Main droite', 'Main gauche', 'Distance'] %}
   {% set slot_fr = {'head': 'Tête', 'neck': 'Cou', 'shoulder': 'Épaules', 'back': 'Dos', 'chest': 'Torse', 'wrist': 'Poignets', 'hands': 'Mains', 'waist': 'Taille', 'legs': 'Jambes', 'feet': 'Pieds', 'ring1': 'Anneau 1', 'ring2': 'Anneau 2', 'trinket1': 'Bijou 1', 'trinket2': 'Bijou 2', 'mh': 'Main droite', 'th': 'Main droite', 'oh': 'Main gauche', 'shield': 'Main gauche', 'held': 'Main gauche', 'rng': 'Distance'} %}
   <div class="axg-armory" id="axArmory"></div>
   <script type="application/json" id="axArmoryData">{"race": {{ wsb.race_key|tojson }}, "sex": 0,
     "t": {{ ({'set': 'Ensemble', 'aria': 'Aperçu 3D du personnage équipé : faites-le tourner en glissant', 'drag': 'Glisser pour tourner', 'tour': 'Visite auto', 'nogl': 'Aperçu 3D indisponible. La liste des pièces reste disponible.', 'pieces': 'pièces', 'model': 'Modèle du jeu'} if fr else {'set': 'Set', 'aria': '3D preview of the equipped character: drag to rotate', 'drag': 'Drag to rotate', 'tour': 'Auto tour', 'nogl': '3D preview unavailable. The item list is still there.', 'pieces': 'items', 'model': 'In-game model'})|tojson }},
-    "items": [{% for g in wsb.gear %}{{ {'slot': slot_fr.get(g.slot_key, g.slot), 'label': g.slot, 'itemId': g.id, 'name': g.name, 'quality': g.q, 'icon': g.icon_name, 'source': (g.src ~ (' — ' if g.src and g.extra else '') ~ (g.extra or '')), 'enchant': (g.ench.name if g.ench else '')}|tojson }}{{ ',' if not loop.last }}{% endfor %}]}</script>
+    "items": [{% if plan %}{% for g in plan.final_items %}{{ {'slot': plan_slots[g.slot_i], 'label': g.slot, 'itemId': g.id, 'name': g.name, 'quality': g.q, 'icon': g.icon_name, 'source': (g.src ~ (' — ' if g.src and g.extra else '') ~ (g.extra or '')), 'enchant': ''}|tojson }}{{ ',' if not loop.last }}{% endfor %}{% else %}{% for g in wsb.gear %}{{ {'slot': slot_fr.get(g.slot_key, g.slot), 'label': g.slot, 'itemId': g.id, 'name': g.name, 'quality': g.q, 'icon': g.icon_name, 'source': (g.src ~ (' — ' if g.src and g.extra else '') ~ (g.extra or '')), 'enchant': (g.ench.name if g.ench else '')}|tojson }}{{ ',' if not loop.last }}{% endfor %}{% endif %}]}</script>
+  {% if plan %}</div><div class="bpl">{{ bp.pairs(plan, root) }}{{ bp.road(plan, root) }}</div><div class="wsr">{% else %}
   <details class="gs-more"><summary>{{ 'Liste détaillée et sources' if fr else 'Detailed list and sources' }}</summary>
   <div class="wsr-gear">
     {% for g in wsb.gear %}
@@ -338,7 +343,8 @@
     </div>{% endfor %}
   </div>
   </details>
-  {% if wsb.sets %}<div class="wsr-sets"><span class="wsr-k">{{ wstx.sets }}</span>{% for x in wsb.sets %}<span class="wsr-chip">{{ x }}</span>{% endfor %}</div>{% endif %}
+  {% endif %}
+  {% if wsb.sets and not plan %}<div class="wsr-sets"><span class="wsr-k">{{ wstx.sets }}</span>{% for x in wsb.sets %}<span class="wsr-chip">{{ x }}</span>{% endfor %}</div>{% endif %}
   </div>
   {% elif lvl60.gear %}
   {% for blk in lvl60.gear %}{% if blk.label %}<h3 class="gs-sub">{{ blk.label }}</h3>{% endif %}
@@ -364,7 +370,8 @@
 </section>
 
 {# ---------------------------------------------------------------- BiS ranking per slot (WoWSims, bis_slots.py, 2026-12-11) #}
-{% if bis %}
+{% if plan %}{{ bp.slots(plan, root) }}
+{% elif bis %}
 <section class="gs-tile" id="gs-bis">
   <div class="gs-th"><h2 class="gs-h2">{{ bis.h2 }}</h2></div>
   <p class="rs-hint">{{ bis.p }}</p>

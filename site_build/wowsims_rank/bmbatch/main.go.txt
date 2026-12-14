@@ -1,0 +1,55 @@
+// bmbatch: many WoWSims fights in one process (the CLI reloads the item database for each one). Copied to <clone>/cmd/bmbatch/main.go by bis_sets.py and built there.
+// stdin: one RaidSimRequest (protojson) per line; stdout: "<line number> <average dps>", in any order. An empty line is answered by "end".
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"runtime"
+	"sync"
+
+	"github.com/wowsims/forever/sim"
+	"github.com/wowsims/forever/sim/core"
+	"github.com/wowsims/forever/sim/core/proto"
+	"google.golang.org/protobuf/encoding/protojson"
+)
+
+func main() {
+	sim.RegisterAll()
+	in := bufio.NewReaderSize(os.Stdin, 1<<20)
+	var mu sync.Mutex
+	var wg sync.WaitGroup
+	slots := make(chan struct{}, runtime.NumCPU()-1)
+	for n := 0; ; n++ {
+		line, err := in.ReadBytes('\n')
+		if err != nil {
+			wg.Wait()
+			return
+		}
+		if len(line) < 3 {
+			wg.Wait()
+			fmt.Println("end")
+			n = -1
+			continue
+		}
+		slots <- struct{}{}
+		wg.Add(1)
+		go func(n int, line []byte) {
+			defer func() { <-slots; wg.Done() }()
+			avg := -1.0
+			func() {
+				defer func() { _ = recover() }()
+				r := &proto.RaidSimRequest{}
+				if (protojson.UnmarshalOptions{DiscardUnknown: true}).Unmarshal(line, r) == nil {
+					if res := core.RunRaidSim(r); res.Error == nil {
+						avg = res.RaidMetrics.Dps.Avg
+					}
+				}
+			}()
+			mu.Lock()
+			fmt.Println(n, avg)
+			mu.Unlock()
+		}(n, line)
+	}
+}

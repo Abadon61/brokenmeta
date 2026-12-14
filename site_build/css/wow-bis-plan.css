@@ -1,0 +1,56 @@
+/* Gear of the DPS guides: transition set, final BiS set, road between them (wow_bis_plan.py). Blue-grey = until then, gold = final. */
+.bpl { --a: #8b8fb5; --t: #7fb4ff; --fin: var(--gold, #ffc867); }
+.bpl-st { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 12px; margin: 18px 0 12px; }
+.bpl-sc { --k: var(--t); padding: 16px 18px 14px; border-radius: var(--r-md); border: 1px solid var(--line); }
+.bpl-sc.is-a { --k: var(--a); } .bpl-sc.is-f { --k: var(--fin); background: linear-gradient(110deg, color-mix(in srgb, var(--fin) 9%, transparent), transparent 65%); }
+.bpl-sc h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--k); }
+.bpl-dps { margin: 2px 0 12px; font-size: 15px; color: var(--text-2); }
+.bpl-dps b { font-family: var(--font-display); font-size: 34px; line-height: 1.1; color: var(--text); font-variant-numeric: tabular-nums; }
+.bpl-hit { display: flex; justify-content: space-between; margin: 0 0 6px; font-size: 14px; color: var(--text-2); }
+.bpl-hit b { color: var(--text); font-variant-numeric: tabular-nums; }
+.bpl-bar { position: relative; display: block; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--text) 10%, transparent); }
+.bpl-bar i { display: block; width: var(--w); height: 100%; border-radius: 4px; background: var(--k); }
+.bpl-bar::after { content: ""; position: absolute; left: min(var(--c), calc(100% - 2px)); top: -3px; width: 2px; height: 14px; background: var(--text); }
+.bpl-sc small { display: block; margin-top: 6px; font-size: 12.5px; color: var(--text-3); }
+.bpl-sum { margin: 0 0 20px; font-size: 15px; color: var(--text-2); } .bpl-sum b { color: var(--fin); }
+.bpl-tab { margin: 18px 0 0; }
+.bpl-h, .bpl-r { display: grid; grid-template-columns: 132px repeat(3, minmax(0, 1fr)); gap: 0 16px; align-items: center; }
+.bpl-h { padding: 0 10px 8px; font-size: 13px; color: var(--text-3); } .bpl-h .is-t { color: var(--t); } .bpl-h .is-f { color: var(--fin); }
+.bpl-r { padding: 9px 10px; border-top: 1px solid var(--line); }
+.bpl-slot { font-size: 14px; color: var(--text-2); } .bpl-slot a { display: block; margin-top: 2px; font-size: 12px; line-height: 1.3; font-weight: 400; color: #7fd9a8; text-decoration: none; } .bpl-slot a:hover { text-decoration: underline; }
+.bpl-keep { font-size: 13.5px; color: var(--text-3); }
+.bpl-it { --q: #9aa3c7; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 11px; align-items: center; }
+.bpl-it.q2, .bpl-keepl .q2 { --q: #1eff00; } .bpl-it.q3, .bpl-keepl .q3 { --q: #4aa3ff; } .bpl-it.q4, .bpl-keepl .q4 { --q: #c77bff; } .bpl-it.q5 { --q: #ff8000; }
+.bpl-ico { width: 36px; height: 36px; border-radius: 7px; overflow: hidden; background: #060930; box-shadow: 0 0 0 1.5px var(--q); }
+.bpl-ico img { display: block; width: 100%; height: 100%; }
+.bpl-b { min-width: 0; } .bpl-name { display: block; color: var(--q); font-size: 15px; line-height: 1.25; text-decoration: none; } .bpl-name:hover { text-decoration: underline; }
+.bpl-src { display: block; margin-top: 1px; font-size: 12.5px; line-height: 1.35; color: var(--text-3); } .bpl-src a { color: var(--text-2); }
+.bpl-c.is-end .bpl-name::after { content: "BiS"; display: inline-block; margin-left: 7px; padding: 0 5px; border-radius: 4px; font-size: 11.5px; line-height: 1.5; color: var(--fin); background: color-mix(in srgb, var(--fin) 14%, transparent); }
+.bpl-ph { margin: 22px 0 2px; font-size: 17px; font-weight: 600; color: var(--text); }
+.bpl-sub { margin: 30px 0 6px; scroll-margin-top: 90px; }
+.bpl-road { position: relative; margin: 14px 0 0; padding: 0; list-style: none; }
+.bpl-road li { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 16px; padding: 0 10px 18px 0; }
+.bpl-road li::before { content: ""; position: absolute; left: 14px; top: 34px; bottom: 2px; width: 2px; background: color-mix(in srgb, var(--fin) 35%, transparent); } .bpl-road li:last-child::before { display: none; }
+.bpl-n { display: grid; place-items: center; width: 30px; height: 30px; margin-top: 3px; border-radius: 50%; border: 1.5px solid var(--fin); color: var(--fin); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bpl-road li.is-mid .bpl-n { border-color: var(--t); color: var(--t); }
+.bpl-rb p { margin: 6px 0 0; max-width: 74ch; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.bpl-g { text-align: right; white-space: nowrap; } .bpl-g b { display: block; font-size: 17px; font-variant-numeric: tabular-nums; color: #6dffb0; } .bpl-g small { font-size: 12.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.is-down .bpl-g b { color: #ff8a9a; } .is-eq .bpl-g b { color: var(--text-2); }
+.bpl-keepl, .bpl-pvp { margin: 10px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.bpl-keepl li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 11px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--text-2); }
+.bpl-keepl img { border-radius: 6px; box-shadow: 0 0 0 1.5px var(--q, #9aa3c7); }
+.bpl-pvp li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+.bpl-me { margin: 22px 0 0; }
+.bpl-tag { padding: 1px 6px; border-radius: 4px; font-style: normal; font-size: 11.5px; color: #b9c8f5; background: rgba(143, 163, 216, .18); }
+@media (max-width: 760px) {
+  .bpl-sc { padding: 13px 13px 11px; } .bpl-dps b { font-size: 27px; } .bpl-st { gap: 8px; }
+  .bpl-st { grid-template-columns: 1fr; } .bpl-sc { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px; } .bpl-dps { margin: 0; } .bpl-hit, .bpl-bar, .bpl-sc small { grid-column: 1 / -1; } .bpl-sc small { margin: 0; } .bpl-c.is-eq { display: none; }
+  .bpl-h { display: none; } .bpl-r { grid-template-columns: 1fr; gap: 8px; padding: 12px 0; }
+  .bpl-slot { font-weight: 600; color: var(--text); }
+  .bpl-c[data-l]::before { content: attr(data-l); display: block; margin-bottom: 4px; font-size: 12.5px; color: var(--t); } .bpl-c.is-f[data-l]::before { color: var(--fin); }
+  .bpl-road li { gap: 12px; padding-right: 0; grid-template-columns: 28px minmax(0, 1fr) auto; } .bpl-n { width: 28px; height: 28px; } .bpl-road li::before { left: 13px; }
+  .bpl-rb p { grid-column: 1 / -1; } .bpl-keepl, .bpl-pvp { grid-template-columns: 1fr; }
+}
+.bpl-rb p + .bpl-it, .bpl-rb p + * > .bpl-it { margin-top: 12px; }
+.bpl-rb .bpl-why { margin-top: 10px; color: var(--text); }
+.bpl-dps b { word-spacing: -.22em; } .bpl-rb .bpl-why { font-weight: 400; }

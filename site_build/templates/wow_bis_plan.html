@@ -1,0 +1,58 @@
+{# Gear of the DPS guides: transition set -> final BiS set (wow_bis_plan.py, 2026-12-13) #}
+{% macro it(x, root, cls='') %}<span class="bpl-it q{{ x.q }} {{ cls }}"><span class="bpl-ico">{% if x.icon %}<img src="{{ x.icon }}" alt="" width="36" height="36" loading="lazy">{% endif %}</span><span class="bpl-b"><a class="bpl-name" href="https://www.wowhead.com/forever/item={{ x.id }}" rel="noopener nofollow" target="_blank">{{ x.name }}</a><span class="bpl-src">{% if x.path %}<a href="{{ root }}{{ x.path }}">{{ x.src }}</a>{% else %}{{ x.src }}{% endif %}{% if x.extra %}{{ ' — ' if x.src }}{{ x.extra }}{% endif %}</span></span></span>{% endmacro %}
+
+{% macro stages(b) %}
+<div class="bpl-st" style="--n:{{ b.stages|length }}">
+  {% for x in b.stages %}
+  <div class="bpl-sc {{ x.cls }}"><h3>{{ x.lab }}</h3><p class="bpl-dps"><b>{{ x.dps }}</b> DPS</p>
+    <p class="bpl-hit"><span>{{ b.t.hit_lab }}</span><b>{{ x.hit }}</b></p><span class="bpl-bar" style="--w:{{ x.w }}%;--c:{{ b.w_c }}%"><i></i></span><small>{{ b.cap }}</small></div>
+  {% endfor %}
+</div>
+<p class="bpl-sum"><b>{{ b.gain }}</b> {{ b.tot }}</p>
+{% endmacro %}
+
+{% macro pairs(b, root) %}
+<div class="bpl-tab">
+  <div class="bpl-h" aria-hidden="true"><span>{{ b.t.c_slot }}</span><span class="is-a">{{ b.t.a_lab }}</span><span class="is-t">{{ b.t.t_lab }}</span><span class="is-f">{{ b.t.f_lab }}</span></div>
+  {% for r in b.rows %}
+  <div class="bpl-r"><span class="bpl-slot">{{ r.slot }}{% if r.ench %}<a href="{{ r.ench.href }}" rel="noopener nofollow" target="_blank">✦ {{ r.ench.name }}</a>{% endif %}</span>
+    {% for c in r.cells %}<div class="bpl-c {{ ('is-a', 'is-t', 'is-f')[loop.index0] }}{{ ' is-end' if c and c != '=' and c.end }}{{ ' is-eq' if c == '=' }}" data-l="{{ (b.t.a_lab, b.t.t_lab, b.t.f_lab)[loop.index0] }}">{% if c == '=' %}<span class="bpl-keep">{{ b.t.eqs }}</span>{% elif c %}{{ it(c, root) }}{% else %}—{% endif %}</div>{% endfor %}
+  </div>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro road(b, root) %}
+{% if b.phases %}
+<h3 class="gs-sub bpl-sub" id="gs-road">{{ b.t.road }}</h3>
+<p class="rs-hint">{{ b.t.road_p }}</p>
+{% for ph in b.phases %}<h4 class="bpl-ph">{{ ph.h }}</h4><p class="rs-hint">{{ ph.p }}</p>
+<ol class="bpl-road">{% for s in ph.steps %}
+  <li class="is-{{ s.cls }}{{ ' is-mid' if s.mid }}"><span class="bpl-n">{{ s.n }}</span>
+    <div class="bpl-rb">{% for x in s.its %}{{ it(x.in, root) }}<p>{{ x.slot }}{% if x.out %}, {{ 'à la place de' if b.t.or == 'ou' else 'instead of' }} {{ x.out }}{% endif %}.{% if x.until %} {{ x.until }}{% endif %}{% if x.partial %} {{ x.partial }}{% endif %}</p>{% endfor %}{% if s.why %}<p class="bpl-why">{{ s.why|join(' ') }}</p>{% endif %}</div>
+    <span class="bpl-g"><b>{{ s.gain }}</b><small>DPS {{ s.dps }}</small></span></li>{% endfor %}
+</ol>{% endfor %}{% endif %}
+{% if b.keep %}
+<h3 class="gs-sub bpl-sub">{{ b.t.keep }}</h3>
+<ul class="bpl-keepl">{% for k in b.keep %}<li class="q{{ k.it.q }}{{ ' is-hit' if k.hit }}"><img src="{{ k.it.icon }}" alt="" width="28" height="28" loading="lazy"><span>{{ k.why }}</span></li>{% endfor %}</ul>{% endif %}
+{% if b.pvp is not none %}
+<h3 class="gs-sub bpl-sub">{{ b.t.pvp }}</h3>
+<p class="rs-hint">{{ b.pvp_p }}</p>
+{% if b.pvp %}<ul class="bpl-pvp">{% for x in b.pvp %}<li>{{ it(x, root) }}<span class="bpl-g"><b>{{ x.delta }}</b><small>{{ x.slot }}, {{ x.rank }}</small></span></li>{% endfor %}</ul>{% endif %}{% endif %}
+<p class="bpl-me"><a class="wg-link" href="{{ root }}wow-forever/mon-personnage/">{{ b.t.me }} →</a></p>
+<details class="gs-more"><summary>{{ b.t.m_t }}</summary><p class="rs-hint">{{ b.method }}</p></details>
+{% endmacro %}
+
+{% macro slots(b, root) %}
+<section class="gs-tile" id="gs-bis">
+  <div class="gs-th"><h2 class="gs-h2">{{ b.t.slots_h2 }}</h2></div>
+  <p class="rs-hint">{{ b.t.slots_p }}</p>
+  <div class="bis-grid">{% for sl in b.slots %}
+    <div class="bis-slot"><div class="bis-sh"><span class="bis-sl">{{ sl.label }}</span><span class="bis-n">{{ sl.n }} {{ b.t.slot_n }}</span></div>
+      <ol class="bis-list">{% for x in sl['items'] %}
+        <li class="bis-it bis-{{ x.cls }} q{{ x.q }}"><span class="bis-ico">{% if x.icon %}<img src="{{ x.icon }}" alt="" width="28" height="28" loading="lazy">{% endif %}</span>
+          <span class="bis-b"><a class="bis-name" href="https://www.wowhead.com/forever/item={{ x.id }}" rel="noopener nofollow" target="_blank">{{ x.name }}</a><span class="bis-src">{% if x.trans %}<em class="bpl-tag">{{ b.t.trans }}</em> {% endif %}{% if x.path %}<a href="{{ root }}{{ x.path }}">{{ x.src }}</a>{% else %}{{ x.src }}{% endif %}{% if x.extra %}{{ ' — ' if x.src }}{{ x.extra }}{% endif %}</span></span>
+          <span class="bis-d">{{ x.delta_txt }}</span></li>{% endfor %}
+      </ol></div>{% endfor %}
+  </div>
+</section>
+{% endmacro %}

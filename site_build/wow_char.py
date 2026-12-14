@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 
+import wow_bis_plan
 import wow_rank_ws
 import wow_stat_bench
 
@@ -52,7 +53,7 @@ TX = {
 }
 
 
-def payload(out_dir, lang, classes, rows, gears, stat_names, zone_fr, zone_path):
+def payload(out_dir, lang, classes, rows, gears, stat_names, zone_fr, zone_path, prof_info):
     """Writes the class files of one language. classes: wt_classes; rows: ranking rows; gears: {ws spec id: gear of wow_rank_ws.page}."""
     out_dir.mkdir(parents=True, exist_ok=True)
     det, _ = wow_rank_ws.load()
@@ -89,10 +90,15 @@ def payload(out_dir, lang, classes, rows, gears, stat_names, zone_fr, zone_path)
             bis = wow_rank_ws.bis_view(lang, spec, gears.get(spec) or [], zone_fr, zone_path, top=99, merge=False)
             cand = {SLOT[s["key"]]: [row(y, kind) for y in s["items"]][:16]
                     for s in (bis or {}).get("slots", [])}
+            road = wow_bis_plan.road(lang, spec, zone_fr, zone_path, prof_info)
+            if road:                              # the sets of the guide come first among the tested items, then the options of its ranking, then the older list
+                for k, l in road.pop("cand").items():
+                    seen = {x[0] for x in l}
+                    cand[k] = (l + [x for x in cand.get(k, []) if x[0] not in seen])[:18]
             bench = wow_stat_bench.view(lang, spec, stat_names, ("", ""), "", "")
             hit = next(k for k in bench["bench"]["series"] if k["stat"] == "hitrtng")
             n, r = rank.get(spec, (None, {}))
-            specs[spec] = {"bis": cand, "cap": hit["cap"], "rank": n, "of": len(rows), "guide": f"wow-forever/guides/{cls}/{r['guide_spec']}/" if r.get("guide_spec") else "",
+            specs[spec] = {"bis": cand, "road": road, "cap": hit["cap"], "school": wow_bis_plan.school(spec), "rank": n, "of": len(rows), "guide": f"wow-forever/guides/{cls}/{r['guide_spec']}/" if r.get("guide_spec") else "",
                            "stats": [[x["stat"], x["label"], STAT_IDX[x["stat"]], x["color"]] for x in bench["rows"]]}
         data = {"cls": cls, "name": info[cls]["name"][lang], "color": info[cls].get("color") or "#8a6cff", "trees": tr, "builds": builds, "specs": specs, "ench": ench}
         (out_dir / f"{cls}.{lang}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
