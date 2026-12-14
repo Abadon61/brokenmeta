@@ -21,30 +21,30 @@
       no_gear: 'Blizzard ne donne pas encore l’équipement de ce personnage. Réessaie après une déconnexion du jeu.', rate_limited: 'Trop de recherches en une heure depuis ta connexion. Réessaie un peu plus tard.', network: 'Le service ne répond pas. Réessaie dans quelques minutes.',
       refused: 'Connexion annulée sur Battle.net.', expired: 'La connexion a expiré. Recommence.', other: 'Blizzard n’a pas répondu correctement. Réessaie dans quelques minutes.' },
     mine: 'Tes personnages', out: 'Se déconnecter', erase: 'Effacer mes données', erase_q: 'Effacer de BrokenMeta ta liste de personnages, tes objectifs et ton historique ?', none: 'Aucun personnage WoW Forever sur ce compte.', stale: 'Mettre la liste à jour', lvl: 'niveau',
-    change: 'Autre personnage', again: 'Actualiser', seen: 'Vu par Blizzard', ilvl: 'niveau d’objet moyen', dps: 'DPS simulé', of: '{p} du build de référence', ref: 'référence', pot: 'potentiel avec le plan ci-dessous', run: 'Lancer l’analyse', run_p: 'Le moteur (6 Mo) se charge une fois, puis les calculs prennent une à trois minutes (environ cinq sur un téléphone).',
-    st: ['Chargement du moteur', 'Ton DPS', 'Enchantements, talents et stats', 'Objets, emplacement par emplacement', 'Mesures fines', 'Terminé'], build: 'Build de référence', set1: 'Spécialisation active', setn: 'Spécialisation',
+    change: 'Autre personnage', again: 'Actualiser', seen: 'Vu par Blizzard', ilvl: 'niveau d’objet moyen', dps: 'DPS simulé', of: '{p} du build de référence', ref: 'référence', pot: 'potentiel avec le plan ci-dessous', run: 'Lancer l’analyse', run_p: 'Le moteur (6 Mo) se charge une fois, puis les calculs prennent deux à quatre minutes (davantage sur un téléphone).',
+    st: ['Chargement du moteur', 'Ton DPS', 'Enchantements, talents et stats', 'Objets, emplacement par emplacement', 'Mesures fines', 'Terminé'], road: 'Ta route vers le BiS', road_p: 'Chaque étape est simulée sur ton personnage avec toutes les étapes d’avant. Le BiS est la finalité de ta spécialisation. Une pièce intermédiaire tient la place en attendant.', road_st: 'Ta route vers le BiS, étape par étape', r_up: 'Active « {s} » ({n} pièces).', r_dn: 'Coupe « {s} » ({n} pièces).', road_wait: 'La route se calcule à la fin de l’analyse.', road_done: 'Tu portes déjà le BiS complet de cette spécialisation.', ph: [['Maintenant', 'Enchantements et talents : rien à farmer.'], ['Avant les raids', 'Donjons, quêtes, artisanat, réputation et marchands. Les pièces marquées BiS ne seront plus changées.'], ['En raid', 'Les dernières pièces, dans l’ordre où elles rapportent le plus.']], tag_b: 'BiS', tag_t: 'Intermédiaire', until: 'À garder jusqu’à {x}.', r_hu: 'Ton toucher passe de {a} à {b}.', r_hd: 'Ton toucher passe de {a} à {b} : c’est prévu, les autres pièces rapportent plus.', r_cap: 'Tes techniques ne ratent plus (8 %).', r_under: 'Tu repasses sous les 8 % : ne l’équipe qu’une fois l’étape suivante prête.', r_early: 'Pas avant les étapes précédentes : équipée aujourd’hui, elle te ferait {v} DPS.', r_tog: 'Garde-les et équipe les {n} le même jour : une par une, tu descendrais jusqu’à {v} DPS.', r_skip: 'Dans le BiS du guide, mais sans gain sur ton personnage : {x}. Garde ce que tu portes.', r_fix: '{n} réglages à faire', r_now: 'Aujourd’hui', r_end: 'Fin de la route', r_hit0: 'Il te manque {v} de toucher avant le plafond de {c}. ', r_hit1: 'La route te fait atteindre ce plafond à l’étape {n}.', r_hit2: 'La route ne remplit pas tout à fait ce plafond : sur ces pièces, les autres stats rapportent plus.', r_hit3: 'Ton toucher est au plafond de {c}. Une pièce qui t’en retire doit apporter plus ailleurs : c’est ce que la route vérifie.', r_weap: 'Ton type d’arme n’est pas celui du set final : les armes ne sont pas dans la route.', build: 'Build de référence', set1: 'Spécialisation active', setn: 'Spécialisation',
     plan: 'Plan d’action', plan_p: 'Un gain par ligne, mesuré sur ton personnage, du plus fort au plus faible. Les gains ne s’additionnent pas exactement.', kinds: { dungeon: 'Donjons', raid: 'Raids', craft: 'Artisanat', rep: 'Réputation', pvp: 'JcJ', quest: 'Quêtes', vendor: 'Marchands', fix: 'Enchantements et talents' },
     empty: 'Aucun gain mesurable avec ces filtres : ton équipement fait aussi bien que tout ce que nous avons testé.', aim: 'Viser', aimed: 'Visé', instead: 'à la place de {x}', ench: 'Enchantement', ench_none: 'sans enchantement', ench_now: 'au lieu de {x}', tal: 'Talents du build {x}', tal_p: '{n} points à déplacer, détail plus bas', buildpc: 'pièce du build de référence',
     goals: 'Objectifs', done: 'fait', noise: 'Écarts de moins de {n} DPS ignorés (marge du calcul).', slot: 'Emplacement', worn: 'Équipé', empty_slot: 'Emplacement vide', miss: 'Enchantement manquant', tested: 'Testés sur ton personnage', wait: 'Les objets de cet emplacement s’affichent dès que le calcul les atteint.', notest: 'Aucun objet à tester ici.', equal: 'Rien de mieux parmi les objets testés.',
     stats: 'Tes stats', stats_p: 'Ce que rapportent 40 points de plus de chaque stat, sur ton personnage avec les améliorations de raid habituelles.', hit: 'Toucher', cap: 'plafond {v}', left: 'Il te manque {v}, soit {p} points de toucher.', full: 'Plafond atteint : un point de toucher de plus ne rapporte presque rien.', c8: 'Passé 8 %, tes techniques ne ratent plus et le toucher n’aide plus qu’un peu, jusqu’à {v}.', ok8: 'Tes techniques ne ratent plus. Le toucher aide encore un peu, jusqu’à {v}.', d8: 'Passé 8 %, tes techniques ne ratent plus ; tes coups automatiques à deux armes profitent du toucher jusqu’à {v}.', okd: 'Tes techniques ne ratent plus. Tes coups automatiques à deux armes profitent du toucher jusqu’à {v}.', sameW: 'Seules les armes du même type (une main ou deux mains) sont comparées.', sheet: 'Fiche en jeu', sheet_p: 'Sans les améliorations de raid, telle que Blizzard la donne.',
     tals: 'Tes talents face au build {x}', same: 'Tes talents sont ceux du build.', less: 'à prendre', more: 'en trop', both: 'commun', hist: 'Progression', ahist: 'DPS simulé à chaque analyse',
     low: 'Les calculs de DPS concernent le niveau 60. D’ici là, voici ton équipement et tes talents ; le guide te donne la suite.', heal: 'Les soins et la menace ne sont pas simulés ici. Voici ton équipement, ses enchantements manquants et tes talents ; tu peux aussi choisir un build DPS de ta classe.', guide: 'Ouvrir le guide', weak: 'Emplacements à revoir en premier', weak_p: 'Classés par niveau d’objet, puisqu’il n’y a pas de simulation ici.',
-    labels: { strength: 'Force', agility: 'Agilité', stamina: 'Endurance', intellect: 'Intelligence', spirit: 'Esprit', attack_power: 'Puissance d’attaque', ranged_attack_power: 'Puissance à distance', spell_power: 'Puissance des sorts', spell_healing: 'Soins', health: 'Points de vie', armor: 'Armure', defense: 'Défense' }, pts: 'points', for40: 'pour 40 points', err: 'Le calcul s’est arrêté : ', ranked: 'n° {n} sur {o} au classement DPS', nav: ['Équipement', 'Plan d’action', 'Objectifs', 'Stats', 'Talents', 'Progression'], nav_l: 'Sections du profil', nav_w: 'À revoir', n_plan: '{n} améliorations trouvées', n_tal: '{n} points à déplacer'
+    labels: { strength: 'Force', agility: 'Agilité', stamina: 'Endurance', intellect: 'Intelligence', spirit: 'Esprit', attack_power: 'Puissance d’attaque', ranged_attack_power: 'Puissance à distance', spell_power: 'Puissance des sorts', spell_healing: 'Soins', health: 'Points de vie', armor: 'Armure', defense: 'Défense' }, pts: 'points', for40: 'pour 40 points', err: 'Le calcul s’est arrêté : ', ranked: 'n° {n} sur {o} au classement DPS', nav: ['Équipement', 'Plan d’action', 'Route BiS', 'Objectifs', 'Stats', 'Talents', 'Progression'], nav_l: 'Sections du profil', nav_w: 'À revoir', n_plan: '{n} améliorations trouvées', n_tal: '{n} points à déplacer'
   } : {
     load: 'Reading the character from Battle.net…', slots: ['Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Wrists', 'Hands', 'Waist', 'Legs', 'Feet', 'Ring 1', 'Ring 2', 'Trinket 1', 'Trinket 2', 'Main hand', 'Off hand', 'Ranged'],
     e: { not_found: 'Character not found. Check the region and the spelling; if it exists, it must be level 10 or more, have logged out once, and sharing with third-party sites must be on in your Battle.net account.', bad_name: 'Type the character’s first and last name, for example “Judgement Judy”.',
       no_gear: 'Blizzard does not give this character’s gear yet. Try again after logging out of the game.', rate_limited: 'Too many lookups in an hour from your connection. Try again a little later.', network: 'The service is not answering. Try again in a few minutes.',
       refused: 'Login cancelled on Battle.net.', expired: 'The login expired. Start again.', other: 'Blizzard did not answer correctly. Try again in a few minutes.' },
     mine: 'Your characters', out: 'Log out', erase: 'Erase my data', erase_q: 'Erase your character list, goals and history from BrokenMeta?', none: 'No WoW Forever character on this account.', stale: 'Update the list', lvl: 'level',
-    change: 'Another character', again: 'Refresh', seen: 'Seen by Blizzard', ilvl: 'average item level', dps: 'Simulated DPS', of: '{p} of the reference build', ref: 'reference', pot: 'potential with the plan below', run: 'Run the analysis', run_p: 'The engine (6 MB) loads once, then the maths take one to three minutes (about five on a phone).',
-    st: ['Loading the engine', 'Your DPS', 'Enchants, talents and stats', 'Items, slot by slot', 'Fine measures', 'Done'], build: 'Reference build', set1: 'Active spec', setn: 'Spec',
+    change: 'Another character', again: 'Refresh', seen: 'Seen by Blizzard', ilvl: 'average item level', dps: 'Simulated DPS', of: '{p} of the reference build', ref: 'reference', pot: 'potential with the plan below', run: 'Run the analysis', run_p: 'The engine (6 MB) loads once, then the maths take two to four minutes (longer on a phone).',
+    st: ['Loading the engine', 'Your DPS', 'Enchants, talents and stats', 'Items, slot by slot', 'Fine measures', 'Done'], road: 'Your road to BiS', road_p: 'Each step is simulated on your character with every step before it. The BiS is where your spec is heading. A stepping stone holds the slot until then.', road_st: 'Your road to BiS, step by step', r_up: 'Turns on “{s}” ({n} pieces).', r_dn: 'Turns off “{s}” ({n} pieces).', road_wait: 'The road is worked out at the end of the analysis.', road_done: 'You already wear the full BiS of this spec.', ph: [['Now', 'Enchants and talents: nothing to farm.'], ['Before raids', 'Dungeons, quests, crafting, reputation and vendors. Pieces marked BiS will not be changed again.'], ['In raids', 'The last pieces, in the order they bring the most.']], tag_b: 'BiS', tag_t: 'Stepping stone', until: 'Keep it until {x}.', r_hu: 'Your hit goes from {a} to {b}.', r_hd: 'Your hit goes from {a} to {b}: that is expected, the other pieces bring more.', r_cap: 'Your abilities stop missing (8%).', r_under: 'You fall back under 8%: only equip it once the next step is ready.', r_early: 'Not before the steps above: equipped today, it would do {v} DPS.', r_tog: 'Keep them and equip all {n} the same day: one by one, you would go as low as {v} DPS.', r_skip: 'In the guide’s BiS, but no gain on your character: {x}. Keep what you wear.', r_fix: '{n} things to fix', r_now: 'Today', r_end: 'End of the road', r_hit0: 'You are {v} hit short of the {c} cap. ', r_hit1: 'The road reaches that cap at step {n}.', r_hit2: 'The road does not quite fill that cap: on these pieces, other stats bring more.', r_hit3: 'Your hit is at the {c} cap. A piece that takes some away has to bring more elsewhere: that is what the road checks.', r_weap: 'Your weapon type is not the one of the final set: weapons are left out of the road.', build: 'Reference build', set1: 'Active spec', setn: 'Spec',
     plan: 'Action plan', plan_p: 'One gain per line, measured on your character, biggest first. The gains do not add up exactly.', kinds: { dungeon: 'Dungeons', raid: 'Raids', craft: 'Crafted', rep: 'Reputation', pvp: 'PvP', quest: 'Quests', vendor: 'Vendors', fix: 'Enchants and talents' },
     empty: 'No measurable gain with these filters: your gear does as well as everything we tested.', aim: 'Aim for it', aimed: 'Aimed', instead: 'instead of {x}', ench: 'Enchant', ench_none: 'no enchant', ench_now: 'instead of {x}', tal: 'Talents of the {x} build', tal_p: '{n} points to move, details below', buildpc: 'piece of the reference build',
     goals: 'Goals', done: 'done', noise: 'Gaps under {n} DPS are ignored (margin of the maths).', slot: 'Slot', worn: 'Worn', empty_slot: 'Empty slot', miss: 'Missing enchant', tested: 'Tested on your character', wait: 'The items of this slot show up as soon as the maths reach them.', notest: 'No item to test here.', equal: 'Nothing better among the tested items.',
     stats: 'Your stats', stats_p: 'What 40 more points of each stat bring, on your character with the usual raid buffs.', hit: 'Hit', cap: 'cap {v}', left: 'You are {v} short, {p} hit rating.', full: 'Cap reached: one more point of hit brings almost nothing.', c8: 'Past 8%, your abilities stop missing and hit only helps a little, up to {v}.', ok8: 'Your abilities no longer miss. Hit still helps a little, up to {v}.', d8: 'Past 8%, your abilities stop missing; your dual-wield auto attacks use hit up to {v}.', okd: 'Your abilities no longer miss. Your dual-wield auto attacks use hit up to {v}.', sameW: 'Only weapons of the same kind (one-handed or two-handed) are compared.', sheet: 'In-game sheet', sheet_p: 'Without raid buffs, as Blizzard gives it.',
     tals: 'Your talents against the {x} build', same: 'Your talents are those of the build.', less: 'to take', more: 'extra', both: 'shared', hist: 'Progress', ahist: 'Simulated DPS at each analysis',
     low: 'The DPS maths cover level 60. Until then, here are your gear and talents; the guide gives you what comes next.', heal: 'Healing and threat are not simulated here. Here are your gear, its missing enchants and your talents; you can also pick a DPS build of your class.', guide: 'Open the guide', weak: 'Slots to look at first', weak_p: 'By item level, as there is no simulation here.',
-    labels: { strength: 'Strength', agility: 'Agility', stamina: 'Stamina', intellect: 'Intellect', spirit: 'Spirit', attack_power: 'Attack power', ranged_attack_power: 'Ranged attack power', spell_power: 'Spell power', spell_healing: 'Healing', health: 'Health', armor: 'Armor', defense: 'Defense' }, pts: 'points', for40: 'for 40 points', err: 'The maths stopped: ', ranked: 'no. {n} of {o} in the DPS ranking', nav: ['Gear', 'Action plan', 'Goals', 'Stats', 'Talents', 'Progress'], nav_l: 'Profile sections', nav_w: 'To review', n_plan: '{n} upgrades found', n_tal: '{n} points to move'
+    labels: { strength: 'Strength', agility: 'Agility', stamina: 'Stamina', intellect: 'Intellect', spirit: 'Spirit', attack_power: 'Attack power', ranged_attack_power: 'Ranged attack power', spell_power: 'Spell power', spell_healing: 'Healing', health: 'Health', armor: 'Armor', defense: 'Defense' }, pts: 'points', for40: 'for 40 points', err: 'The maths stopped: ', ranked: 'no. {n} of {o} in the DPS ranking', nav: ['Gear', 'Action plan', 'BiS road', 'Goals', 'Stats', 'Talents', 'Progress'], nav_l: 'Profile sections', nav_w: 'To review', n_plan: '{n} upgrades found', n_tal: '{n} points to move'
   };
   const CLS = { 1: 'warrior', 2: 'paladin', 3: 'hunter', 4: 'rogue', 5: 'priest', 7: 'shaman', 8: 'mage', 9: 'warlock', 11: 'druid' };
   const RACE = { 1: 'Human', 2: 'Orc', 3: 'Dwarf', 4: 'NightElf', 5: 'Undead', 6: 'Tauren', 7: 'Gnome', 8: 'Troll', 95: 'HighOrderSkyborne', 96: 'WindshaperSkyborne' };
@@ -102,7 +102,7 @@
     S = { c, data, key: region + ':' + c.slug, gi: Math.max(0, c.groups.findIndex((g) => g.active)), build: null, sel: 14, filter: new Set(), res: null };
     // a faction only sees what it can get, and its own vendors
     const side = c.faction === 'HORDE' ? 2 : 1;
-    for (const s of Object.values(data.specs)) for (const k in s.bis) s.bis[k] = s.bis[k].filter((r) => !r[7] || r[7] === side).map((r) => Array.isArray(r[4]) ? Object.assign(r.slice(), { 4: r[4][side - 1] }) : r).slice(0, 9);
+    for (const s of Object.values(data.specs)) for (const k in s.bis) s.bis[k] = s.bis[k].filter((r) => !r[7] || r[7] === side).map((r) => Array.isArray(r[4]) ? Object.assign(r.slice(), { 4: r[4][side - 1] }) : r).slice(0, 12);
     S.gear = Array(17).fill(null);
     for (const it of c.items) { const i = IDX[it.slot]; if (i == null) continue; const m = ITEMS.i[it.id] || ['', 0, 0]; S.gear[i] = Object.assign({}, it, { icon: m[0] || BLANK[i], lv: it.ilvl || m[1], fl: m[2], known: !!ITEMS.i[it.id], qn: QN[it.q] == null ? 1 : QN[it.q], sfx: (it.bonus || []).find((b) => ITEMS.sfx.includes(b)) || 0 }); }
     if (push) history.pushState(null, '', '?' + new URLSearchParams({ region, c: c.slug }));
@@ -165,7 +165,7 @@
       R.step = 1; paintRun();
       const st = await Engine.one(Engine.pool[0], { stats: true, req: (({ raid, encounter }) => ({ raid, encounter }))(request(null, 1)) });
       const pl = st.raidStats && st.raidStats.parties[0].players[0];
-      R.sheet = pl ? pl.finalStats : null;
+      R.sheet = pl ? pl.finalStats : null; R.sets = pl && pl.sets || [];
       // coarse pass on every item, fine pass on everything that decides the plan
       jobs.push(J('base', null, N2, { must: 1 }), J('base1', null, N1, { must: 1 }), J('ref', { ref: 1 }, N2));
       for (const x of spec.stats) jobs.push(J('stat', { stat: x[2] }, N2, { id: x[0] }));
@@ -207,12 +207,84 @@
       const best = plan(new Set()), ch = { items: {}, ench: {} };
       for (const x of best) { if (x.k === 'item') ch.items[x.i] = x.id; else if (x.k === 'ench') ch.ench[x.i] = x.id; else ch.tal = b.talents; }
       if (best.length) { const j = J('pot', ch, N2); await Engine.all([j], alive, () => {}); if (!alive()) return; if (j.dps > R.base) R.pot = j.dps; }
+      R.road = await makeRoad(alive, (n) => { R.sub = T.road_st; done = total; total += n * N2; R.p = Math.min(0.99, done / total); paintRun(); }, each);
+      if (!alive()) return;
       R.step = 5; R.p = 1;
       const a = Store.of(s.key), t = s.c.seen || Date.now(), last = a.hist[a.hist.length - 1];
       if (last && last[0] === t && last[2] === b.id) last[1] = Math.round(R.base); else a.hist.push([t, Math.round(R.base), b.id]);
       a.hist = a.hist.slice(-60); Store.save();
       paint();
     } catch (e) { if (alive()) { console.error(e); R.err = e.message; paintRun(); } }
+  }
+
+  /* ---------- the road: today's gear -> fixes -> pieces without raiding -> raid pieces of the final set. Every step is a fight with all the steps before it. ---------- */
+  const hitNow = (st) => { const p = st.pseudoStats, sc = S.data.specs[S.build.spec].school; return p[sc === 'spell' ? 13 : sc === 'ranged' ? 24 : 12]; };
+  async function makeRoad(alive, more, each) {
+    const R = S.res, sp = S.data.specs[S.build.spec], rd = sp.road; if (!rd) return null;
+    const side = S.c.faction === 'HORDE' ? 2 : 1, rows = {};
+    for (const l of Object.values(sp.bis)) for (const r of l) rows[r[0]] = r;
+    const mine = (id) => id && !rows[id] && rd.twin[id] && rows[rd.twin[id]] ? rd.twin[id] : id;
+    const F = rd.f.map(mine), two = isTwo(), fTwo = !F[15], weap = two === fTwo, worn = S.gear.map((g) => g && g.id);
+    const pairs = [[10, 11], [12, 13]];
+    for (const [a, b] of pairs) if ((worn[a] && worn[a] === F[b]) || (worn[b] && worn[b] === F[a])) [F[a], F[b]] = [F[b], F[a]];
+    const g0 = (i, id) => { const x = (R.item[i] || {})[id]; return x ? x.g : null; };
+    const out = { weap, steps: [], early: 0 }, fix = plan(new Set(['fix']));
+    let ch = { items: {}, ench: {} };
+    for (const x of fix) { if (x.k === 'ench') ch.ench[x.i] = x.id; else ch.tal = S.build.talents; }
+    const copy = () => ({ items: Object.assign({}, ch.items), ench: Object.assign({}, ch.ench), tal: ch.tal });
+    const raid = [], pre = [];
+    for (let i = 0; i < 17; i++) {
+      if (!F[i] || worn[i] === F[i] || (i >= 14 && i < 16 && !weap) || !rows[F[i]]) continue;
+      if (rows[F[i]][6] !== 'raid') { pre.push({ i, id: F[i], bis: 1, g: g0(i, F[i]) }); continue; }
+      raid.push({ i, id: F[i], bis: 1, g: g0(i, F[i]) });
+      const t = rows[mine(rd.t[i])];          // the best no-raid set of the guide holds the slot until then
+      if (t && t[0] !== F[i] && t[6] !== 'raid' && !worn.includes(t[0]) && !F.includes(t[0]) && !pre.some((x) => x.id === t[0])) pre.push({ i, id: t[0], bis: 0, g: g0(i, t[0]), until: F[i] });
+    }
+    const at0 = (i) => { const n = (rd.order0 || []).indexOf(i); return n < 0 ? 99 : n; };
+    pre.sort((a, b) => ((b.g || 0) > 0) - ((a.g || 0) > 0) || ((a.g || 0) > 0 ? b.g - a.g : at0(a.i) - at0(b.i)));
+    const pos = (i) => { const n = rd.order.indexOf(i); return n < 0 ? 99 : n; };
+    raid.sort((a, b) => pos(a.i) - pos(b.i));
+    const seen = new Map();
+    const measure = async (list) => {
+      const js = [];                               // a prefix already fought is not fought again
+      list.forEach((s) => { ch.items[s.i] = s.id; const key = JSON.stringify(ch); if (!seen.has(key)) { const j = { k: 'road', n: N2, req: request(copy(), N2) }; seen.set(key, j); js.push(j); } s.j = seen.get(key); });
+      more(js.length);
+      await Engine.all(js, alive, each); if (!alive()) return;
+      await Promise.all(js.map(async (j, n) => { try { const st = await Engine.one(Engine.pool[n % Engine.pool.length], { stats: true, req: { raid: j.req.raid, encounter: j.req.encounter } }); const pl = st.raidStats.parties[0].players[0]; j.hit = hitNow(pl.finalStats); j.sets = pl.sets || []; } catch (e) { j.hit = null; } }));
+      for (const s of list) { s.dps = s.j.dps; s.hit = s.j.hit; s.sets = s.j.sets; }
+    };
+    const start = { fix, dps: R.base, hit: R.sheet ? hitNow(R.sheet) : null, sets: R.sets };
+    out.hit0 = start.hit;
+    if (fix.length) { more(1); const j = { k: 'road', n: N2, req: request(copy(), N2) }; await Engine.all([j], alive, each); start.dps = j.dps; }
+    if (!alive()) return null;
+    // pieces that lose DPS on their own go with the ones that pay them back: one step, worn the same day
+    const bundle = (list, from) => {
+      const out = []; let l = [], acc = 0, low = 0, h0 = from.hit, d0 = from.dps, s0 = from.sets;
+      for (const s of list) { l.push(s); acc = s.dps - d0; if (acc >= -R.thr) { out.push({ l, d: acc, low, h0, s0, dps: s.dps, hit: s.hit, sets: s.sets }); l = []; low = 0; h0 = s.hit; d0 = s.dps; s0 = s.sets; } else low = Math.min(low, acc); }
+      return { out, left: l };
+    };
+    let base = {};
+    const undo = (list) => { for (const s of list) if (s.i in base) ch.items[s.i] = base[s.i]; else delete ch.items[s.i]; };
+    const settle = async (list) => {              // measured in order, then without what does not pay
+      let l = list, last = [];
+      for (let k = 0; k < 4; k++) {
+        await measure(l); if (!alive()) return null;
+        const x = bundle(l, from), drop = [...x.left, ...x.out.filter((g) => g.l.length === 1 && !g.l[0].bis && g.d < R.thr).map((g) => g.l[0])];
+        if (!drop.length) return { steps: x.out, last };
+        last.push(...x.left); undo(l); l = l.filter((s) => !drop.includes(s));
+      }
+      await measure(l); return { steps: bundle(l, from).out, last };
+    };
+    let from = start;
+    const A = await settle(pre); if (!A) return null;
+    from = A.steps.length ? A.steps[A.steps.length - 1] : start;
+    base = Object.assign({}, ch.items);           // the raid half starts from what the first one put on
+    const C = await settle([...raid, ...A.last.filter((s) => s.bis)]); if (!C) return null;
+    for (const [ph, l] of [[1, A.steps], [2, C.steps]]) for (const g of l) { g.ph = ph; for (const s of g.l) s.row = rows[s.id]; out.steps.push(g); }
+    out.skip = C.last.map((s) => rows[s.id][1]);
+    const prev = out.steps[out.steps.length - 1] || start;
+    out.fix = fix; out.fixDps = start.dps; out.end = prev.dps; out.hit1 = prev.hit; out.rows = rows; out.F = F;
+    return out;
   }
 
   // the rows of the plan: one item per slot (two rings or trinkets never the same), enchants, talents
@@ -253,14 +325,14 @@
       + '<div class="mc-body"><svg class="mc-ring" viewBox="0 0 400 400" aria-hidden="true"><g class="r1"><circle cx="200" cy="200" r="190" pathLength="72" stroke-dasharray=".7 .3"/></g><circle class="rv" id="mcArc" cx="200" cy="200" r="172" pathLength="100" stroke-dasharray="0 100"/><circle class="r3" cx="200" cy="200" r="172"/></svg>'
       + (c.media.full ? '<img class="mc-full" src="' + esc(c.media.full) + '" alt="' + esc(c.name + ' ' + c.surname) + '">' : c.media.avatar ? '<img class="mc-av" src="' + esc(c.media.avatar) + '" alt="">' : '') + '</div>'
       + '<div class="mc-col is-r">' + RIGHT.map(socket).join('') + '</div><div class="mc-low">' + LOW.map(socket).join('') + '</div><svg class="mc-wires" aria-hidden="true"></svg></section>'
-      + '<div class="mc-two"><section class="mc-plan" id="mcPlan"></section><aside class="mc-slot" id="mcSlot"></aside></div><section class="mc-stats" id="mcStats"></section><section class="mc-tal" id="mcTal"></section><section class="mc-hist" id="mcHist"></section>';
+      + '<div class="mc-two"><section class="mc-plan" id="mcPlan"></section><aside class="mc-slot" id="mcSlot"></aside></div><section class="mc-road" id="mcRoad"></section><section class="mc-stats" id="mcStats"></section><section class="mc-tal" id="mcTal"></section><section class="mc-hist" id="mcHist"></section>';
     $('.mc-full') && $('.mc-full').addEventListener('error', (e) => e.target.remove());
     if (S.sel == null || !S.gear[S.sel]) S.sel = 0;
     paintTalents(); paintStats(); paintHist(); paintRun(); wires(); paintNav(); stick();
   }
 
   let tick = 0;
-  function paintRun() { if (tick) return; tick = requestAnimationFrame(() => { tick = 0; if (!S || view.hidden) return; paintTop(); paintSockets(); paintPlan(); paintSlot(); if (!S.res || S.res.step === 5 || S.res.step === 2) paintStats(); }); }
+  function paintRun() { if (tick) return; tick = requestAnimationFrame(() => { tick = 0; if (!S || view.hidden) return; paintTop(); paintSockets(); paintPlan(); paintRoad(); paintSlot(); if (!S.res || S.res.step === 5 || S.res.step === 2) paintStats(); }); }
 
   function paintTop() {
     const el = $('#mcRun'), R = S.res;
@@ -269,7 +341,7 @@
     const spec = S.data.specs[S.build.spec], share = R.base && R.ref ? R.base / R.ref : 0, max = Math.max(R.ref || 0, R.pot || 0, R.base || 0) || 1, N = 48, on = Math.round(N * (R.base || 0) / max), po = Math.round(N * (R.pot || 0) / max), rf = Math.round(N * (R.ref || 0) / max);
     el.innerHTML = '<div class="mc-dps"><b class="nums">' + (R.base ? nf(R.base) : '…') + '</b><span>' + T.dps + (share ? '<br>' + T.of.replace('{p}', pc(100 * share)) : '') + '</span></div>'
       + '<div class="mc-bar"><div class="mc-cells" aria-hidden="true">' + Array.from({ length: N }, (_, i) => '<i class="' + (i < on ? 'a' : i < po ? 'b' : '') + (R.ref && i === Math.min(N - 1, rf - 1) ? ' r' : '') + '"></i>').join('') + '</div><p>' + (R.ref ? '<span><i class="k r"></i>' + T.ref + ' ' + nf(R.ref) + '</span>' : '') + (R.pot ? '<span><i class="k b"></i>' + T.pot + ' ' + nf(R.pot) + '</span>' : '') + (spec.rank ? '<span>' + esc(buildName()) + ', ' + T.ranked.replace('{n}', spec.rank).replace('{o}', spec.of) + '</span>' : '') + '</p></div>'
-      + (R.err ? '<p class="mc-msg is-bad">' + T.err + esc(R.err) + '</p>' : R.step < 5 ? '<p class="mc-prog" role="status"><i style="transform:scaleX(' + R.p.toFixed(3) + ')"></i><span>' + T.st[R.step] + '</span><b class="nums">' + Math.round(R.p * 100) + (fr ? ' %' : '%') + '</b></p>' : '');
+      + (R.err ? '<p class="mc-msg is-bad">' + T.err + esc(R.err) + '</p>' : R.step < 5 ? '<p class="mc-prog" role="status"><i style="transform:scaleX(' + R.p.toFixed(3) + ')"></i><span>' + (R.sub || T.st[R.step]) + '</span><b class="nums">' + Math.round(R.p * 100) + (fr ? ' %' : '%') + '</b></p>' : '');
     const arc = $('#mcArc'); if (arc) arc.style.strokeDasharray = (100 * Math.min(1, share)).toFixed(1) + ' 100';
   }
 
@@ -311,8 +383,45 @@
     paintNav();
   }
 
+  function paintRoad() {
+    const el = $('#mcRoad'); if (!el) return;
+    const R = S.res, sp = S.build && S.data.specs[S.build.spec];
+    el.hidden = !sp || !sp.road; if (el.hidden) return;
+    const r = R && R.road;
+    if (!r) { if (R && R.step === 5) { el.hidden = true; return; } const h = '<h2>' + T.road + '</h2><p class="mc-sub">' + T.road_wait + '</p>'; if (el.innerHTML !== h) el.innerHTML = h; return; }
+    if (el.dataset.run === String(run)) return;
+    el.dataset.run = run;
+    const cap = sp.school === 'spell' ? sp.cap : 8, steps = r.steps, reach = steps.findIndex((s) => s.hit != null && s.hit >= cap - 0.05), a = Store.of(S.key);
+    let txt = '';
+    if (r.hit0 != null && cap) txt = r.hit0 < cap - 0.05 ? T.r_hit0.replace('{v}', pc(cap - r.hit0)).replace('{c}', pc(cap)) + (reach >= 0 ? T.r_hit1.replace('{n}', reach + 1) : T.r_hit2) : T.r_hit3.replace('{c}', pc(cap));
+    const line = (g, n) => {
+      const why = [], phys = sp.school !== 'spell', one = g.l.length === 1 && g.l[0];
+      if (!one) why.push(T.r_tog.replace('{n}', g.l.length).replace('{v}', sg(g.low)));
+      else if (n && one.g != null && one.g < -R.thr && g.d > 0) why.push(T.r_early.replace('{v}', sg(one.g)));
+      if (g.h0 != null && g.hit != null && Math.abs(g.hit - g.h0) > 0.05) {
+        const under = phys && g.h0 >= 7.95 && g.hit < 7.95;
+        why.push((g.hit > g.h0 || under ? T.r_hu : T.r_hd).replace('{a}', pc(g.h0)).replace('{b}', pc(g.hit)));
+        if (phys && g.h0 < 7.95 && g.hit >= 7.95) why.push(T.r_cap); else if (under) why.push(T.r_under);
+      }
+      const cnt = (l) => { const m = {}; for (const x of l || []) { const q = /^(.+) \((\d+)pc\)$/.exec(x); if (q) m[q[1]] = Math.max(m[q[1]] || 0, +q[2]); } return m; }, A = cnt(g.s0), Z = cnt(g.sets);
+      for (const k of new Set([...Object.keys(A), ...Object.keys(Z)])) { const x = A[k] || 0, y = Z[k] || 0; if (x !== y) why.push((y > x ? T.r_up : T.r_dn).replace('{s}', esc(k)).replace('{n}', Math.max(x, y))); }
+      const its = g.l.map((s) => {
+        const x = s.row, w = S.gear[s.i], src = [x[3], x[4]].filter(Boolean).map(esc).join(', '), k = 'i' + s.id;
+        return '<div class="mc-ri"><img src="' + ico((ITEMS.i[s.id] || [''])[0] || BLANK[s.i]) + '" alt="" width="40" height="40"><div><b><a class="q' + x[2] + '" href="' + wh('item', s.id) + '" target="_blank" rel="noopener nofollow">' + esc(x[1]) + '</a> <em class="' + (s.bis ? 'is-b' : 'is-t') + '">' + (s.bis ? T.tag_b : T.tag_t) + '</em></b><small>' + T.slots[s.i] + (src ? ' · ' + (x[5] ? '<a href="' + root + x[5] + '">' + src + '</a>' : src) : '') + (w ? '. ' + T.worn + ' : ' + esc(w.name) : '') + '</small>' + (s.bis ? '' : '<small>' + T.until.replace('{x}', esc(r.rows[s.until][1])) + '</small>') + '</div><button type="button" class="mc-aim" data-goal="' + k + '" aria-pressed="' + !!a.goals[k] + '">' + (a.goals[k] ? T.aimed : T.aim) + '</button></div>';
+      }).join('');
+      return '<li class="' + (g.l.some((s) => s.bis) ? 'is-b' : 'is-t') + '"><span class="mc-no">' + (n + 1) + '</span><div class="mc-rb">' + its + (why.length ? '<p>' + why.join(' ') + '</p>' : '') + '</div><strong class="nums ' + (g.d > R.thr ? '' : 'is-flat') + '">' + (Math.abs(g.d) <= R.thr ? '≈ 0' : sg(g.d)) + '<small>' + nf(g.dps) + ' DPS</small></strong></li>';
+    };
+    const phase = (ph, body) => body ? '<div class="mc-ph"><h3>' + T.ph[ph][0] + '</h3><p>' + T.ph[ph][1] + '</p>' + body + '</div>' : '';
+    const list = (ph) => { const l = steps.map((s, n) => s.ph === ph ? line(s, n) : '').join(''); return l && '<ol>' + l + '</ol>'; };
+    const fixes = r.fix.length ? '<p class="mc-fix"><a href="#mcPlan">' + (r.fix.length > 1 ? T.r_fix.replace('{n}', r.fix.length) : T.r_fix.replace('{n}', 1).replace(fr ? 'réglages' : 'things', fr ? 'réglage' : 'thing')) + '</a> <b class="nums">' + sg(r.fixDps - R.base) + ' DPS</b></p>' : '';
+    el.innerHTML = '<h2>' + T.road + '</h2><p class="mc-sub">' + T.road_p + '</p>'
+      + (steps.length || fixes ? '<div class="mc-rs"><p><span>' + T.r_now + '</span><b class="nums">' + nf(R.base) + '</b><small>DPS' + (r.hit0 != null ? ', ' + T.hit.toLowerCase() + ' ' + pc(r.hit0) : '') + '</small></p><i aria-hidden="true"></i><p class="is-end"><span>' + T.r_end + '</span><b class="nums">' + nf(r.end || r.fixDps) + '</b><small>DPS' + (r.hit1 != null ? ', ' + T.hit.toLowerCase() + ' ' + pc(r.hit1) : '') + '</small></p></div>' + (txt ? '<p class="mc-rt">' + txt + '</p>' : '') : '<p class="mc-note">' + T.road_done + '</p>')
+      + (r.weap ? '' : '<p class="mc-note">' + T.r_weap + '</p>') + phase(0, fixes) + phase(1, list(1)) + phase(2, list(2)) + (r.skip.length ? '<p class="mc-note">' + T.r_skip.replace('{x}', esc(r.skip.join(', '))) + '</p>' : '');
+    paintNav();
+  }
+
   /* ---------- section menu: stays under the site header, follows the scroll, carries the counts and the analysis progress ---------- */
-  const NAV = ['mcBay', 'mcPlan', 'mcGoals', 'mcStats', 'mcTal', 'mcHist'];
+  const NAV = ['mcBay', 'mcPlan', 'mcRoad', 'mcGoals', 'mcStats', 'mcTal', 'mcHist'];
   let headSeen = null, spyOn = 0;
   function paintNav() {
     const nav = $('.mc-nav'); if (!nav) return;
@@ -420,7 +529,7 @@
     const b = e.target.closest('button'); if (!b) return;
     if (b.classList.contains('mc-s')) { S.sel = +b.dataset.i; paintSockets(); paintSlot(); if (innerWidth < 900) $('#mcSlot').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
     else if (b.dataset.k) { S.filter.has(b.dataset.k) ? S.filter.delete(b.dataset.k) : S.filter.add(b.dataset.k); paintPlan(); }
-    else if (b.dataset.goal) { const a = Store.of(S.key), k = b.dataset.goal, x = (S.rows || []).find((r) => goalKey(r) === k); if (a.goals[k]) delete a.goals[k]; else if (x) a.goals[k] = { n: x.k === 'item' ? x.row[1] : x.k === 'ench' ? enchOf(x.id, x.i)[0] + ' (' + T.slots[x.i] + ')' : T.tal.replace('{x}', S.build.preset || S.build.name), g: Math.round(x.g) }; Store.save(); paintPlan(); }
+    else if (b.dataset.goal) { const a = Store.of(S.key), k = b.dataset.goal, x = (S.rows || []).find((r) => goalKey(r) === k); const q = !x && S.res && S.res.road && S.res.road.steps.flatMap((g) => g.l.map((s) => ({ row: s.row, id: s.id, d: g.l.length > 1 ? 0 : g.d }))).find((s) => 'i' + s.id === k); if (a.goals[k]) delete a.goals[k]; else if (q) a.goals[k] = { n: q.row[1], g: Math.max(0, Math.round(q.d)) }; else if (x) a.goals[k] = { n: x.k === 'item' ? x.row[1] : x.k === 'ench' ? enchOf(x.id, x.i)[0] + ' (' + T.slots[x.i] + ')' : T.tal.replace('{x}', S.build.preset || S.build.name), g: Math.round(x.g) }; Store.save(); paintPlan(); if ($('#mcRoad')) { delete $('#mcRoad').dataset.run; paintRoad(); } }
     else if (b.dataset.g) { run++; S.gi = +b.dataset.g; pick(); paint(); if (S.build) analyse(); }
     else if (b.id === 'mcGo') analyse();
     else if (b.id === 'mcAgain') open(S.c.region, S.c.slug);
