@@ -4,6 +4,8 @@
     py -3.11 wow_transmog_catalog_build.py                 # tables (wago.tools, build of the Forever product "wowf") -> data/wow_transmog_catalog.json
     py -3.11 wow_transmog_catalog_build.py --names         # first fetch the missing item names/qualities/icons (Wowhead tooltips, resumable), then build
     py -3.11 wow_transmog_catalog_build.py --build 1.60.1.70707 [--refresh]
+    py -3.11 wow_transmog_catalog_build.py --add ids.json   # only add these items to the existing catalogue (e.g. the gear shown in the spec guides,
+                                                            # listed by site_build/transmog_bake/check_guides.js), names in both languages from Wowhead
 
 Where the data comes from:
   * the client tables Item / ItemModifiedAppearance / ItemAppearance (item -> ItemAppearance -> ItemDisplayInfo = the id the 3D viewer loads),
@@ -124,15 +126,54 @@ def fetch_names(ids: list[str], pause: float) -> None:
     NAMES.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
+def add_items(ids_file: str, build: str, pause: float, refresh: bool) -> None:
+    """Add (or refresh) the given items in the existing catalogue, nothing else changes. No range filter: the spec guides use them, so they exist in Forever."""
+    cat = json.loads(OUT.read_text(encoding="utf-8"))
+    rows = {r[0]: r for r in cat["items"]}
+    wanted = wanted_items(build, refresh)
+    ids = sorted({int(i) for i in json.loads(Path(ids_file).read_text(encoding="utf-8"))})
+    nolook, failed, added = [], [], 0
+    for iid in ids:
+        w = wanted.get(str(iid))
+        if not w:
+            nolook.append(iid)                                              # relics, rings...: nothing to show
+            continue
+        got = {}
+        for loc, n in LOCALES.items():
+            status, got[loc] = http_json(TOOLTIP.format(id=iid, loc=n))
+            time.sleep(pause)
+            if status == 404:                                               # the newest items (raids) only answer without the dataEnv of the beta
+                status, got[loc] = http_json(TOOLTIP.format(id=iid, loc=n).replace("dataEnv=14&", ""))
+                time.sleep(pause)
+            if status in (403, 429):
+                sys.exit(f"blocked by the server (HTTP {status}): nothing written, run again later")
+        en = got["en"]
+        if not en or not en.get("name"):
+            failed.append(iid)
+            continue
+        rl = TT_RLVL.search(en.get("tooltip") or "")
+        it = w["item"]                                                      # (Wowhead writes untranslated names in [brackets])
+        rows[iid] = [iid, en["name"], ((got["fr"] or {}).get("name") or en["name"]).strip("[]"), en.get("quality") or 0, en.get("icon"), int(it["InventoryType"]), int(it["ClassID"]),
+                     int(it["SubclassID"]), w["display"], int(w["appearance"]), int(rl.group(1)) if rl else 0]
+        added += 1
+    cat["items"] = [rows[k] for k in sorted(rows)]
+    OUT.write_text(json.dumps(cat, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"{added} items added or refreshed (build {build}); without an appearance: {nolook}; not found on Wowhead: {failed}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--build")
     ap.add_argument("--refresh", action="store_true")
     ap.add_argument("--names", action="store_true", help="fetch the missing names from Wowhead first (slow, resumable)")
     ap.add_argument("--pause", type=float, default=0.3)
+    ap.add_argument("--add", metavar="IDS.json", help="only add these item ids to the existing catalogue")
     a = ap.parse_args()
     build = a.build or latest_forever_build()
     print("build", build)
+    if a.add:
+        add_items(a.add, build, a.pause, a.refresh)
+        return
     wanted = wanted_items(build, a.refresh)
     print(f"{len(wanted)} items with an appearance")
 

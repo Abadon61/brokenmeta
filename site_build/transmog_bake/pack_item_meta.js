@@ -1,7 +1,8 @@
 /* Pack the item appearance metadata by slot: one small JSON per armor slot (items/armor-<inventory type>.json) and one for all held items
  * (items/weapon.json), each {displayId: slimMeta}. The page loads a pack the first time a slot is used.
  * Slim = only what the viewer reads: textures, component textures (+ their files), model files of our 18 character models, geoset groups,
- * and the helmet "hide" lists of our races. Same field names as the raw metadata, so the engine reads both. */
+ * and the helmet "hide" lists of our races. Same field names as the raw metadata, so the engine reads both.
+ * Appearances already packed whose raw metadata is not in the dev cache are kept as they are: a few items can be added without the whole cache. */
 const fs = require('fs'), path = require('path');
 const RAW = path.join(__dirname, '..', 'transmog_proto', 'modelviewer', 'classicplus');
 const OUT = path.join(__dirname, '..', 'transmog_assets', 'items');
@@ -9,15 +10,15 @@ const cat = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 
 const RACES = new Set([1, 2, 3, 4, 5, 6, 7, 8, 95, 96]);
 const WEAPON_INV = new Set([13, 17, 21, 22, 15, 26, 25, 14, 23]);
 fs.mkdirSync(OUT, { recursive: true });
-const packs = {};
+const packs = {}, old = {}, done = new Set();
 let kept = 0;
 for (const r of cat.items) {
   const inv = r[5], disp = r[8], weapon = WEAPON_INV.has(inv);
   const key = weapon ? 'weapon' : 'armor-' + inv;
-  packs[key] = packs[key] || {};
-  if (packs[key][disp]) continue;
+  if (!packs[key]) { const f = path.join(OUT, key + '.json'); packs[key] = {}; old[key] = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}; }
+  if (done.has(key + disp)) continue; done.add(key + disp);
   const rel = weapon ? `meta/item/${disp}.json` : `meta/armor/${inv}/${disp}.json`;
-  let j; try { j = JSON.parse(fs.readFileSync(path.join(RAW, rel), 'utf8')); } catch (e) { continue; }
+  let j; try { j = JSON.parse(fs.readFileSync(path.join(RAW, rel), 'utf8')); } catch (e) { if (old[key][disp]) packs[key][disp] = old[key][disp]; continue; }
   const s = {};
   if (j.Textures) s.Textures = j.Textures;
   if (j.Textures2) s.Textures2 = j.Textures2;

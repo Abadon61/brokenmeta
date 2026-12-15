@@ -1,10 +1,12 @@
 /* Bake the item models (shoulders, helmets, weapons, shields...) into compact files, the same format as the characters.
  *
- *   node bake_models.js <m2ids.json> [skinsOut.json]
+ *   node bake_models.js <m2ids.json> [skinsOut.json] [embeddedTexturesOut.json]
  *
  * For every model id of the list: reads m2/<id>.m2 and its first skin profile (skin/<skinId>.skin) from the dev cache and writes
  * ../transmog_assets/models/<id>.tmc.gz. Models whose skin is not downloaded yet are written to skinsOut.json (one id each) so that
- * `node fetch_files.js skin skinsOut.json` can fetch them; run this script again afterwards. */
+ * `node fetch_files.js skin skinsOut.json` can fetch them; run this script again afterwards.
+ * embeddedTexturesOut.json: the textures named inside the models themselves (glows, flames, blade edges...). They are not in the item metadata, so
+ * list_item_files.js cannot list them: fetch and recompress that list too, or the viewer misses those layers. */
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 global.window = global;
@@ -15,6 +17,7 @@ const ids = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const ab = (f) => { const b = fs.readFileSync(f); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); };
 fs.mkdirSync(OUT, { recursive: true });
 
+const embedded = new Set();
 function bakeOne(id) {
   const mp = path.join(RAW, 'm2', id + '.m2');
   if (!fs.existsSync(mp)) return { skip: 'no m2' };
@@ -23,6 +26,7 @@ function bakeOne(id) {
   const sp = path.join(RAW, 'skin', sid + '.skin');
   if (!fs.existsSync(sp)) return { needSkin: sid };
   const sk = TM.parseSkin(ab(sp));
+  for (const t of m.textures) if (t.type === 0 && t.fileId) embedded.add(t.fileId);
   const n = m.vertCount;
   const used = new Set(sk.batches.map(b => b.sub));
   const subs = [], tris = [], subIndex = new Map();
@@ -62,4 +66,5 @@ for (const id of ids) {
   } catch (e) { skipped.push(id); console.log('model', id, 'failed:', e.message); }
 }
 if (process.argv[3]) fs.writeFileSync(process.argv[3], JSON.stringify([...new Set(needSkin)]));
+if (process.argv[4]) fs.writeFileSync(process.argv[4], JSON.stringify([...embedded].sort((a, b) => a - b)));
 console.log(`${done} models baked: ${(src / 1e6).toFixed(1)} MB -> ${(gz / 1e6).toFixed(1)} MB gz; ${needSkin.length} need a skin file; ${skipped.length} skipped`);
