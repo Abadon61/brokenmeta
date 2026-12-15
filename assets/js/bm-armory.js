@@ -148,19 +148,20 @@ function armory(root, cfg){
   async function realMode(){
     if(!window.TM){
       if(!window.THREE || !window.THREE.REVISION) await loadScript(SITE + '/assets/js/three.min.js');
-      await loadScript(SITE + '/assets/js/wow-transmog-m2.js');
-      await loadScript(SITE + '/assets/js/wow-transmog-viewer.js');
+      const V = cfg.v || {}, js = n => SITE + '/assets/js/' + n + '.js' + (V[n] ? '?v=' + V[n] : '');     // scripts are cached for a year by exact URL
+      await loadScript(js('wow-transmog-m2'));
+      await loadScript(js('wow-transmog-viewer'));
     }
     // apparence, icône et qualité depuis le catalogue (par identifiant d'objet)
-    const cat = await fetch(SITE + '/assets/transmog/catalog.json').then(r => r.json());
+    const cat = await fetch(SITE + '/assets/transmog/catalog.json', { cache:'no-cache' }).then(r => r.json());
     const col = n => cat.cols.indexOf(n), byId = new Map(cat.items.map(r => [r[col('id')], r]));
     const equips = [], weapons = [];
     for(const it of items){
-      const row = it.itemId && byId.get(it.itemId); if(!row) continue;
+      const row = it.itemId && byId.get(it.itemId); if(!row){ if(it.itemId && (ARMOR_INV[it.slot] || WEAPON_KEY[it.slot])) console.info('[BMArmory] no 3D appearance:', it.itemId, it.name); continue; }
       if(it.quality == null) it.quality = row[col('quality')];
       if(!it.icon && row[col('icon')]) it.icon = row[col('icon')];
       const disp = it.displayId || row[col('display_id')], inv = row[col('inventory_type')];
-      if(ARMOR_INV[it.slot]) equips.push([ARMOR_INV[it.slot], disp]);
+      if(ARMOR_INV[it.slot]) equips.push([it.slot === 'Torse' && inv === 20 ? 20 : ARMOR_INV[it.slot], disp]);   // 20 = robe: its appearance is in another pack than the chest pieces (5)
       else if(WEAPON_KEY[it.slot] && disp) weapons.push([WEAPON_KEY[it.slot], inv, disp]);
     }
     cards.forEach(c => { const it = bySlot[c.dataset.slot]; if(it.quality != null) c.style.setProperty('--q', QUALITY[it.quality]);

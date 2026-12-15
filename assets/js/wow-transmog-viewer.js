@@ -10,14 +10,19 @@
   function getImage(base, id) {
     const k = 'img' + id;
     return cache[k] || (cache[k] = new Promise((res, rej) => {
-      const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('texture ' + id)); im.src = base + 'textures/' + id + '.webp';
+      const im = new Image(); im.onload = () => res(im); im.onerror = () => { delete cache[k]; rej(new Error('texture ' + id)); }; im.src = base + 'textures/' + id + '.webp';
     }));
   }
+
+  // a missing file must never undress the character: the layer / piece is skipped and reported once per page
+  const skipped = new Set();
+  function skip(e) { const t = String(e && e.message || e); if (!skipped.has(t)) { skipped.add(t); console.warn('[transmog] skipped:', t); } return null; }
+  const tryImage = (base, id) => getImage(base, id).catch(skip);
 
   // item appearance metadata: packed per slot (items/armor-<inv>.json, items/weapon.json), raw per-file metadata as a fallback (dev)
   async function itemMeta(base, weapon, inv, display) {
     const key = weapon ? 'weapon' : 'armor-' + inv;
-    const pack = await (cache['pack' + key] || (cache['pack' + key] = fetch(base + 'items/' + key + '.json').then(r => r.ok ? r.json() : null).catch(() => null)));
+    const pack = await (cache['pack' + key] || (cache['pack' + key] = fetch(base + 'items/' + key + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)));
     if (pack && pack[display]) return pack[display];
     return getJSON(base, weapon ? 'meta/item/' + display + '.json' : 'meta/armor/' + inv + '/' + display + '.json');
   }
@@ -201,7 +206,7 @@
       for (const L of layers) {
         const res = sel.targets[L.ChrModelTextureTargetID]; const id = res && fid(res); const dst = out[L.TextureType];
         if (!id || !dst) continue;
-        const im = await getImage(b, id);
+        const im = await tryImage(b, id); if (!im) continue;
         const sec = L.TextureSection >= 0 ? this.cust.TextureSections.find(s => s.SectionType === L.TextureSection) : null;
         const W = dst.cv.width, H = dst.cv.height;
         if (sec) dst.ctx.drawImage(im, sec.X * W, sec.Y * H, sec.Width * W, sec.Height * H);
@@ -216,7 +221,8 @@
           const f = list.find(x => x.Gender === this.gender) || list.find(x => x.Gender === 3) || list[0];
           const sec = f && this.cust.TextureSections.find(s => s.SectionType === +region && s.Width < 0.6);     // sections 9 / 10 are the face halves
           if (!sec) continue;
-          const im = await getImage(b, f.FileDataId), W = body.cv.width, H = body.cv.height;
+          const im = await tryImage(b, f.FileDataId); if (!im) continue;
+          const W = body.cv.width, H = body.cv.height;
           body.ctx.drawImage(im, sec.X * W, sec.Y * H, sec.Width * W, sec.Height * H);
         }
       }
@@ -359,7 +365,7 @@
 
     async setWeapons(list) {                       // list = [[key, inventory type, display id], ...]; the keys not listed are emptied
       for (const k of ['mh', 'oh', 'rng']) { if (!list.some(e => e[0] === k)) await this.setWeapon(k, 0, 0); }
-      for (const [k, inv, d, mode] of list) await this.setWeapon(k, inv, d, mode);
+      for (const [k, inv, d, mode] of list) { try { await this.setWeapon(k, inv, d, mode); } catch (e) { skip(e); } }
     }
 
     // one item model (m2 + first skin profile) as a group: one mesh per batch with its own texture / blend mode
@@ -395,8 +401,10 @@
     async setEquips(entries) {
       this.equip = {};
       for (const [inv, d] of entries) {
-        if (inv === 3 || inv === 1) { await this.setItem(inv, d); continue; }
-        const slot = SLOT_OF_INV[inv]; if (slot && d) this.equip[slot] = { inv, meta: await itemMeta(this.base, false, inv, d) };
+        try {
+          if (inv === 3 || inv === 1) { await this.setItem(inv, d); continue; }
+          const slot = SLOT_OF_INV[inv]; if (slot && d) this.equip[slot] = { inv, meta: await itemMeta(this.base, false, inv, d) };
+        } catch (e) { skip(e); }                                        // this piece only: the others are still put on
       }
       if (!entries.some(e => e[0] === 3)) await this.setItem(3, 0);
       if (!entries.some(e => e[0] === 1)) await this.setItem(1, 0);
@@ -502,7 +510,7 @@
       this._ft = this._ft || {};
       if (this._ft[id]) return this._ft[id];
       const t = new THREE.Texture(); t.flipY = false; t.encoding = THREE.sRGBEncoding;
-      getImage(this.base, id).then(im => { t.image = im; t.needsUpdate = true; });
+      tryImage(this.base, id).then(im => { if (im) { t.image = im; t.needsUpdate = true; } });       // missing: the empty texture is transparent, that layer is not drawn
       return (this._ft[id] = t);
     }
   }

@@ -154,7 +154,7 @@
       for (let k = 0; k < 3; k++) { m.pos[i * 3 + k] = dq(P[i * 3 + k], J.pr[k][0], J.pr[k][1]); m.nrm[i * 3 + k] = N[i * 4 + k] / 127; }
       for (let k = 0; k < 2; k++) m.uv[i * 2 + k] = dq(U[i * 2 + k], J.ur[k][0], J.ur[k][1]);
     }
-    m.bi = new Uint8Array(buf, at(3), n * 4); m.bw = new Uint8Array(buf, at(4), n * 4);
+    m.bi = new Uint8Array(buf, at(3), J.offs[3][1]); m.bw = new Uint8Array(buf, at(4), J.offs[4][1]);     // empty for items (rigid): reading n * 4 bytes ran past the end of some files
     const pose = (p) => p ? { t: p[0], r: p[1], s: p[2] } : { t: null, r: null, s: null };
     m.bones = J.bones.map(b => { const alt = {}; for (const k in (b[4] || {})) alt[k] = pose(b[4][k]); return Object.assign({ keyBone: b[0], parent: b[1], pivot: b[2], alt }, pose(b[3])); });
     m.textures = J.textures.map(t => ({ type: t[0], flags: 0, fileId: t[1] }));

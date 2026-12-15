@@ -86,7 +86,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const slotsBox = $('tmSlots'), picker = $('tmPicker');
   let CAT = null;
-  async function loadCatalog() { if (CAT) return CAT; CAT = (await (await fetch(BASE + 'catalog.json')).json()).items; return CAT; }
+  async function loadCatalog() { if (CAT) return CAT; CAT = (await (await fetch(BASE + 'catalog.json', { cache: 'no-cache' })).json()).items; return CAT; }
 
   function drawSlots() {
     slotsBox.innerHTML = '';
