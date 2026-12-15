@@ -2416,6 +2416,8 @@ from wow_articles_dec05 import DEC05_BRIEFS  # noqa: E402  (news of 1-5 Dec 2026
 ARTICLES[1:1] = DEC05_BRIEFS
 from wow_articles_dec11 import DEC11_ARTICLES  # noqa: E402  (raids opening, raid nerfs, hotfixes and crafting news of 6-11 Dec 2026; drafts)
 ARTICLES[1:1] = DEC11_ARTICLES
+from wow_articles_dec15 import DEC15_BRIEFS  # noqa: E402  (briefs of 15 Dec 2026: raid items, Frost Mage Winter's Chill, PvP gear, weekly gold quest)
+ARTICLES[1:1] = DEC15_BRIEFS
 from wow_articles_summaries import SUMMARIES  # noqa: E402  ('L'essentiel' boxes of the analysis articles, 2026-12-05)
 for _a in ARTICLES:
     for _l in ("fr", "en"):
