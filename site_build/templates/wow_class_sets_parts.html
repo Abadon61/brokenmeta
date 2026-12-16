@@ -1,0 +1,19 @@
+{# Shared by the class sets hub and class pages (wow_class_sets.py). #}
+{% macro figure(root, tx, c, t, s, size='') %}
+<div class="cst-fig {{ size }} is-{{ t.id }}"{% if not size %} data-cst data-model="{{ c.model }}" data-look='{{ s.look|tojson }}'{% endif %}>
+  {% if s.img %}<img src="{{ root }}assets/img/class-sets/{{ s.img }}.webp" width="460" height="640" loading="lazy" alt="{{ tx.alt.format(name=s.name, tier=tx[t.id], cls=c.name) }}">{% endif %}
+  {% if not size %}<button type="button" class="cst-3d">{{ tx.see3d }}</button>{% endif %}
+</div>
+{% endmacro %}
+{% macro verdict(tx, r) %}{% if r.gain > 3 %}{{ tx.up }}{% elif r.gain < -3 %}{{ tx.down }}{% else %}{{ tx.eq }}{% endif %}{% endmacro %}
+{% macro dps_table(root, tx, rows, classes=False) %}
+<div class="cst-scroll"><table class="cst-dps">
+  <thead><tr><th scope="col">{{ tx.spec }}</th><th scope="col">T0</th><th scope="col">T0.5</th><th scope="col">T1</th><th scope="col">{{ tx.gain }}</th><th scope="col">{{ tx.free }}</th></tr></thead>
+  <tbody>{% for r in rows %}{% set hi = [r.t0[0], r.t05[0], r.t1[0]]|max %}<tr>
+    <th scope="row"><a href="{{ root }}{{ r.path }}">{{ r.spec }}</a>{% if classes %}<small>{{ r.cls }}</small>{% endif %}</th>
+    {% for k in ('t0', 't05', 't1') %}<td{% if r[k][0] == hi %} class="is-hi"{% endif %}>{{ r[k][0]|round|int }}</td>{% endfor %}
+    <td class="cst-g {{ 'is-up' if r.gain > 3 else 'is-down' if r.gain < -3 else '' }}"><b>{{ '+' if r.gain > 0 }}{{ r.gain|round|int }}</b> <span>{{ verdict(tx, r) }}</span></td>
+    <td>{{ r.final|round|int }}</td></tr>{% endfor %}</tbody>
+</table></div>
+<p class="cst-note">{{ tx.dps_note }}</p>
+{% endmacro %}

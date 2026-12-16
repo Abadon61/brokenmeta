@@ -67,6 +67,7 @@ import wow_racepick  # noqa: E402
 import wow_racepick_tx  # noqa: E402
 import wow_racebox  # noqa: E402
 import wow_bis_plan  # noqa: E402
+import wow_class_sets  # noqa: E402
 import wow_sets  # noqa: E402
 import wow_dungeon_extras as dgx  # noqa: E402
 import wow_guide_rotation  # noqa: E402
@@ -7578,6 +7579,8 @@ def main() -> None:
     # Transmog simulator (2026-10-30): 3D try-on of every level 1-60 appearance.
     _wnav.insert([s for s, _, _ in _wnav].index("faq"), ("transmogrification", "Transmogrification", "Transmog"))
     _wnav.insert([s for s, _, _ in _wnav].index("classes"), ("tier-list", "Tier list", "Tier list"))   # 2026-10-13
+    if wow_class_sets.available():
+        _wnav.insert([x for x, _, _ in _wnav].index("transmogrification"), ("sets", "Sets de classe", "Class sets"))   # 2026-12-14 (user request)
     # Addon page (2026-09-27): BrokenMeta Hub, DPS + Profession sections, download button.
     _wnav.append(("simulateur-dps", "Simulateur DPS", "DPS simulator"))
     _wnav.append(("artisans", "Artisans", "Crafters"))
@@ -9249,26 +9252,25 @@ def main() -> None:
                 render("wow_racepick_hub.html", "/wow-forever/races/", lang, active_nav="wow", active_sub="wow-races", tx=_rx, classes=_rhub,
                        g_title=_rx["hub_title"], g_desc=_rx["hub_desc"], g_h1=_rx["hub_h1"], g_intro=_rx["hub_intro"], wow_disclaimer=wow_content.DISCLAIMER[lang],
                        breadcrumb_schema=breadcrumb_schema(_gbase + [(_rx["hub_h1"], canonical_for("/wow-forever/races/", lang))]))
-            if wow_sets.available():
-                # Sanctified class sets (ilvl 98): a hub and one page per class, see wow_sets.py
-                _sx = wow_sets.TX[lang]
-                _sd = wow_sets.build(lang, wt_classes, _wow_ranking + _wow_ranking_tanks)
-                _shub = []
-                for _cs in _sd["classes"]:
-                    _c = next(x for x in wt_classes if x["id"] == _cs["id"])
-                    _spath = f"/wow-forever/sets/{_cs['id']}/"
-                    _st, _sdsc = _sx["cls_title"].format(cls=_cs["name"]), _sx["cls_desc"].format(cls=_cs["name"])
+            if wow_class_sets.available():
+                # Class sets: tier 0, 0.5 and 1 (2026-12-14), a hub and one page per class, see wow_class_sets.py; the older Sanctified sets stay folded at the bottom of each class page
+                _sx = wow_class_sets.TX[lang]
+                _sold = {x["id"]: x for x in wow_sets.build(lang, wt_classes, [])["classes"]} if wow_sets.available() else {}
+                _sdung = {d["name"]["en"]: f"wow-forever/donjons/{d['id']}/" for d in (wow_dungeons or {}).get("dungeons", [])}
+                _scls = wow_class_sets.build(lang, wt_classes, {r["spec_id"]: (r["spec_name"], r["guide_path"]) for r in _wow_ranking}, _sdung)
+                for _cs in _scls:
+                    _cs["path"] = f"wow-forever/sets/{_cs['id']}/"
+                    _spath = "/" + _cs["path"]
+                    _st, _sdsc, _sh1 = (_sx[k].format(cls=_cs["name"]) for k in ("cls_title", "cls_desc", "cls_h1"))
                     assert len(_st) <= 60 and len(_sdsc) <= 155, (_st, len(_st), len(_sdsc))
-                    _sh1 = _sx["cls_h1"].format(cls=_cs["name"])
-                    render("wow_sets_class.html", _spath, lang, active_nav="wow", active_sub="wow-sets", tx=_sx, cls=_c, cs=_cs, banner=class_banner(_cs["id"]),
-                           g_title=_st, g_desc=_sdsc, g_h1=_sh1, g_intro=_sx["cls_intro"].format(cls=_cs["name"]), wow_disclaimer=wow_content.DISCLAIMER[lang],
+                    render("wow_class_sets_class.html", _spath, lang, active_nav="wow", active_sub="wow-sets", tx=_sx, c=_cs, old=_sold.get(_cs["id"]), sources=wow_class_sets.SOURCES,
+                           g_title=_st, g_desc=_sdsc, g_h1=_sh1, g_intro=_sx["cls_intro"], wow_disclaimer=wow_content.DISCLAIMER[lang],
                            article_schema=build_article_schema(_sh1, canonical_for(_spath, lang), _sdsc),
                            breadcrumb_schema=breadcrumb_schema(_gbase + [(_sx["h1"], canonical_for("/wow-forever/sets/", lang)), (_cs["name"], canonical_for(_spath, lang))]))
-                    _shub.append({"id": _cs["id"], "name": _cs["name"], "color": _c.get("color"), "banner": class_banner(_cs["id"]), "sets": _cs["sets"], "path": f"wow-forever/sets/{_cs['id']}/"})
-                _shd = _sx["desc"].format(n=_sd["n_sets"])
-                assert len(_sx["title"]) <= 60 and len(_shd) <= 155, (len(_sx["title"]), len(_shd))
-                render("wow_sets_hub.html", "/wow-forever/sets/", lang, active_nav="wow", active_sub="wow-sets", tx=_sx, classes=_shub,
-                       g_title=_sx["title"], g_desc=_shd, g_h1=_sx["h1"], g_intro=_sx["intro"], wow_disclaimer=wow_content.DISCLAIMER[lang],
+                assert len(_sx["title"]) <= 60 and len(_sx["desc"]) <= 155, (len(_sx["title"]), len(_sx["desc"]))
+                render("wow_class_sets_hub.html", "/wow-forever/sets/", lang, active_nav="wow", active_sub="wow-sets", tx=_sx, classes=_scls, sources=wow_class_sets.SOURCES,
+                       rows=sorted((dict(r, cls=c["name"]) for c in _scls for r in c["rows"]), key=lambda r: -r["gain"]),
+                       g_title=_sx["title"], g_desc=_sx["desc"], g_h1=_sx["h1"], g_intro=_sx["intro"], wow_disclaimer=wow_content.DISCLAIMER[lang],
                        breadcrumb_schema=breadcrumb_schema(_gbase + [(_sx["h1"], canonical_for("/wow-forever/sets/", lang))]))
             _lgpath = "/wow-forever/logs/"
             assert len(_gx["lg_title"]) <= 60 and len(_gx["lg_desc"]) <= 155
@@ -10162,6 +10164,8 @@ def main() -> None:
         shutil.copy(_icon, _spec_icon_dst / _icon.name)
     # Class banners illustrating the WoW: Forever articles and news cards (official Blizzard class art composed
     # by wow_class_art_build.py into logo/wow_class_art/<class>.jpg, 1200x630; credited on every page that shows one).
+    if wow_class_sets.IMG.is_dir():
+        shutil.copytree(wow_class_sets.IMG, DIST / "assets" / "img" / "class-sets", dirs_exist_ok=True)
     _class_art_dst = DIST / "assets" / "img" / "wow-class"
     _class_art_dst.mkdir(parents=True, exist_ok=True)
     for _art in sorted((LOGO_DIR / "wow_class_art").glob("*.jpg")):
@@ -10228,7 +10232,7 @@ def main() -> None:
     # mirrored under assets/wowsim/ in the repo's own layout (site_build/*.py next to data/...)
     # so the modules' ROOT path logic works unchanged inside Pyodide. manifest.json lists every
     # file with a content hash, used as the cache-buster.
-    for _js in ("wow-share.js", "wow-crafters.js", "wow-profession-live.js", "wow-sim60.js", "tft-table-filter.js", "tft-page-tools.js", "wow-logs.js", "wow-logs-core.js", "wow-logs-worker.js", "wow-dungeon-finder.js", "lol-combo-seq.js", "wow-transmog.js", "wow-transmog-m2.js", "wow-transmog-viewer.js", "wow-wowsims.js", "wow-wowsims-worker.js"):
+    for _js in ("wow-class-sets.js", "wow-share.js", "wow-crafters.js", "wow-profession-live.js", "wow-sim60.js", "tft-table-filter.js", "tft-page-tools.js", "wow-logs.js", "wow-logs-core.js", "wow-logs-worker.js", "wow-dungeon-finder.js", "lol-combo-seq.js", "wow-transmog.js", "wow-transmog-m2.js", "wow-transmog-viewer.js", "wow-wowsims.js", "wow-wowsims-worker.js"):
         if (ROOT / "js" / _js).exists():
             shutil.copy(ROOT / "js" / _js, DIST / "assets" / "js" / _js)
     # Transmog simulator: three.js (r128 global build) and the baked models/textures/metadata (site_build/transmog_assets, see transmog_bake/).

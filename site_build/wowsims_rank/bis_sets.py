@@ -25,8 +25,10 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--spec", default=None)
 ap.add_argument("--out", default=str(PROJECT / "data" / "wow_bis_sets.json"))
 ap.add_argument("--start", action="store_true", help="second pass: the dungeon + quest set and the road from it to trans -> data/wow_bis_start.json")
+ap.add_argument("--tiers", action="store_true", help="third pass: the class sets of tier 0, 0.5 and 1 worn by the finished character -> data/wow_tier_dps.json")
 ap.add_argument("--verbose", action="store_true")
 a = ap.parse_args()
+from patch_items import TIER1, is_tier1  # noqa: E402
 import wow_bis_optimizer as O  # noqa: E402  (weapon proficiencies, as corrected by the user)
 
 load = lambda n: json.loads((PROJECT / "data" / n).read_text(encoding="utf-8"))
@@ -48,6 +50,21 @@ SKIP = {"warrior_protection", "paladin_protection", "druid_bear"}
 so = lambda i: (i.get("scalingOptions") or {}).get("0") or {}
 
 
+T1 = {i["id"] for i in D.values() if is_tier1(i)}         # raid tier 1: bought with a token, so the database gives no source (user, 2026-12-14)
+RAIDS.update({x: TIER1[D[x]["type"]][0] for x in T1})
+_ZONE = {z["zone"]: z["id"] if (z.get("info") or {}).get("media") else "" for z in load("wow_raids/raids.json")["raids"]}   # raid zones; "" = not open yet
+ONYXIA_HEAD = {"For All To See", "Celebrating Good Times"}  # quest rewards that cost a raid boss's head
+for _i in D.values():                                   # raid pieces our raid pages do not list yet (new sources of 2026-12-14), and the rewards of the Onyxia head quest
+    _s = [next(iter(x.items())) for x in _i.get("sources") or []]
+    if _i["id"] in RAIDS or not _s:
+        continue
+    _r = [_ZONE[v["zoneId"]] if k == "drop" and v.get("zoneId") in _ZONE else "onyxias-lair" if k == "quest" and v.get("name") in ONYXIA_HEAD else None for k, v in _s]
+    if None in _r:
+        continue                                           # also found outside a raid
+    if any(_r):
+        RAIDS[_i["id"]] = next(r for r in _r if r)
+    else:
+        CLOSED.add(_i["id"])
 for _i in D.values():                                   # a raid drop that a vendor also sells does not need the raid
     if any("soldBy" in s for s in _i.get("sources") or []):
         RAIDS.pop(_i["id"], None)
@@ -63,6 +80,11 @@ def kind(i):
             continue
         return {"drop": "drop", "crafted": "craft", "quest": "quest", "rep": "rep", "soldBy": "vendor", "pvp": "pvp"}[k]
     return None
+
+
+def level(i):
+    """Required level; quest rewards and the whole dungeon set 2 (tier 0.5) have none in the database: they were wrongly left out until 2026-12-14."""
+    return i.get("reqLvl") or (60 if (so(i).get("ilvl") or 0) >= 55 else 0)
 
 
 def signature(i):
@@ -89,7 +111,7 @@ def pool(spec, preset):
     names = O.WEAPON_PROFICIENCY[cls]
     for i in D.values():
         k, st, t = kind(i), {int(x): v for x, v in (so(i).get("stats") or {}).items()}, i.get("type")
-        if not k or not t or i["id"] in CLOSED or i["id"] in LOCK or i.get("requiredProfession") or (i.get("phase") or 1) > 1 or (i.get("reqLvl") or 0) < 45 or (i.get("quality") or 0) < 2 or i.get("randomSuffixOptions"):
+        if not k or not t or i["id"] in CLOSED or i["id"] in LOCK or i.get("requiredProfession") or (i.get("phase") or 1) > 1 or level(i) < 45 or (i.get("quality") or 0) < 2 or i.get("randomSuffixOptions"):
             continue
         if i.get("classAllowlist") and CLASS[cls] not in i["classAllowlist"]:
             continue
@@ -141,7 +163,7 @@ _P = {}
 def sims(reqs):
     """Average DPS of each request, all in one engine process (bmbatch: the CLI reloads the item database for every fight)."""
     if "p" not in _P:
-        _P["p"] = subprocess.Popen([str(BATCH)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=dict(os.environ, GOGC="500"), creationflags=0x4000 if os.name == "nt" else 0, cwd=CLONE, text=True, encoding="utf-8", bufsize=1 << 20)
+        _P["p"] = subprocess.Popen([str(BATCH)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=open(os.environ["BM_ERR"], "a") if os.environ.get("BM_ERR") else subprocess.DEVNULL, env=dict(os.environ, GOGC="500"), creationflags=0x4000 if os.name == "nt" else 0, cwd=CLONE, text=True, encoding="utf-8", bufsize=1 << 20)
     p, res = _P["p"], [None] * len(reqs)
     def feed():
         for q in reqs:
@@ -154,6 +176,8 @@ def sims(reqs):
         k, v = line.split()
         res[int(k)] = float(v)
     th.join()
+    if None in res:
+        raise RuntimeError(f"bmbatch: {res.count(None)} of {len(res)} fights unanswered, exit code {p.wait(30)}")
     return res
 
 
@@ -205,6 +229,8 @@ class Spec:
             if n > 1 and (D[x].get("unique") or D[x].get("type") in (11, 12)):
                 return False
         if eq[14] and D[eq[14]].get("handType") == 4 and eq[15]:
+            return False
+        if getattr(self, "need", None) and sum(D[x].get("setId") == self.need[0] for x in w) < self.need[1]:
             return False
         lim = collections.Counter(D[x]["limitCategory"] for x in w if D[x].get("limitCategory"))
         return all(n == 1 for n in lim.values())
@@ -498,6 +524,50 @@ if a.start:
         res["specs"][spec] = {"trans": trans, "start": {"dps": round(ds, 1), "items": [info(x) if x else None for x in start]}, "path0": steps, "sheets": sh}
         START.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
         print(f"{spec:22} start {ds:7.1f}  trans {dt:7.1f}  {time.time() - t0:.0f}s"); print("   start:", ", ".join(D[x]["name"] for x in start if x)); print("   path:", [(s["slot"], D[s["in"]]["name"], s["gain"], s["now"]) for s in steps]); print("   end", flush=True)
+    raise SystemExit
+TIER0 = {"mage": 181, "priest": 182, "warlock": 183, "rogue": 184, "druid": 185, "hunter": 186, "shaman": 187, "paladin": 188, "warrior": 189}
+TIER05 = {"druid": 1667, "hunter": 1669, "mage": 1671, "paladin": 1673, "priest": 1675, "rogue": 1676, "shaman": 1679, "warlock": 1681, "warrior": 1778}
+TIER1_OF = {"mage": 2098, "rogue": 2099, "warlock": 2100, "hunter": 2101, "warrior": 2102, "priest": 2105, "paladin": 2106, "shaman_enhancement": 2110, "shaman_elemental": 2111, "druid_balance": 2114, "druid_feral": 2115}
+if a.tiers:
+    """Same finished character (every source allowed), but forced to wear n pieces of one class set; every other slot is optimised again around them."""
+    done, TD = json.loads(OUT.read_text(encoding="utf-8"))["specs"], PROJECT / "data" / "wow_tier_dps.json"
+    res = json.loads(TD.read_text(encoding="utf-8")) if TD.exists() else {"specs": {}}
+    res.update(engine=by["engine"], engine_commit=by["engine_commit"], generated=time.strftime("%Y-%m-%d"), iterations=10000)
+    for row in by["specs"]:
+        spec = row["spec"]
+        if spec not in done or a.spec and spec not in a.spec.split(","):
+            continue
+        t0, S = time.time(), Spec(spec, reqs[row["label"]])
+        final = tuple(x["id"] if x else 0 for x in done[spec]["final"]["items"])
+        S.two_now = not final[15]
+        S.screen(final, True)
+        short, o = copy.deepcopy(S.short), {"final": round(S.dps([final], 10000)[0], 1), "tiers": {}}
+        for tier, sid, full in (("t0", TIER0[S.cls], 6), ("t05", TIER05[S.cls], 6), ("t1", TIER1_OF.get(spec) or TIER1_OF[S.cls], 5)):
+            own = collections.defaultdict(list)
+            for i in D.values():
+                if i.get("setId") == sid and i.get("type") in TYPE and not (tier == "t1" and i["id"] not in T1):
+                    own[TYPE[i["type"]]].append(i["id"])
+            S.short = {i: list(dict.fromkeys(own.get(i, []) + short.get(i, []))) for i in range(17)}
+            S.need, eq = None, final
+            for i, l in own.items():                       # every piece, the best version of each slot
+                v = S.dps([S.put(eq, i, x) for x in l], 1000)
+                eq = S.put(eq, i, l[v.index(max(v))])
+            o["tiers"][tier] = {"set": sid}
+            for n in (len(own), full):
+                S.need = (sid, n)
+                if not S.ok(eq):                           # a unique ring or a crafted tier 1 piece can clash with the set: free those slots
+                    S.need = None
+                    for i in range(17):
+                        if eq[i] and D[eq[i]].get("limitCategory") and D[eq[i]].get("setId") != sid:
+                            eq = S.put(eq, i, next((x for x in short.get(i, []) if not D[x].get("limitCategory")), 0))
+                    S.need = (sid, n)
+                best = S.climb(eq, pairs=False)
+                o["tiers"][tier][str(n)] = {"dps": round(S.dps([best], 10000)[0], 1), "worn": sum(D[x].get("setId") == sid for x in best if x), "items": best}
+                eq = best
+        S.need = None
+        res["specs"][spec] = o
+        TD.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+        print(f"{spec:22} final {o['final']}", {k: {n: x["dps"] for n, x in t.items() if n != "set"} for k, t in o["tiers"].items()}, f"{time.time() - t0:.0f}s", flush=True)
     raise SystemExit
 out = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"specs": {}}
 out.update(engine=by["engine"], engine_commit=by["engine_commit"], generated=time.strftime("%Y-%m-%d"), iterations=10000)

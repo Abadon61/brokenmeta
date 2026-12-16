@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% import "wow_class_sets_parts.html" as p %}
+{% block title %}{{ g_title }}{% endblock %}
+{% block description %}{{ g_desc }}{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
+<link rel="stylesheet" href="{{ root }}assets/css/wow-class-sets.css?v={{ page_css_v('wow-class-sets.css') }}">
+{% endblock %}
+{% block content %}
+{% set fr = lang == 'fr' %}
+<section class="gh-hero is-flat"><div class="gh-in"><div class="gh-main">
+  <div class="fiche-kicker">{{ tx.kicker }}</div>
+  <h1 class="gh-title">{{ g_h1 }}</h1>
+  <p class="gh-lede">{{ g_intro }}</p>
+</div></div></section>
+
+<section class="cst-hub">
+  <h2 class="gs-h2">{{ tx.hub_h }}</h2>
+  <div class="cst-grid">
+  {% for c in classes %}<article class="cst-card" style="--cc: {{ c.color or '#8a6cff' }}">
+    <h3><a href="{{ root }}{{ c.path }}">{{ c.name }}</a></h3>
+    <div class="cst-trio">{% for t in c.tiers if t.sets %}{% set s = t.sets[0] %}<div>{{ p.figure(root, tx, c, t, s, 'is-mini') }}<b>{{ tx[t.id] }}</b><span>{{ s.name_fr if fr else s.name }}</span></div>{% endfor %}</div>
+  </article>{% endfor %}
+  </div>
+</section>
+
+{% if rows %}<section class="gs-tile"><h2 class="gs-h2">{{ tx.dps_hub }}</h2><p class="gs-lede">{{ tx.dps_hub_p }}</p>{{ p.dps_table(root, tx, rows, True) }}</section>{% endif %}
+
+<section class="gs-tile"><h2 class="gs-h2">{{ tx.cmp_h }}</h2>
+<div class="cst-scroll"><table class="cst-cmp"><thead><tr>{% for x in tx.cmp[0] %}<th scope="col">{{ x }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in tx.cmp[1:] %}<tr>{% for x in r %}{% if loop.first %}<th scope="row">{{ x }}</th>{% else %}<td>{{ x }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table></div>
+</section>
+<p class="cst-src">{{ tx.src_h }}{{ ' :' if fr else ':' }} {% for n, u in sources %}<a href="{{ u }}" rel="nofollow noopener" target="_blank">{{ n }}</a>{{ ', ' if not loop.last }}{% endfor %}</p>
+<p class="wow-note">{{ wow_disclaimer }}</p>
+{% endblock %}

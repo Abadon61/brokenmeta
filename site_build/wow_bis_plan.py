@@ -88,6 +88,12 @@ def source(lang, it, zone_fr, zone_path, prof_info):
     if f in ("raid", "drop"):
         more = it.get("more") or 0
         out = {"src": zone_fr(it["zone"], lang), "path": zone_path(it["zone"]), "extra": it["src"] + ((", " if it["src"] else "") + t["more" if more == 1 else "mores"].format(n=more) if more else ""), "kind": "raid" if f == "raid" else "dungeon"}
+    elif f == "t05":
+        out = {"src": "Suite de quêtes T0.5" if lang == "fr" else "T0.5 quest chain", "path": "wow-forever/sets/", "extra": it["src"], "kind": "quest"}
+    elif f == "token":                                     # raid tier 1: token of a boss, traded to Loren Ravenlock; hands and legs have no known source yet (2026-12-14)
+        ok = bool(it["zone"])
+        out = {"src": zone_fr(it["zone"], lang) if ok else ("Raid, source encore inconnue" if lang == "fr" else "Raid, source still unknown"), "path": zone_path(it["zone"]) if ok else None,
+               "extra": (f"jeton de {it['src']}" if lang == "fr" else f"token from {it['src']}") if ok else ("jeton T1" if lang == "fr" else "T1 token"), "kind": "raid"}
     elif f == "craft":
         p = prof_info(it["zone"])
         out = {"src": t["src"]["craft"].format(x=p["name"][lang] if p else it["zone"]), "path": p["path"] if p else None, "extra": "", "kind": "craft"}
@@ -195,7 +201,7 @@ def view(lang, spec, zone_fr, zone_path, prof_info, gear=()):
         slots.append({"label": ("Anneaux" if lang == "fr" else "Rings") if i == 10 else ("Bijoux" if lang == "fr" else "Trinkets") if i == 12 else lab(i), "items": ref + show, "n": len(oth), "key": i})
     pvp = [dict(item(x["id"]), slot=lab(x["slot"]), rank=t["rank"].format(n=PVP_RANK[x["slot"]]) if x["slot"] in PVP_RANK else "", delta=_sg(x["delta"], lang)) for x in s["pvp"] if x["q"] == 4]
     dt, df = s["trans"]["dps"], s["final"]["dps"]
-    nraid = sum(1 for x in F if x and d["items"][str(x)]["from"] == "raid")
+    nraid = sum(1 for x in F if x and d["items"][str(x)]["from"] in ("raid", "token"))
     mx = max(goal, *hits.values()) or 1
     stages = [{"lab": l, "dps": _n(s[k]["dps"], lang, 0), "hit": _p(hits[k], lang), "w": round(100 * hits[k] / mx), "cls": c} for l, k, c in ((t["a_lab"], "start", "is-a"), (t["t_lab"], "trans", "is-t"), (t["f_lab"], "final", "is-f")) if s.get(k)]
     d0 = s["start"]["dps"] if s.get("start") else dt

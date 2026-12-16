@@ -196,6 +196,8 @@
     <div><p class="ax-mono">{{ '04' if n_picks else '03' }} // {{ 'Butin' if fr else 'Loot' }}</p><h2 class="rr-h2">{{ tx.rd_all_h2 }}</h2></div>
     <p>{{ ("Les " ~ items|length ~ " objets équipables du raid avec leurs vraies stats dans Forever, leur niveau d'objet et leur taux de drop. Filtrez par type, par stat ou par niveau d'objet." if guide else tx.rd_all_p) if fr else ("All " ~ items|length ~ " equippable raid items with their real Forever stats, item level and drop rate. Filter by type, stat or item level." if guide else tx.rd_all_p) }}</p>
   </div>
+  {% set t1 = {'onyxias-lair': [['Onyxia', 'la tête', 'the head']], 'hyjal-summit': [['Kathris', 'les épaules', 'the shoulders'], ['The Wild King', 'le torse', 'the chest'], ['Tracker Stillwind', 'les bottes', 'the boots']]}.get(raid.id) %}
+  {% if t1 %}<p class="rr-t1">{{ 'Jetons du set T1 : ' if fr else 'T1 set tokens: ' }}{% for b, f, e in t1 %}{{ b }} {{ 'pour ' ~ f if fr else 'for ' ~ e }}{{ ', ' if not loop.last else '.' }}{% endfor %} <a href="{{ root }}wow-forever/sets/">{{ 'Voir les sets de classe' if fr else 'See the class sets' }}</a></p>{% endif %}
   {% set ns = namespace(types=[]) %}
   {% for it in items %}{% if it.type.en and it.type.en not in ns.types %}{% set ns.types = ns.types + [it.type.en] %}{% endif %}{% endfor %}
   <details class="gs-more rb-filt rr-filt"><summary>{{ "Filtrer le butin (type, stats, niveau d'objet)" if fr and guide else ('Filtrer le butin (type, stats, niveau)' if fr else 'Filter the loot (type, stats, level)') }}</summary>

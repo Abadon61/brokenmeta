@@ -2,6 +2,7 @@
 usage: py bis_sources.py   (after bis_sets.py) -> adds "items" to data/wow_bis_sets.json; icons missing everywhere are asked to Wowhead's tooltip API, 1.5 s apart, and cached in wh_item_icons.json"""
 import json, os, time, urllib.request
 from pathlib import Path
+from patch_items import TIER1, is_tier1
 HERE = Path(__file__).parent
 PROJECT = HERE.parents[1]
 OUT = PROJECT / "data" / "wow_bis_sets.json"
@@ -11,6 +12,9 @@ Z, N, F = ({x["id"]: x["name"] for x in db[k]} for k in ("zones", "npcs", "facti
 NPC_ZONE = {n["id"]: n.get("zoneId") for n in db["npcs"]}
 PROF = {1: "alchemy", 2: "blacksmithing", 3: "enchanting", 4: "engineering", 8: "leatherworking", 11: "tailoring"}
 raid = {i["id"]: (z["name"]["en"], i) for z in json.loads((PROJECT / "data/wow_raids/raids.json").read_text(encoding="utf-8"))["raids"] if (z.get("info") or {}).get("media") for i in z["items"]}
+RAID_NAME = {z["id"]: z["name"]["en"] for z in json.loads((PROJECT / "data/wow_raids/raids.json").read_text(encoding="utf-8"))["raids"]}
+T05 = {1667, 1669, 1671, 1673, 1675, 1676, 1679, 1681, 1778}   # dungeon set 2
+RAID_ZONE = {z["zone"]: z["name"]["en"] for z in json.loads((PROJECT / "data/wow_raids/raids.json").read_text(encoding="utf-8"))["raids"]}
 dung = {i["id"]: i for z in json.loads((PROJECT / "data/wow_dungeons/dungeons.json").read_text(encoding="utf-8"))["dungeons"] for i in z.get("items", [])}
 cache = json.loads((HERE / "wh_item_icons.json").read_text(encoding="utf-8"))
 data = json.loads(OUT.read_text(encoding="utf-8"))
@@ -33,10 +37,20 @@ for i in D.values():
 
 def source(i):
     """{from, zone, src, by: {1: Alliance, 2: Horde}, lvl}"""
+    if is_tier1(i) and not any("crafted" in x for x in i.get("sources") or []):           # raid tier 1: a boss token traded to an NPC (Wowhead and Method, 2026-12-14); hands and legs: no known source
+        rid, boss = TIER1.get(i["type"], ("", ""))
+        return {"from": "token", "zone": RAID_NAME.get(rid, ""), "src": boss}
+    if i.get("setId") in T05:                              # handed over at the end of a quest step, the database calls it a purchase
+        return {"from": "t05", "zone": "", "src": "Deliana (Ironforge), Mokvar (Orgrimmar)"}
     if i["id"] in raid and not any("soldBy" in s for s in i.get("sources") or []):
         z, r = raid[i["id"]]
         return {"from": "raid", "zone": z, "src": ", ".join(r.get("src") or [])}
     s = [next(iter(x.items())) for x in i.get("sources") or []]
+    inraid = [v for k, v in s if k == "drop" and v.get("zoneId") in RAID_ZONE]
+    if inraid and len(inraid) == sum(k == "drop" for k, _ in s) == len(s):                 # raid drops our raid pages do not list yet
+        return {"from": "raid", "zone": RAID_ZONE[inraid[0]["zoneId"]], "src": ", ".join(dict.fromkeys(N.get(v.get("npcId")) or v.get("otherName") or "" for v in inraid))}
+    if any(k == "quest" and v.get("name") in ("For All To See", "Celebrating Good Times") for k, v in s):      # Onyxia's head
+        return {"from": "raid", "zone": RAID_NAME["onyxias-lair"], "src": "Onyxia"}
     for k, v in s:
         if k == "drop":
             many = {Z.get(x.get("zoneId") or NPC_ZONE.get(x.get("npcId")), "") for kk, x in s if kk == "drop"}

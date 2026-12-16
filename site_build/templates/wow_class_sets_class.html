@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% import "wow_class_sets_parts.html" as p %}
+{% import "wow_related.html" as rel %}
+{% block title %}{{ g_title }}{% endblock %}
+{% block description %}{{ g_desc }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
+<script type="application/ld+json">{{ article_schema|tojson }}</script>
+<link rel="stylesheet" href="{{ root }}assets/css/wow-class-sets.css?v={{ page_css_v('wow-class-sets.css') }}">
+{% endblock %}
+{% macro piece(i, fr, tx) %}<img src="https://wow.zamimg.com/images/wow/icons/medium/{{ i.icon }}.jpg" width="36" height="36" alt="" loading="lazy" class="q{{ i.q }}">
+        <div><a class="q{{ i.q }}" href="https://www.wowhead.com/forever/{{ 'fr/' if fr }}item={{ i.id }}" rel="nofollow noopener" target="_blank">{{ i.name }}</a><small>{{ i.slot }}, {{ i.ilvl }}</small><p>{{ i.stats }}</p></div>{% endmacro %}
+{% block content %}
+{% set fr = lang == 'fr' %}
+<div class="cst" style="--cc: {{ c.color or '#8a6cff' }}" data-base="{{ root }}assets/" data-load="{{ tx.loading3d }}" data-err="{{ tx.err3d }}" data-drag="{{ tx.drag }}"
+     data-m2="{{ js_v('wow-transmog-m2.js') }}" data-viewer="{{ js_v('wow-transmog-viewer.js') }}">
+<section class="cst-hero">
+  <div class="cst-htx">
+    <div class="fiche-kicker">{{ tx.kicker }}</div>
+    <h1 class="gh-title">{{ g_h1 }}</h1>
+    <p class="gh-lede">{{ g_intro }}</p>
+    {% for r in c.rows %}<p class="cst-v {{ 'is-up' if r.gain > 3 else 'is-down' if r.gain < -3 else '' }}">{{ (tx.verdict_up if r.gain > 3 else tx.verdict_down if r.gain < -3 else tx.verdict_eq).format(spec=r.spec, g=r.gain|abs|round|int) }}</p>{% endfor %}
+  </div>
+  <div class="cst-line">{% for t in c.tiers if t.sets %}{% set s = t.sets[0] %}<a href="#{{ t.id }}">{{ p.figure(root, tx, c, t, s, 'is-mini') }}<b>{{ tx[t.id] }}</b><span>{{ s.name_fr if fr else s.name }}</span></a>{% endfor %}</div>
+</section>
+
+{% if c.rows %}<section class="gs-tile" id="dps"><h2 class="gs-h2">{{ tx.dps_h }}</h2><p class="gs-lede">{{ tx.dps_p }}</p>{{ p.dps_table(root, tx, c.rows) }}</section>{% endif %}
+
+{% for t in c.tiers if t.sets %}
+<section class="cst-tier is-{{ t.id }}" id="{{ t.id }}">
+  <h2 class="gs-h2">{{ tx[t.id] }} <span>{{ tx[t.id ~ '_l'] }}</span></h2>
+  <p class="gs-lede">{{ tx[t.id ~ '_how'].format(t=c.token) }}</p>
+  {% if t.id == 't05' %}<ol class="cst-steps">{% for x in tx.t05_steps %}<li>{{ x }}</li>{% endfor %}</ol>{% endif %}
+  {% if t.one_bonus and t.sets|length > 1 %}<p class="cst-note">{{ tx.one_bonus }}</p>{% endif %}
+  {% for s in t.sets %}{% set fig = s.img and s.own_img %}
+  <article class="cst-set{{ ' no-fig' if not fig }}">
+    {% if fig %}{{ p.figure(root, tx, c, t, s) }}{% endif %}
+    <div class="cst-body">
+      <h3>{{ s.name_fr if fr else s.name }}{% if s.role %} <span>{{ s.role }}</span>{% endif %}</h3>
+      {% if loop.first or not t.one_bonus %}<h4>{{ tx.bonus_h }}</h4>
+      <dl class="cst-bon">{% for b in s.bonuses %}<div><dt>{{ b.n }}</dt><dd>{{ b.text|join(' ') }}</dd></div>{% endfor %}</dl>{% endif %}
+      <details{% if loop.first or not t.one_bonus %} open{% endif %}><summary>{{ tx.pieces_h }} <span>{{ tx.ilvl|lower }} {{ s.ilvl[0] }}{% if s.ilvl[1] != s.ilvl[0] %} - {{ s.ilvl[1] }}{% endif %}</span></summary>
+      <ul class="cst-pcs">{% for i in s.pieces %}<li>{{ piece(i, fr, tx) }}
+        <em>{% if i.step %}{{ tx.step.format(n=i.step) }}{% elif i.src or i.zone %}{{ i.src }}{% if i.zone %}{{ ', ' if i.src }}{% if i.path %}<a href="{{ root }}{{ i.path }}">{{ i.zone }}</a>{% else %}{{ i.zone }}{% endif %}{% endif %}{% else %}{{ tx.unknown }}{% endif %}</em></li>{% endfor %}</ul>
+      <p class="cst-tot"><b>{{ tx.total }}</b>{{ s.total }}</p></details>
+      {% if s.crafted %}<details><summary>{{ tx.craft_h }} <span>{{ tx.ilvl|lower }} 60</span></summary><p class="cst-note">{{ tx.craft_p }}</p>
+      <ul class="cst-pcs">{% for i in s.crafted %}<li>{{ piece(i, fr, tx) }}</li>{% endfor %}</ul></details>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endfor %}
+
+{% if old %}<details class="cst-old"><summary>{{ tx.old_h }}</summary><p class="cst-note">{{ tx.old_p }}</p>
+{% for s in old.sets %}<h3 id="set-{{ s.id }}">{{ s.title }} <span>{{ s.spec }}</span></h3><ul>{% for b in s.bonuses %}<li><b>{{ tx.pc.format(n=b.n) }}</b>{{ ' : ' if fr else ': ' }}{{ b.text }}</li>{% endfor %}</ul>{% endfor %}</details>{% endif %}
+</div>
+<p class="cst-src">{{ tx.src_h }}{{ ' :' if fr else ':' }} {% for n, u in sources %}<a href="{{ u }}" rel="nofollow noopener" target="_blank">{{ n }}</a>{{ ', ' if not loop.last }}{% endfor %}</p>
+<div class="gh-chips"><a class="gh-chip" href="{{ root }}wow-forever/sets/">{{ tx.back }}</a></div>
+{{ rel.related(root, fr, ['tier', 'races'], c.id, c.name) }}
+<p class="wow-note">{{ wow_disclaimer }}</p>
+<script src="{{ root }}assets/js/wow-class-sets.js?v={{ js_v('wow-class-sets.js') }}" defer></script>
+{% endblock %}

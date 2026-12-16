@@ -8,7 +8,7 @@ OUT = HERE / "wh_item_prof.json"
 db = json.loads((Path(os.environ.get("WOWSIMS_DIR", HERE.parents[2] / "wowsims-forever")) / "assets" / "database" / "db.json").read_text(encoding="utf-8"))["items"]
 res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
 PROF = "Engineering|Blacksmithing|Leatherworking|Tailoring|Alchemy|Enchanting|Jewelcrafting|Inscription|Mining|Herbalism|Skinning|Cooking|First Aid|Fishing|Armorsmith|Weaponsmith|Master \\w+smith|Gnomish Engineer|Goblin Engineer|Dragonscale Leatherworking|Elemental Leatherworking|Tribal Leatherworking"
-todo = [x for x in db if (x.get("reqLvl") or 0) >= 45 and (x.get("quality") or 0) >= 2 and (x.get("phase") or 1) <= 1 and (x.get("type") == 12 or any("crafted" in s for s in x.get("sources", []))) and str(x["id"]) not in res]
+todo = [x for x in db if (x.get("reqLvl") or (60 if (x["scalingOptions"]["0"].get("ilvl") or 0) >= 55 else 0)) >= 45 and (x.get("quality") or 0) >= 2 and (x.get("phase") or 1) <= 1 and (x.get("type") == 12 or any("crafted" in s for s in x.get("sources", []))) and str(x["id"]) not in res]
 todo.sort(key=lambda x: x.get("type") != 12)
 print(len(todo), "to read", flush=True)
 for n, x in enumerate(todo):
