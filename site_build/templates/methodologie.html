@@ -8,7 +8,10 @@
 <p class="page-intro">Comment on calcule tout ce qui s'affiche sur le site, en détail et sans rien cacher. Si un chiffre te semble étrange, la réponse est probablement ici.</p>
 
 <h2 class="fiche-section-title">D'où viennent les données</h2>
-<p>Tout vient de l'API officielle de Riot Games (Match-V1) : de vraies parties classées, collectées automatiquement sur les 4 régions (EUW, NA, BR, KR), tous les paliers de rang confondus. Aucune statistique n'est estimée, extrapolée ou inventée -- chaque nombre affiché vient directement d'au moins une vraie partie. Le total de parties analysées est indiqué en haut de la page d'accueil et se met à jour à chaque actualisation des données.</p>
+<p>Tout vient de l'API officielle de Riot Games (Match-V1) : de vraies parties classées, collectées sur les 4 régions (EUW, NA, BR, KR), tous les paliers de rang confondus. Aucune statistique n'est estimée, extrapolée ou inventée -- chaque nombre affiché vient directement d'au moins une vraie partie. Le total de parties analysées est indiqué en haut de la tier list.</p>
+
+<h2 class="fiche-section-title">À quelle fréquence les données sont mises à jour</h2>
+<p>Les données TFT et League of Legends ne sont pas mises à jour en continu. La collecte est lancée à la main, ponctuellement, après les patchs importants ou au début d'un set. Chaque page qui affiche des statistiques indique la date de la collecte dont elles viennent : entre deux collectes, les chiffres restent ceux de cette date.</p>
 
 <h2 class="fiche-section-title">Quand une comp obtient une page</h2>
 <p>Toutes les compositions rencontrées en jeu ne sont pas publiées : une comp doit franchir un seuil de qualité avant d'avoir droit à sa propre page <code>/compo/</code> :</p>
@@ -33,13 +36,16 @@
 <p>Notre clé API de développeur Riot expire toutes les 24h, donc chaque actualisation des données repose sur un nouvel échantillon, jamais sur l'historique complet en une seule fois. Une comp qui passait le seuil de qualité lors d'un refresh précédent peut, par pur hasard d'échantillonnage, repasser sous la barre au refresh suivant -- ça ne veut pas dire qu'elle est devenue mauvaise. Plutôt que de supprimer sa page (et casser un lien déjà partagé ou indexé par Google), elle passe en catégorie <strong>Hors Meta</strong> : toujours consultable, avec un badge distinct et un message précisant son dernier tier connu et la date de sa dernière apparition dans le calcul actif.</p>
 
 <h2 class="fiche-section-title">Ce qu'on ne peut pas mesurer</h2>
-<p>Les augments ne sont, pour l'instant, pas exposés par l'API publique de Riot pour ce Set (vérifié directement : le champ correspondant est totalement absent de plus de 23 000 participants analysés) -- c'est pour ça qu'aucune tier list d'augments basée sur de vraies données n'existe sur le site. On active cette section dès que Riot republie la donnée.</p>
+<p>Les augments ne sont, pour l'instant, pas exposés par l'API publique de Riot pour ce Set (vérifié directement : le champ correspondant est totalement absent de plus de 23 000 participants analysés) -- c'est pour ça qu'aucune tier list d'augments basée sur de vraies données n'existe sur le site. Nous ajouterons cette section si Riot republie la donnée.</p>
 {% else %}
 <h1 class="page-h1">Methodology</h1>
 <p class="page-intro">How everything on this site is actually calculated, in full, nothing hidden. If a number looks off, the answer is probably here.</p>
 
 <h2 class="fiche-section-title">Where the data comes from</h2>
-<p>Everything comes from Riot Games' official API (Match-V1): real ranked games, collected automatically across all 4 regions (EUW, NA, BR, KR) and every rank bracket. No stat is estimated, extrapolated, or invented -- every number shown comes directly from at least one real match. The total match count is shown at the top of the homepage and updates with every data refresh.</p>
+<p>Everything comes from Riot Games' official API (Match-V1): real ranked games, collected across all 4 regions (EUW, NA, BR, KR) and every rank bracket. No stat is estimated, extrapolated, or invented -- every number shown comes directly from at least one real match. The total match count is shown at the top of the tier list page.</p>
+
+<h2 class="fiche-section-title">How often the data is updated</h2>
+<p>The TFT and League of Legends data is not updated continuously. The collection is run by hand, from time to time, after major patches or at the start of a set. Every page that shows statistics gives the date of the collection they come from: between two collections, the numbers stay those of that date.</p>
 
 <h2 class="fiche-section-title">When a comp gets a page</h2>
 <p>Not every composition seen in game gets published -- a comp has to clear a quality bar before it earns its own <code>/compo/</code> page:</p>
@@ -64,7 +70,7 @@
 <p>Our Riot developer API key expires every 24h, so every data refresh draws on a fresh sample, never the full history at once. A comp that cleared the quality bar in a previous refresh can, purely by sampling luck, fall below it next time -- that doesn't mean it stopped being good. Instead of deleting its page (and breaking an already-shared or Google-indexed link), it moves to a dedicated <strong>Hors Meta</strong> category: still viewable, with a distinct badge and a note stating its last known tier and the date it last appeared in the active calculation.</p>
 
 <h2 class="fiche-section-title">What we can't measure</h2>
-<p>Augments currently aren't exposed by Riot's public API for this Set (checked directly: the field is entirely absent across 23,000+ analyzed participants) -- that's why no real-data augment tier list exists on the site yet. That section activates automatically the moment Riot republishes the field.</p>
+<p>Augments currently aren't exposed by Riot's public API for this Set (checked directly: the field is entirely absent across 23,000+ analyzed participants) -- that's why no real-data augment tier list exists on the site yet. We will add that section if Riot publishes the field again.</p>
 {% endif %}
 </div>
 {% endblock %}

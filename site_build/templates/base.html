@@ -30,8 +30,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- AdSense site connection (ownership only, no cookie, no ad script; the ads load later, behind the consent banner) -->
-<meta name="google-adsense-account" content="ca-pub-4788078780190427">
+{% if ads_page %}<!-- AdSense site connection (ownership only, no cookie, no ad script; the ads load later, behind the consent banner). Only on the pages site_policy.ads_allowed() accepts. -->
+<meta name="google-adsense-account" content="{{ ads_client }}">{% endif %}
 <!-- Warm the connection to Google Fonts as early as possible -- the
      stylesheet below is render-blocking and lives on a third-party origin,
      so the DNS+TLS handshake it needs is pure dead time if it only starts
@@ -150,22 +150,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 {% for c in breadcrumb_schema.itemListElement %}<li>{% if loop.last %}<span aria-current="page">{{ c.name }}</span>{% else %}<a href="{{ c.item|replace('https://brokenmeta.gg/', root) }}">{{ c.name }}</a>{% endif %}</li>{% endfor %}
 </ol></nav>
 {% endif %}
+{% if data_stamp %}<p class="data-stamp">{{ data_stamp }}. {% if lang == 'fr' %}Mises à jour ponctuelles, après les patchs importants{% else %}Updated from time to time, after major patches{% endif %} · <a href="{{ root }}methodologie/">{{ 'Méthodologie' if lang == 'fr' else 'Methodology' }}</a></p>{% endif %}
 {% block content %}{% endblock %}
 </div>
 <footer>
   <div class="footer-top">
     <nav class="footer-nav">
+      <a href="{{ root }}wow-forever/">WoW: Forever</a>
+      <a href="{{ root }}league/">League of Legends</a>
       <a href="{{ root }}tft/">{{ t(lang, 'nav_comps') }}</a>
       <a href="{{ root }}champions/">{{ t(lang, 'nav_champions') }}</a>
       <a href="{{ root }}glossaire/">{{ t(lang, 'nav_glossary') }}</a>
       <a href="{{ root }}patch-notes/">{{ t(lang, 'nav_patchnotes') }}</a>
-      <a href="{{ root }}leaderboard/">{{ t(lang, 'nav_leaderboard') }}</a>
-      <a href="{{ root }}metascope/">{{ t(lang, 'nav_metascope') }}</a>
+{% if riot_live %}      <a href="{{ root }}leaderboard/">{{ t(lang, 'nav_leaderboard') }}</a>{% endif %}
+{% if riot_live %}      <a href="{{ root }}metascope/">{{ t(lang, 'nav_metascope') }}</a>{% endif %}
       <a href="{{ root }}team-builder/">{{ t(lang, 'nav_builder') }}</a>
       <a href="{{ root }}discord/">{{ t(lang, 'nav_discord') }}</a>
       <a href="{{ root }}methodologie/">{{ t(lang, 'nav_methodology') }}</a>
       <a href="{{ root }}confidentialite/">{{ t(lang, 'nav_privacy') }}</a>
       <a href="{{ root }}cgu/">{{ t(lang, 'nav_terms') }}</a>
+{% if 'a-propos' in legal_pages_on %}      <a href="{{ root }}a-propos/">{{ 'À propos' if lang == 'fr' else 'About' }}</a>{% endif %}
+      <a href="{{ root }}contact/">Contact</a>
+{% if 'mentions-legales' in legal_pages_on %}      <a href="{{ root }}mentions-legales/">{{ 'Mentions légales' if lang == 'fr' else 'Legal notice' }}</a>{% endif %}
       <a href="{{ root }}confidentialite/#cookies" data-bm-consent>{{ 'Gérer les cookies' if lang == 'fr' else 'Manage cookies' }}</a>
       <a href="{{ root }}sitemap.xml">sitemap</a>
     </nav>
@@ -207,7 +213,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="{{ root }}assets/js/site-search.js?v={{ css_v }}" defer></script>
 <script src="{{ root }}assets/js/favorites.js?v={{ css_v }}" defer></script>
 <script src="{{ root }}assets/js/consent.js?v={{ js_v('consent.js') }}" defer></script>
-{% if ads_enabled %}<script src="{{ root }}assets/js/ads.js?v={{ js_v('ads.js') }}" defer></script>{% endif %}
+{% if ads_enabled and ads_page %}<script src="{{ root }}assets/js/ads.js?v={{ js_v('ads.js') }}" defer></script>{% endif %}
 <script>
   // sw.js sits at the site root (see build_site.py) regardless of the
   // current page's own depth, so it's registered with an absolute path

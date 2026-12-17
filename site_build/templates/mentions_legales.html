@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ "Mentions légales | BrokenMeta.gg" if lang == "fr" else "Legal notice | BrokenMeta.gg" }}{% endblock %}
+{% block description %}{{ "Mentions légales de BrokenMeta.gg : éditeur, directeur de la publication, hébergeur et contact." if lang == "fr" else "BrokenMeta.gg legal notice: publisher, publication director, host and contact." }}{% endblock %}
+{% block content %}
+{% set pb = legal.publisher %}{% set h = legal.host %}{% set fr = lang == "fr" %}
+<div class="legal-page">
+<h1 class="page-h1">{{ "Mentions légales" if fr else "Legal notice" }}</h1>
+<h2 class="fiche-section-title">{{ "Éditeur du site" if fr else "Publisher" }}</h2>
+<p>{{ pb.name }}{% if pb.status %}, {{ pb.status }}{% endif %}<br>{{ pb.address }}{% if pb.siret %}<br>SIRET : {{ pb.siret }}{% endif %}<br>{{ "Contact" }} : <a href="mailto:{{ legal.contact_email }}">{{ legal.contact_email }}</a></p>
+{% if pb.director %}<h2 class="fiche-section-title">{{ "Directeur de la publication" if fr else "Publication director" }}</h2>
+<p>{{ pb.director }}</p>{% endif %}
+<h2 class="fiche-section-title">{{ "Hébergeur" if fr else "Host" }}</h2>
+<p>{{ h.name }}<br>{{ h.address }}{% if h.phone %}<br>{{ h.phone }}{% endif %}{% if h.website %}<br><a href="{{ h.website }}" rel="noopener" target="_blank">{{ h.website }}</a>{% endif %}</p>
+<h2 class="fiche-section-title">{{ "Propriété intellectuelle et marques" if fr else "Intellectual property and trademarks" }}</h2>
+<p>{% if fr %}World of Warcraft et Blizzard Entertainment sont des marques de Blizzard Entertainment, Inc. Teamfight Tactics, League of Legends et Riot Games sont des marques de Riot Games, Inc. BrokenMeta.gg n'est ni approuvé ni sponsorisé par ces sociétés. Voir aussi les <a href="{{ root }}cgu/">conditions d'utilisation</a> et la <a href="{{ root }}confidentialite/">politique de confidentialité</a>.{% else %}World of Warcraft and Blizzard Entertainment are trademarks of Blizzard Entertainment, Inc. Teamfight Tactics, League of Legends and Riot Games are trademarks of Riot Games, Inc. BrokenMeta.gg is not endorsed or sponsored by these companies. See also the <a href="{{ root }}cgu/">terms of use</a> and the <a href="{{ root }}confidentialite/">privacy policy</a>.{% endif %}</p>
+</div>
+{% endblock %}

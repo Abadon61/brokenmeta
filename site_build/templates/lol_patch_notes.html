@@ -5,7 +5,7 @@
 {% block extra_head %}{% if breadcrumb_schema %}<script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>{% endif %}{% endblock %}
 {% block content %}
 {% set fr = lang == 'fr' %}
-{{ m.page_hero('League of Legends', t(lang, 'lol_patch_notes_title'), t(lang, 'lol_patch_last_updated', patches[0].version, patches[0].date), [(patches[0].version, 'dernier patch' if fr else 'latest patch'), (patches|length, 'patchs résumés' if fr else 'patches summarised')]) }}
+{{ m.page_hero('League of Legends', t(lang, 'lol_patch_notes_title'), t(lang, 'lol_patch_last_updated', patches[0].version, patches[0].date), [(patches[0].version, 'patch le plus récent résumé' if fr else 'most recent patch summarised'), (patches|length, 'patchs résumés' if fr else 'patches summarised')]) }}
 <div class="patch-note-banner">{{ t(lang, 'lol_patch_banner')|safe }}</div>
 <div class="patch-list">
   {% for p in patches %}

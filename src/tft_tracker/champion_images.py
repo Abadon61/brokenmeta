@@ -213,7 +213,7 @@ def build_locale_item_text_map(locale: str, refresh: bool = False) -> dict[str, 
     for it in data.get("items", []):
         api = it.get("apiName")
         if api:
-            out[api] = {"name": it.get("name"), "desc": _clean_item_desc(it.get("desc"))}
+            out[api] = {"name": it.get("name"), "desc": _clean_item_desc(it.get("desc"), it.get("effects"), locale)}
     return out
 
 
@@ -306,9 +306,31 @@ _ROW_RE = re.compile(r"<row>(.*?)</row>", re.IGNORECASE | re.DOTALL)
 _BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 
 
-def _clean_item_desc(desc: str | None) -> str:
+_VAR_FULL_RE = re.compile(r"@(\{[0-9a-f]+\}|\w+?)(?:\*(\d+))?@")
+
+
+def _fill_effects(desc: str, effects: dict | None, decimal: str = ".") -> str:
+    """Item and augment records carry their own numbers in `effects` (Community Dragon game data): put them in
+    place of the matching "@Name@" / "@Name*100@" placeholders. Placeholders without a value stay for
+    clean_ability_text() to label (2026-12-17: "Mana Perc Increase%" and "ADAP%" showed raw on the glossary)."""
+    if not effects:
+        return desc
+    by_lower = {str(k).lower(): v for k, v in effects.items() if isinstance(v, (int, float))}
+
+    def repl(m: re.Match) -> str:
+        v = by_lower.get(m.group(1).lower())
+        if v is None:
+            return m.group(0)
+        v = v * int(m.group(2)) if m.group(2) else v
+        txt = f"{round(v, 1):.1f}".rstrip("0").rstrip(".")
+        return txt.replace(".", decimal)
+    return _VAR_FULL_RE.sub(repl, desc)
+
+
+def _clean_item_desc(desc: str | None, effects: dict | None = None, locale: str = "en_us") -> str:
     if not desc:
         return ""
+    desc = _fill_effects(desc, effects, "," if locale.startswith("fr") else ".")
     return clean_ability_text(_BR_RE.sub(" ", desc))
 
 
@@ -555,10 +577,12 @@ def build_full_item_catalog(set_mutator: str, id_prefix: str = "DA_", refresh: b
             })
 
         desc = ""
+        desc_api = None     # record the text comes from: the French overlay must translate this one, not api_name (2026-12-17)
         candidates = desc_candidates.get(it.get("name") or "") or []
         distinct_effects = {json.dumps(c.get("effects"), sort_keys=True) for c in candidates}
         if len(distinct_effects) == 1:
-            desc = _clean_item_desc(candidates[0]["desc"])
+            desc = _clean_item_desc(candidates[0]["desc"], candidates[0].get("effects"))
+            desc_api = candidates[0].get("apiName")
 
         items.append({
             # `clean_id` matches the exact same convention build_item_image_map()
@@ -567,7 +591,7 @@ def build_full_item_catalog(set_mutator: str, id_prefix: str = "DA_", refresh: b
             # (site_build's slugify()) must line up with existing per-item icon
             # files/URLs elsewhere on the site, which `name` (CDragon's spaced
             # display form, "Giant Slayer") would NOT produce the same slug for.
-            "api_name": api_name, "clean_id": clean_id(api_name), "name": it.get("name") or api_name,
+            "api_name": api_name, "clean_id": clean_id(api_name), "name": it.get("name") or api_name, "desc_api": desc_api,
             "icon": _asset_url(it.get("icon")), "composition": comp_display, "desc": desc,
         })
     items.sort(key=lambda i: i["name"])
@@ -644,7 +668,7 @@ def build_augment_data(set_mutator: str, refresh: bool = False) -> list[dict]:
             tier = "Unknown"
         augments.append({
             "api_name": it["apiName"], "clean_id": clean_id(it["apiName"]), "name": name,
-            "icon": _asset_url(it.get("icon")), "desc": _clean_item_desc(it.get("desc")),
+            "icon": _asset_url(it.get("icon")), "desc": _clean_item_desc(it.get("desc"), it.get("effects")),
             "tier": tier,
         })
     augments.sort(key=lambda a: (_AUGMENT_TIER_SORT.get(a["tier"], 9), a["name"]))

@@ -51,7 +51,7 @@
 <ul class="tlw-choose">{% for t in tx.why %}<li>{{ t }}</li>{% endfor %}</ul>
 </section>
 
-{{ m.ad_slot('tierlist', lang) }}
+{{ m.ad_slot('tierlist', lang, ads_page) }}
 <section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">{{ tx.faq_h }}</h2></div>
 {% for q, a in hb.faq %}<details class="fq-item"><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
 </section>

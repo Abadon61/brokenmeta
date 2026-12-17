@@ -61,7 +61,7 @@
     {% endif %}
   {% endfor %}
   </div>
-  {{ m.ad_slot('article', lang) }}
+  {{ m.ad_slot('article', lang, ads_page) }}
   {% if art.faq %}
   <section class="gs-tile art2-faq" id="faq"><div class="gs-th"><h2 class="gs-h2">{{ 'Questions fréquentes' if fr else 'Frequently asked questions' }}</h2></div>
   {% for q, a in art.faq %}<details class="fq-item"><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</section>

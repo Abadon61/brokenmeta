@@ -28,6 +28,16 @@
 </div>
 {% if c.is_hors_meta %}<p class="page-intro hors-meta-note">{{ t(lang, 'hors_meta_note', c.last_known_tier, short_date(c.last_seen_date_iso, lang)) }}</p>{% endif %}
 {% if comp_note and comp_note.intro %}<p class="page-intro">{{ comp_note.intro|safe }}</p>{% endif %}
+{% if comp_guide %}
+<section class="comp-guide{% if comp_guide_draft %} comp-guide-draft{% endif %}">
+  {% if comp_guide_draft %}<p class="comp-guide-draft-note">Brouillon local, non publié (BM_PREVIEW_DRAFTS=1).</p>{% endif %}
+  <h2 class="fiche-section-title">{{ 'Guide de la compo' if lang == 'fr' else 'Comp guide' }}</h2>
+  {% for title, paras in comp_guide.sections %}
+  <h3>{{ title }}</h3>
+  {% for para in paras %}<p>{{ para|guide_md }}</p>{% endfor %}
+  {% endfor %}
+</section>
+{% endif %}
 
 <h2 class="fiche-section-title">{{ t(lang, 'full_composition_title') }}</h2>
 <div class="fiche-board-wrap">
@@ -89,7 +99,7 @@
 </div>
 {% else %}<div class="matchup-empty">{{ t(lang, 'no_main_carries') }}</div>{% endif %}
 
-<h2 class="fiche-section-title">{{ t(lang, 'top_ladders_title') }}</h2>
+{# Players' Riot IDs from the daily ladder: hidden while the Riot-key pages are off (site_policy.RIOT_LIVE_FEATURES). #}{% if riot_live %}<h2 class="fiche-section-title">{{ t(lang, 'top_ladders_title') }}</h2>
 {% if c.ladder_sightings %}
 <div class="profile-comp-list">
   {% for s in c.ladder_sightings %}
@@ -102,7 +112,7 @@
   </div>
   {% endfor %}
 </div>
-{% else %}<div class="matchup-empty">{{ t(lang, 'no_ladder_sightings') }}</div>{% endif %}
+{% else %}<div class="matchup-empty">{{ t(lang, 'no_ladder_sightings') }}</div>{% endif %}{% endif %}
 
 <h2 class="fiche-section-title">{{ t(lang, 'matchups_vs_title') }}</h2>
 {% if c.matchups %}
@@ -110,7 +120,7 @@
   {% for mu in c.matchups %}
   <div class="fiche-matchup-row" data-side="{{ mu.side }}">
     {% if mu.opp_slug %}<img class="item-icon-sm" src="{{ root }}assets/champions/{{ mu.opp_slug }}.png" alt="" loading="lazy">{% endif %}
-    <span class="m-name">{{ t(lang, 'vs_word') }} <a href="{{ root }}compo/{{ mu.opp_url_slug }}/" style="color:inherit">{{ mu.opp_label }}</a></span>
+    <span class="m-name">{{ t(lang, 'vs_word') }} {% if mu.opp_url_slug %}<a href="{{ root }}compo/{{ mu.opp_url_slug }}/" style="color:inherit">{{ mu.opp_label }}</a>{% else %}{{ mu.opp_label }}{% endif %}</span>
     <span class="m-encounters nums">{{ t(lang, 'encounters_count', mu.encounters) }}</span>
     <span class="matchup-bar-wrap"><span class="matchup-bar" style="width:{{ mu.pct_int }}%"></span></span>
     <span class="m-pct nums">{{ mu.pct }}</span>

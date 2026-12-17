@@ -10,7 +10,7 @@
   <div class="th-hero-text">
     <div class="fiche-kicker">Teamfight Tactics · Set 19</div>
     <h1 class="th-title">{{ h1 }}</h1>
-    <p class="th-lede">{{ intro }}</p>
+    <p class="th-lede">{{ tft_home.intro if tft_home else intro }}</p>
     <div class="th-stats">
       <div><b class="nums">{{ hero.n_comps }}</b><span>{{ 'compos analysées' if fr else 'comps analysed' }}</span></div>
       <div><b class="nums">{{ hero.matches }}</b><span>{{ 'parties réelles' if fr else 'real games' }}</span></div>
@@ -23,7 +23,7 @@
   {% set cm = {} %}
   {% for u in top.core_units_display %}{% if loop.index0 < pos|length %}{% set _ = cm.update({(pos[loop.index0][0]|string) ~ '-' ~ (pos[loop.index0][1]|string): u}) %}{% endif %}{% endfor %}
   <a class="th-spot tx-table" href="{{ root }}compo/{{ top.slug }}/" style="--tc:{{ top.tier_var }}">
-    <span class="tx-table-top"><span class="th-spot-k">{{ 'Meilleure comp du moment' if fr else 'Best comp right now' }}</span><span class="tx-live"><i></i>LIVE</span></span>
+    <span class="tx-table-top"><span class="th-spot-k">{{ 'Meilleure compo de la tier list' if fr else 'Top comp of the tier list' }}</span>{% if riot_live %}<span class="tx-live"><i></i>LIVE</span>{% endif %}</span>
     <span class="tx-arena" aria-hidden="true">
       <span class="tx-scan"></span>
       {% for r in range(4) %}<span class="tx-hrow{% if r % 2 %} odd{% endif %}">{% for c in range(7) %}{% set u = cm.get((r|string) ~ '-' ~ (c|string)) %}<span class="tx-hex{% if u %} on{% endif %}"{% if u %} style="--cc:var(--cost-{{ u.cost or 1 }});--i:{{ loop.index0 + r * 7 }}"{% endif %}>{% if u %}<img src="{{ root }}assets/champions/{{ u.slug }}.png" alt="" width="64" height="64" loading="lazy">{% endif %}</span>{% endfor %}</span>{% endfor %}
@@ -48,7 +48,7 @@
   </a>
   {% endfor %}
 </div>
-<section class="th-search">
+{% if riot_live %}<section class="th-search">
   <div class="th-search-head"><b>{{ t(lang, 'nav_metascope') }}</b><span>{{ 'Ton rang, tes habitudes de jeu et le détail de tes dernières parties TFT.' if fr else 'Your rank, playstyle habits and a breakdown of your latest TFT games.' }}</span></div>
   <form id="metascopeForm" class="metascope-search-form th-search-form">
     <input type="text" id="metascopeRiotId" class="search-input" placeholder="{{ t(lang, 'ms_riotid_placeholder') }}" autocomplete="off" required aria-label="{{ t(lang, 'ms_riotid_placeholder') }}">
@@ -62,20 +62,25 @@
   </form>
   <div id="metascopeStatus" class="metascope-status" hidden></div>
 </section>
-<div id="metascopeResults"></div>
+<div id="metascopeResults"></div>{% endif %}
 <h2 class="lh-h2">{{ 'Aller plus loin' if fr else 'Go further' }}</h2>
 <div class="lh-cards th-cards">
   <a class="lh-card lh-card-accent" href="{{ root }}team-builder/"><span class="lh-card-k">{{ 'Outil' if fr else 'Tool' }}</span><b>Team Builder</b><span>{{ 'Compose ta board et exporte le code pour le jeu.' if fr else 'Build your board and export the in-game code.' }}</span></a>
-  <a class="lh-card" href="{{ root }}tendances/"><span class="lh-card-k">{{ 'Méta' if fr else 'Meta' }}</span><b>{{ t(lang, 'nav_trends') }}</b><span>{{ 'Les compos qui montent et celles qui chutent.' if fr else 'Comps rising and falling.' }}</span></a>
+{% if riot_live %}  <a class="lh-card" href="{{ root }}tendances/"><span class="lh-card-k">{{ 'Méta' if fr else 'Meta' }}</span><b>{{ t(lang, 'nav_trends') }}</b><span>{{ 'Les compos qui montent et celles qui chutent.' if fr else 'Comps rising and falling.' }}</span></a>{% endif %}
   <a class="lh-card" href="{{ root }}contres/"><span class="lh-card-k">{{ 'Méta' if fr else 'Meta' }}</span><b>{{ t(lang, 'nav_counters') }}</b><span>{{ 'Que jouer contre la compo adverse.' if fr else 'What to play against the enemy comp.' }}</span></a>
   <a class="lh-card" href="{{ root }}pepites-cachees/"><span class="lh-card-k">{{ 'Astuce' if fr else 'Tip' }}</span><b>{{ t(lang, 'nav_sleepers') }}</b><span>{{ 'Des compos performantes, encore peu jouées.' if fr else 'Strong comps that few players run.' }}</span></a>
 </div>
+{% if tft_home %}<section class="comp-guide">
+<h2 class="lh-h2">{{ tft_home.tiers_title }}</h2>
+{% for p in tft_home.tiers %}<p>{{ p }}</p>{% endfor %}
+</section>{% endif %}
 <h2 class="lh-h2">{{ 'Toutes les compos, par tier' if fr else 'All comps, by tier' }}</h2>
 {% else %}
 <div class="page-header-with-promo">
   <div>
     <h1 class="page-h1">{{ h1 }}</h1>
     <p class="page-intro">{{ intro }}</p>
+    {% for p in scope_note or [] %}<p class="page-intro">{{ p }}</p>{% endfor %}
   </div>
   <div class="favorites-promo">
     <div class="favorites-promo-hint">{{ star_svg|safe }} {{ t(lang, 'favorites_promo_hint') }}</div>
@@ -130,7 +135,7 @@
 {% endif %}
 {% endblock %}
 {% block extra_body %}
-{% if hero %}
+{% if hero and riot_live %}
 <script>
 window.BM_METASCOPE_API = "https://metascope-worker.brokenmeta.workers.dev";
 window.BM_I18N_MS = {

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ "Contact | BrokenMeta.gg" if lang == "fr" else "Contact | BrokenMeta.gg" }}{% endblock %}
+{% block description %}{{ "Contacter BrokenMeta.gg : question, erreur repérée sur une page, demande liée à tes données personnelles." if lang == "fr" else "Contact BrokenMeta.gg: a question, a mistake spotted on a page, a request about your personal data." }}{% endblock %}
+{% block content %}
+<div class="legal-page">
+{% if lang == "fr" %}
+<h1 class="page-h1">Contact</h1>
+<p class="page-intro">Pour toute question sur le site, écris à <a href="mailto:{{ legal.contact_email }}">{{ legal.contact_email }}</a>.</p>
+<h2 class="fiche-section-title">Pour quoi nous écrire</h2>
+<ul>
+  <li>Une erreur sur une page : un chiffre, un objet, un talent ou une traduction. Indique l'adresse de la page et ce qui te semble faux.</li>
+  <li>Une question sur nos données ou nos simulations : la <a href="{{ root }}methodologie/">méthodologie</a> explique déjà comment les statistiques TFT et League of Legends sont calculées.</li>
+  <li>Une demande liée à tes données personnelles (accès, suppression) : voir aussi la <a href="{{ root }}confidentialite/">politique de confidentialité</a>.</li>
+</ul>
+<p>BrokenMeta.gg est un site non-officiel : nous ne pouvons pas répondre aux questions de compte, de facturation ou de sanction en jeu, qui relèvent de Blizzard Entertainment ou de Riot Games.</p>
+{% else %}
+<h1 class="page-h1">Contact</h1>
+<p class="page-intro">For any question about the site, write to <a href="mailto:{{ legal.contact_email }}">{{ legal.contact_email }}</a>.</p>
+<h2 class="fiche-section-title">What to write to us about</h2>
+<ul>
+  <li>A mistake on a page: a number, an item, a talent or a translation. Give the page address and what looks wrong.</li>
+  <li>A question about our data or simulations: the <a href="{{ root }}methodologie/">methodology</a> already explains how the TFT and League of Legends stats are computed.</li>
+  <li>A request about your personal data (access, deletion): see also the <a href="{{ root }}confidentialite/">privacy policy</a>.</li>
+</ul>
+<p>BrokenMeta.gg is an unofficial site: we can't answer account, billing or in-game penalty questions, which belong to Blizzard Entertainment or Riot Games.</p>
+{% endif %}
+</div>
+{% endblock %}

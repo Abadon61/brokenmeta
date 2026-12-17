@@ -2,16 +2,16 @@
 {% set fr = lang == 'fr' %}
 {% set dd = 'https://ddragon.leagueoflegends.com/cdn/' ~ ddragon_version ~ '/img/' %}
 {% set guide_ok = lol_guide_slugs_by_lang[lang] %}
-{% block title %}BrokenMeta.gg | {% if fr %}League of Legends — Analyse ton profil{% else %}League of Legends — Analyze your profile{% endif %}{% endblock %}
-{% block description %}{% if fr %}Analyse réelle de ton profil League of Legends : rang, historique de parties, rôles, comparaison à ton rang et activité, via l'API officielle de Riot.{% else %}Real analysis of your League of Legends profile: rank, match history, roles, comparison to your rank and activity, via Riot's official API.{% endif %}{% endblock %}
+{% block title %}BrokenMeta.gg | {% if not riot_live %}{% if fr %}League of Legends : guides, combos et tier list{% else %}League of Legends: guides, combos and tier list{% endif %}{% elif fr %}League of Legends — Analyse ton profil{% else %}League of Legends — Analyze your profile{% endif %}{% endblock %}
+{% block description %}{% if not riot_live %}{% if fr %}League of Legends sur BrokenMeta.gg : guides de champions, combos, tier list par poste et glossaire des champions, objets et runes, à partir de parties classées réelles.{% else %}League of Legends on BrokenMeta.gg: champion guides, combos, a tier list by role and a glossary of champions, items and runes, built from real ranked games.{% endif %}{% else %}{% if fr %}Analyse réelle de ton profil League of Legends : rang, historique de parties, rôles, comparaison à ton rang et activité, via l'API officielle de Riot.{% else %}Real analysis of your League of Legends profile: rank, match history, roles, comparison to your rank and activity, via Riot's official API.{% endif %}{% endif %}{% endblock %}
 {% macro champ_link(c) %}{% if c.slug in lol_guide_slugs_by_lang[lang] %}{{ root }}league/guide/{{ c.slug }}/{% else %}{{ root }}league/glossaire/champions/{{ c.slug }}/{% endif %}{% endmacro %}
 {% block extra_head %}{% if breadcrumb_schema %}<script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>{% endif %}{% endblock %}
 {% block content %}
 <section class="lh-hero"{% if home.hero_champion %} style="--lh-art: url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/{{ home.hero_champion.id }}_0.jpg')"{% endif %}>
   <div class="lh-hero-inner">
     <div class="fiche-kicker">League of Legends</div>
-    <h1 class="lh-title">{% if fr %}Analyse ton profil.<br>Maîtrise ton champion.{% else %}Analyze your profile.<br>Master your champion.{% endif %}</h1>
-    <p class="lh-lede">
+    {% if riot_live %}<h1 class="lh-title">{% if fr %}Analyse ton profil.<br>Maîtrise ton champion.{% else %}Analyze your profile.<br>Master your champion.{% endif %}</h1>{% else %}<h1 class="lh-title">{% if fr %}Guides, combos et tier list<br>League of Legends{% else %}Guides, combos and tier list<br>for League of Legends{% endif %}</h1>{% endif %}
+{% if riot_live %}    <p class="lh-lede">
       {% if fr %}Rang, historique, dégâts par minute, vision, records et comparaison à ton rang — tout vient de l'API officielle de Riot, rien n'est inventé.{% else %}Rank, history, damage per minute, vision, records and comparison to your rank — all from Riot's official API, nothing made up.{% endif %}
     </p>
     <form id="leagueForm" class="metascope-search-form lh-form">
@@ -24,20 +24,22 @@
       </select>
       <button type="submit" class="metascope-search-button">{{ t(lang, 'ms_search_button') }}</button>
     </form>
-    <div id="leagueStatus" class="metascope-status" hidden></div>
-    {% if home.patch %}<a class="lh-patch" href="{{ root }}league/patch-notes/"><span class="lh-patch-tag">{{ 'Dernier patch' if fr else 'Latest patch' }}</span><b>{{ home.patch.title }}</b><span class="gd-dim">{{ home.patch.date }}</span><span aria-hidden="true">→</span></a>{% endif %}
+    <div id="leagueStatus" class="metascope-status" hidden></div>{% else %}    <p class="lh-lede">
+      {% if fr %}Des guides de champions, des combos et une tier list par poste, à partir de parties classées réelles collectées via l'API officielle de Riot. Les chiffres sont datés : ils sont mis à jour ponctuellement, après les patchs importants.{% else %}Champion guides, combos and a tier list by role, built from real ranked games collected through Riot's official API. The numbers are dated: they are refreshed from time to time, after major patches.{% endif %}
+    </p>{% endif %}
+    {% if home.patch and riot_live %}<a class="lh-patch" href="{{ root }}league/patch-notes/"><span class="lh-patch-tag">{{ 'Dernier patch' if fr else 'Latest patch' }}</span><b>{{ home.patch.title }}</b><span class="gd-dim">{{ home.patch.date }}</span><span aria-hidden="true">→</span></a>{% endif %}
   </div>
 </section>
 
-<div id="leagueResults"></div>
+{% if riot_live %}<div id="leagueResults"></div>{% endif %}
 
 <h2 class="lh-h2">{{ 'Tout ce qu\'il faut pour progresser' if fr else 'Everything you need to climb' }}</h2>
 <div class="lh-cards">
   <a class="lh-card" href="{{ root }}league/tier-list/"><span class="lh-card-k">{{ 'Méta' if fr else 'Meta' }}</span><b>Tier list</b><span>{{ 'Winrate et pick rate réels par champion et par poste, du bas au haut elo.' if fr else 'Real win rate and pick rate per champion and role, from low to high elo.' }}</span></a>
   {% if guide_ok %}<a class="lh-card lh-card-accent" href="{{ root }}league/guide/"><span class="lh-card-k">{{ 'Nouveau' if fr else 'New' }}</span><b>{{ 'Guides de champions' if fr else 'Champion guides' }}</b><span>{{ guide_ok|length }} {{ 'guides : combos, build, runes, contres et objets selon l\'équipe adverse.' if fr else 'guides: combos, build, runes, counters and items by enemy team.' }}</span></a>{% endif %}
-  <a class="lh-card" href="{{ root }}league/comparer/"><span class="lh-card-k">{{ 'Outil' if fr else 'Tool' }}</span><b>{{ 'Comparateur de profil' if fr else 'Profile comparator' }}</b><span>{{ 'Mets deux joueurs face à face : rang, rôles, dégâts, vision.' if fr else 'Put two players head to head: rank, roles, damage, vision.' }}</span></a>
-  <a class="lh-card" href="{{ root }}league/leaderboard/"><span class="lh-card-k">{{ 'Classement' if fr else 'Ladder' }}</span><b>Leaderboard</b><span>{{ 'Les meilleurs joueurs par région, avec l\'évolution du LP moyen.' if fr else 'Top players by region, with the average LP over time.' }}</span></a>
-  <a class="lh-card" href="{{ root }}league/tendances/"><span class="lh-card-k">{{ 'Méta' if fr else 'Meta' }}</span><b>{{ 'Tendances' if fr else 'Trends' }}</b><span>{{ 'Les champions qui montent et ceux qui chutent depuis la dernière collecte.' if fr else 'Champions rising and falling since the last data refresh.' }}</span></a>
+{% if riot_live %}  <a class="lh-card" href="{{ root }}league/comparer/"><span class="lh-card-k">{{ 'Outil' if fr else 'Tool' }}</span><b>{{ 'Comparateur de profil' if fr else 'Profile comparator' }}</b><span>{{ 'Mets deux joueurs face à face : rang, rôles, dégâts, vision.' if fr else 'Put two players head to head: rank, roles, damage, vision.' }}</span></a>{% endif %}
+{% if riot_live %}  <a class="lh-card" href="{{ root }}league/leaderboard/"><span class="lh-card-k">{{ 'Classement' if fr else 'Ladder' }}</span><b>Leaderboard</b><span>{{ 'Les meilleurs joueurs par région, avec l\'évolution du LP moyen.' if fr else 'Top players by region, with the average LP over time.' }}</span></a>{% endif %}
+{% if riot_live %}  <a class="lh-card" href="{{ root }}league/tendances/"><span class="lh-card-k">{{ 'Méta' if fr else 'Meta' }}</span><b>{{ 'Tendances' if fr else 'Trends' }}</b><span>{{ 'Les champions qui montent et ceux qui chutent depuis la dernière collecte.' if fr else 'Champions rising and falling since the last data refresh.' }}</span></a>{% endif %}
   <a class="lh-card" href="{{ root }}league/glossaire/champions/"><span class="lh-card-k">{{ 'Encyclopédie' if fr else 'Glossary' }}</span><b>{{ 'Champions, objets, runes' if fr else 'Champions, items, runes' }}</b><span>{{ 'Toutes les capacités, statistiques et recettes du patch en cours.' if fr else 'Every ability, stat and recipe of the current patch.' }}</span></a>
 </div>
 
@@ -82,11 +84,11 @@
 <div class="glossary-icon-grid lh-popular">{% for c in home.popular %}<a class="glossary-icon-item" href="{{ champ_link(c) }}" title="{{ c.name }}"><img src="{{ dd }}champion/{{ c.icon_file }}" alt="{{ c.name }}" loading="lazy"><span>{{ c.name }}</span></a>{% endfor %}</div>
 {% endif %}
 {% endblock %}
-{% block extra_body %}
+{% block extra_body %}{% if riot_live %}
 <script>
 window.BM_LEAGUE_API = "https://lol-worker.brokenmeta.workers.dev";
 window.BM_I18N_LEAGUE = {{ league_i18n|tojson }};
 window.BM_I18N_LEAGUE.lang = {{ lang|tojson }};
 </script>
 <script src="{{ root }}assets/js/league.js?v={{ css_v }}" defer></script>
-{% endblock %}
+{% endif %}{% endblock %}

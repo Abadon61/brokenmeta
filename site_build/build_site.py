@@ -53,6 +53,7 @@ import wow_sim60_texts  # noqa: E402
 import wow_transmog_texts  # noqa: E402
 import wow_news  # noqa: E402
 import game_news  # noqa: E402
+import site_policy  # noqa: E402 -- removed pages, noindex, ads, TFT config (2026-12-17)
 import wow_rank_texts  # noqa: E402
 import wow_tierlist  # noqa: E402
 import wow_tierlist_ws  # noqa: E402 -- the DPS ranking from the WoWSims Forever engine
@@ -4654,10 +4655,10 @@ I18N: dict[str, dict] = {
         "lol_search_item_placeholder": "Rechercher un objet…",
         "lol_filter_all_classes": "Toutes les classes",
         "lol_glossary_empty": "Aucun résultat.",
-        "lol_patch_notes_title": "Patch notes LoL : résumé des derniers patchs League of Legends",
-        "lol_patch_notes_desc": lambda v: f"Résumé des derniers patchs League of Legends (dernier : {v}), avec liens vers les articles officiels complets.",
-        "lol_patch_last_updated": lambda v, d: f"Dernière mise à jour : patch {v} ({d}).",
-        "lol_patch_banner": 'Riot ne publie pas les patch notes League of Legends via une API -- uniquement sous forme d\'articles sur son site officiel. Voici un résumé de synthèse (nos mots, pas une reprise du texte de Riot) des derniers patchs ; chaque carte renvoie vers l\'article complet sur <a href="https://www.leagueoflegends.com/en-us/news/tags/patch-notes/" target="_blank" rel="noopener">leagueoflegends.com</a>.',
+        "lol_patch_notes_title": "Patch notes LoL : résumés de patchs League of Legends",
+        "lol_patch_notes_desc": lambda v: f"Résumés de patchs League of Legends jusqu'au patch {v}, avec liens vers les articles officiels complets.",
+        "lol_patch_last_updated": lambda v, d: f"Résumés jusqu'au patch {v} ({d}). Cette page n'est pas mise à jour à chaque patch : pour les patchs suivants, consulte les notes officielles de Riot.",
+        "lol_patch_banner": 'Riot ne publie pas les patch notes League of Legends via une API -- uniquement sous forme d\'articles sur son site officiel. Voici un résumé de synthèse (nos mots, pas une reprise du texte de Riot) de ces patchs ; chaque carte renvoie vers l\'article complet sur <a href="https://www.leagueoflegends.com/en-us/news/tags/patch-notes/" target="_blank" rel="noopener">leagueoflegends.com</a>.',
         "lol_leaderboard_title": "Leaderboard — League of Legends",
         "lol_leaderboard_desc": "Classement réel Challenger/Grandmaster/Master par région (EUW, NA, BR, KR) sur League of Legends, via l'API League-v4 de Riot.",
         "lol_leaderboard_intro": "Top 20 réel par région (Challenger, Grandmaster puis Master), tiré en direct de l'API Riot. Clique un joueur pour voir sa fiche complète.",
@@ -5026,10 +5027,10 @@ I18N: dict[str, dict] = {
         "lol_search_item_placeholder": "Search an item…",
         "lol_filter_all_classes": "All classes",
         "lol_glossary_empty": "No results.",
-        "lol_patch_notes_title": "LoL Patch Notes: latest League of Legends patches summarized",
-        "lol_patch_notes_desc": lambda v: f"Summary of the latest League of Legends patches (latest: {v}), with links to the full official articles.",
-        "lol_patch_last_updated": lambda v, d: f"Last updated: patch {v} ({d}).",
-        "lol_patch_banner": 'Riot doesn\'t publish League of Legends patch notes through an API -- only as articles on its official site. Here\'s a summary (our own words, not lifted from Riot\'s copy) of the latest patches; each card links to the full article on <a href="https://www.leagueoflegends.com/en-us/news/tags/patch-notes/" target="_blank" rel="noopener">leagueoflegends.com</a>.',
+        "lol_patch_notes_title": "LoL Patch Notes: League of Legends patch summaries",
+        "lol_patch_notes_desc": lambda v: f"League of Legends patch summaries up to patch {v}, with links to the full official articles.",
+        "lol_patch_last_updated": lambda v, d: f"Summaries up to patch {v} ({d}). This page is not updated with every patch: for later patches, see Riot's official notes.",
+        "lol_patch_banner": 'Riot doesn\'t publish League of Legends patch notes through an API -- only as articles on its official site. Here\'s a summary (our own words, not lifted from Riot\'s copy) of these patches; each card links to the full article on <a href="https://www.leagueoflegends.com/en-us/news/tags/patch-notes/" target="_blank" rel="noopener">leagueoflegends.com</a>.',
         "lol_leaderboard_title": "Leaderboard — League of Legends",
         "lol_leaderboard_desc": "Real Challenger/Grandmaster/Master standings by region (EUW, NA, BR, KR) on League of Legends, via Riot's League-v4 API.",
         "lol_leaderboard_intro": "Real top 20 per region (Challenger, then Grandmaster, then Master), pulled live from Riot's API. Click a player to see their full sheet.",
@@ -6031,6 +6032,9 @@ def main() -> None:
         if fr:
             out["name"] = fr.get("name") or it["name"]
             out["desc"] = fr.get("desc") or it["desc"]
+        _fr_desc = (item_text_fr_by_api.get(it.get("desc_api")) or {}).get("desc")
+        if (not fr or not fr.get("desc")) and _fr_desc:
+            out["desc"] = _fr_desc
         if it.get("composition"):
             out["composition"] = [
                 {**c, "name": (item_text_fr_by_api.get(c.get("api_name")) or {}).get("name") or c["name"]}
@@ -6423,6 +6427,12 @@ def main() -> None:
     # decide whether a player's recent-game row links to a real fiche or
     # shows as plain (unlinked) text.
     comp_vm_by_key = {c["key"]: c for c in comp_vms}
+    # A match-up opponent with no comp page of its own (too few games to be built) is shown without a link (it led to a 404).
+    _built_comp_slugs = {c["slug"] for c in comp_vms}
+    for _vm in comp_vms:
+        for _mu in _vm.get("matchups") or []:
+            if _mu.get("opp_url_slug") not in _built_comp_slugs:
+                _mu["opp_url_slug"] = None
 
     # ---- Tendances: biggest movers since the previous data refresh, from
     # the exact same comp_history.json snapshots that already back each
@@ -6569,6 +6579,10 @@ def main() -> None:
 
     region_rows = {r: sorted_rows(rows) for r, rows in region_raw_filtered.items()}
     rank_rows = {b: sorted_rows(rows) for b, rows in rank_raw_filtered.items()}
+    # A comp that clears the bar in one region/rank but not overall has no /compo/ page: its row is shown without a link.
+    for _rows in [*region_rows.values(), *rank_rows.values()]:
+        for _r in _rows:
+            _r["no_page"] = _r["slug"] not in _built_comp_slugs
 
     # ---- Champions ----
     def build_champion_vm(d: dict) -> dict:
@@ -6755,7 +6769,7 @@ def main() -> None:
             })
         glossary_items.append({
             "name": it["name"], "api_name": it["api_name"], "slug": slug, "icon_slug": slug,
-            "composition": composition, "desc": it["desc"], "champion_rows": champion_rows,
+            "composition": composition, "desc": it["desc"], "desc_api": it.get("desc_api"), "champion_rows": champion_rows,
         })
     glossary_items.sort(key=lambda i: i["name"])
 
@@ -7644,6 +7658,18 @@ def main() -> None:
     env.globals["ads_enabled"] = os.environ.get("BM_ADS") == "1"
     env.globals["ads_client"] = "ca-pub-4788078780190427"
     env.globals["ads_slots"] = {"article": "", "tierlist": "", "guide": ""}
+    # **bold** in the hand-written comp guides; everything else escaped
+    env.filters["guide_md"] = lambda v: Markup(re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", str(escape(v))))
+    LEGAL = json.loads((Path(__file__).parent / "config" / "legal.json").read_text(encoding="utf-8"))
+    LEGAL_PAGES_ON = {"contact"}
+    if LEGAL.get("author_name") and LEGAL.get("about_fr") and LEGAL.get("about_en"):
+        LEGAL_PAGES_ON.add("a-propos")
+    if all((LEGAL.get(k) or {}).get(f) for k, f in (("publisher", "name"), ("publisher", "address"), ("host", "name"), ("host", "address"))):
+        LEGAL_PAGES_ON.add("mentions-legales")
+    env.globals["legal"] = LEGAL
+    env.globals["legal_pages_on"] = LEGAL_PAGES_ON
+    env.globals["riot_live"] = site_policy.RIOT_LIVE_FEATURES     # False: the Riot-key pages are not built, their links are hidden
+    env.globals["link_ok"] = site_policy.link_ok                  # link_ok('/leaderboard/') -> False while those pages are off
     # Not a builtin on a plain jinja2.Environment (only Flask registers this)
     # -- needed to safely embed a translated string inside an inline <script>.
     # Must return Markup (safe), not a plain str: with autoescape=True a
@@ -7717,7 +7743,103 @@ def main() -> None:
 
     _launch_manual: dict[str, list[int]] = {}          # page family -> [pages, mentions] that still say beta after the launch and need a human pass (printed at the end)
 
+    # Date of each data collection, read from the data itself (never the build day), and its patch when known.
+    DATA_STAMPS = {"tft": (combined["observed_at"][:10], site_policy.TFT.get("data_patch", ""))}
+    if (OUT / "lol_champion_role_stats.json").exists():
+        DATA_STAMPS["lol"] = (lol_role_stats_raw.get("generated_at", "")[:10] or None, site_policy.LOL.get("data_patch", ""))
+    if (OUT / "lol_champion_guide.json").exists():      # this file carries no date of its own: its last write is the end of the guide collection
+        DATA_STAMPS["lol_guide"] = (datetime.fromtimestamp((OUT / "lol_champion_guide.json").stat().st_mtime, timezone.utc).date().isoformat(),
+                                    site_policy.LOL.get("guides_data_patch", ""))
+    DATA_STAMPS = {k: v for k, v in DATA_STAMPS.items() if v[0]}
+
+    # /tft/ (permanent address of the best comps, 2026-12-17): written intro + how S/A/B/C are decided.
+    # The rule mirrors src/tft_tracker/tierlist.py (TIER_BUCKETS, ABSOLUTE_TIER_CEILING, SHRINKAGE_PRIOR_GAMES) and MIN_PLAY_COUNT here.
+    TFT_HOME_TEXT = {
+        "fr": {
+            "intro": f"Cette page classe les compositions du Set {site_policy.TFT['set_number']} de Teamfight Tactics à partir de "
+                     f"{combined['sample']['total_matches']:,} parties classées réelles".replace(",", " ") +
+                     ", collectées sur les serveurs EUW, NA, BR et KR. Pour chaque compo, tu vois sa place moyenne, son taux de top 4 et le nombre de parties observées. "
+                     "Les données sont datées et mises à jour ponctuellement, après les patchs importants. L'adresse de cette page ne change pas d'un set à l'autre.",
+            "tiers_title": "Comment lire S, A, B et C",
+            "tiers": [
+                f"Seules les compos vues dans au moins {MIN_PLAY_COUNT} parties apparaissent dans la tier list. Elles sont triées par taux de top 4, corrigé pour les petits échantillons : une compo peu jouée est ramenée vers la moyenne de toutes les compos, pour qu'une série chanceuse ne suffise pas à la placer en haut.",
+                "Les 12 % premières sont en tier S, les suivantes jusqu'à 40 % en A, jusqu'à 75 % en B, et le reste en C.",
+                "Un garde-fou s'ajoute : une compo doit avoir une place moyenne corrigée de 4,30 au plus pour rester en S, 4,50 pour A et 4,80 pour B. Sinon, elle descend d'un tier. La place moyenne d'un lobby est toujours 4,50.",
+            ],
+        },
+        "en": {
+            "intro": f"This page ranks the Teamfight Tactics Set {site_policy.TFT['set_number']} comps from {combined['sample']['total_matches']:,} real ranked games, "
+                     "collected on the EUW, NA, BR and KR servers. For each comp you get its average placement, its top 4 rate and the number of games observed. "
+                     "The data is dated and refreshed from time to time, after major patches. This page keeps the same address from one set to the next.",
+            "tiers_title": "How to read S, A, B and C",
+            "tiers": [
+                f"Only comps seen in at least {MIN_PLAY_COUNT} games appear in the tier list. They are sorted by top 4 rate, corrected for small samples: a rarely played comp is pulled toward the average of all comps, so a lucky streak is not enough to put it on top.",
+                "The top 12% are S tier, the next ones up to 40% are A, up to 75% are B, and the rest are C.",
+                "One more safeguard: a comp needs a corrected average placement of 4.30 or better to stay S, 4.50 for A and 4.80 for B. Otherwise it drops a tier. The average placement of a lobby is always 4.50.",
+            ],
+        },
+    }
+
+    def rank_scope_note(bracket: str, lang: str) -> list[str]:
+        """2-3 sentences for /rank/<rank>/, computed from that rank's own data (tierlist_by_rank.json), so they say
+        something specific about the rank and stay true after every collection."""
+        raw = rank_raw_filtered.get(bracket) or []
+        n_games = (by_rank["ranks"].get(bracket) or {}).get("total_matches")
+        if not raw or not n_games:
+            return []
+        fr = lang == "fr"
+        name = rank_bracket_label(bracket, lang)
+        date = _news_date(combined["observed_at"][:10], lang)
+        label = lambda c: f"{c['label']} {c['playstyle_tag']}" if c.get("playstyle_tag") else c["label"]
+        s_comps = [c for c in raw if c.get("tier") == "S"]
+        best = min(raw, key=lambda c: c["avg_placement"])
+        num = (lambda x, d=2: f"{x:.{d}f}".replace(".", ",")) if fr else (lambda x, d=2: f"{x:.{d}f}")
+        games = f"{n_games:,}".replace(",", " " if fr else ",")
+        def lvl(rows):
+            w = sum(c["play_count"] for c in rows)
+            return sum(c["avg_level"] * c["play_count"] for c in rows) / w if w else 0
+        out = [
+            (f"En {name}, cette tier list s'appuie sur {games} parties classées collectées le {date} : {len(raw)} compos dépassent le seuil de "
+             f"{MIN_PLAY_COUNT} parties, dont {len(s_comps)} en tier S.") if fr else
+            (f"In {name}, this tier list is based on {games} ranked games collected on {date}: {len(raw)} comps clear the {MIN_PLAY_COUNT}-game "
+             f"bar, {len(s_comps)} of them in S tier."),
+            (f"La meilleure place moyenne à ce rang est celle de {label(best)} : {num(best['avg_placement'])}, avec "
+             f"{num(best['top4_rate'] * 100, 1)} % de top 4 sur {best['play_count']} parties.") if fr else
+            (f"The best average placement at this rank belongs to {label(best)}: {num(best['avg_placement'])}, with a "
+             f"{num(best['top4_rate'] * 100, 1)}% top 4 rate over {best['play_count']} games."),
+        ]
+        if s_comps:
+            out.append(
+                (f"Les compos de tier S finissent en moyenne au niveau {num(lvl(s_comps))}, contre {num(lvl(raw))} pour l'ensemble des compos classées en {name}.") if fr else
+                (f"S tier comps end the game at level {num(lvl(s_comps))} on average, against {num(lvl(raw))} for all ranked comps in {name}."))
+        return out
+
+    def comp_guide_ctx(slug: str, lang: str) -> dict:
+        """Hand-written comp text (content/tft_comps/<slug>.json). Published only once marked validated;
+        BM_PREVIEW_DRAFTS=1 shows the drafts locally (with their [À VALIDER] marks) for proof-reading."""
+        t = site_policy.comp_text(slug)
+        block = (t or {}).get(lang)
+        if not block:
+            return {}
+        if site_policy.comp_text_validated(slug, lang):
+            return {"comp_guide": block}
+        if os.environ.get("BM_PREVIEW_DRAFTS") == "1":
+            return {"comp_guide": block, "comp_guide_draft": True}
+        return {}
+
     def render(template_name: str, url_path: str, lang: str, **ctx) -> None:
+        # Site rules (site_policy.py): pages that need a live Riot key are not generated (404),
+        # noindex pages get the robots meta (and stay out of the sitemap), ads only where allowed.
+        if site_policy.removed(url_path):
+            return
+        ctx["robots_noindex"] = bool(ctx.get("robots_noindex")) or site_policy.noindex(url_path, lang)
+        _own_noindex = bool(ctx.get("noindex"))      # some templates (WoW article drafts) print their own robots tag from "noindex"
+        ctx["ads_page"] = site_policy.ads_allowed(url_path, ctx["robots_noindex"] or _own_noindex)
+        _sk = site_policy.stamp_kind(url_path)
+        if _sk and "data_stamp" not in ctx and DATA_STAMPS.get(_sk):
+            _d, _p = DATA_STAMPS[_sk]
+            ctx["data_stamp"] = ((f"Données du {_news_date(_d, lang)}" + (f", patch {_p}" if _p else "")) if lang == "fr"
+                                 else (f"Data from {_news_date(_d, lang)}" + (f", patch {_p}" if _p else "")))
         tpl = env.get_template(template_name)
         other = "en" if lang == "fr" else "fr"
         page_ctx = {"canonical": canonical_for(url_path, lang), "alt_canonical": canonical_for(url_path, other), "alt_lang": other, **ctx}
@@ -8024,7 +8146,7 @@ def main() -> None:
         render("glossary_families.html", "/glossaire/familles/", lang, active_nav="glossary", families=glossary_families)
         for f in glossary_families:
             render("glossary_family_detail.html", f"/glossaire/familles/{f['slug']}/", lang, active_nav="glossary",
-                   f=localize_family(f, lang))
+                   f=localize_family(f, lang), robots_noindex=not f.get("comps"))   # no ranked comp: noindex (2026-12-17)
         render("glossary_augments.html", "/glossaire/augments/", lang, active_nav="glossary",
                augment_groups=[{**g, "augments": [localize_augment(a, lang) for a in g["augments"]]}
                                 for g in glossary_augment_groups])
@@ -9256,7 +9378,7 @@ def main() -> None:
                 # Class sets: tier 0, 0.5 and 1 (2026-12-14), a hub and one page per class, see wow_class_sets.py; the older Sanctified sets stay folded at the bottom of each class page
                 _sx = wow_class_sets.TX[lang]
                 _sold = {x["id"]: x for x in wow_sets.build(lang, wt_classes, [])["classes"]} if wow_sets.available() else {}
-                _sdung = {d["name"]["en"]: f"wow-forever/donjons/{d['id']}/" for d in (wow_dungeons or {}).get("dungeons", [])}
+                _sdung = {d["name"]["en"]: f"wow-forever/dungeons/{d['id']}/" for d in (wow_dungeons or {}).get("dungeons", [])}
                 _scls = wow_class_sets.build(lang, wt_classes, {r["spec_id"]: (r["spec_name"], r["guide_path"]) for r in _wow_ranking}, _sdung)
                 for _cs in _scls:
                     _cs["path"] = f"wow-forever/sets/{_cs['id']}/"
@@ -9306,6 +9428,12 @@ def main() -> None:
         render("team_builder.html", "/team-builder/", lang, active_nav="builder")
         render("confidentialite.html", "/confidentialite/", lang, active_nav=None)
         render("cgu.html", "/cgu/", lang, active_nav=None)
+        # About / contact / legal notice (2026-12-17): facts from config/legal.json only; a page whose facts are missing is not built.
+        render("contact.html", "/contact/", lang, active_nav=None)
+        if "a-propos" in LEGAL_PAGES_ON:
+            render("a_propos.html", "/a-propos/", lang, active_nav=None)
+        if "mentions-legales" in LEGAL_PAGES_ON:
+            render("mentions_legales.html", "/mentions-legales/", lang, active_nav=None)
         render("methodologie.html", "/methodologie/", lang, active_nav=None)
         render("favoris.html", "/favoris/", lang, active_nav="favorites")
         render("discord_notify.html", "/discord/", lang, active_nav="discord")
@@ -9338,7 +9466,8 @@ def main() -> None:
                        (translate(lang, "breadcrumb_home"), canonical_for(TFT_HOME, lang)),
                        (c["display_label"], comp_url),
                    ]),
-                   comp_note=COMP_NOTES[lang].get(c["key"]))
+                   comp_note=COMP_NOTES[lang].get(c["key"]),
+                   **comp_guide_ctx(c["slug"], lang))
 
         # ---- Player profile pages: one per leaderboard row, opened from
         # the leaderboard table (see player.html + leaderboard.html link) ----
@@ -9386,11 +9515,18 @@ def main() -> None:
                 return base if tier is None else base + f"tier/{tier.lower()}/"
 
             region_chips = [{"label": translate(_lang, "region_all"), "href": with_tier(TFT_HOME), "active": kind != "region"}]
+            # A scope with no comp in this tier has no tier page: no chip to it (it led to a 404, e.g. /rank/iron/tier/b/).
+            def has_tier(scope_rows) -> bool:
+                return tier is None or any(c.get("tier") == tier for c in (scope_rows or []))
             for r in available_regions:
+                if not has_tier(region_rows.get(r)):
+                    continue
                 region_chips.append({"label": REGION_SHORT.get(r, r), "href": with_tier(region_root(r)), "active": kind == "region" and key == r})
 
             rank_chips = [{"label": translate(_lang, "rank_all"), "href": with_tier(TFT_HOME), "active": kind != "rank"}]
             for b in available_ranks:
+                if not has_tier(rank_rows.get(b)):
+                    continue
                 rank_chips.append({"label": rank_bracket_label(b, _lang), "href": with_tier(rank_root(b)), "active": kind == "rank" and key == b})
 
             return region_chips, rank_chips
@@ -9452,13 +9588,19 @@ def main() -> None:
                 tier_groups.append({"tier": "HM", "total": len(hors_meta_rows),
                                      "preview": hors_meta_rows[:HOMEPAGE_PREVIEW_PER_TIER], "full": hors_meta_rows})
 
+            _setn = site_policy.TFT["set_number"]
+            _is_home = kind == "all"
+            scope_note = rank_scope_note(key, _lang) if kind == "rank" else None
             render("overview.html", root_path, _lang,
                    active_nav="comps",
-                   page_title=f"BrokenMeta.gg | {SET_LABEL} Tier List{title_suffix} — {len(rows)} compositions" if _lang == "fr"
+                   tft_home=(TFT_HOME_TEXT[_lang] if _is_home else None),
+                   scope_note=scope_note,
+                   page_title=(f"Meilleures compos TFT (Set {_setn}) : tier list | BrokenMeta.gg" if _lang == "fr" else f"Best TFT comps (Set {_setn}): tier list | BrokenMeta.gg") if _is_home else f"BrokenMeta.gg | {SET_LABEL} Tier List{title_suffix} — {len(rows)} compositions" if _lang == "fr"
                               else f"BrokenMeta.gg | {SET_LABEL} Tier List{title_suffix} — {len(rows)} comps",
                    page_description=f"Meilleure comp TFT Set 19{title_suffix} : tier list S/A/B/C avec winrate et placement moyen. {len(rows)} compos, données Riot réelles." if _lang == "fr"
                                      else f"Best TFT Set 19 comps{title_suffix}: tier list S/A/B/C with win rate and average placement. {len(rows)} comps, real Riot data.",
-                   h1=f"Tier List{title_suffix} — Teamfight Tactics Set 19",
+                   h1=((f"Meilleures compos TFT (Set {_setn}) : tier list" if _lang == "fr" else f"Best TFT comps (Set {_setn}): tier list") if _is_home
+                       else f"Tier List{title_suffix} — Teamfight Tactics Set 19"),
                    intro=translate(_lang, "home_intro", len(rows), f"{total_matches:,}" if _lang == "en" else f"{total_matches:,}".replace(",", " ")) if kind == "all"
                          else translate(_lang, "scope_intro", len(rows), suffix),
                    tier_groups=tier_groups, region_chips=region_chips, rank_chips=rank_chips,
@@ -10384,6 +10526,10 @@ def main() -> None:
     for _pfx in ("", "/en"):
         _guide_redirects += f"RedirectMatch 301 ^{_pfx}/wow-forever/leveling/meilleure-classe/?$ {_pfx}/wow-forever/classes/\n"
         _guide_redirects += f"RedirectMatch 301 ^{_pfx}/wow-forever/(leveling|progression)(/.*)?$ {_pfx}/wow-forever/\n"
+    # Next TFT set (config/tft.json redirect_comps_to_tft, off until then): the comps kept in the index answer 301 to /tft/.
+    for _slug in site_policy.comp_redirects():
+        for _pfx in ("", "/en"):
+            _guide_redirects += f"RedirectMatch 301 ^{_pfx}/compo/{_slug}/?$ {_pfx}/tft/\n"
     _guide_redirects += "\n"
     (DIST / ".htaccess").write_text(
         "ErrorDocument 404 /404.html\n"
@@ -10470,8 +10616,10 @@ def main() -> None:
         and not ("classement" in p.relative_to(DIST).parts and p.stat().st_size < 800 and 'http-equiv="refresh"' in p.read_text(encoding="utf-8", errors="ignore"))
         # article drafts (wow_articles.py) carry noindex: never in the sitemap
         and not ("actualites" in p.relative_to(DIST).parts and 'name="robots" content="noindex' in p.read_text(encoding="utf-8", errors="ignore"))
-        # glossary pages marked noindex (robots_noindex): never in the sitemap
-        and not ("glossaire" in p.relative_to(DIST).parts and 'name="robots" content="noindex' in p.read_text(encoding="utf-8", errors="ignore"))
+        # any page marked noindex (robots_noindex, site_policy.noindex): never in the sitemap (2026-12-17: all sections, not only the glossary)
+        and 'name="robots" content="noindex' not in p.read_text(encoding="utf-8", errors="ignore")
+        # redirect stubs of any section: never in the sitemap
+        and 'http-equiv="refresh"' not in p.read_text(encoding="utf-8", errors="ignore")[:2000]
         # test-only talent pages (WOW_TALENTS_FIXTURE=1) never belong in a sitemap
         and not (wt_fixture and "talents" in p.relative_to(DIST).parts and "wow-forever" in p.relative_to(DIST).parts)
     )
