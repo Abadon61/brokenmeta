@@ -67,11 +67,11 @@ STR = {
         # 2026-10-14 (Search Console: 179 "<champion> combo" queries landed on the guides): no "combos" in a guide's title or description, the combos page owns that
         # query. Longest variant first; the first one that fits in 60 (title) / 155 (description) characters wins. {kw} / {counters}: only what the page really has.
         "seo_title": ("{name} {role} Build & Guide (Patch {patch}) : {kw}", "{name} {role} Build & Guide (Patch {patch}) : {kw2}", "{name} {role} Build & Guide (Patch {patch})",
-                      "{name} {role} Build & Guide : {kw2}", "{name} {role} Build & Guide", "{name} Build & Guide"),
+                      "{name} {role} Build & Guide : {kw}", "{name} {role} Build & Guide : {kw2}", "{name} {role} Build & Guide", "{name} Build & Guide"),
         "seo_kw": ("runes, objets, contres", "runes et objets"), "seo_kw2": ("runes, contres", "runes"),
         "seo_desc": ("Guide {name} {role} (patch {patch}) : runes, build et objets selon l'équipe adverse{counters}, mesurés sur {n} parties {role}.",
                      "Guide {name} {role} (patch {patch}) : runes, build et objets{counters}.",
-                     "Guide {name} {role} : runes, build et objets{counters}.",
+                     "Guide {name} {role} : runes, build et objets selon l'équipe adverse{counters}, mesurés sur {n} parties {role}.", "Guide {name} {role} : runes, build et objets{counters}.",
                      "Guide {name} : runes, build et objets."),
         "seo_counters": " et contres",
         "role": {
@@ -126,11 +126,11 @@ STR = {
         },
         "lane_text": "At 10 min: {g10} gold, {c10} CS, {x10} XP. At 15 min: {g15} gold, {c15} CS, {x15} XP.",
         "seo_title": ("{name} {role} Build & Guide (Patch {patch}): {kw}", "{name} {role} Build & Guide (Patch {patch}): {kw2}", "{name} {role} Build & Guide (Patch {patch})",
-                      "{name} {role} Build & Guide: {kw2}", "{name} {role} Build & Guide", "{name} Build & Guide"),
+                      "{name} {role} Build & Guide: {kw}", "{name} {role} Build & Guide: {kw2}", "{name} {role} Build & Guide", "{name} Build & Guide"),
         "seo_kw": ("runes, items, counters", "runes and items"), "seo_kw2": ("runes, counters", "runes"),
         "seo_desc": ("{name} {role} guide (patch {patch}): runes, build and items by enemy team{counters}, measured over {n} {role} games.",
                      "{name} {role} guide (patch {patch}): runes, build and items{counters}.",
-                     "{name} {role} guide: runes, build and items{counters}.",
+                     "{name} {role} guide: runes, build and items by enemy team{counters}, measured over {n} {role} games.", "{name} {role} guide: runes, build and items{counters}.",
                      "{name} guide: runes, build and items."),
         "seo_counters": " and counters",
         "role": {

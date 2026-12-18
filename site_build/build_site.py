@@ -40,7 +40,7 @@ from tft_tracker.champion_images import (  # noqa: E402
 from tft_tracker import config as tft_config  # noqa: E402 -- MIN_SAMPLE_FOR_TIER, shared with the rank filter's client-side re-tiering (see rank_filter_data below)
 from tft_tracker.tierlist import TIER_BUCKETS, SHRINKAGE_PRIOR_GAMES  # noqa: E402 -- same reason
 
-from lol_guide_view import build_guide_view, build_combo_view, patch_label, build_role_context, build_item_usage_index, item_usage_view  # noqa: E402
+from lol_guide_view import build_guide_view, build_combo_view, build_role_context, build_item_usage_index, item_usage_view  # noqa: E402
 from lol_guides_editorial import EDITORIAL as LOL_GUIDE_EDITORIAL  # noqa: E402
 import wow_content  # noqa: E402
 import wow_talents  # noqa: E402
@@ -7662,7 +7662,7 @@ def main() -> None:
     LEGAL_PAGES_ON = {"contact"}
     if LEGAL.get("author_name") and LEGAL.get("about_fr") and LEGAL.get("about_en"):
         LEGAL_PAGES_ON.add("a-propos")
-    if all((LEGAL.get(k) or {}).get(f) for k, f in (("publisher", "name"), ("publisher", "address"), ("host", "name"), ("host", "address"))):
+    if all((LEGAL.get(k) or {}).get(f) for k, f in (("publisher", "name"), ("host", "name"), ("host", "address"))):
         LEGAL_PAGES_ON.add("mentions-legales")
     env.globals["legal"] = LEGAL
     env.globals["legal_pages_on"] = LEGAL_PAGES_ON
@@ -7836,8 +7836,9 @@ def main() -> None:
         _sk = site_policy.stamp_kind(url_path)
         if _sk and "data_stamp" not in ctx and DATA_STAMPS.get(_sk):
             _d, _p = DATA_STAMPS[_sk]
-            ctx["data_stamp"] = ((f"Données du {_news_date(_d, lang)}" + (f", patch {_p}" if _p else "")) if lang == "fr"
-                                 else (f"Data from {_news_date(_d, lang)}" + (f", patch {_p}" if _p else "")))
+            _p = f", {_p[lang]}" if isinstance(_p, dict) else f", patch {_p}" if _p else ""
+            ctx["data_stamp"] = ((f"Données du {_news_date(_d, lang)}" + _p) if lang == "fr"
+                                 else (f"Data from {_news_date(_d, lang)}" + _p))
         tpl = env.get_template(template_name)
         other = "en" if lang == "fr" else "fr"
         page_ctx = {"canonical": canonical_for(url_path, lang), "alt_canonical": canonical_for(url_path, other), "alt_lang": other, **ctx}
@@ -7937,7 +7938,6 @@ def main() -> None:
 
     print("Fetching League of Legends glossary data (Data Dragon)...")
     ddragon_version = fetch_ddragon_version()
-    lol_patch = patch_label(ddragon_version)        # "26.20", shown in the LoL guide and combo titles
     lol_items, lol_items_lookup, lol_champions, lol_rune_trees, lol_summoner_spells = fetch_lol_glossary_data(ddragon_version)
     print(f"League glossary: {len(lol_items)} items, {len(lol_champions)} champions, "
           f"{len(lol_rune_trees)} rune trees, {len(lol_summoner_spells)} summoner spells (Data Dragon {ddragon_version}).")
@@ -8324,7 +8324,7 @@ def main() -> None:
             _gv = build_guide_view(lang=lang, d=_gd, champ=c, guide=_gguide, editorial=(LOL_GUIDE_EDITORIAL.get(c["id"]) or {}).get(lang),
                                    items_lookup=lol_items_lookup, spells_by_key=lol_spells_by_key[lang], champ_by_slug=lol_champ_by_slug,
                                    tier_info=_tier_lookup.get((c["slug"], _grole)), matchups_for_role=_gmatch,
-                                   rune_pages=_gd["rune_pages"], rune_by_id=lol_rune_by_id, tree_by_id=lol_tree_by_id, patch=lol_patch,
+                                   rune_pages=_gd["rune_pages"], rune_by_id=lol_rune_by_id, tree_by_id=lol_tree_by_id, patch="",      # the saved games are older than the current patch: the stamp gives their patches
                                    role_ctx=_role_ctx, guide_slugs=lol_guide_slugs_by_lang[lang])
             if not _gv:
                 continue
@@ -8352,7 +8352,7 @@ def main() -> None:
                                "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
                                               for f in _gv["faq"]]} if _gv["faq"] else None)
             # ---- combo page (/league/combos/<slug>/): see build_combo_view for why it exists
-            _cv = build_combo_view(_gv, lang, patch=lol_patch)
+            _cv = build_combo_view(_gv, lang, patch="")
             if _cv:
                 _c_url = canonical_for(f"/league/combos/{c['slug']}/", lang)
                 _c_h1 = f"Combos {_gv['name']}" if lang == "fr" else f"{_gv['name']} combos"

@@ -6,7 +6,7 @@
 <div class="legal-page">
 <h1 class="page-h1">{{ "Mentions légales" if fr else "Legal notice" }}</h1>
 <h2 class="fiche-section-title">{{ "Éditeur du site" if fr else "Publisher" }}</h2>
-<p>{{ pb.name }}{% if pb.status %}, {{ pb.status }}{% endif %}<br>{{ pb.address }}{% if pb.siret %}<br>SIRET : {{ pb.siret }}{% endif %}<br>{{ "Contact" }} : <a href="mailto:{{ legal.contact_email }}">{{ legal.contact_email }}</a></p>
+<p>{{ pb.name }}{% if pb.status %}, {{ pb.status[lang] }}{% endif %}{% if pb.address %}<br>{{ pb.address }}{% endif %}{% if pb.siret %}<br>SIRET : {{ pb.siret }}{% endif %}<br>{{ "Contact" }} : <a href="mailto:{{ legal.contact_email }}">{{ legal.contact_email }}</a></p>
 {% if pb.director %}<h2 class="fiche-section-title">{{ "Directeur de la publication" if fr else "Publication director" }}</h2>
 <p>{{ pb.director }}</p>{% endif %}
 <h2 class="fiche-section-title">{{ "Hébergeur" if fr else "Host" }}</h2>
