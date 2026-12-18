@@ -38,6 +38,30 @@ def apply(rows, ws):
     return out
 
 
+BIS = PROJECT / "data" / "wow_bis_sets.json"        # best gear found by wowsims_rank/bis_sets.py, raids and tier 1 included (2026-12-16)
+TIERS = PROJECT / "data" / "wow_tier_dps.json"      # same specs with each full tier set (bis_sets.py --tiers)
+
+
+def raid_rows(rows):
+    """Second view of the DPS ranking (2026-12-16, user request): each spec with its best gear once the raids are open (Barrow Deeps,
+    Hyjal Summit, Onyxia, tier 1 included), same engine and preset (talents, rotation, consumables), 10 000 fights. rows: apply()'s rows."""
+    if not BIS.exists():
+        return None, None
+    b = json.loads(BIS.read_text(encoding="utf-8"))
+    t = json.loads(TIERS.read_text(encoding="utf-8"))["specs"] if TIERS.exists() else {}
+    out = []
+    for r in rows:
+        s = b["specs"].get(r["spec_id"])
+        if not s or not s.get("final"):
+            continue
+        n1 = sum(1 for x in s["final"]["items"] if x and (b["items"].get(str(x["id"])) or {}).get("from") == "token")
+        tier = t.get(r["spec_id"], {}).get("tiers", {})
+        best = lambda k: max((v["dps"] for kk, v in (tier.get(k) or {}).items() if kk != "set"), default=None)
+        out.append(dict(r, dps=s["final"]["dps"], sem=None, pre=s["preset"]["dps"], t1=n1, t05_dps=best("t05"), t1_dps=best("t1")))
+    out.sort(key=lambda x: x["dps"], reverse=True)
+    return out, {"generated": b["generated"], "iters": b["iterations"]}
+
+
 def meta(ws):
     commit = (ws.get("engine_commit") or "").split()
     return {"generated": ws["generated"][:10], "fight": 180, "iters": ws["iterations"], "build": "WoWSims " + (commit[0] if commit else "")}
@@ -119,3 +143,18 @@ def hub_tx(hx, lang):
         return t
     return {"chips": ["Moteur WoWSims Forever (DPS)", "Recalculé le {date}"] if fr else ["WoWSims Forever engine (DPS)", "Recomputed {date}"],
             "faq": [(q, fix(a)) for q, a in hx["faq"]], "intro": fix(hx["intro"])}
+
+
+# texts of the "with raids and tier 1" view of the DPS ranking (2026-12-16)
+RAID_TX = {
+    "fr": {"tab_pre": "Sans raid (Pre-BiS)", "tab_raid": "Avec raids et T1",
+           "p_pre": "Équipement Pre-BiS de WoWSims : donjons, quêtes et fabrication, sans objet de raid.",
+           "p_raid": "Meilleur équipement trouvé par notre optimiseur parmi les donjons, quêtes, fabrication, réputation et les trois raids ouverts (Barrow Deeps, Hyjal Summit, Repaire d'Onyxia), pièces T1 comprises, avec les statistiques des correctifs des 14 et 15 décembre. Même moteur, mêmes talents, rotation et consommables que l'autre onglet ; {iters} combats par spécialisation, calcul du {date}.",
+           "col_pre": "sans raid", "t1": "{n} pièces T1",
+           "note": "Le gain vient surtout des objets de raid et du bonus T1. Le détail des pièces est dans le guide de chaque spécialisation ; la comparaison T0, T0.5 et T1 est sur la page des sets de classe."},
+    "en": {"tab_pre": "No raid (Pre-BiS)", "tab_raid": "With raids and T1",
+           "p_pre": "WoWSims Pre-BiS gear: dungeons, quests and crafting, no raid item.",
+           "p_raid": "Best gear our optimizer finds among dungeons, quests, crafting, reputation and the three open raids (Barrow Deeps, Hyjal Summit, Onyxia's Lair), tier 1 pieces included, with the stats of the 14 and 15 December hotfixes. Same engine, talents, rotation and consumables as the other tab; {iters} fights per spec, computed on {date}.",
+           "col_pre": "no raid", "t1": "{n} T1 pieces",
+           "note": "Most of the gain comes from raid items and the tier 1 bonus. Every spec guide lists the pieces; the class sets page compares T0, T0.5 and T1."},
+}

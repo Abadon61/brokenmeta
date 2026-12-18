@@ -9196,6 +9196,12 @@ def main() -> None:
                 _top = _tl["top"]
                 _topv = _fmt_int(_top["value"])
                 wow_tierlist.add_content(_tl, lang, _tx)
+                if _ws_rank:      # 2026-12-16: second view, best gear with the raids and tier 1 (wowsims_rank/bis_sets.py)
+                    _rr, _rm = wow_tierlist_ws.raid_rows(_wow_ranking)
+                    if _rr:
+                        _tl["raid"] = wow_tierlist._tiers(_rr, "dps")
+                        _tl["raid_top"] = _tl["raid"][0]["rows"][0]
+                        _tl["raid_tx"] = {k: (v.format(date=_news_date(_rm["generated"], lang), iters=_fmt_int(_rm["iters"])) if k == "p_raid" else v) for k, v in wow_tierlist_ws.RAID_TX[lang].items()}
                 for _c in _tl["classes"]:
                     _c["banner"] = class_banner(_c["id"])
                 _tl["meth"] = [x.format(url='<a href="' + canonical_for("/wow-forever/simulateur-dps/", lang) + '">BrokenMeta.gg</a>', build=_tl["build"], fight=_tl["fight"], iters=_tl["iters"], **_tfmt) for x in _tx["meth"]]
