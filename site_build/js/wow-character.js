@@ -46,12 +46,9 @@
     low: 'The DPS maths cover level 60. Until then, here are your gear and talents; the guide gives you what comes next.', heal: 'Healing and threat are not simulated here. Here are your gear, its missing enchants and your talents; you can also pick a DPS build of your class.', guide: 'Open the guide', weak: 'Slots to look at first', weak_p: 'By item level, as there is no simulation here.',
     labels: { strength: 'Strength', agility: 'Agility', stamina: 'Stamina', intellect: 'Intellect', spirit: 'Spirit', attack_power: 'Attack power', ranged_attack_power: 'Ranged attack power', spell_power: 'Spell power', spell_healing: 'Healing', health: 'Health', armor: 'Armor', defense: 'Defense' }, pts: 'points', for40: 'for 40 points', err: 'The maths stopped: ', ranked: 'no. {n} of {o} in the DPS ranking', nav: ['Gear', 'Action plan', 'BiS road', 'Goals', 'Stats', 'Talents', 'Progress'], nav_l: 'Profile sections', nav_w: 'To review', n_plan: '{n} upgrades found', n_tal: '{n} points to move'
   };
-  const CLS = { 1: 'warrior', 2: 'paladin', 3: 'hunter', 4: 'rogue', 5: 'priest', 7: 'shaman', 8: 'mage', 9: 'warlock', 11: 'druid' };
-  const RACE = { 1: 'Human', 2: 'Orc', 3: 'Dwarf', 4: 'NightElf', 5: 'Undead', 6: 'Tauren', 7: 'Gnome', 8: 'Troll', 95: 'HighOrderSkyborne', 96: 'WindshaperSkyborne' };
-  const PROF = { 164: 'Blacksmithing', 165: 'Leatherworking', 171: 'Alchemy', 182: 'Herbalism', 186: 'Mining', 197: 'Tailoring', 202: 'Engineering', 333: 'Enchanting', 393: 'Skinning' };
-  const IDX = { HEAD: 0, NECK: 1, SHOULDER: 2, BACK: 3, CHEST: 4, WRIST: 5, HANDS: 6, WAIST: 7, LEGS: 8, FEET: 9, FINGER_1: 10, FINGER_2: 11, TRINKET_1: 12, TRINKET_2: 13, MAIN_HAND: 14, OFF_HAND: 15, RANGED: 16 };
-  const QN = { POOR: 0, COMMON: 1, UNCOMMON: 2, RARE: 3, EPIC: 4, LEGENDARY: 5 }, ENCHANTABLE = [3, 4, 5, 6, 9, 14], LEFT = [0, 1, 2, 3, 4, 5], RIGHT = [6, 7, 8, 9, 10, 11], LOW = [14, 15, 16, 12, 13];
-  const BLANK = ['inv_helmet_01', 'inv_jewelry_necklace_01', 'inv_shoulder_01', 'inv_misc_cape_02', 'inv_chest_cloth_01', 'inv_bracer_02', 'inv_gauntlets_04', 'inv_belt_01', 'inv_pants_01', 'inv_boots_01', 'inv_jewelry_ring_01', 'inv_jewelry_ring_01', 'inv_jewelry_talisman_01', 'inv_jewelry_talisman_01', 'inv_sword_04', 'inv_shield_04', 'inv_weapon_bow_01'];   // items whose icon is not in the database
+  const { CLS, RACE, PROF, TYPE, BLANK, Engine, join } = window.bmSim;
+  Object.assign(window.bmSim.cfg, { base: root + 'assets/wowsims/', v: mc.dataset.engine, worker: mc.dataset.worker });
+  const ENCHANTABLE = [3, 4, 5, 6, 9, 14], LEFT = [0, 1, 2, 3, 4, 5], RIGHT = [6, 7, 8, 9, 10, 11], LOW = [14, 15, 16, 12, 13];
   const SEED = '101', N1 = 200, N2 = 1200;
 
   /* ---------- goals and history: this browser, and the account when signed in ---------- */
@@ -60,25 +57,6 @@
     of(k) { const a = this.d[k] = this.d[k] || {}; a.goals = a.goals || {}; a.hist = a.hist || []; return a; },
     save() { try { localStorage.setItem('bm-char', JSON.stringify(this.d)); } catch (e) {} if (B && B.token()) { clearTimeout(this.t); this.t = setTimeout(() => B.call('/me', { method: 'PUT', body: JSON.stringify({ state: this.d }) }).catch(() => {}), 1200); } },
     merge(s) { for (const k in s || {}) { const a = this.of(k), b = s[k]; a.goals = Object.assign({}, b.goals, a.goals); const h = new Map([...(b.hist || []), ...a.hist].map((x) => [x[0], x])); a.hist = [...h.values()].sort((x, y) => x[0] - y[0]).slice(-60); } }
-  };
-
-  /* ---------- engine: the WoWSims module in as many workers as the machine allows ---------- */
-  const Engine = {
-    pool: null, gen: 0,
-    async start() {
-      if (this.pool) return;
-      const base = root + 'assets/wowsims/', buf = await (await fetch(base + 'lib.wasm.gz?v=' + mc.dataset.engine)).arrayBuffer(), h = new Uint8Array(buf, 0, 2);
-      const raw = h[0] === 0x1f && h[1] === 0x8b ? await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : buf;
-      const module = await WebAssembly.compile(raw), small = matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory || 8) < 8;
-      const n = Math.max(1, Math.min(small ? 3 : 10, (navigator.hardwareConcurrency || 4) - 1));
-      this.pool = Array.from({ length: n }, () => { const w = new Worker(mc.dataset.worker); w.postMessage({ init: true, module, execUrl: new URL(base + 'wasm_exec.js?v=' + mc.dataset.engine, location.href).href }); return w; });
-    },
-    one(w, m) { return new Promise((ok, ko) => { const id = ++this.gen, f = (e) => { if (e.data.id !== id) return; w.removeEventListener('message', f); e.data.error ? ko(new Error(e.data.error)) : ok(JSON.parse(e.data.out)); }; w.addEventListener('message', f); w.postMessage(Object.assign({ id }, m)); }); },
-    // runs the jobs over the pool, in order; stops taking new ones as soon as alive() is false
-    async all(jobs, alive, each) {
-      let i = 0;
-      await Promise.all(this.pool.map(async (w) => { while (i < jobs.length && alive()) { const j = jobs[i++]; const r = await this.one(w, { req: j.req }); if (!r.raidMetrics) { if (j.must) throw new Error(JSON.stringify(r.error || r).slice(0, 200)); j.dps = null; } else { j.dps = r.raidMetrics.dps.avg; j.sd = r.raidMetrics.dps.stdev; } if (alive()) each(j); } }));
-    }
   };
 
   let ITEMS = null, S = null, run = 0;          // S: the character on screen
@@ -101,10 +79,8 @@
     ITEMS = items; say('');
     S = { c, data, key: region + ':' + c.slug, gi: Math.max(0, c.groups.findIndex((g) => g.active)), build: null, sel: 14, filter: new Set(), res: null };
     // a faction only sees what it can get, and its own vendors
-    const side = c.faction === 'HORDE' ? 2 : 1;
-    for (const s of Object.values(data.specs)) for (const k in s.bis) s.bis[k] = s.bis[k].filter((r) => !r[7] || r[7] === side).map((r) => Array.isArray(r[4]) ? Object.assign(r.slice(), { 4: r[4][side - 1] }) : r).slice(0, 12);
-    S.gear = Array(17).fill(null);
-    for (const it of c.items) { const i = IDX[it.slot]; if (i == null) continue; const m = ITEMS.i[it.id] || ['', 0, 0]; S.gear[i] = Object.assign({}, it, { icon: m[0] || BLANK[i], lv: it.ilvl || m[1], fl: m[2], known: !!ITEMS.i[it.id], qn: QN[it.q] == null ? 1 : QN[it.q], sfx: (it.bonus || []).find((b) => ITEMS.sfx.includes(b)) || 0 }); }
+    window.bmSim.sideOnly(data, c.faction === 'HORDE' ? 2 : 1, 12);
+    S.gear = window.bmSim.readGear(c.items, ITEMS);
     if (push) history.pushState(null, '', '?' + new URLSearchParams({ region, c: c.slug }));
     pick();
     show(true); paint();
@@ -114,20 +90,16 @@
 
   // the character's talents as ranks per tree, its main tree, and the closest reference build
   function pick(id) {
-    const g = S.c.groups[S.gi] || { talents: [] }, m = new Map(g.talents.map((t) => [String(t[0]).toLowerCase(), t[1]]));
-    S.tal = S.data.trees.map((t) => t.cells.map((c) => m.get(c[0]) || 0));
+    S.tal = window.bmSim.ranks(S.data.trees, S.c.groups[S.gi]);
     S.pts = S.tal.map((t) => t.reduce((a, b) => a + b, 0));
     S.tree = S.pts.indexOf(Math.max(...S.pts));
     const role = S.data.trees[S.tree].role, two = isTwo();
-    for (const b of S.data.builds) { b.ranks = b.ranks || split(b.talents); b.gap = b.ranks.flat().reduce((a, v, i) => a + Math.abs(v - S.tal.flat()[i]), 0); }
+    for (const b of S.data.builds) { b.ranks = b.ranks || window.bmSim.split(S.data.trees, b.talents); b.gap = window.bmSim.apart(b.ranks, S.tal); }
     S.build = S.c.level < 60 ? null : id ? S.data.builds.find((b) => b.id === id) : role !== 'dps' ? null : [...S.data.builds].sort((a, b) => (a.gap + (a.two !== two ? 12 : 0)) - (b.gap + (b.two !== two ? 12 : 0)))[0];
     S.res = null; S.filter = new Set();
   }
-  const TYPE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 11, 12, 12, 13, 13, 14];
   const enchOf = (id, i) => S.data.ench[id + ':' + TYPE[i]];
   const isTwo = () => { const w = S.gear[14]; return !!w && !!(w.fl & 1); };
-  const split = (s) => S.data.trees.map((t, i) => t.cells.map((_, k) => +((s.split('-')[i] || '')[k] || 0)));
-  const join = (r) => r.map((t) => t.join('').replace(/0+$/, '')).join('-').replace(/-+$/, '');
 
   /* ---------- the request: the reference build's fight, buffs, consumables and rotation, with the visitor's gear, talents, race and professions ---------- */
   function request(ch, n) {
