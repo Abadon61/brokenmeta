@@ -1,5 +1,6 @@
 """Add to data/wow_wowhead_raw/raidguide_<zone>.json the drops Wowhead's zone pages list and its loot guide did not have yet (read 2026-12-18),
 then rerun wow_raids_build.py and wow_raids_patch.py. Items already in the file are left alone, so it is safe to run twice.
+The zone lists are not complete either (Band of Fallen Ambition, Darlissa's loot...): the item lists items_*.json, whose rows name the boss of each item, are read too.
 usage: py wow_raids_zone_add.py <folder with zone_<id>.json, equip.json, tips.json>"""
 import json
 import re
@@ -25,13 +26,19 @@ def green(html):                                             # same reading as w
     return out
 
 
-for zone in (16597, 16871):
+items = {x["id"]: x for f in D.glob("items_*.json") for x in L(f)}
+for zone in (16597, 16871, 2159):
     f = ROOT / "data" / "wow_wowhead_raw" / f"raidguide_{zone}.json"
     g = L(f)
     have, known, new = {i["id"] for i in g["items"]}, {i["boss"] for i in g["items"]} | set(BOSS.values()), []
-    for x in L(D / f"zone_{zone}.json"):
+    listed = {x["id"]: x for x in L(D / f"zone_{zone}.json")}
+    here = {i["boss"] for i in g["items"]} - {"Trash Drops"}
+    for x in items.values():                                 # Wowhead leaves the zone at 0 for some bosses (Gharalis, Onyxia)
+        if x["id"] not in listed and any(m[1] == zone or not m[1] and m[0] and BOSS.get(m[0], m[0]) in here for m in x["m"] or []):
+            listed[x["id"]] = x
+    for x in listed.values():
         t = tips.get(str(x["id"]))
-        if x["id"] in have or not t:
+        if x["id"] in have or not t or not equip.get(str(x["id"]), {}).get("slotbak"):
             continue
         html = t["en"]["tooltip"]
         boss = next((BOSS.get(m[0], m[0]) for m in x["m"]), "Trash Drops")
