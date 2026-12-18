@@ -43,7 +43,7 @@ TX = {
                 ["Des essais comparables", "Chaque simulation s'ajoute à la liste. Enregistre tes builds, puis compare-les tous dans les mêmes conditions de combat."]],
         "lim_h": "Ce qu'il faut savoir",
         "lim": ["Tout est calculé au niveau 60, contre un boss de niveau 63.", "La rotation vient du build de référence choisi dans l'onglet Simulation. Un build très différent peut mériter une autre rotation.",
-                "Les objets du contenu pas encore ouvert sont cachés. Une case permet de les afficher.", "Les objets à suffixe aléatoire (« du tigre », « de l'ours ») ne sont pas proposés.", "Tes builds restent dans ton navigateur. Le lien de partage contient le build entier."],
+                "Les objets du contenu pas encore ouvert sont cachés. Une case permet de les afficher.", "Les objets à suffixe aléatoire (« du tigre », « de l'ours ») ne sont pas proposés.", "Tu peux garder 10 builds : dans ton navigateur, ou sur ton compte si tu te connectes avec Battle.net. Le lien de partage contient le build entier."],
         "sim": "Pour analyser ton personnage actuel :", "sim_a": "Simulateur DPS", "src": "Objets et calculs : {a}, licence MIT."},
     "en": {
         "title": "WoW Forever Builder Craft: make and simulate your build", "name": "Builder Craft",
@@ -59,7 +59,7 @@ TX = {
                 ["Runs you can compare", "Every simulation joins the list. Save your builds, then compare them all under the same fight conditions."]],
         "lim_h": "Good to know",
         "lim": ["Everything is worked out at level 60, against a level 63 boss.", "The rotation comes from the reference build chosen in the Simulation tab. A very different build may deserve another rotation.",
-                "Items from content that is not open yet are hidden. A checkbox shows them.", "Items with a random suffix (\"of the Tiger\", \"of the Bear\") are not offered.", "Your builds stay in your browser. The share link holds the whole build."],
+                "Items from content that is not open yet are hidden. A checkbox shows them.", "Items with a random suffix (\"of the Tiger\", \"of the Bear\") are not offered.", "You can keep 10 builds: in your browser, or on your account if you log in with Battle.net. The share link holds the whole build."],
         "sim": "To analyse your current character:", "sim_a": "DPS simulator", "src": "Items and maths: {a}, MIT license."},
 }
 

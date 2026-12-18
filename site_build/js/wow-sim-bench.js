@@ -44,12 +44,12 @@
   const K = !CRAFT ? null : fr ? {
     other: 'Changer de spé', tabs: ['Équipement', 'Talents', 'Simulation'], bare: 'Tout retirer', ref: 'Mettre l’équipement de référence', gear_p: 'Choisis un emplacement, puis un objet dans la liste.', best: 'Testés', all: 'Tous', show: 'Objets', from: 'Provenance', stat: 'Stat', any: 'Toutes', fut: 'Montrer le contenu pas encore ouvert', more: 'Voir plus d’objets', none: 'Aucun objet ne correspond. Élargis les filtres.', soon: 'pas encore ouvert', fx: 'effet spécial', dps: 'DPS', cmp: 'Simuler ces objets', zero: 'Remettre à zéro', tank: 'Tank, {x}',
     talp: 'Clique pour ajouter un point, clic droit pour en retirer un.', sheet: 'Fiche', sheeton: 'avec buffs de raid', sheetoff: 'sans buffs de raid', vs: 'Écart avec « {x} »', sum: 'Total de l’équipement', nosum: 'Aucun objet équipé.', wait: 'La fiche complète s’affiche après la première simulation.', ilvl: 'Niveau d’objet moyen', sets: 'Sets', pcs: ['pièce', 'pièces'], mute: 'Le moteur ne simule ni les soins ni la menace. Ta fiche, tes sets et le partage fonctionnent.', mutes: 'La simulation existe pour les spécialisations DPS. Choisis ici les buffs pris en compte dans la fiche.', empty: 'Ajoute des objets, ou simule tel quel.', detail: 'Voir le détail',
-    save: 'Enregistrer', name: 'Nom du build', mine: 'Mes builds', share: 'Copier le lien', copied: 'Lien copié.', nocopy: 'Copie l’adresse de la page : elle contient ton build.', del: 'Supprimer {x}', open: 'Ouvrir {x}', cmpb: 'Comparer mes builds', cmpp: 'DPS par rapport au build affiché, dans les mêmes conditions.', nostore: 'Ton navigateur refuse l’enregistrement. Utilise le lien.', bad: 'Ce lien de build est illisible.',
+    save: 'Enregistrer', name: 'Nom du build', mine: 'Mes builds', share: 'Copier le lien', copied: 'Lien copié.', nocopy: 'Copie l’adresse de la page : elle contient ton build.', del: 'Supprimer {x}', open: 'Ouvrir {x}', cmpb: 'Comparer mes builds', cmpp: 'DPS par rapport au build affiché, dans les mêmes conditions.', nostore: 'Ton navigateur refuse l’enregistrement. Utilise le lien.', full: 'Tu as déjà {n} builds, toutes classes comprises. Supprime-en un pour enregistrer celui-ci.', where: 'Enregistrés sur cet appareil.', login: 'Connecte-toi avec Battle.net', login2: 'pour les retrouver partout.', acc: 'Enregistrés sur ton compte Battle.net.', some: 'Compte Battle.net : {n} builds au plus. Les autres restent sur cet appareil.', fail: 'Ton compte ne répond pas. Le build est gardé sur cet appareil.', faild: 'Ton compte ne répond pas. Réessaie de supprimer plus tard.', bad: 'Ce lien de build est illisible.',
     r: { hp: 'Vie', mana: 'Mana', str: 'Force', agi: 'Agilité', sta: 'Endurance', int: 'Intelligence', spi: 'Esprit', ap: 'Puissance d’attaque', rap: 'Puissance à distance', sp: 'Puissance des sorts', heal: 'Puissance de soins', mp5: 'Mana / 5 s', hit: 'Toucher', crit: 'Critique', haste: 'Hâte', exp: 'Expertise', arm: 'Armure', def: 'Défense', dodge: 'Esquive', parry: 'Parade', block: 'Blocage', bv: 'Valeur de blocage' }
   } : {
     other: 'Change spec', tabs: ['Gear', 'Talents', 'Simulation'], bare: 'Remove everything', ref: 'Put the reference gear on', gear_p: 'Pick a slot, then an item from the list.', best: 'Tested', all: 'All', show: 'Items', from: 'Source', stat: 'Stat', any: 'All', fut: 'Show content that is not open yet', more: 'Show more items', none: 'No item matches. Widen the filters.', soon: 'not open yet', fx: 'special effect', dps: 'DPS', cmp: 'Simulate these items', zero: 'Reset', tank: 'Tank, {x}',
     talp: 'Click to add a point, right-click to take one back.', sheet: 'Character sheet', sheeton: 'with raid buffs', sheetoff: 'without raid buffs', vs: 'Gap with “{x}”', sum: 'Gear total', nosum: 'No item equipped.', wait: 'The full sheet shows up after the first simulation.', ilvl: 'Average item level', sets: 'Sets', pcs: ['piece', 'pieces'], mute: 'The engine simulates neither healing nor threat. Your sheet, sets and sharing work.', mutes: 'Simulation exists for DPS specs. Choose here the buffs counted in the sheet.', empty: 'Add items, or simulate as is.', detail: 'See the details',
-    save: 'Save', name: 'Build name', mine: 'My builds', share: 'Copy the link', copied: 'Link copied.', nocopy: 'Copy the page address: it holds your build.', del: 'Delete {x}', open: 'Open {x}', cmpb: 'Compare my builds', cmpp: 'DPS against the build on screen, under the same conditions.', nostore: 'Your browser refuses to save. Use the link.', bad: 'This build link cannot be read.',
+    save: 'Save', name: 'Build name', mine: 'My builds', share: 'Copy the link', copied: 'Link copied.', nocopy: 'Copy the page address: it holds your build.', del: 'Delete {x}', open: 'Open {x}', cmpb: 'Compare my builds', cmpp: 'DPS against the build on screen, under the same conditions.', nostore: 'Your browser refuses to save. Use the link.', full: 'You already have {n} builds across all classes. Delete one to save this one.', where: 'Saved on this device.', login: 'Log in with Battle.net', login2: 'to find them everywhere.', acc: 'Saved on your Battle.net account.', some: 'Battle.net account: {n} builds at most. The others stay on this device.', fail: 'Your account does not answer. The build is kept on this device.', faild: 'Your account does not answer. Try deleting again later.', bad: 'This build link cannot be read.',
     r: { hp: 'Health', mana: 'Mana', str: 'Strength', agi: 'Agility', sta: 'Stamina', int: 'Intellect', spi: 'Spirit', ap: 'Attack power', rap: 'Ranged attack power', sp: 'Spell power', heal: 'Healing power', mp5: 'Mana / 5 s', hit: 'Hit', crit: 'Crit', haste: 'Haste', exp: 'Expertise', arm: 'Armor', def: 'Defense', dodge: 'Dodge', parry: 'Parry', block: 'Block', bv: 'Block value' }
   };
   if (CRAFT) { T.changeb = T.change = K.other; T.gear_p = K.gear_p; T.talp = matchMedia('(hover: none)').matches ? (fr ? 'Touche un talent pour ajouter un point. Au maximum, il revient à zéro.' : 'Tap a talent to add a point. At its maximum, it goes back to zero.') : K.talp; T.cmp = T.cmpb = K.cmp; }
@@ -130,7 +130,31 @@
     start(Object.assign({ c: null, data: d.data, own: d.own, mine: null, prof: null, note: '' }, dec(k, d.data, d.own)), push);
   }
   const link = () => location.pathname + '#b=' + enc(), sync = () => { if (CRAFT && S && !S.c) history.replaceState(null, '', link()); };
+  // saved builds: { n: name, k: code, d: DPS, s: 1 once on the account }. The account keeps them in its state, next to the goals of "Mon personnage" (wow-character.js, which leaves them alone)
+  const MAX = 10, idOf = (x) => x.k.split('.')[0] + '|' + x.n;
   const store = { get() { try { return JSON.parse(localStorage.getItem('bm-craft') || '[]').filter((x) => x && codeOk(x.k || '')); } catch (e) { return []; } }, set(l) { try { localStorage.setItem('bm-craft', JSON.stringify(l)); return true; } catch (e) { return false; } } };
+  // The account decides: a build that was on it and no longer is was deleted on another device. A build it has never seen is added, under another name if that one is taken.
+  // op: { up: build } just saved here, { del: build } to delete. Calls run one after the other; resolves to false if the account did not answer.
+  let queue = Promise.resolve(true);
+  const sync1 = (op, first) => queue = queue.then(async () => {
+    if (!B.token()) return true;
+    try {
+      let me = first; if (!me) { const r = await B.call('/me'); if (!r.ok) return false; me = await r.json(); }
+      const st = me.state || {}, was = JSON.stringify(st.builds || []), gone = op.del && idOf(op.del), up = op.up && idOf(op.up);
+      const acc = (Array.isArray(st.builds) ? st.builds : []).filter((x) => x && typeof x.n === 'string' && typeof x.k === 'string' && codeOk(x.k) && idOf(x) !== gone).map((x) => ({ n: x.n.slice(0, 60), k: x.k, d: +x.d || 0 })), rest = [];
+      for (const x of store.get().reverse()) {
+        if (x.s && idOf(x) !== up || idOf(x) === gone) continue;
+        const i = acc.findIndex((y) => idOf(y) === idOf(x)), y = { n: x.n, k: x.k, d: x.d };
+        if (i >= 0 && (idOf(x) === up || acc[i].k === x.k)) { acc[i] = y; continue; }
+        if (acc.length >= MAX) { rest.unshift(x); continue; }
+        for (let n = 2; acc.some((z) => idOf(z) === idOf(y)); n++) y.n = x.n + ' (' + n + ')';
+        acc.unshift(y);
+      }
+      if (JSON.stringify(acc) !== was) { const r = await B.call('/me', { method: 'PUT', body: JSON.stringify({ state: Object.assign({}, st, { builds: acc }) }) }); if (!r.ok) return false; }
+      store.set(rest.concat(acc.map((x) => Object.assign({ s: 1 }, x)))); return true;
+    } catch (e) { return false; }
+  });
+  const redraw = (note) => { if (S) { paintBuilds(false, note); } paintMine(); };
 
   const refItems = (b) => b.req.raid.parties[0].players[0].equipment.items;
   function refGear(build, own, data) {
@@ -554,17 +578,25 @@
     const el = $('#crBuilds'); if (!el) return;
     if (all) el.innerHTML = '<form id="crSave"><label class="mc-nm"><span>' + K.name + '</span><input name="n" type="text" maxlength="40" required autocomplete="off"></label><button type="submit" class="mc-btn is-sm">' + K.save + '</button></form><p class="cr-links"><button type="button" class="sm-link" data-a="share">' + K.share + '</button> <span role="status"></span></p><div class="cr-list"></div>';
     if (note != null) $('[role="status"]', el).textContent = note;
-    const l = store.get().map((x, i) => [x, i]).filter(([x]) => same(x)), cur = enc(), v = S.built.st === conditions() ? S.built.v : {}, can = !mute() && l.some(([x]) => fights(x) && x.k !== cur);
-    $('.cr-list', el).innerHTML = l.length ? '<h3>' + K.mine + '</h3><ul>' + l.map(([x, i]) => savedRow(x, i, x.k === cur, v[i])).join('') + '</ul>' + (can ? cmpBtn('builds', S.busy === 'builds', K.cmpb, T.cmping) : '') + (Object.keys(v).length ? '<p class="mc-fine">' + K.cmpp + '</p>' : '') : '';
+    const every = store.get(), l = every.map((x, i) => [x, i]).filter(([x]) => same(x)), cur = enc(), v = S.built.st === conditions() ? S.built.v : {}, can = !mute() && l.some(([x]) => fights(x) && x.k !== cur);
+    $('.cr-list', el).innerHTML = l.length ? '<h3>' + K.mine + '</h3><ul>' + l.map(([x, i]) => savedRow(x, i, x.k === cur, v[x.n])).join('') + '</ul>' + (can ? cmpBtn('builds', S.busy === 'builds', K.cmpb, T.cmping) : '') + (Object.keys(v).length ? '<p class="mc-fine">' + K.cmpp + '</p>' : '') : '';
+    $('.cr-list', el).innerHTML += every.length ? whereRow(every) : '';
   }
-  function paintMine() { const el = $('#crMine'), l = store.get(); el.hidden = !l.length; $('div', el).innerHTML = '<ul>' + l.map((x, i) => savedRow(x, i)).join('') + '</ul>'; }
+  const whereRow = (l) => '<p class="mc-fine">' + (!B.token() ? K.where + ' <button type="button" class="sm-link" data-a="login">' + K.login + '</button> ' + K.login2 : l.every((x) => x.s) ? K.acc : l.filter((x) => x.s).length >= MAX ? K.some.replace('{n}', MAX) : K.where) + '</p>';
+  function paintMine() { const el = $('#crMine'), l = store.get(); el.hidden = !l.length; $('div', el).innerHTML = '<ul>' + l.map((x, i) => savedRow(x, i)).join('') + '</ul>' + whereRow(l); }
   function saveBuild(n) {
     const l = store.get(), k = enc(), r = S.res && S.res.key === state() ? S.res : null, x = { n, k, d: r ? Math.round(r.a.mean) : 0 }, i = l.findIndex((y) => y.n === n && same(y));
+    if (i < 0 && l.length >= MAX) return paintBuilds(false, K.full.replace('{n}', l.length));
     if (i < 0) l.unshift(x); else l[i] = x;
-    const ok = store.set(l.slice(0, 40)); S.built = {}; paintBuilds(true, ok ? '' : K.nostore);
+    const ok = store.set(l); S.built = {}; paintBuilds(true, ok ? '' : K.nostore);
+    if (ok) sync1({ up: x }).then((y) => redraw(y ? '' : K.fail));
+  }
+  async function dropBuild(x) {
+    if (x.s && B.token()) { const ok = await sync1({ del: x }); if (S) S.built = {}; return redraw(ok ? '' : K.faild); }
+    store.set(store.get().filter((y) => idOf(y) !== idOf(x))); if (S) S.built = {}; redraw('');
   }
   async function cmpBuilds() {
-    const s = S, st = conditions(), v = {}, cur = enc(), l = store.get().map((x, i) => ({ i, x })).filter(({ x }) => x.k !== cur && same(x) && fights(x)).map(({ i, x }) => ({ id: i, ch: { at: dec(x.k, S.data, S.own) } }));
+    const s = S, st = conditions(), v = {}, cur = enc(), l = store.get().map((x, i) => ({ i, x })).filter(({ x }) => x.k !== cur && same(x) && fights(x)).map(({ x }) => ({ id: x.n, ch: { at: dec(x.k, S.data, S.own) } }));
     const p = compare(l, 2000, 'builds', (x, g) => { v[x.id] = g; }); paintBuilds();
     const thr = await p; if (S !== s) return;
     if (thr != null) { S.built = { st, v, thr }; paintStage(); paintSlot(); paintWeights(); }
@@ -578,7 +610,8 @@
     if (d.build) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); openBuild(d.build, true); return; }
     if (d.craft) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const [c, t] = d.craft.split('.'); openCraft(c, +t, $('[name="cr-from"]:checked').value === 'zero', true); return; }
     if (d.open) { const x = store.get()[+d.open]; if (x) openCode(x.k, true); return; }
-    if (d.del) { const l = store.get(); l.splice(+d.del, 1); store.set(l); if (S) { S.built = {}; paintBuilds(); } else paintMine(); return; }
+    if (d.del) { const x = store.get()[+d.del]; if (x) dropBuild(x); return; }
+    if (d.a === 'login') { try { if (S) sessionStorage.setItem('bm-craft-back', enc()); } catch (x) {} B.login(D.page); return; }
     if (!S) return;
     if (d.tab) { tab(+d.tab); if (b.className === 'sm-link') $('.cr-tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); return; }
     if (d.i) { S.sel = +d.i; S.q = ''; if (CRAFT) S.pf.n = 24; if (S.busy === 'slot') { halt(); paintStage(); paintWeights(); } paintGear(); paintSlot(); $('[data-i="' + d.i + '"]').focus({ preventScroll: true }); if (innerWidth < 980) $('#smSlot').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
@@ -637,7 +670,7 @@
   let ME = null;
   async function mine() {
     if (!B.token()) return;
-    if (!ME) { try { const r = await B.call('/me'); if (!r.ok) return; ME = await r.json(); } catch (e) { return say(T.e.network, true); } }
+    if (!ME) { try { const r = await B.call('/me'); if (!r.ok) return; ME = await r.json(); } catch (e) { return say(T.e.network, true); } if (CRAFT) sync1({}, ME).then(() => redraw()); }
     $('#smMine').innerHTML = '<h2>' + T.mine + '</h2>' + (ME.chars.length ? '<ul class="mc-mine">' + ME.chars.map((c, i) => '<li><button type="button" data-c="' + i + '"><img src="' + ico('classicon_' + M.CLS[c.cls], 'medium') + '" alt="" width="34" height="34"><span><b>' + esc(c.name + ' ' + c.surname) + '</b><small>' + T.lvl + ' ' + c.level + ' · ' + esc(c.region.toUpperCase()) + '</small></span></button></li>').join('') + '</ul>' : '<p>' + T.none + '</p>') + '<p class="mc-links"><button type="button" data-m="stale">' + T.stale + '</button><button type="button" data-m="out">' + T.out + '</button></p>';
   }
   $('#smMine').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c) { const c = ME.chars[+b.dataset.c]; openChar(c.region, c.slug, true); } else if (b.dataset.m === 'stale') B.login(D.page); else if (b.dataset.m === 'out') B.logout().then(() => location.reload()); });
@@ -653,6 +686,8 @@
         return openCode([c + '.' + SPECS[c].findIndex((x) => x[1]), 'x', 'x', '', ids.join(','), '180.1.1.1.3000'].join('~'));
       }
       if (m && SPECS[m[1]]) { const t = SPECS[m[1]].findIndex((x) => x[0] === m[2]); if (t >= 0) return openCraft(m[1], t); }
+      let back = null; try { back = sessionStorage.getItem('bm-craft-back'); sessionStorage.removeItem('bm-craft-back'); } catch (e) {}
+      if (back && !q.get('c')) return openCode(back);         // the build on screen before the Battle.net login
       if (!q.get('c')) { run++; show(false); paintMine(); return; }
     }
     if (q.get('c')) return openChar(q.get('region') || 'eu', q.get('c'));
