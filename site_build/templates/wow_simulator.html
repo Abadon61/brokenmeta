@@ -45,7 +45,7 @@
       <p class="mc-fine">{{ tx.src.replace('{a}', '<a href="https://github.com/wowsims/forever" rel="noopener" target="_blank">WoWSims Forever</a>')|safe }}</p></div>
   </section>
 </div>
-{{ rel.related(root, lang == 'fr', ['tier', 'races', 'sets']) }}
+{{ rel.related(root, lang == 'fr', ['craft', 'tier', 'races', 'sets']) }}
 {% endblock %}
 {% block extra_body %}<script src="{{ root }}assets/js/wow-sim-core.js?v={{ js_v('wow-sim-core.js') }}" defer></script>
 <script src="{{ root }}assets/js/wow-sim-bench.js?v={{ js_v('wow-sim-bench.js') }}" defer></script>{% endblock %}

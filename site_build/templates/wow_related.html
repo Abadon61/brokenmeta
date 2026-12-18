@@ -13,6 +13,7 @@
 {% elif k == 'sets' %}<a class="gh-chip" href="{{ root }}wow-forever/sets/">{{ 'Sets de classe' if fr else 'Class sets' }}</a>
 {% elif k == 'launch' %}<a class="gh-chip" href="{{ root }}wow-forever/actualites/lancement-wow-forever-heure-noms-serveurs/">{{ 'Lancement : heure, noms, serveurs' if fr else 'Launch: time, names, realms' }}</a>
 {% elif k == 'sim' %}<a class="gh-chip" href="{{ root }}wow-forever/simulateur-dps/">{{ 'Simulateur DPS' if fr else 'DPS simulator' }}</a>
+{% elif k == 'craft' %}<a class="gh-chip" href="{{ root }}wow-forever/optimisation/">Builder Craft</a>
 {% elif k == 'sim_spec' and sim_id %}<a class="gh-chip" href="{{ root }}wow-forever/simulateur-dps/?spec={{ sim_id }}">{{ ('Simuler : ' if fr else 'Simulate: ') ~ spec_name }}</a>
 {% elif k == 'dungeons_spec' and spec_key %}<a class="gh-chip" href="{{ root }}wow-forever/dungeons/?spec={{ spec_key }}#dfd">{{ ('Meilleurs objets de donjon : ' if fr else 'Best dungeon items: ') ~ spec_name }}</a>
 {% elif k == 'dungeons' %}<a class="gh-chip" href="{{ root }}wow-forever/dungeons/">{{ 'Tous les donjons' if fr else 'All dungeons' }}</a>

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% import "wow_related.html" as rel %}
+{% macro num(v) %}{{ '{:,.0f}'.format(v).replace(',', ' ' if lang == 'fr' else ',') }}{% endmacro %}
+{% block title %}{{ g_title }}{% endblock %}
+{% block description %}{{ g_desc }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
+<script type="application/ld+json">{{ article_schema|tojson }}</script>
+{% for f in ['wow-talent-matrix.css', 'wow-character.css', 'wow-simulator.css', 'wow-craft.css'] %}<link rel="stylesheet" href="{{ root }}assets/css/{{ f }}?v={{ page_css_v(f) }}">
+{% endfor %}
+{% endblock %}
+{% block content %}
+{# Builder Craft (2026-12-18, wow_craft.py): this is the door (pick a spec); js/wow-sim-bench.js, in its craft mode, replaces it with the workshop. #}
+<div class="mc sm cr" id="sim" data-mode="craft" data-root="{{ root }}" data-lang="{{ lang }}" data-vc="{{ char_v }}" data-vs="{{ sim_v }}" data-vk="{{ craft_v }}" data-engine="{{ engine_v }}" data-worker="{{ root }}assets/js/wow-wowsims-worker.js?v={{ js_v('wow-wowsims-worker.js') }}" data-page="{{ '/' if lang == 'fr' else '/en/' }}wow-forever/optimisation/" data-races="{{ races|tojson|forceescape }}" data-specs="{{ specs|tojson|forceescape }}">
+  <section class="cr-door" id="smDoor">
+    <header><h1>{{ tx.h1 }}</h1><p class="mc-lede">{{ tx.lede }}</p></header>
+    <p class="mc-msg" id="smMsg" role="status" aria-live="polite"></p>
+    <noscript><p class="mc-msg is-bad">{{ tx.noscript }}</p></noscript>
+    <section id="crMine" hidden><h2>{{ tx.mine_h }}</h2><div></div></section>
+    <div class="cr-top"><h2>{{ tx.pick }}</h2>
+      <fieldset class="sm-seg"><legend>{{ tx.from }}</legend><div><label><input type="radio" name="cr-from" value="ref" checked><span>{{ tx.ref }}</span></label><label><input type="radio" name="cr-from" value="zero"><span>{{ tx.zero }}</span></label></div></fieldset></div>
+    <div class="cr-classes">
+      {% for c in door %}<div class="cr-cls sm-cls" data-cls="{{ c.id }}" style="--cc: {{ c.color }}"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_{{ c.id }}.jpg" alt="" width="44" height="44"><h3>{{ c.name }}</h3>
+        <p>{% for s in c.specs %}<a href="?s={{ c.id }}-{{ s.slug }}" data-craft="{{ c.id }}.{{ loop.index0 }}" rel="nofollow"><span>{{ s.name }}</span>{% if s.dps %}<b class="nums">{{ num(s.dps) }} DPS</b>{% elif s.sheet in tx.tag %}<small>{{ tx.tag[s.sheet] }}</small>{% endif %}</a>{% endfor %}</p></div>
+      {% endfor %}
+    </div>
+    <p class="mc-fine">{{ tx.from_p }}</p>
+    <div class="cr-char"><h2>{{ tx.char_h }}</h2>
+      <form class="mc-find" id="smFind" autocomplete="off">
+        <label class="mc-reg"><span>{{ tx.region }}</span><select name="region"><option value="eu">EU</option><option value="us">US</option><option value="kr">KR</option><option value="tw">TW</option></select></label>
+        <label class="mc-nm"><span>{{ tx.pname }}</span><input name="name" type="text" maxlength="40" required placeholder="{{ tx.ph }}" spellcheck="false"></label>
+        <button type="submit" class="mc-btn">{{ tx.go }}</button></form>
+      <div class="sm-bnet" id="smMine"><button type="button" class="mc-btn" id="smLogin">{{ tx.login }}</button></div></div>
+  </section>
+  <div id="smBench" hidden></div>
+  <p class="sm-bar" id="smBar" hidden><b class="nums"></b><em class="nums"></em><button type="button" class="mc-btn is-main is-sm" data-a="go"></button></p>
+  <section class="mc-about" id="smAbout">
+    <div><h2>{{ tx.how_h }}</h2><dl>{% for t, p in tx.how %}<dt>{{ t }}</dt><dd>{{ p }}</dd>{% endfor %}</dl></div>
+    <div><h2>{{ tx.lim_h }}</h2><ul>{% for x in tx.lim %}<li>{{ x }}</li>{% endfor %}</ul>
+      <p class="mc-fine">{{ tx.sim }} <a href="{{ root }}wow-forever/simulateur-dps/">{{ tx.sim_a }}</a>.</p>
+      <p class="mc-fine">{{ tx.src.replace('{a}', '<a href="https://github.com/wowsims/forever" rel="noopener" target="_blank">WoWSims Forever</a>')|safe }}</p></div>
+  </section>
+</div>
+{{ rel.related(root, lang == 'fr', ['sim', 'tier', 'races', 'sets']) }}
+{% endblock %}
+{% block extra_body %}<script src="{{ root }}assets/js/wow-sim-core.js?v={{ js_v('wow-sim-core.js') }}" defer></script>
+<script src="{{ root }}assets/js/wow-sim-bench.js?v={{ js_v('wow-sim-bench.js') }}" defer></script>{% endblock %}

@@ -70,7 +70,7 @@ TXT = {
         "no_cooldown": "Aucune", "no_cost": "Aucun", "instant": "Instantané",
         "source_wowhead": "Infobulle Wowhead",
         "back_to_hub": "Retour au glossaire",
-        "seealso_optimizer": "Voir aussi : le simulateur de DPS et l'Item builder utilisent ces mêmes données.",
+        "seealso_optimizer": "Voir aussi : le simulateur de DPS et Builder Craft, pour tester ces sorts en combat.",
         "talents_no_tooltip_note": "Les noms de talents ci-dessus ne sont pas encore cliquables : leurs identifiants internes (extraits des données client de la bêta) ne correspondent pas à un vrai identifiant de sort Wowhead vérifié, donc aucune infobulle n'est affichée plutôt que de pointer vers une mauvaise page.",
     },
     "en": {
@@ -105,7 +105,7 @@ TXT = {
         "no_cooldown": "None", "no_cost": "None", "instant": "Instant",
         "source_wowhead": "Wowhead tooltip",
         "back_to_hub": "Back to glossary",
-        "seealso_optimizer": "See also: the DPS simulator and the Item builder use this same data.",
+        "seealso_optimizer": "See also: the DPS simulator and Builder Craft, to try these spells in a fight.",
         "talents_no_tooltip_note": "Talent names above aren't clickable yet: their internal IDs (pulled from the beta's own client data) don't match a verified real Wowhead spell ID, so no tooltip is shown rather than risk linking to the wrong page.",
     },
 }

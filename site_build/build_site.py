@@ -73,6 +73,7 @@ import wow_dungeon_extras as dgx  # noqa: E402
 import wow_guide_rotation  # noqa: E402
 import wow_articles  # noqa: E402
 import wow_simulator  # noqa: E402
+import wow_craft  # noqa: E402
 
 # Level-1 base stats: race base + class bonus (both flat, additive tables -- this is how vanilla-style
 # character creation actually works, not a per-race-and-class combined lookup). Read by hand from
@@ -7585,7 +7586,7 @@ def main() -> None:
     if wow_spell_classes:
         _wnav.insert([s for s, _, _ in _wnav].index("talents" if wt_classes else "classes") + 1, ("glossaire", "Glossaire des sorts", "Spell glossary"))
     if wow_dungeons or wow_raids:
-        _wnav.insert([s for s, _, _ in _wnav].index("faq"), ("optimisation", "Item builder", "Item builder"))
+        _wnav.insert([s for s, _, _ in _wnav].index("faq"), ("optimisation", "Builder Craft", "Builder Craft"))
     # BrokenLogs (2026-10-11): combat log analysis in the browser.
     _wnav.insert([s for s, _, _ in _wnav].index("faq"), ("logs", "BrokenLogs", "BrokenLogs"))
     # Transmog simulator (2026-10-30): 3D try-on of every level 1-60 appearance.
@@ -7618,7 +7619,7 @@ def main() -> None:
     env.globals["wow_beta_group"] = ["", "sortie", "editions", "classes"]      # pages grouped under the "Bêta : Forever" menu, in this order
     env.globals["wow_launched"] = wow_content.launched()
     # (profession pages: the level-30 asterisks and their notes only describe the beta's cap, wow_launched drops them)      # after the launch the menu group is just "Forever" (BM_FORCE_LAUNCHED=1 previews it)
-    # "Theorycraft" menu (2026-09-26, user request): talent calculator, Item builder, simulate my character.
+    # "Theorycraft" menu (2026-09-26, user request): talent calculator, Builder Craft (the Item builder until 2026-12-18), simulate my character.
     env.globals["wow_theorycraft_group"] = ["mon-personnage", "talents", "optimisation", "logs", "simulateur-dps", "addon"]
     env.globals["trait_label"] = trait_label
     env.globals["gameplan_tab_label"] = gameplan_tab_label
@@ -9152,87 +9153,6 @@ def main() -> None:
                            faq_schema=({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _rfaq]} if _rfaq else None),
                            breadcrumb_schema=breadcrumb_schema(_rcrumb + [(_rn, canonical_for(_rpath, lang))]),
                            article_schema=build_article_schema(_rh1, canonical_for(_rpath, lang), _rd_))
-            if wow_dungeons or wow_raids:
-                # Character optimizer: every dungeon + raid item merged by id (an item earning sources from several
-                # places keeps them all), grouped onto a WoW-Armory-style paperdoll -- no per-class/spec ranking,
-                # same plain filter as the dungeon/raid pages. The raw item "slot" codes distinguish weapon
-                # sub-types (one-hand/two-hand/main hand, off hand/shield/held-in-off-hand, ranged/thrown) that a
-                # real character sheet shows as a single Main Hand / Off Hand / Ranged slot, and the client
-                # separately codes plain Chest vs. robe-Chest (5 vs 20) as the same equip slot -- OP_PAPERDOLL
-                # collapses both down to the slots an actual paperdoll has, in armory layout order.
-                OP_PAPERDOLL = [
-                    ("head", "grid-head", {1}, {"en": "Head", "fr": "Tête"}),
-                    ("neck", "grid-neck", {2}, {"en": "Neck", "fr": "Cou"}),
-                    ("shoulders", "grid-shoulders", {3}, {"en": "Shoulders", "fr": "Épaules"}),
-                    ("back", "grid-back", {16}, {"en": "Back", "fr": "Dos"}),
-                    ("chest", "grid-chest", {5, 20}, {"en": "Chest", "fr": "Torse"}),
-                    ("wrists", "grid-wrists", {9}, {"en": "Wrists", "fr": "Poignets"}),
-                    ("hands", "grid-hands", {10}, {"en": "Hands", "fr": "Mains"}),
-                    ("waist", "grid-waist", {6}, {"en": "Waist", "fr": "Taille"}),
-                    ("legs", "grid-legs", {7}, {"en": "Legs", "fr": "Jambes"}),
-                    ("feet", "grid-feet", {8}, {"en": "Feet", "fr": "Pieds"}),
-                    # A character really has 2 ring slots and 2 trinket slots, both interchangeable -- the item data
-                    # only has one raw slot code for each (11, 12), so both visual slots pull from the same real pool.
-                    ("finger1", "grid-finger1", {11}, {"en": "Finger 1", "fr": "Doigt 1"}),
-                    ("finger2", "grid-finger2", {11}, {"en": "Finger 2", "fr": "Doigt 2"}),
-                    ("trinket1", "grid-trinket1", {12}, {"en": "Trinket 1", "fr": "Bijou 1"}),
-                    ("trinket2", "grid-trinket2", {12}, {"en": "Trinket 2", "fr": "Bijou 2"}),
-                    ("mainhand", "grid-mainhand", {13, 17, 21}, {"en": "Main Hand", "fr": "Main droite"}),
-                    ("offhand", "grid-offhand", {14, 22, 23}, {"en": "Off Hand", "fr": "Main gauche"}),
-                    ("ranged", "grid-ranged", {15, 25, 26}, {"en": "Ranged", "fr": "Distance"}),
-                ]
-                _op_keys_of = {}
-                for _key, _, _codes, _ in OP_PAPERDOLL:
-                    for _code in _codes:
-                        _op_keys_of.setdefault(_code, []).append(_key)
-                _op_items = {}
-                if wow_dungeons:
-                    for _d3 in wow_dungeons["dungeons"]:
-                        for it in _d3["items"]:
-                            _op_items.setdefault(it["id"], dict(it, sources=[]))["sources"].append(
-                                {"kind": "dungeon", "name": _d3["name"], "dungeon_id": _d3["id"]})
-                if wow_raids:
-                    for _r3 in wow_raids["raids"]:
-                        _boss_by_item = {_it2["id"]: _b["name"] for _b in _r3["bosses"] for _it2 in _b["drops"]}
-                        for it in _r3["items"]:
-                            _op_items.setdefault(it["id"], dict(it, sources=[]))["sources"].append(
-                                {"kind": "raid", "name": _r3["name"], "raid_id": _r3["id"], "boss": _boss_by_item.get(it["id"])})
-                _op_by_slot = {}
-                for it in _op_items.values():
-                    for _op_key in _op_keys_of.get(it["slot"], []):
-                        _op_by_slot.setdefault(_op_key, []).append(it)
-                for _slot_items in _op_by_slot.values():
-                    _slot_items.sort(key=lambda i: i["name"])
-                _op_slots = [{"key": key, "grid": grid, "label": label, "gear": _op_by_slot.get(key, [])}
-                             for key, grid, _, label in OP_PAPERDOLL]
-                # Item data for the interactive picker is shipped once as a static JSON asset (same file serves
-                # both /  and /en/) and fetched client-side -- the same pattern as champions.json for the TFT
-                # builder -- since the build tool now renders one item at a time into whichever slot is clicked,
-                # instead of a server-rendered list per slot.
-                (DIST / "assets" / "data").mkdir(parents=True, exist_ok=True)
-                # OP_RACE_BASE_STATS / OP_CLASS_BONUS_STATS / OP_STATS_SOURCE are module-level now
-                # (also used by wow_bis_optimizer.py's engine-driven BIS pass, computed above).
-                _op_json = {
-                    "slots": [{"key": s["key"], "label": s["label"], "gear": s["gear"]} for s in _op_slots],
-                    "primary_stats": (wow_dungeons or wow_raids)["primary_stats"],
-                    "secondary_stats": (wow_dungeons or wow_raids)["secondary_stats"],
-                    "stat_names": {"en": wow_guides.TXT["en"]["stat_names"], "fr": wow_guides.TXT["fr"]["stat_names"]},
-                    "races": wow_races,
-                    "classes": [{"id": c["id"], "name": c["name"], "icon": c.get("icon")} for c in wt_classes],
-                    "race_base_stats": OP_RACE_BASE_STATS,
-                    "class_bonus_stats": OP_CLASS_BONUS_STATS,
-                }
-                (DIST / "assets" / "data" / "wow-optimizer.json").write_text(
-                    json.dumps(_op_json, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-                _oppath = "/wow-forever/optimisation/"
-                _ocrumb = _gbase + [(_gx["op_kicker"].split(" · ")[-1], canonical_for(_oppath, lang))]
-                assert len(_gx["op_title"]) <= 60 and len(_gx["op_desc"]) <= 155
-                render("wow_optimizer.html", _oppath, lang, active_nav="wow", active_sub="wow-optimisation", tx=_gx, dd=(wow_dungeons or wow_raids),
-                       op_slots=_op_slots, total_items=len(_op_items), races=wow_races, races_source=wow_races_source,
-                       classes=wt_classes, stats_source=OP_STATS_SOURCE,
-                       g_title=_gx["op_title"], g_desc=_gx["op_desc"], g_h1=_gx["op_h1"], g_intro=_gx["op_intro"],
-                       breadcrumb_schema=breadcrumb_schema(_ocrumb),
-                       article_schema=build_article_schema(_gx["op_h1"], canonical_for(_oppath, lang), _gx["op_desc"]))
             # Transmog simulator (2026-10-30): own WebGL engine, baked models/textures under assets/transmog/.
             _tmpath = "/wow-forever/transmogrification/"
             _tm = wow_transmog_texts.TXT[lang]
@@ -9254,10 +9174,18 @@ def main() -> None:
             # DPS simulator (2026-12-18, wow_simulator.py): WoWSims in the browser on a Battle.net character or a WoWSims build; needs the files of wow_char.payload above
             _sm = wow_simulator.TX[lang]
             assert len(_sm["title"]) <= 60 and len(_sm["desc"]) <= 155, (lang, len(_sm["title"]), len(_sm["desc"]))
+            _simv = wow_simulator.payload(DIST / "assets" / "data" / "wow-sim", lang)
             render("wow_simulator.html", wow_simulator.PATH, lang, active_nav="wow", active_sub="wow-simulateur-dps", tx=_sm, door=wow_simulator.door(lang, wt_classes), races=wow_simulator.races(lang),
-                   char_v=_mcv, sim_v=wow_simulator.payload(DIST / "assets" / "data" / "wow-sim", lang), engine_v=_ws_engine_v, g_title=_sm["title"], g_desc=_sm["desc"],
+                   char_v=_mcv, sim_v=_simv, engine_v=_ws_engine_v, g_title=_sm["title"], g_desc=_sm["desc"],
                    breadcrumb_schema=breadcrumb_schema(_gbase + [(_sm["h1"], canonical_for(wow_simulator.PATH, lang))]),
                    article_schema=build_article_schema(_sm["h1"], canonical_for(wow_simulator.PATH, lang), _sm["desc"]))
+            # Builder Craft (2026-12-18, wow_craft.py): the old Item builder's address; same engine, script and data files as the simulator
+            _cr = wow_craft.TX[lang]
+            assert len(_cr["title"]) <= 60 and len(_cr["desc"]) <= 155, (lang, len(_cr["title"]), len(_cr["desc"]))
+            render("wow_craft.html", wow_craft.PATH, lang, active_nav="wow", active_sub="wow-optimisation", tx=_cr, door=wow_craft.door(lang, wt_classes), specs=wow_craft.specs(lang), races=wow_simulator.races(lang),
+                   char_v=_mcv, sim_v=_simv, craft_v=wow_craft.payload(DIST / "assets" / "data" / "wow-sim", lang, zone_fr), engine_v=_ws_engine_v, g_title=_cr["title"], g_desc=_cr["desc"],
+                   breadcrumb_schema=breadcrumb_schema(_gbase + [(_cr["h1"], canonical_for(wow_craft.PATH, lang))]),
+                   article_schema=build_article_schema(_cr["h1"], canonical_for(wow_craft.PATH, lang), _cr["desc"]))
             # "Share my data" (2026-09-26): upload the addon's SavedVariables to wow-worker, with
             # consent + deletion code. Linked from the simulate page, the addon and /confidentialite/.
             _adroot = "/" if lang == "fr" else "/en/"
@@ -10365,8 +10293,6 @@ def main() -> None:
         shutil.copy(ROOT / "js" / _js, DIST / "assets" / "js" / _js)
     if (ROOT / "js" / "wow-dungeons.js").exists():
         shutil.copy(ROOT / "js" / "wow-dungeons.js", DIST / "assets" / "js" / "wow-dungeons.js")
-    if (ROOT / "js" / "wow-optimizer.js").exists():
-        shutil.copy(ROOT / "js" / "wow-optimizer.js", DIST / "assets" / "js" / "wow-optimizer.js")
     if (ROOT / "js" / "wow-theorycraft.js").exists():
         shutil.copy(ROOT / "js" / "wow-theorycraft.js", DIST / "assets" / "js" / "wow-theorycraft.js")
     if (ROOT / "js" / "wow-simulator.js").exists():
