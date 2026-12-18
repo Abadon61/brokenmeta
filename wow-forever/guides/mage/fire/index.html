@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- AdSense site connection (ownership only, no cookie, no ad script; the ads load later, behind the consent banner) -->
+<!-- AdSense site connection (ownership only, no cookie, no ad script; the ads load later, behind the consent banner). Only on the pages site_policy.ads_allowed() accepts. -->
 <meta name="google-adsense-account" content="ca-pub-4788078780190427">
 <!-- Warm the connection to Google Fonts as early as possible -- the
      stylesheet below is render-blocking and lives on a third-party origin,
@@ -61,8 +61,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:title" content="Mage Feu WoW Forever : build, talents, BiS, rotation">
 <meta name="twitter:description" content="Mage Feu dans WoW Forever : n°13 du classement DPS (942 DPS simulés). Build, talents, équipement et rotation. Mis à jour le 10 nov. 2026.">
 <meta name="twitter:image" content="https://brokenmeta.gg/assets/img/og-image.png">
-<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg?v=d22af0681e">
-<link rel="icon" type="image/png" sizes="512x512" href="../../../../favicon-google.png?v=d22af0681e">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg?v=7a2f321c80">
+<link rel="icon" type="image/png" sizes="512x512" href="../../../../favicon-google.png?v=7a2f321c80">
 <!-- PWA: installable "Add to Home Screen" -- manifest.webmanifest + sw.js
      live at the site root (see build_site.py) so one registration covers
      both FR and /en/ pages. -->
@@ -72,7 +72,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Afacad+Flux:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="../../../../assets/css/style.css?v=d22af0681e">
+<link rel="stylesheet" href="../../../../assets/css/style.css?v=7a2f321c80">
 
 <!-- Wowhead's own tooltip widget (https://www.wowhead.com/tooltips): hovering any wowhead.com/forever/... link
      on this page shows Wowhead's live tooltip (icon, real stats, quality colour) fetched straight from Wowhead
@@ -81,13 +81,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="https://wow.zamimg.com/js/tooltips.js"></script>
 
 
-<link rel="stylesheet" href="../../../../assets/css/wow-talent-matrix.css?v=329dc05f64">
-<link rel="stylesheet" href="../../../../assets/css/wow-race-box.css?v=8a0de05aee">
-<link rel="stylesheet" href="../../../../assets/css/wow-bis-plan.css?v=ec5cdc1f78">
+<link rel="stylesheet" href="../../../../assets/css/wow-talent-matrix.css?v=296571a591">
+<link rel="stylesheet" href="../../../../assets/css/wow-race-box.css?v=135a6be6d8">
+<link rel="stylesheet" href="../../../../assets/css/wow-bis-plan.css?v=0dc98b2533">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "World of Warcraft: Forever", "item": "https://brokenmeta.gg/"}, {"@type": "ListItem", "position": 2, "name": "Mage \u00b7 Feu", "item": "https://brokenmeta.gg/wow-forever/guides/mage/fire/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mage Feu : guide de sp\u00e9cialisation", "description": "Mage Feu dans WoW Forever : n\u00b013 du classement DPS (942 DPS simul\u00e9s). Build, talents, \u00e9quipement et rotation. Mis \u00e0 jour le 10 nov. 2026.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://brokenmeta.gg/wow-forever/guides/mage/fire/"}, "author": {"@type": "Organization", "name": "BrokenMeta.gg"}, "publisher": {"@type": "Organization", "name": "BrokenMeta.gg"}, "dateModified": "2026-11-10"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mage Feu est-il une bonne sp\u00e9cialisation dans WoW Forever ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec le moteur WoWSims et le build Pre-BiS que WoWSims publie (180 secondes contre un boss de niveau 63, buffs de raid), Mage Feu est n\u00b013 sur 20 sp\u00e9cialisations DPS avec 942,5 DPS. Le n\u00b01 est Voleur Finesse (1 155,6 DPS). Un boss immobile ne dit pas tout : l'utilit\u00e9 en groupe et le jeu en d\u00e9placement comptent aussi."}}, {"@type": "Question", "name": "Quels talents prendre pour Mage Feu ?", "acceptedAnswer": {"@type": "Answer", "text": "Le build simul\u00e9 r\u00e9partit ses points en 16/32/3 (Arcanes, Feu, Givre). Talents identiques au build \u00ab Deep Fire \u00bb du guide Wowhead."}}, {"@type": "Question", "name": "Quel \u00e9quipement pour Mage Feu ?", "acceptedAnswer": {"@type": "Answer", "text": "Sans raid, le meilleur set fait 946 DPS ; le BiS final en fait 1 018. Les pi\u00e8ces de raid \u00e0 viser d'abord : Manaflare Robes, Ancient Cornerstone Grimoire, Dreadspun Legwraps. Le tableau donne les deux, avec le set de d\u00e9part en donjons et l'ordre dans lequel changer chaque pi\u00e8ce."}}, {"@type": "Question", "name": "Quelle rotation jouer avec Mage Feu ?", "acceptedAnswer": {"@type": "Answer", "text": "Ouverture : Frostfire Bolt comme sort de base ; Pyroblast quand Heating Up a r\u00e9duit son incantation ; Fire Blast \u00e0 chaque fois qu'il est pr\u00eat."}}, {"@type": "Question", "name": "Quelle race choisir pour Mage Feu ?", "acceptedAnswer": {"@type": "Answer", "text": "Alliance : Gnome. Horde : Mort-vivant. L'\u00e9cart entre la premi\u00e8re et la derni\u00e8re race est de 1,13 % de DPS."}}, {"@type": "Question", "name": "O\u00f9 trouver l'\u00e9quipement de Mage Feu avant le niveau 60 ?", "acceptedAnswer": {"@type": "Answer", "text": "Notre s\u00e9lecteur de donjons indique, pour chaque donjon, le meilleur objet de cette sp\u00e9cialisation d'apr\u00e8s les poids de stats du simulateur."}}]}</script>
-<link rel="stylesheet" href="../../../../assets/css/wow-rank-ws.css?v=7ea667cf38">
+<link rel="stylesheet" href="../../../../assets/css/wow-rank-ws.css?v=06c601d8cb">
 
 
 </head>
@@ -576,6 +576,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav class="crumbs" aria-label="Fil d&#39;Ariane"><ol>
 <li><a href="../../../../">World of Warcraft: Forever</a></li><li><span aria-current="page">Mage · Feu</span></li>
 </ol></nav>
+
 
 
 
@@ -1121,7 +1122,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   
   
   <div class="axg-armory" id="axArmory"></div>
-  <script type="application/json" id="axArmoryData">{"race": "human", "sex": 0, "v": {"wow-transmog-m2": "2574f8458d", "wow-transmog-viewer": "e9831311f8"},
+  <script type="application/json" id="axArmoryData">{"race": "human", "sex": 0, "v": {"wow-transmog-m2": "2574f8458d", "wow-transmog-viewer": "e36214553a"},
     "t": {"set": "Ensemble", "aria": "Aper\u00e7u 3D du personnage \u00e9quip\u00e9 : faites-le tourner en glissant", "drag": "Glisser pour tourner", "tour": "Visite auto", "nogl": "Aper\u00e7u 3D indisponible. La liste des pi\u00e8ces reste disponible.", "pieces": "pi\u00e8ces", "model": "Mod\u00e8le du jeu"},
     "items": [{"slot": "T\u00eate", "label": "T\u00eate", "itemId": 280455, "name": "Manaflare Crown", "quality": 4, "icon": "inv_helm_cloth_raidmagehyjalc60_d_01", "source": "Repaire d'Onyxia \u2014 jeton de Onyxia", "enchant": ""},{"slot": "Cou", "label": "Cou", "itemId": 278546, "name": "Shockseed Amulet", "quality": 4, "icon": "inv_jewelry_necklace_16", "source": "Hyjal Summit \u2014 Sylvestris Dusksong", "enchant": ""},{"slot": "\u00c9paules", "label": "\u00c9paules", "itemId": 280454, "name": "Manaflare Mantle", "quality": 4, "icon": "inv_shoulder_cloth_raidmagehyjalc60_d_01", "source": "Hyjal Summit \u2014 jeton de Kathris", "enchant": ""},{"slot": "Dos", "label": "Dos", "itemId": 278270, "name": "Decayer's Drape", "quality": 4, "icon": "inv_cape_cloth_raidwarlockhyjalc60_d_01", "source": "Hyjal Summit \u2014 Ancient of Decay", "enchant": ""},{"slot": "Torse", "label": "Torse", "itemId": 280450, "name": "Manaflare Robes", "quality": 4, "icon": "inv_chest_cloth_raidmagehyjalc60_d_01", "source": "Hyjal Summit \u2014 jeton de The Wild King", "enchant": ""},{"slot": "Poignets", "label": "Poignets", "itemId": 279047, "name": "Black Court Bindings", "quality": 4, "icon": "inv_bracer_cloth_raidwarlockhyjalc60_d_01", "source": "Repaire d'Onyxia \u2014 Onyxia", "enchant": ""},{"slot": "Mains", "label": "Mains", "itemId": 280451, "name": "Manaflare Gloves", "quality": 4, "icon": "inv_glove_cloth_raidmagehyjalc60_d_01", "source": "Raid, source encore inconnue \u2014 jeton T1", "enchant": ""},{"slot": "Taille", "label": "Taille", "itemId": 18405, "name": "Ceinture de l'archimage", "quality": 4, "icon": "inv_belt_31", "source": "Artisanat : Couture", "enchant": ""},{"slot": "Jambes", "label": "Jambes", "itemId": 278934, "name": "Dreadspun Legwraps", "quality": 4, "icon": "inv_pants_13", "source": "The Barrow Deeps \u2014 Khalith the Dreadspinner", "enchant": ""},{"slot": "Pieds", "label": "Pieds", "itemId": 280452, "name": "Manaflare Boots", "quality": 4, "icon": "inv_boot_cloth_raidmagehyjalc60_d_01", "source": "Hyjal Summit \u2014 jeton de Tracker Stillwind", "enchant": ""},{"slot": "Anneau 1", "label": "Anneau 1", "itemId": 272406, "name": "Anneau de canaliste", "quality": 3, "icon": "inv_jewelry_ring_24", "source": "Marchand \u2014 Pix Xizzix (Stranglethorn Vale)", "enchant": ""},{"slot": "Anneau 2", "label": "Anneau 2", "itemId": 275982, "name": "Warden's Signet of Brilliance", "quality": 4, "icon": "inv_jewelry_ring_09", "source": "R\u00e9putation : The Watchers, Exalt\u00e9", "enchant": ""},{"slot": "Bijou 1", "label": "Bijou 1", "itemId": 272438, "name": "Analyseur de faiblesse", "quality": 3, "icon": "inv_misc_blizzcon09_graphicscard", "source": "Marchand \u2014 Pix Xizzix (Stranglethorn Vale)", "enchant": ""},{"slot": "Bijou 2", "label": "Bijou 2", "itemId": 278304, "name": "Prism of Duality", "quality": 4, "icon": "ability_druid_eclipse", "source": "Hyjal Summit \u2014 Anara Chillwind", "enchant": ""},{"slot": "Main droite", "label": "Main droite", "itemId": 22383, "name": "Lame feuille-de-saule", "quality": 4, "icon": "inv_sword_51", "source": "Artisanat : Forge", "enchant": ""},{"slot": "Main gauche", "label": "Main gauche", "itemId": 17067, "name": "Ancient Cornerstone Grimoire", "quality": 4, "icon": "inv_misc_book_07", "source": "Repaire d'Onyxia \u2014 Onyxia", "enchant": ""},{"slot": "Distance", "label": "Distance", "itemId": 278226, "name": "Wand of Forgotten Wails", "quality": 4, "icon": "inv_wand_1h_raidhyjalc60_d_01", "source": "Hyjal Summit \u2014 Old Gloomlurker", "enchant": ""}]}</script>
   </div><div class="bpl">
@@ -1719,17 +1720,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <footer>
   <div class="footer-top">
     <nav class="footer-nav">
+      <a href="../../../../wow-forever/">WoW: Forever</a>
+      <a href="../../../../league/">League of Legends</a>
       <a href="../../../../tft/">Compo List</a>
       <a href="../../../../champions/">Champion List</a>
       <a href="../../../../glossaire/">Glossaire</a>
       <a href="../../../../patch-notes/">Patch Notes</a>
-      <a href="../../../../leaderboard/">Leaderboard</a>
-      <a href="../../../../metascope/">Analyse ton profil</a>
+
+
       <a href="../../../../team-builder/">Team Builder</a>
       <a href="../../../../discord/">Alertes Discord</a>
       <a href="../../../../methodologie/">Méthodologie</a>
       <a href="../../../../confidentialite/">Confidentialité</a>
       <a href="../../../../cgu/">CGU</a>
+      <a href="../../../../a-propos/">À propos</a>
+      <a href="../../../../contact/">Contact</a>
+      <a href="../../../../mentions-legales/">Mentions légales</a>
       <a href="../../../../confidentialite/#cookies" data-bm-consent>Gérer les cookies</a>
       <a href="../../../../sitemap.xml">sitemap</a>
     </nav>
@@ -1739,8 +1745,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 <div id="tooltip" data-visible="false"></div>
 
-<script src="../../../../assets/js/bm-bnet.js?v=087b02143f" defer></script>
-<script src="../../../../assets/js/wow-talent-matrix.js?v=9a48d03b06" defer></script><script src="../../../../assets/js/bm-armory.js?v=0b1d8c3d5d" defer></script>
+<script src="../../../../assets/js/bm-bnet.js?v=b87eceac83" defer></script>
+<script src="../../../../assets/js/wow-talent-matrix.js?v=635150095c" defer></script><script src="../../../../assets/js/bm-armory.js?v=b3be31c559" defer></script>
 <script src="../../../../assets/js/bm-arcane.js?v=14b02df57d" defer></script>
 <script src="../../../../assets/js/bm-tft.js?v=ce89648e8e" defer></script>
 <script>
@@ -1766,11 +1772,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script>window.BM_ROOT = "../../../../";</script>
-<script src="../../../../assets/js/copy-comp.js?v=d22af0681e" defer></script>
-<script src="../../../../assets/js/champ-icons.js?v=d22af0681e" defer></script>
-<script src="../../../../assets/js/site-search.js?v=d22af0681e" defer></script>
-<script src="../../../../assets/js/favorites.js?v=d22af0681e" defer></script>
-<script src="../../../../assets/js/consent.js?v=bd19999519" defer></script>
+<script src="../../../../assets/js/copy-comp.js?v=7a2f321c80" defer></script>
+<script src="../../../../assets/js/champ-icons.js?v=7a2f321c80" defer></script>
+<script src="../../../../assets/js/site-search.js?v=7a2f321c80" defer></script>
+<script src="../../../../assets/js/favorites.js?v=7a2f321c80" defer></script>
+<script src="../../../../assets/js/consent.js?v=6ca786ce16" defer></script>
 
 <script>
   // sw.js sits at the site root (see build_site.py) regardless of the
