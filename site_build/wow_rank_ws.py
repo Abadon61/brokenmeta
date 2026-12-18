@@ -266,7 +266,7 @@ def page(lang, r, i, rlist, zone_path, prof_info, zone_fr):
         "h1": t["h1"].format(cls=cls, spec=spec), "intro": t["intro"].format(cls=cls, spec=spec, iters=num(iters_rank, lang, 0), fight=d["duration"]),
         "dps": num(dps_rank, lang), "sem": num(r.get("sem") or 0, lang), "rank": i + 1, "of": t["of"].format(n=len(rlist)),
         "race": RACES.get(d["race"], (d["race"], d["race"]))[L], "race_key": "skyborne" if "Skyborne" in d["race"] else d["race"].lower(), "preset": _CACHE["names"].get(d["label"]) or ws.get("preset") or d.get("preset") or "Pre-BiS",
-        "sim_href": f"wow-forever/simulateur-dps/?ws={d['label']}#wsSim", "calc_href": f"https://www.wowhead.com/forever/talent-calc/{WH_CLASS[cid]}/v2{d['talents_string']}",
+        "sim_href": f"wow-forever/simulateur-dps/?build={d['label']}", "calc_href": f"https://www.wowhead.com/forever/talent-calc/{WH_CLASS[cid]}/v2{d['talents_string']}",
         "tl": talent_view(lang, d, cls), "dmg": rows, "dmg_p": t["dmg_p"].format(iters=num(iters, lang, 0)), "ups": ups, "sheet": sheet, "gear": gear,
         "sets": sets_view(d.get("sets") or [], lang), "cons": cons, "buffs": buffs, "debuffs": debuffs, "profs": profs, "checks": checks, "proof": proof, "prim": prim, "comp": comp,
         "method": [m.format(iters=num(iters, lang, 0), iters_rank=num(iters_rank, lang, 0)) for m in t["method"]],

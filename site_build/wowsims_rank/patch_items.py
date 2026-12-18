@@ -10,8 +10,9 @@ PROJECT = HERE.parents[1]
 CLONE = Path(os.environ.get("WOWSIMS_DIR", PROJECT.parent / "wowsims-forever"))
 F = CLONE / "assets" / "database"
 P = json.loads((PROJECT / "data" / "wow_items" / "raid_patch_2026-12-14.json").read_text(encoding="utf-8"))
+LATER = [json.loads((PROJECT / "data" / "wow_items" / f).read_text(encoding="utf-8"))["changes"] for f in ("raid_patch_2026-12-15.json",)]   # later hotfix lists (Wowhead), applied in order after P
 STAT = {"Strength": [0], "Agility": [1], "Stamina": [2], "Intellect": [3], "Spellpower": [4, 5], "Healingspell": [4], "Damagespell": [5], "Arcanespell": [6], "Firespell": [7], "Frostspell": [8], "Holyspell": [9], "Naturespell": [10],
-        "Shadowspell": [11], "Spellpenetration": [12], "Spirit": [13], "Attackpower": [14], "Rangedattackpower": [15], "Hitrating": [17], "Criticalstrikerating": [18], "Hasterating": [19], "Expertiserating": [21], "Defenserating": [22],
+        "Shadowspell": [11], "Spellpenetration": [12], "Spirit": [13], "Attackpower": [14, 15], "Rangedattackpower": [15], "Hitrating": [17], "Criticalstrikerating": [18], "Hasterating": [19], "Expertiserating": [21], "Defenserating": [22],
         "Shieldblockrating": [23], "Dodgerating": [25], "Parryrating": [26], "Armor": [27], "Manaregeneration": [31], "Arcaneresistance": [32], "Fireresistance": [33], "Frostresistance": [34], "Natureresistance": [35],
         "Shadowresistance": [36], "Healthregeneration": [39]}
 # raid tier 1 (item level 65 before the buff): slot type -> where the token drops; gloves and legs: nobody knows yet
@@ -29,7 +30,7 @@ def patch(db):
     by = {i["id"]: i for i in db["items"]}
     num = lambda s: float(s or 0)
     n = 0
-    for k, ch in P["changes"].items():
+    for k, ch in ((k, ch) for changes in [P["changes"]] + LATER for k, ch in changes.items()):
         i = by.get(int(k))
         if not i:
             continue                                       # the 18 tokens

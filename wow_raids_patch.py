@@ -15,10 +15,10 @@ KEY = {"Stamina": "sta", "Armor": "armor", "Intellect": "int", "Strength": "str"
        "Holyspell": "holsplpwr", "Frostspell": "frosplpwr", "Shadowspell": "shasplpwr", "Naturespell": "natsplpwr", "Rangedattackpower": "rgdatkpwr", "Healthregeneration": "healthrgn", "Shieldblockrating": "blockrtng"}
 num = lambda s: round(float(s or 0), 2)
 tidy = lambda v: int(v) if v == int(v) else v
-P = json.loads((ROOT / "data" / "wow_items" / "raid_patch_2026-12-14.json").read_text(encoding="utf-8"))["changes"]
+LISTS = [json.loads((ROOT / "data" / "wow_items" / f).read_text(encoding="utf-8"))["changes"] for f in ("raid_patch_2026-12-14.json", "raid_patch_2026-12-15.json")]   # applied in order
 R = json.loads(F.read_text(encoding="utf-8"))
 n, odd, seen = 0, Counter(), Counter()
-for r in R["raids"]:
+for P, r in ((P, r) for P in LISTS for r in R["raids"]):
     for i in r["items"]:
         ch = P.get(str(i["id"]))
         seen.update(i["st"])

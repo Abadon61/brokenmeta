@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% import "wow_related.html" as rel %}
+{% macro num(v) %}{{ '{:,.0f}'.format(v).replace(',', ' ' if lang == 'fr' else ',') }}{% endmacro %}
+{% block title %}{{ g_title }}{% endblock %}
+{% block description %}{{ g_desc }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
+<script type="application/ld+json">{{ article_schema|tojson }}</script>
+<link rel="stylesheet" href="{{ root }}assets/css/wow-talent-matrix.css?v={{ page_css_v('wow-talent-matrix.css') }}">
+<link rel="stylesheet" href="{{ root }}assets/css/wow-character.css?v={{ page_css_v('wow-character.css') }}">
+<link rel="stylesheet" href="{{ root }}assets/css/wow-simulator.css?v={{ page_css_v('wow-simulator.css') }}">
+{% endblock %}
+{% block content %}
+{# DPS simulator (2026-12-18, wow_simulator.py): this is the door (character search, Battle.net, or a WoWSims build); js/wow-sim-bench.js replaces it with the bench. #}
+<div class="mc sm" id="sim" data-root="{{ root }}" data-lang="{{ lang }}" data-vc="{{ char_v }}" data-vs="{{ sim_v }}" data-engine="{{ engine_v }}" data-worker="{{ root }}assets/js/wow-wowsims-worker.js?v={{ js_v('wow-wowsims-worker.js') }}" data-page="{{ '/' if lang == 'fr' else '/en/' }}wow-forever/simulateur-dps/" data-races="{{ races|tojson|forceescape }}">
+  <section class="sm-door" id="smDoor">
+    <div class="sm-me">
+      <h1>{{ tx.h1 }}</h1>
+      <p class="mc-lede">{{ tx.lede }}</p>
+      <form class="mc-find" id="smFind" autocomplete="off">
+        <label class="mc-reg"><span>{{ tx.region }}</span><select name="region"><option value="eu">EU</option><option value="us">US</option><option value="kr">KR</option><option value="tw">TW</option></select></label>
+        <label class="mc-nm"><span>{{ tx.name }}</span><input name="name" type="text" maxlength="40" required placeholder="{{ tx.ph }}" spellcheck="false"></label>
+        <button type="submit" class="mc-btn is-main">{{ tx.go }}</button></form>
+      <p class="mc-fine">{{ tx.noserver }}</p>
+      <p class="mc-msg" id="smMsg" role="status" aria-live="polite"></p>
+      <noscript><p class="mc-msg is-bad">{{ tx.noscript }}</p></noscript>
+      <div class="sm-bnet" id="smMine"><button type="button" class="mc-btn" id="smLogin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>{{ tx.login }}</button>
+        <p class="mc-fine">{{ tx.login_p }}</p></div>
+    </div>
+    <div class="sm-builds">
+      <h2>{{ tx.b_h }}</h2>
+      <p class="mc-sub">{{ tx.b_p }}</p>
+      {% for c in door %}<div class="sm-cls" data-cls="{{ c.id }}" style="--cc: {{ c.color }}"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_{{ c.id }}.jpg" alt="" width="36" height="36" loading="lazy"><h3>{{ c.name }}</h3>
+        <p>{% for b in c.builds %}<a href="?build={{ b.id }}" data-build="{{ b.id }}" data-spec="{{ b.sid }}" rel="nofollow"{% if not b.dps %} class="is-alt"{% endif %}>{{ b.spec }}{% if b.preset %} <small>{{ b.preset }}</small>{% endif %}{% if b.dps %} <b class="nums">{{ num(b.dps) }}</b>{% endif %}</a>{% endfor %}</p></div>
+      {% endfor %}
+    </div>
+  </section>
+  <div id="smBench" hidden></div>
+  <p class="sm-bar" id="smBar" hidden><b class="nums"></b><em class="nums"></em><button type="button" class="mc-btn is-main is-sm" data-a="go"></button></p>
+  <section class="mc-about" id="smAbout">
+    <div><h2>{{ tx.how_h }}</h2><dl>{% for t, p in tx.how %}<dt>{{ t }}</dt><dd>{{ p }}</dd>{% endfor %}</dl></div>
+    <div><h2>{{ tx.lim_h }}</h2><ul>{% for x in tx.lim %}<li>{{ x }}</li>{% endfor %}</ul>
+      <p class="mc-fine">{{ tx.full }} <a href="{{ root }}wow-forever/mon-personnage/">{{ tx.full_a }}</a>.</p>
+      <p class="mc-fine">{{ tx.src.replace('{a}', '<a href="https://github.com/wowsims/forever" rel="noopener" target="_blank">WoWSims Forever</a>')|safe }}</p></div>
+  </section>
+</div>
+{{ rel.related(root, lang == 'fr', ['tier', 'races', 'sets']) }}
+{% endblock %}
+{% block extra_body %}<script src="{{ root }}assets/js/wow-sim-core.js?v={{ js_v('wow-sim-core.js') }}" defer></script>
+<script src="{{ root }}assets/js/wow-sim-bench.js?v={{ js_v('wow-sim-bench.js') }}" defer></script>{% endblock %}

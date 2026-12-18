@@ -1,0 +1,457 @@
+/* DPS simulator (2026-12-18, wow_simulator.py, templates/wow_simulator.html). A bench around the WoWSims engine: it starts from a character read on
+   Battle.net or from a WoWSims build, the visitor changes gear, enchants, talents, race or fight, and every run is fought in the browser.
+   A run is cut into blocks of 125 fights with fixed seeds, the same for every run and every machine: two runs differ by what was changed. */
+(function () {
+  'use strict';
+  const box = document.getElementById('sim');
+  if (!box) return;
+  const B = window.bmBnet, M = window.bmSim, Engine = M.Engine, D = box.dataset, root = D.root, lang = D.lang, fr = lang === 'fr', RACES = JSON.parse(D.races);
+  const $ = (s, e) => (e || box).querySelector(s), $$ = (s, e) => [...(e || box).querySelectorAll(s)];
+  const door = $('#smDoor'), bench = $('#smBench'), about = $('#smAbout'), msg = $('#smMsg'), bar = $('#smBar');
+  const touch = matchMedia('(pointer: coarse)').matches, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Object.assign(M.cfg, { base: root + 'assets/wowsims/', v: D.engine, worker: D.worker });
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+  const nf = (v, d = 0) => (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toLocaleString(fr ? 'fr-FR' : 'en-US', { maximumFractionDigits: d });
+  const pc = (v, d = 0) => nf(v, d) + (fr ? ' %' : '%'), sg = (v, d = 0) => (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), d);
+  const ico = (i, size = 'large') => 'https://wow.zamimg.com/images/wow/icons/' + size + '/' + (i || 'inv_misc_questionmark') + '.jpg';
+  const wh = (k, id) => 'https://www.wowhead.com/forever/' + k + '=' + id;
+  const bare = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, ' ');
+  const T = fr ? {
+    load: 'Lecture du personnage sur Battle.net…', loadb: 'Chargement du build…', slots: ['Tête', 'Cou', 'Épaules', 'Dos', 'Torse', 'Poignets', 'Mains', 'Taille', 'Jambes', 'Pieds', 'Anneau 1', 'Anneau 2', 'Bijou 1', 'Bijou 2', 'Main droite', 'Main gauche', 'À distance'],
+    e: { not_found: 'Personnage introuvable. Vérifie la région et l’orthographe. S’il existe, il doit être niveau 10 ou plus, s’être déconnecté une fois, et le partage avec les sites tiers doit être actif dans ton compte Battle.net.', bad_name: 'Écris le prénom et le nom du personnage, par exemple « Judgement Judy ».',
+      no_gear: 'Blizzard ne donne pas encore l’équipement de ce personnage. Réessaie après une déconnexion du jeu.', rate_limited: 'Trop de recherches en une heure depuis ta connexion. Réessaie un peu plus tard.', network: 'Le service ne répond pas. Réessaie dans quelques minutes.', refused: 'Connexion annulée sur Battle.net.', expired: 'La connexion a expiré. Recommence.', other: 'Blizzard n’a pas répondu correctement. Réessaie dans quelques minutes.' },
+    low: '{n} est niveau {l}, et le moteur calcule au niveau 60.', low_a: 'Vois son équipement et ses talents', low_b: 'ou pars d’un build de sa classe, mis en avant ci-contre.', mine: 'Tes personnages', none: 'Aucun personnage WoW Forever sur ce compte.', stale: 'Mettre la liste à jour', out: 'Se déconnecter', lvl: 'niveau',
+    change: 'Autre personnage', changeb: 'Autre départ', full: 'Analyse complète', build: 'Build de référence', build_p: 'rotation et consommables', race: 'Race', frombuild: 'Build WoWSims', dur: 'Durée', tgt: 'Cibles', buffs: 'Buffs de raid', cons: 'Consommables', its: 'Combats', on: 'Avec', off: 'Sans', run: 'Simuler', stop: 'Arrêter', engine: 'Chargement du moteur (6 Mo, une seule fois)',
+    heal: 'Tes talents ne sont pas ceux d’une spécialisation DPS : ceux du build {x} sont utilisés avec ton équipement.', dps: 'DPS', ready: 'Lance une simulation pour voir ton DPS.', stale_r: 'Résultat d’avant ton dernier changement.', sem: 'marge ± {v}', vs: 'par rapport à « {x} »', same: 'écart dans la marge d’erreur', worst: 'pire', best: 'meilleur', hist: 'Répartition des combats selon leur DPS', histp: 'Chaque barre compte les combats qui finissent à ce DPS.', ghost: 'Contour : {x}.',
+    runs: 'Essais', start: 'Départ', pin: 'Comparer à cet essai', pinned: 'repère', back: 'Revenir à cet essai', oom: 'À court de mana {v} s par combat.', gear: 'Équipement', gear_p: 'Choisis un emplacement pour changer l’objet ou l’enchantement.', reset: 'Remettre l’équipement de départ', empty: 'Vide', ench: 'Enchantement', noench: 'Aucun', strip: 'Retirer l’objet', find: 'Chercher un objet', findp: 'Nom français ou anglais', tested: 'Meilleurs objets testés', cmp: 'Comparer sur mon personnage', cmpb: 'Comparer dans ce build', cmping: 'Comparaison…', worn: 'équipé', put: 'Équiper', nores: 'Aucun objet de ta classe ne porte ce nom.', twoh: 'Ton arme à deux mains occupe les deux mains. Équipe d’abord une arme à une main.', unk: 'Absent du moteur, non compté', more: 'Précise le nom pour voir les autres.', uniq: 'déjà porté', cmpn: 'DPS gagné ou perdu si tu l’équipes. Sous {v}, l’écart est dans la marge.',
+    dmg: 'D’où vient ton DPS', src: 'Source', share: 'Part', casts: 'Par combat', crit: 'Critique', wait: 'Le détail s’affiche après une simulation.', main: 'Attaque auto (main droite)', offh: 'Attaque auto (main gauche)', shot: 'Tir automatique', wand: 'Tir (arme à distance)', extra: 'Attaques supplémentaires', pet: 'Familier : {x}', other: 'Autres', w: 'Poids des stats', wp: 'DPS gagné avec 40 points de plus de chaque stat, dans les conditions choisies.', wgo: 'Calculer les poids', wing: 'Calcul…',
+    tal: 'Talents', talp: 'Clique pour ajouter un point. Au maximum, un clic remet le talent à zéro.', talm: 'Les miens', talb: 'Build {x}', pts: '{n} / 51 points', talno: 'Impossible : 51 points au plus, 5 points par ligne pour descendre, et le talent relié doit être au maximum.',
+    l: { gear: 'objets', ench: 'enchantement', tal: 'talents', tg: ['cible', 'cibles'], nobuff: 'sans buffs de raid', buff: 'avec buffs de raid', nocons: 'sans consommables', cons: 'avec consommables', fights: 'combats' }, err: 'Le calcul s’est arrêté : ', noengine: 'Ton navigateur n’a pas pu charger le moteur. Recharge la page ou essaie un navigateur à jour.'
+  } : {
+    load: 'Reading the character from Battle.net…', loadb: 'Loading the build…', slots: ['Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Wrists', 'Hands', 'Waist', 'Legs', 'Feet', 'Ring 1', 'Ring 2', 'Trinket 1', 'Trinket 2', 'Main hand', 'Off hand', 'Ranged'],
+    e: { not_found: 'Character not found. Check the region and the spelling. If it exists, it must be level 10 or more, have logged out once, and sharing with third-party sites must be on in your Battle.net account.', bad_name: 'Type the character’s first and last name, for example “Judgement Judy”.',
+      no_gear: 'Blizzard does not give this character’s gear yet. Try again after logging out of the game.', rate_limited: 'Too many lookups in an hour from your connection. Try again a little later.', network: 'The service is not answering. Try again in a few minutes.', refused: 'Login cancelled on Battle.net.', expired: 'The login expired. Start again.', other: 'Blizzard did not answer correctly. Try again in a few minutes.' },
+    low: '{n} is level {l}, and the engine works at level 60.', low_a: 'See its gear and talents', low_b: 'or start from a build of its class, highlighted alongside.', mine: 'Your characters', none: 'No WoW Forever character on this account.', stale: 'Update the list', out: 'Log out', lvl: 'level',
+    change: 'Another character', changeb: 'Another start', full: 'Full analysis', build: 'Reference build', build_p: 'rotation and consumables', race: 'Race', frombuild: 'WoWSims build', dur: 'Length', tgt: 'Targets', buffs: 'Raid buffs', cons: 'Consumables', its: 'Fights', on: 'On', off: 'Off', run: 'Simulate', stop: 'Stop', engine: 'Loading the engine (6 MB, once)',
+    heal: 'Your talents are not those of a DPS spec: the ones of the {x} build are used with your gear.', dps: 'DPS', ready: 'Run a simulation to see your DPS.', stale_r: 'Result from before your last change.', sem: 'margin ± {v}', vs: 'against “{x}”', same: 'gap within the margin of error', worst: 'worst', best: 'best', hist: 'Fights by DPS', histp: 'Each bar counts the fights that end at that DPS.', ghost: 'Outline: {x}.',
+    runs: 'Runs', start: 'Start', pin: 'Compare with this run', pinned: 'baseline', back: 'Go back to this run', oom: 'Out of mana {v} s per fight.', gear: 'Gear', gear_p: 'Pick a slot to change its item or enchant.', reset: 'Put the starting gear back', empty: 'Empty', ench: 'Enchant', noench: 'None', strip: 'Remove the item', find: 'Search an item', findp: 'Item name', tested: 'Best tested items', cmp: 'Compare on my character', cmpb: 'Compare in this build', cmping: 'Comparing…', worn: 'worn', put: 'Equip', nores: 'No item of your class has that name.', twoh: 'Your two-handed weapon takes both hands. Equip a one-handed weapon first.', unk: 'Not in the engine, not counted', more: 'Type more of the name to see the others.', uniq: 'already worn', cmpn: 'DPS gained or lost if you equip it. Under {v}, the gap is within the margin.',
+    dmg: 'Where your DPS comes from', src: 'Source', share: 'Share', casts: 'Per fight', crit: 'Crit', wait: 'The details show up after a simulation.', main: 'Auto attack (main hand)', offh: 'Auto attack (off hand)', shot: 'Auto Shot', wand: 'Shoot (ranged weapon)', extra: 'Extra attacks', pet: 'Pet: {x}', other: 'Others', w: 'Stat weights', wp: 'DPS gained with 40 more points of each stat, in the chosen conditions.', wgo: 'Work out the weights', wing: 'Working…',
+    tal: 'Talents', talp: 'Click to add a point. At the maximum, a click sets the talent back to zero.', talm: 'Mine', talb: '{x} build', pts: '{n} / 51 points', talno: 'Not possible: 51 points at most, 5 points per row to go down, and the linked talent must be at its maximum.',
+    l: { gear: 'items', ench: 'enchant', tal: 'talents', tg: ['target', 'targets'], nobuff: 'no raid buffs', buff: 'raid buffs on', nocons: 'no consumables', cons: 'consumables on', fights: 'fights' }, err: 'The maths stopped: ', noengine: 'Your browser could not load the engine. Reload the page or try an up-to-date browser.'
+  };
+  const LEFT = [0, 1, 2, 3, 4, 5, 6, 7], RIGHT = [8, 9, 10, 11, 12, 13, 14, 15, 16], BLOCK = 125, NCMP = 1000, NW = 2000;
+  const FIGHT = { dur: 180, tgt: 1, buffs: 1, cons: 1, n: 3000 };
+  let ITEMS = null, NAMES = null, S = null, run = 0;
+  const cache = {};
+  const jget = (u) => cache[u] = cache[u] || fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); }).catch((e) => { delete cache[u]; throw e; });
+  const say = (t, bad) => { msg.innerHTML = t || ''; msg.classList.toggle('is-bad', !!bad); };
+  const copy = (o) => JSON.parse(JSON.stringify(o));
+  const buildName = (b) => b.name + (b.preset && b.preset !== 'Default' ? ' · ' + b.preset : '');
+  const flag = (id) => (ITEMS.i[id] || [0, 0, 0])[2];           // 1 two-hander, 2 unique, 4 shield, 8 held in the off hand
+
+  /* ---------- starting points ---------- */
+  async function classData(cls) {
+    const [data, own, items, names] = await Promise.all([jget(root + 'assets/data/wow-char/' + cls + '.' + lang + '.json?v=' + D.vc), jget(root + 'assets/data/wow-sim/' + cls + '.' + lang + '.json?v=' + D.vs), jget(root + 'assets/data/wow-char/items.json?v=' + D.vc), jget(root + 'assets/data/wow-sim/names.' + lang + '.json?v=' + D.vs)]);
+    ITEMS = items; NAMES = names;
+    own.by = own.by || new Map(own.items.map((r) => [r[0], r]));
+    own.low = own.low || own.items.map((r) => bare(r[1] + ' ' + (r[6] || '')));
+    for (const b of data.builds) b.ranks = b.ranks || M.split(data.trees, b.talents);
+    return { data, own };
+  }
+  const gone = (my, t) => { if (my === run) { show(false); say(t, true); } };
+
+  async function openChar(region, slug, push) {
+    const my = ++run; say(T.load);
+    let c, k;
+    try { const r = await fetch(B.api + '/char?' + new URLSearchParams({ region, slug, lang })); c = await r.json(); if (!r.ok) throw c.error; }
+    catch (e) { return gone(my, esc(T.e[e] || (typeof e === 'string' ? T.e.other : T.e.network))); }
+    if (my !== run) return;
+    const cls = M.CLS[c.cls], q = '?' + new URLSearchParams({ region, c: c.slug });
+    if (c.level < 60) {
+      show(false); say(esc(T.low.replace('{n}', c.name + ' ' + c.surname).replace('{l}', c.level)) + ' <a href="' + root + 'wow-forever/mon-personnage/' + esc(q) + '">' + T.low_a + '</a> ' + T.low_b);
+      $$('.sm-cls').forEach((x) => x.classList.toggle('is-mine', x.dataset.cls === cls)); return;
+    }
+    try { k = await classData(cls); } catch (e) { return gone(my, T.e.network); }
+    if (my !== run) return;
+    const { data, own } = k, tal = M.ranks(data.trees, c.groups.find((g) => g.active) || c.groups[0]), pts = tal.map((t) => t.reduce((a, b) => a + b, 0)), dps = data.trees[pts.indexOf(Math.max(...pts))].role === 'dps';
+    const gear = M.readGear(c.items, ITEMS).map((g) => g && { id: g.id, name: g.name, qn: g.qn, icon: g.icon, lv: g.lv, fl: g.fl, known: g.known, sfx: g.sfx, ench: g.ench ? { id: g.ench.id, text: g.ench.text } : null });
+    const two = !!(gear[14] && gear[14].fl & 1), score = (b) => M.apart(b.ranks, tal) + (b.two !== two ? 12 : 0), build = [...data.builds].sort((a, b) => score(a) - score(b))[0];
+    start({ c, data, own, build, mine: dps ? tal : null, gear, tal: copy(dps ? tal : build.ranks), race: M.RACE[c.race.id] || 'Human', prof: c.profs.map((x) => M.PROF[x.id]).filter(Boolean), note: dps ? '' : T.heal.replace('{x}', buildName(build)) }, push && q);
+  }
+
+  async function openBuild(id, push) {
+    const my = ++run; let k; say(T.loadb);
+    try { k = await classData(id.split('_')[0]); } catch (e) { return gone(my, T.e.network); }
+    if (my !== run) return;
+    const { data, own } = k, of = data.builds.filter((b) => b.spec === id), build = data.builds.find((b) => b.id === id) || of.find((b) => b.best) || of[0] || data.builds.find((b) => b.best) || data.builds[0];
+    start({ c: null, data, own, build, mine: null, gear: refGear(build, own, data), tal: copy(build.ranks), race: build.req.raid.parties[0].players[0].race.replace('Race', ''), prof: null, note: '' }, push && '?build=' + build.id);
+  }
+
+  const refItems = (b) => b.req.raid.parties[0].players[0].equipment.items;
+  function refGear(build, own, data) {
+    const l = refItems(build);
+    return Array.from({ length: 17 }, (_, i) => { const r = l[i]; if (!r || !r.id) return null; const g = make(r.id, i, own, data); if (r.enchant) g.ench = { id: r.enchant }; if (r.randomSuffix) g.sfx = r.randomSuffix; return g; });
+  }
+  function make(id, i, own, data) {
+    const m = ITEMS.i[id] || ['', 0, 0], r = own.by.get(id); let name = r && r[1], q = r && r[3];
+    if (!r) for (const s of Object.values(data.specs)) for (const l of Object.values(s.bis)) { const x = l.find((y) => y[0] === id); if (x) { name = x[1]; q = x[2]; } }
+    return { id, name: name || (NAMES.i[id] || ['#' + id])[0], qn: q == null ? 3 : q, icon: m[0] || M.BLANK[i], lv: m[1], fl: m[2], known: !!ITEMS.i[id], sfx: 0, ench: null };
+  }
+
+  function start(o, url) {
+    S = Object.assign({ fight: Object.assign({}, FIGHT, touch ? { n: 1000 } : null), sel: 0, res: null, runs: [], base: null, cmp: {}, w: null, q: '', prog: null, busy: null }, o);
+    S.home = copy(S.gear);
+    if (url) history.pushState(null, '', url);
+    say(''); show(true); paint();
+    if (!touch) go();
+  }
+  function show(on) { door.hidden = on; about.hidden = on; bench.hidden = !on; bar.hidden = true; if (on) scrollTo({ top: 0, behavior: 'instant' }); else { S = null; bench.innerHTML = ''; } }
+
+  /* ---------- the request ---------- */
+  const TYPE = M.TYPE;
+  const enchOf = (id, i) => S.data.ench[id + ':' + TYPE[i]];
+  const isTwo = () => !!(S.gear[14] && S.gear[14].fl & 1);
+  const side = () => (RACES.find((r) => r[0] === S.race) || [0, 0, 0, 1])[3];
+  const snap = () => copy({ gear: S.gear, tal: S.tal, race: S.race, build: S.build.id, fight: S.fight });
+  const state = () => JSON.stringify([S.gear.map((g) => g && [g.id, g.sfx, g.ench && g.ench.id]), M.join(S.tal), S.race, S.build.id, S.fight]);
+  const conditions = () => JSON.stringify([S.gear.map((g) => g && [g.id, g.sfx, g.ench && g.ench.id]), M.join(S.tal), S.race, S.build.id, Object.assign({}, S.fight, { n: 0 })]);
+
+  // can this enchant go on an item with these flags? 1 two-handers, 2 shields, 4 staves, 5 held in the off hand
+  function fits(id, i, fl) {
+    const r = S.own.ench[id + ':' + TYPE[i]]; if (!r) return false; const k = r[0];
+    return k === 1 || k === 4 ? i === 14 && !!(fl & 1) : k === 2 ? i === 15 && !!(fl & 4) : k === 5 ? i === 15 && !!(fl & 8) : !(i === 15 && fl & 12);
+  }
+  // a new item takes the enchant of the one it replaces when it can
+  const keepEnch = (g, i, fl) => g && g.ench && fits(g.ench.id, i, fl) ? g.ench : null;
+
+  // ch: { items: {slot: id}, stat: [stat indexes] }
+  function request(n, seed, ch) {
+    ch = ch || {};
+    const q = copy(S.build.req), p = q.raid.parties[0].players[0], f = S.fight, ref = refItems(S.build);
+    p.race = 'Race' + S.race;
+    p.equipment = { items: S.gear.map((g, i) => {
+      const it = ch.items && ch.items[i], o = {}; let e;
+      if (it) { o.id = it; e = keepEnch(g, i, flag(it)); } else if (g && g.known) { o.id = g.id; if (g.sfx) o.randomSuffix = g.sfx; e = g.ench && enchOf(g.ench.id, i) ? g.ench : null; } else return o;
+      if (e) o.enchant = e.id;
+      return o;
+    }) };
+    if (ch.items && ch.items[14] && flag(ch.items[14]) & 1) p.equipment.items[15] = {};
+    p.talentsString = M.join(S.tal);
+    if (S.prof) {
+      p.profession1 = S.prof[0] || 'ProfessionUnknown'; p.profession2 = S.prof[1] || 'ProfessionUnknown';
+      if (!S.prof.includes('Engineering') && p.consumables) delete p.consumables.explosiveId;
+    }
+    if (S.prof || [14, 15].some((i) => (p.equipment.items[i].id || 0) !== ((ref[i] || {}).id || 0))) { p.enableItemSwap = false; delete p.itemSwap; }
+    if (!f.buffs) { q.raid.buffs = {}; q.raid.debuffs = {}; q.raid.parties[0].buffs = {}; p.buffs = {}; }
+    if (!f.cons && p.consumables) { const c = p.consumables; p.consumables = {}; for (const k of ['mhWeaponImbueId', 'ohWeaponImbueId']) if (c[k]) p.consumables[k] = c[k]; }     // poisons and the like are abilities
+    if (ch.stat) { p.bonusStats = p.bonusStats || { apiVersion: 4 }; p.bonusStats.stats = (p.bonusStats.stats || Array(40).fill(0)).slice(); for (const i of ch.stat) p.bonusStats.stats[i] += 40; }
+    q.encounter.duration = f.dur;
+    q.encounter.targets = Array.from({ length: f.tgt }, () => copy(q.encounter.targets[0]));
+    q.simOptions = { iterations: n, randomSeed: String(seed) };
+    return q;
+  }
+  const blocks = (n, ch, o) => Array.from({ length: Math.ceil(n / BLOCK) }, (_, i) => Object.assign({ req: request(BLOCK, 101 + i * 7919, ch) }, o));
+
+  /* ---------- running ---------- */
+  function merge(a, r) {                           // blocks of equal size: mean of the means, squares for the spread
+    const d = r.raidMetrics.dps, p = r.raidMetrics.parties[0].players[0];
+    a.k++; a.s += d.avg; a.s2 += d.stdev ** 2 + d.avg ** 2; a.n = a.k * BLOCK; a.time += BLOCK * (r.avgIterationDuration || S.fight.dur);
+    a.mean = a.s / a.k; a.sem = Math.sqrt(Math.max(0, a.s2 / a.k - a.mean ** 2) / a.n);
+    a.min = Math.min(a.min, d.min); a.max = Math.max(a.max, d.max); a.oom += p.secondsOomAvg || 0;
+    for (const [k, v] of Object.entries(d.hist || {})) a.hist[k] = (a.hist[k] || 0) + v;
+    const add = (key, x, t) => { const o = a.src[key] = a.src[key] || Object.assign({ dmg: 0, casts: 0, hit: 0, crit: 0 }, x); for (const y of t) { o.dmg += y.damage || 0; o.casts += y.casts || 0; const c = (y.crits || 0) + (y.critTicks || 0); o.crit += c; o.hit += c + (y.hits || 0) + (y.ticks || 0) + (y.glances || 0) + (y.blocks || 0); } };
+    for (const x of p.actions || []) if ((x.targets || []).some((t) => t.damage)) { const o = source(x.id); add(o.name, o, x.targets); }
+    for (const pet of p.pets || []) for (const x of pet.actions || []) if ((x.targets || []).some((t) => t.damage)) add('pet:' + pet.name, { name: T.pet.replace('{x}', pet.name), icon: 'ability_hunter_beasttaming', pet: 1 }, x.targets);
+    return a;
+  }
+  function source(id) {
+    if (id.spellId === 75) return { name: T.shot, icon: 'ability_marksmanship', auto: 1 };
+    if (id.spellId) { const n = NAMES.s[id.spellId]; return { name: n ? n[0] : '#' + id.spellId, icon: n && n[1] || 'inv_misc_gear_01', href: wh('spell', id.spellId) }; }
+    if (id.itemId) { const n = NAMES.i[id.itemId]; return { name: n ? n[0] : '#' + id.itemId, icon: n && n[1] || (ITEMS.i[id.itemId] || [])[0], href: wh('item', id.itemId) }; }
+    if (id.otherId === 'OtherActionAttack') { const t = id.tag; return { name: t === 14 ? T.main : t === 15 ? T.offh : t === 16 ? T.shot : (NAMES.s[t] || [T.extra])[0], icon: t === 16 ? 'ability_marksmanship' : 'inv_sword_04', auto: 1 }; }
+    if (id.otherId === 'OtherActionShoot') return { name: T.wand, icon: 'ability_shootwand', auto: 1 };
+    return { name: (id.otherId || '?').replace('OtherAction', ''), icon: '' };
+  }
+
+  async function engine() { if (!Engine.pool) { S.prog = { t: T.engine, p: 0 }; paintStage(); } await Engine.start(); }
+  function failed(e) { console.error(e); if (!S) return; S.prog = S.live = S.busy = null; S.err = Engine.pool ? T.err + e.message : T.noengine; paintStage(); paintSlot(); paintWeights(); }
+  function halt() { run++; if (S) { clearTimeout(S.wait); S.prog = S.live = S.busy = null; } }
+
+  async function go() {
+    halt();
+    const key = state(), old = S.runs.find((r) => r.key === key);
+    S.err = null;
+    if (old) { S.res = old; paintResults(); return; }
+    const my = run, s = S, alive = () => my === run && S === s, at = snap();
+    S.prog = { t: '', p: 0 }; paintStage(); paintSlot(); paintWeights();
+    try {
+      await engine(); if (!alive()) return;
+      const a = { k: 0, n: 0, s: 0, s2: 0, time: 0, oom: 0, min: 1e9, max: 0, hist: {}, src: {} }, jobs = blocks(at.fight.n, null, { must: 1, keep: 1 });
+      s.live = a; s.prog = { t: '', p: 0 };
+      await Engine.all(jobs, alive, (j) => { merge(a, j.res); j.res = null; s.prog.p = a.k / jobs.length; stageSoon(); });
+      if (!alive()) return;
+      const r = { key, at, a, label: s.runs.length ? label((s.res || s.runs[0]).at, at) : T.start };
+      s.runs.push(r); if (s.runs.length > 12) s.runs.splice(s.runs[0] === s.base ? 1 : 0, 1);
+      s.base = s.base || r; s.res = r; s.live = s.prog = null;
+      paintResults();
+    } catch (e) { if (alive()) failed(e); }
+  }
+
+  // what changed between two states, in a few words
+  function label(x, y) {
+    const out = [], f = x.fight, g = y.fight, d = [];
+    for (let i = 0; i < 17; i++) { const a = x.gear[i], b = y.gear[i]; if ((a && a.id) !== (b && b.id)) d.push(b ? b.name : T.slots[i] + ' : ' + T.empty.toLowerCase()); }
+    if (d.length) out.push(d.length < 3 ? d.join(' + ') : d.length + ' ' + T.l.gear);
+    const e = x.gear.filter((a, i) => { const b = y.gear[i]; return a && b && a.id === b.id && (a.ench && a.ench.id) !== (b.ench && b.ench.id); }).length;
+    if (e) out.push(T.l.ench + (e > 1 ? ' × ' + e : ''));
+    if (x.build !== y.build) out.push(buildName(S.data.builds.find((b) => b.id === y.build)));
+    if (M.join(x.tal) !== M.join(y.tal)) out.push(T.l.tal);
+    if (x.race !== y.race) out.push((RACES.find((r) => r[0] === y.race) || [0, y.race])[1]);
+    if (f.dur !== g.dur) out.push(g.dur + ' s');
+    if (f.tgt !== g.tgt) out.push(g.tgt + ' ' + T.l.tg[+(g.tgt > 1)]);
+    if (f.buffs !== g.buffs) out.push(g.buffs ? T.l.buff : T.l.nobuff);
+    if (f.cons !== g.cons) out.push(g.cons ? T.l.cons : T.l.nocons);
+    if (f.n !== g.n) out.push(nf(g.n) + ' ' + T.l.fights);
+    const s = out.join(', ') || T.start; return s[0].toUpperCase() + s.slice(1);
+  }
+
+  // after a change: the figure on screen is marked as old, and on a computer the next run starts by itself
+  function changed(ms) {
+    halt(); S.err = null;
+    paintSet(); paintStage(); paintGear(); paintSlot(); paintWeights(); paintTalents();
+    if (!touch || S.runs.some((r) => r.key === state())) S.wait = setTimeout(() => S && go(), ms || 350);
+  }
+  function restore(r) { const a = copy(r.at); halt(); S.gear = a.gear; S.tal = a.tal; S.race = a.race; S.fight = a.fight; S.build = S.data.builds.find((b) => b.id === a.build); S.res = r; S.err = null; paintHead(); paintSet(); paintResults(); paintTalents(); }
+
+  // gains of a list of changes against the current state, same seeds on both sides; gives the smallest gap that means something
+  async function compare(list, n, kind, each) {
+    halt();
+    const my = run, s = S, alive = () => my === run && S === s;
+    s.busy = kind; s.err = null; paintStage(); paintSlot(); paintWeights();
+    try {
+      await engine(); if (!alive()) return; s.prog = null; paintStage();
+      const sum = new Map(), k = Math.ceil(n / BLOCK), jobs = [...blocks(n, null, { o: 'base', must: 1 }), ...list.flatMap((x) => blocks(n, x.ch, { o: x }))];
+      let done = 0;
+      await Engine.all(jobs, alive, (j) => {
+        done++; $$('.sm-fill').forEach((e) => { e.style.transform = 'scaleX(' + done / jobs.length + ')'; });
+        if (j.dps == null) return;
+        const x = sum.get(j.o) || { s: 0, k: 0, sd: 0 }; x.s += j.dps; x.k++; x.sd += j.sd; sum.set(j.o, x);
+      });
+      if (!alive()) return;
+      const b = sum.get('base'); s.busy = null;
+      for (const x of list) { const y = sum.get(x); if (y && y.k === k) each(x, (y.s - b.s) / k); }
+      return Math.max(1.5, 1.6 * (b.sd / k) / Math.sqrt(n));
+    } catch (e) { if (alive()) failed(e); }
+  }
+  async function cmpSlot() {
+    const i = S.sel, s = S, st = conditions(), l = options(i).slice(0, 16).filter((x) => !x.on && !x.dup).map((x) => ({ id: x.id, ch: { items: { [i]: x.id } } })), out = {};
+    const thr = await compare(l, NCMP, 'slot', (x, v) => { out[x.id] = v; });
+    if (S !== s || thr == null) return;
+    if (S.cmp.st !== st) S.cmp = { st, best: {} };
+    S.cmp.thr = thr; S.cmp[i] = Object.assign(S.cmp[i] || {}, out);
+    const b = Math.max(0, ...Object.values(S.cmp[i])); S.cmp.best[i] = b >= thr ? b : 0;
+    paintStage(); paintGear(); paintSlot(); paintWeights();
+  }
+  async function weights() {
+    const s = S, st = conditions(), v = {}, thr = await compare(S.data.specs[S.build.spec].stats.map((x) => ({ id: x[0], ch: { stat: x[2] } })), NW, 'w', (x, g) => { v[x.id] = g; });
+    if (S !== s || thr == null) return;
+    S.w = { st, v, thr }; paintStage(); paintWeights(); paintSlot();
+  }
+
+  /* ---------- drawing ---------- */
+  const seg = (k, l, opts) => '<fieldset class="sm-seg"><legend>' + l + '</legend><div>' + opts.map(([v, t]) => '<label><input type="radio" name="sm-' + k + '" data-f="' + k + '" value="' + v + '"' + (S.fight[k] === v ? ' checked' : '') + '><span>' + t + '</span></label>').join('') + '</div></fieldset>';
+  const diff = (g, h) => (g && g.id) !== (h && h.id) || (g && g.ench && g.ench.id) !== (h && h.ench && h.ench.id);
+
+  function paint() {
+    const c = S.c, d = S.data;
+    box.style.setProperty('--cc', d.color);
+    bench.innerHTML = '<header class="sm-head"><img src="' + ico('classicon_' + d.cls) + '" alt="" width="64" height="64"><div><h1></h1><p></p></div>'
+      + '<div class="sm-acts">' + (c ? '<a class="mc-btn is-sm" href="' + root + 'wow-forever/mon-personnage/?' + esc(new URLSearchParams({ region: c.region, c: c.slug })) + '">' + T.full + '</a>' : '') + '<button type="button" class="mc-btn is-sm" data-a="change">' + (c ? T.change : T.changeb) + '</button></div></header>'
+      + '<p class="sm-note" id="smNote"></p><form class="sm-set" id="smSet"></form><section class="sm-stage" id="smStage"></section>'
+      + '<div class="sm-two"><section id="smGear"></section><aside class="sm-slot" id="smSlot"></aside></div>'
+      + '<div class="sm-two is-res"><section id="smDmg"></section><section id="smW"></section></div><section id="smTal"></section>';
+    paintHead(); paintSet(); paintResults(); paintTalents(); spy();
+  }
+  function paintHead() {
+    const c = S.c, b = S.build;
+    $('.sm-head h1').textContent = c ? c.name + ' ' + c.surname : b.name;
+    $('.sm-head p').textContent = c ? [c.race.name, S.data.name, T.lvl + ' ' + c.level].join(' · ') : T.frombuild + (b.preset && b.preset !== 'Default' ? ' · ' + b.preset : '');
+    $('#smNote').textContent = S.note; $('#smNote').hidden = !S.note;
+  }
+  function paintSet() {
+    const d = S.data, races = RACES.filter((r) => r[2].includes(d.cls) || r[0] === S.race);
+    $('#smSet').innerHTML = '<label class="sm-sel is-b"><span>' + T.build + ' <small>(' + T.build_p + ')</small></span><select data-s="build">' + d.builds.map((b) => '<option value="' + b.id + '"' + (b === S.build ? ' selected' : '') + '>' + esc(buildName(b)) + '</option>').join('') + '</select></label>'
+      + '<label class="sm-sel"><span>' + T.race + '</span><select data-s="race">' + races.map((r) => '<option value="' + r[0] + '"' + (r[0] === S.race ? ' selected' : '') + '>' + esc(r[1]) + '</option>').join('') + '</select></label>'
+      + seg('dur', T.dur, [60, 120, 180, 300].map((v) => [v, v + ' s'])) + seg('tgt', T.tgt, [1, 3, 5].map((v) => [v, v])) + seg('buffs', T.buffs, [[1, T.on], [0, T.off]]) + seg('cons', T.cons, [[1, T.on], [0, T.off]]) + seg('n', T.its, [1000, 3000, 10000].map((v) => [v, nf(v)]));
+  }
+
+  let tick = 0;
+  const stageSoon = () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; if (S) paintStage(); }); };
+  const gap = (a, b) => { const d = a.mean - b.mean; return { d, sure: Math.abs(d) > 2 * Math.sqrt(a.sem ** 2 + b.sem ** 2) }; };
+  const tone = (g) => g && g.sure ? g.d > 0 ? ' up' : ' down' : '';
+
+  function paintStage() {
+    const el = $('#smStage'); if (!el) return;
+    const live = S.live && S.live.k ? S.live : null, r = S.res, a = live || (r && r.a), b = S.base && (live || S.base !== r) ? S.base : null, stale = !live && r && r.key !== state(), P = S.prog, on = P || S.busy, g = a && b ? gap(a, b.a) : null;
+    // the parts that a running simulation does not change are left alone, so that a button never disappears under the pointer
+    if (!$('.sm-main', el)) el.innerHTML = '<div class="sm-main"><p class="sm-dps"></p><p class="sm-gap"></p><div class="sm-go"><button type="button" class="mc-btn is-main"></button><span class="sm-prog" role="status"></span></div><p class="mc-msg is-bad" role="alert"></p><p class="sm-oom"></p></div><div class="sm-graph"></div><div class="sm-runs"></div>';
+    const put = (s, h) => { const e = $(s, el); if (e._h !== h) { e._h = h; e.innerHTML = h; } e.hidden = !h; return e; };
+    $('.sm-main', el).classList.toggle('is-stale', !!stale);
+    put('.sm-dps', '<b class="nums">' + (a ? nf(a.mean) : '—') + '</b><span>' + T.dps + (a ? '<small>' + T.sem.replace('{v}', nf(a.sem, 1)) + '</small>' : '') + '</span>');
+    put('.sm-gap', g ? '<b class="nums">' + (g.sure ? sg(g.d) + ' DPS' : '≈ 0') + '</b> <span>' + (g.sure ? (g.d > 0 ? '+' : '−') + pc(100 * Math.abs(g.d) / b.a.mean, 1) + ' ' : T.same + ', ') + T.vs.replace('{x}', esc(b.label)) + '</span>' : '').className = 'sm-gap' + tone(g);
+    for (const e of [$('.sm-go button', el), $('button', bar)]) { e.textContent = on ? T.stop : T.run; e.dataset.a = on ? 'stop' : 'go'; }
+    put('.sm-prog', P ? P.t || pc(100 * P.p) : stale ? T.stale_r : !a && !S.err && !S.busy ? T.ready : '');
+    put('.mc-msg', S.err ? esc(S.err) : ''); put('.sm-oom', a && a.oom / a.k > 1 ? T.oom.replace('{v}', nf(a.oom / a.k)) : '');
+    put('.sm-graph', graph(a, b && b.a, b && b.label));
+    put('.sm-runs', S.runs.length > 1 ? '<h2>' + T.runs + '</h2><ol>' + S.runs.map((x, i) => { const y = x === S.base ? null : gap(x.a, S.base.a); return '<li class="' + (x === r && !stale && !live ? 'is-on' : '') + (y ? '' : ' is-base') + '"><button type="button" data-r="' + i + '" title="' + esc(T.back) + '"><span>' + esc(x.label) + '</span><b class="nums">' + nf(x.a.mean) + '</b><em class="nums' + tone(y) + '">' + (y ? y.sure ? sg(y.d) : '≈ 0' : T.pinned) + '</em></button>' + (y ? '<button type="button" class="sm-pin" data-p="' + i + '" aria-label="' + esc(T.pin + ' : ' + x.label) + '" title="' + esc(T.pin) + '"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 18V2M5 3h10l-3 4 3 4H5"/></svg></button>' : '') + '</li>'; }).join('') + '</ol>' : '');
+    $('b', bar).textContent = a ? nf(a.mean) + ' ' + T.dps : T.dps; const em = $('em', bar); em.textContent = g ? g.sure ? sg(g.d) : '≈ 0' : ''; em.className = 'nums' + tone(g);
+  }
+
+  // the fights themselves: one bar per DPS step, the baseline run as an outline
+  function graph(a, b, name) {
+    const W = 640, H = 190, N = 44, w = W / N, y0 = 158, rect = (i, h, c) => '<rect class="' + c + '" x="' + (i * w + 1).toFixed(1) + '" y="' + (y0 - h).toFixed(1) + '" width="' + (w - 2).toFixed(1) + '" height="' + h.toFixed(1) + '"/>';
+    const axis = '<path class="ax" d="M0 ' + y0 + 'H' + W + '"/>';
+    if (!a) return '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + axis + Array.from({ length: N }, (_, i) => rect(i, 100 * Math.exp(-(((i - 21.5) / 8) ** 2)), 'no')).join('') + '</svg>';
+    let lo = Math.min(a.min, b ? b.min : 1e9); const hi = Math.max(a.max, b ? b.max : 0), st = Math.max(5, Math.ceil((hi - lo) / (N - 2) / 5) * 5); lo = Math.floor(lo / st - (N - (hi - lo) / st) / 2) * st;
+    const bins = (x) => { const o = Array(N).fill(0); let t = 0; for (const [k, v] of Object.entries(x.hist)) { o[Math.max(0, Math.min(N - 1, Math.floor((+k - lo) / st)))] += v; t += v; } return o.map((v) => v / (t || 1)); };
+    const A = bins(a), Z = b && bins(b), top = Math.max(...A, ...(Z || [0])) || 1, X = (v) => Math.max(0, Math.min(W, (v - lo) / st * w)), Y = (v) => v / top * 128, at = (x) => x < 60 ? 'start' : x > W - 60 ? 'end' : 'middle';
+    let line = ''; if (Z) { line = 'M0 ' + y0; Z.forEach((v, i) => { line += 'V' + (y0 - Y(v)).toFixed(1) + 'H' + ((i + 1) * w).toFixed(1); }); line += 'V' + y0; }
+    const m = X(a.mean), l = X(a.min), r = X(a.max), txt = (x, y, t, c) => '<text' + (c ? ' class="' + c + '"' : '') + ' x="' + x.toFixed(1) + '" y="' + y + '" text-anchor="' + at(x) + '">' + t + '</text>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T.hist + ' : ' + T.worst + ' ' + nf(a.min) + ', ' + T.dps + ' ' + nf(a.mean) + ', ' + T.best + ' ' + nf(a.max)) + '">' + A.map((v, i) => v ? rect(i, Y(v), 'b') : '').join('') + (line ? '<path class="gh" d="' + line + '"/>' : '') + axis + '<path class="me" d="M' + m.toFixed(1) + ' 18V' + y0 + '"/>' + txt(m, 12, nf(a.mean), 'mt')
+      + (m - l > 90 ? txt(l, 180, T.worst + ' ' + nf(a.min)) : '') + (r - m > 90 ? txt(r, 180, T.best + ' ' + nf(a.max)) : '') + '</svg><p>' + nf(a.n) + ' ' + T.l.fights + '. ' + T.histp + (b ? ' <span class="sm-gk">' + T.ghost.replace('{x}', esc(name)) + '</span>' : '') + '</p>';
+  }
+
+  function paintGear() {
+    const up = S.cmp.st === conditions() ? S.cmp.best : {}, cell = (i) => {
+      const g = S.gear[i], e = g && g.ench && (enchOf(g.ench.id, i) || [g.ench.text])[0];
+      return '<button type="button" class="sm-c q' + (g ? g.qn : 0) + (i === S.sel ? ' is-sel' : '') + (diff(g, S.home[i]) ? ' is-mod' : '') + '" data-i="' + i + '" aria-pressed="' + (i === S.sel) + '"><img src="' + ico(g ? g.icon : M.BLANK[i]) + '" alt="" width="44" height="44"' + (g ? '' : ' class="is-no"') + '><span><small>' + T.slots[i] + '</small><b>' + esc(g ? g.name : T.empty) + '</b><em>' + esc(g && !g.known ? T.unk : e || '') + '</em></span>' + (up[i] ? '<i class="up nums">' + sg(up[i]) + '</i>' : '') + '</button>';
+    };
+    $('#smGear').innerHTML = '<h2>' + T.gear + '</h2><p class="mc-sub">' + T.gear_p + (S.gear.some((g, i) => diff(g, S.home[i])) ? ' <button type="button" class="sm-link" data-a="home">' + T.reset + '</button>' : '') + '</p><div class="sm-cells"><div>' + LEFT.map(cell).join('') + '</div><div>' + RIGHT.map(cell).join('') + '</div></div>';
+  }
+
+  /* the slot being edited: its enchant, the tested items of the spec, a search over every item the class can wear */
+  function options(i) {
+    const worn = S.gear.map((g) => g && g.id), sd = side(), bis = S.data.specs[S.build.spec].bis[i === 11 ? 10 : i === 13 ? 12 : i] || [], lv = (id) => (ITEMS.i[id] || [])[1] || 0;
+    const row = (id, name, q, src, href) => ({ id, name, q, src, href, on: worn[i] === id, dup: worn[i] !== id && !!(flag(id) & 2) && worn.includes(id) });
+    if (!S.q) return bis.filter((r) => !r[7] || r[7] === sd).map((r) => row(r[0], r[1], r[2], [r[3], Array.isArray(r[4]) ? r[4][sd - 1] : r[4]].filter(Boolean).join(', '), r[5])).slice(0, 16);
+    const w = bare(S.q).split(/\s+/).filter(Boolean), out = [];
+    S.own.items.forEach((r, n) => { if (r[2] === TYPE[i] && !(i === 14 && !(r[4] & 1)) && !(i === 15 && !(r[4] & 2)) && (!r[5] || r[5] === sd) && w.every((x) => S.own.low[n].includes(x))) out.push(row(r[0], r[1], r[3], 'ilvl ' + (lv(r[0]) || '?'))); });
+    return out.sort((a, b) => lv(b.id) - lv(a.id));
+  }
+  const cmpBtn = (a, on, t, wait) => '<button type="button" class="mc-btn is-sm sm-cmp" data-a="' + a + '"' + (S.busy ? ' disabled' : '') + '>' + (on ? '<i class="sm-fill"></i>' : '') + '<span>' + (on ? wait : t) + '</span></button>';
+
+  function paintSlot(keep) {
+    const el = $('#smSlot'); if (!el || !S) return;
+    const i = S.sel, g = S.gear[i], shut = i === 15 && isTwo(), C = S.cmp.st === conditions() && S.cmp[i] || {}, thr = S.cmp.thr || 2, full = shut ? [] : options(i), l = full.slice(0, 16), val = (x) => x.on ? 0 : C[x.id] == null ? -1e9 : C[x.id];
+    if (Object.keys(C).length) l.sort((a, b) => val(b) - val(a));
+    const body = shut ? '<p class="mc-note">' + T.twoh + '</p>' : (l.some((x) => !x.on && !x.dup) ? cmpBtn('cmp', S.busy === 'slot', S.c ? T.cmp : T.cmpb, T.cmping) : '')
+      + (Object.keys(C).length ? '<p class="mc-fine">' + T.cmpn.replace('{v}', nf(thr, 1) + ' DPS') + '</p>' : '')
+      + (l.length ? '<ul class="sm-list">' + l.map((x) => {
+        const v = x.on ? null : C[x.id], c = v == null ? '' : v >= thr ? 'up' : v <= -thr ? 'down' : 'eq';
+        return '<li class="' + (x.on ? 'is-on' : '') + '"><img src="' + ico((ITEMS.i[x.id] || [''])[0] || M.BLANK[i], 'medium') + '" alt="" width="34" height="34" loading="lazy"><div><a class="q' + x.q + '" href="' + wh('item', x.id) + '" target="_blank" rel="noopener nofollow">' + esc(x.name) + '</a><small>' + (x.href ? '<a href="' + root + x.href + '">' + esc(x.src) + '</a>' : esc(x.src)) + '</small></div><b class="nums ' + c + '">' + (v == null ? '' : c === 'eq' ? '≈ 0' : sg(v)) + '</b>' + (x.on || x.dup ? '<span class="sm-on">' + (x.on ? T.worn : T.uniq) + '</span>' : '<button type="button" class="mc-aim" data-put="' + x.id + '" aria-label="' + esc(T.put + ' : ' + x.name) + '">' + T.put + '</button>') + '</li>';
+      }).join('') + '</ul>' : S.q ? '<p class="mc-note">' + T.nores + '</p>' : '') + (full.length > 16 && S.q ? '<p class="mc-fine">' + T.more + '</p>' : '');
+    if (keep) { $('.sm-opts', el).innerHTML = body; $('h3', el).hidden = !!S.q; return; }
+    const cur = g && g.ench && g.ench.id, list = g ? Object.keys(S.own.ench).filter((k) => +k.split(':')[1] === TYPE[i] && S.data.ench[k]).map((k) => +k.split(':')[0]).filter((id) => fits(id, i, g.fl)).map((id) => { const b = S.own.ench[id + ':' + TYPE[i]][1]; return [id, enchOf(id, i)[0] + (b ? ' : ' + b : '')]; }).sort((a, b) => a[1].localeCompare(b[1], lang)) : [];
+    el.innerHTML = '<h2>' + T.slots[i] + '</h2>' + (g ? '<div class="mc-worn"><img class="q' + g.qn + '" src="' + ico(g.icon) + '" alt="" width="56" height="56"><div><a class="q' + g.qn + '" href="' + wh('item', g.id) + '" target="_blank" rel="noopener nofollow">' + esc(g.name) + '</a><small>' + (g.known ? g.lv ? 'ilvl ' + g.lv : '' : T.unk) + '</small><button type="button" class="sm-link" data-a="strip">' + T.strip + '</button></div></div>' : '<p class="mc-note">' + T.empty + '</p>')
+      + (g && (list.length || cur) ? '<label class="sm-sel"><span>' + T.ench + '</span><select data-s="ench"><option value="">' + T.noench + '</option>' + (cur && !list.some((x) => x[0] === cur) ? '<option value="' + cur + '" selected>' + esc((enchOf(cur, i) || [g.ench.text || '#' + cur])[0]) + '</option>' : '') + list.map((x) => '<option value="' + x[0] + '"' + (x[0] === cur ? ' selected' : '') + '>' + esc(x[1]) + '</option>').join('') + '</select></label>' : '')
+      + (shut ? '' : '<label class="sm-sel"><span>' + T.find + '</span><input type="search" id="smQ" value="' + esc(S.q) + '" placeholder="' + T.findp + '" autocomplete="off" spellcheck="false"></label><h3' + (S.q ? ' hidden' : '') + '>' + T.tested + '</h3>') + '<div class="sm-opts">' + body + '</div>';
+  }
+  function equip(id) {
+    const i = S.sel, g = make(id, i, S.own, S.data);
+    g.ench = keepEnch(S.gear[i], i, g.fl); S.gear[i] = g; if (i === 14 && g.fl & 1) S.gear[15] = null;
+    changed();
+  }
+
+  function paintResults() { paintStage(); paintGear(); paintSlot(); paintDmg(); paintWeights(); }
+
+  function paintDmg() {
+    const el = $('#smDmg'), r = S.res;
+    if (!r) { el.innerHTML = '<h2>' + T.dmg + '</h2><p class="mc-sub">' + T.wait + '</p>'; return; }
+    const a = r.a, all = Object.values(a.src).sort((x, y) => y.dmg - x.dmg), tot = all.reduce((n, x) => n + x.dmg, 0) || 1, l = all.slice(0, 12), rest = all.slice(12).reduce((n, x) => n + x.dmg, 0), top = l.length ? l[0].dmg : 1;
+    const row = (x) => '<tr style="--w:' + (x.dmg / top).toFixed(3) + '"><th scope="row"><span>' + (x.icon == null ? '' : '<img src="' + ico(x.icon, 'medium') + '" alt="" width="28" height="28" loading="lazy">') + (x.href ? '<a href="' + x.href + '" target="_blank" rel="noopener nofollow">' + esc(x.name) + '</a>' : esc(x.name)) + '</span><i></i></th><td>' + pc(100 * x.dmg / tot, 1) + '</td><td>' + nf(x.dmg / a.time) + '</td><td>' + (x.casts && !x.auto && !x.pet ? nf(x.casts / a.n, 1) : '') + '</td><td>' + (x.crit ? pc(100 * x.crit / x.hit) : '') + '</td></tr>';
+    el.innerHTML = '<h2>' + T.dmg + '</h2><table class="sm-tab"><thead><tr><th scope="col">' + T.src + '</th><th scope="col">' + T.share + '</th><th scope="col">' + T.dps + '</th><th scope="col">' + T.casts + '</th><th scope="col">' + T.crit + '</th></tr></thead><tbody>' + l.map(row).join('') + (rest ? row({ dmg: rest, name: T.other }) : '') + '</tbody></table>';
+  }
+  function paintWeights() {
+    const el = $('#smW'); if (!el) return;
+    const w = S.w && S.w.st === conditions() ? S.w : null, rows = w ? S.data.specs[S.build.spec].stats.filter((x) => w.v[x[0]] != null).map((x) => [x[1], w.v[x[0]], x[3]]).sort((a, b) => b[1] - a[1]) : [], mx = Math.max(1, ...rows.map((r) => r[1]));
+    el.innerHTML = '<h2>' + T.w + '</h2><p class="mc-sub">' + T.wp + '</p>' + (w ? '<ul class="mc-w">' + rows.map((r) => '<li style="--c:' + r[2] + ';--w:' + Math.max(0, r[1] / mx).toFixed(3) + '"><span>' + esc(r[0]) + '</span><i></i><b class="nums">' + (Math.abs(r[1]) < w.thr / 2 ? '≈ 0' : sg(r[1], 1)) + '</b></li>').join('') + '</ul>' : cmpBtn('w', S.busy === 'w', T.wgo, T.wing));
+  }
+
+  /* ---------- talents: the matrix of the guides, editable ---------- */
+  const total = (r) => r.flat().reduce((a, b) => a + b, 0);
+  const valid = (r) => total(r) <= 51 && S.data.trees.every((t, k) => t.cells.every((c, i) => !r[k][i] || (r[k][i] <= c[4] && t.cells.reduce((n, x, j) => n + (x[2] < c[2] ? r[k][j] : 0), 0) >= 5 * c[2] && (c[7] < 0 || r[k][c[7]] === t.cells[c[7]][4]))));
+  function paintTalents(no) {
+    const el = $('#smTal'), CW = 58, RH = 62, RAIL = 38, TOP = 34, w = RAIL + 4 * CW, cur = M.join(S.tal), opts = S.data.builds.map((b) => [b.id, T.talb.replace('{x}', buildName(b)), M.join(b.ranks)]);
+    if (S.mine) opts.unshift(['mine', T.talm, M.join(S.mine)]);
+    const ring = (n, m) => m <= 1 ? (n ? '1 0' : '0 1') : n ? Array(n).fill('.84 .16').join(' ') + ' 0 ' + m : '0 ' + m;
+    const trees = S.data.trees.map((t, ti) => {
+      const r = S.tal[ti], rows = Math.max(...t.cells.map((c) => c[2])) + 1, h = 2 * TOP + (rows - 1) * RH, X = (c) => RAIL + CW / 2 + c[3] * CW, Y = (c) => TOP + c[2] * RH, sum = r.reduce((a, b) => a + b, 0), deep = Math.max(-1, ...t.cells.filter((c, i) => r[i]).map((c) => c[2]));
+      let svg = '<path class="tm-rail" d="M28 ' + TOP + 'V' + (TOP + (rows - 1) * RH) + '"/>' + (deep >= 0 ? '<path class="tm-rail is-hot" pathLength="1" d="M28 ' + TOP + 'V' + (TOP + deep * RH) + '"/>' : '');
+      for (let k = 0; k < rows; k++) svg += '<text class="tm-gate' + (k <= deep ? ' is-hot' : '') + '" x="20" y="' + (TOP + k * RH + 4) + '" text-anchor="end">' + 5 * k + '</text><circle class="tm-dot' + (k <= deep ? ' is-hot' : '') + '" cx="28" cy="' + (TOP + k * RH) + '" r="2.5"/>';
+      t.cells.forEach((c, i) => { if (c[7] < 0) return; const p = t.cells[c[7]]; svg += '<path class="tm-link' + (r[i] && r[c[7]] ? ' is-hot' : '') + '" d="M' + X(p) + ' ' + Y(p) + (Y(p) === Y(c) ? 'H' + X(c) : X(p) === X(c) ? 'V' + Y(c) : 'V' + (Y(c) - RH / 2) + 'H' + X(c) + 'V' + Y(c)) + '"/>'; });
+      const nodes = t.cells.map((c, i) => { const n = r[i], tip = c[1] + ' ' + n + '/' + c[4]; return '<button type="button" class="tm-n' + (n ? ' is-on' : '') + '" data-t="' + ti + ':' + i + '" style="left:' + (100 * X(c) / w).toFixed(2) + '%;top:' + (100 * Y(c) / h).toFixed(2) + '%" aria-label="' + esc(tip) + '" data-wowhead="spell=' + c[6] + '&amp;domain=forever' + (fr ? '.fr' : '') + '"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="b" cx="22" cy="22" r="20" pathLength="' + c[4] + '" stroke-dasharray="' + ring(c[4], c[4]) + '"/>' + (n ? '<circle class="l" cx="22" cy="22" r="20" pathLength="' + c[4] + '" stroke-dasharray="' + ring(n, c[4]) + '"/>' : '') + '</svg><img src="' + ico(c[5], 'medium') + '" alt="" width="36" height="36" loading="lazy">' + (n ? '<span class="tm-k nums">' + n + '</span>' : '') + '</button>'; }).join('');
+      return '<section class="tm-tree' + (sum ? '' : ' is-off') + '"><h3 class="tm-h"><span>' + esc(t.name) + '</span><b class="nums">' + sum + '</b></h3><div class="tm-grid" style="aspect-ratio:' + w + '/' + h + '"><svg class="tm-svg" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + svg + '</svg>' + nodes + '</div></section>';
+    }).join('');
+    el.innerHTML = '<h2>' + T.tal + ' <b class="nums">' + T.pts.replace('{n}', total(S.tal)) + '</b></h2><p class="mc-sub" role="status">' + (no ? '<span class="sm-no">' + T.talno + '</span>' : T.talp) + '</p><div class="sm-tb">' + opts.map((o) => '<button type="button" class="mc-aim" data-tb="' + o[0] + '" aria-pressed="' + (o[2] === cur) + '">' + esc(o[1]) + '</button>').join('') + '</div><div class="tm"><div class="tm-trees">' + trees + '</div></div>';
+  }
+
+  /* ---------- actions ---------- */
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('button, a[data-build]'); if (!b) return;
+    const d = b.dataset;
+    if (d.build) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); openBuild(d.build, true); return; }
+    if (!S) return;
+    if (d.i) { S.sel = +d.i; S.q = ''; if (S.busy === 'slot') { halt(); paintStage(); paintWeights(); } paintGear(); paintSlot(); $('[data-i="' + d.i + '"]').focus({ preventScroll: true }); if (innerWidth < 980) $('#smSlot').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+    else if (d.put) equip(+d.put);
+    else if (d.r) restore(S.runs[+d.r]);
+    else if (d.p) { S.base = S.runs[+d.p]; paintStage(); }
+    else if (d.tb) { S.tal = copy(d.tb === 'mine' ? S.mine : S.data.builds.find((x) => x.id === d.tb).ranks); changed(); }
+    else if (d.t) {
+      const [k, i] = d.t.split(':').map(Number), r = copy(S.tal), c = S.data.trees[k].cells[i]; r[k][i] = r[k][i] >= c[4] ? 0 : r[k][i] + 1;
+      if (!valid(r) && valid(S.tal)) paintTalents(true); else { S.tal = r; changed(1400); }
+      $('[data-t="' + d.t + '"]').focus({ preventScroll: true });
+    }
+    else if (d.a === 'go') go(); else if (d.a === 'stop') { halt(); paintStage(); paintSlot(); paintWeights(); } else if (d.a === 'cmp') cmpSlot(); else if (d.a === 'w') weights();
+    else if (d.a === 'home') { S.gear = copy(S.home); changed(); }
+    else if (d.a === 'strip') { S.gear[S.sel] = null; changed(); }
+    else if (d.a === 'change') { halt(); history.pushState(null, '', location.pathname); show(false); mine(); }
+  });
+  box.addEventListener('change', (e) => {
+    const t = e.target, d = t.dataset; if (!S) return;
+    if (d.f) { S.fight[d.f] = +t.value; changed(); $('[data-f="' + d.f + '"]:checked').focus({ preventScroll: true }); return; }
+    if (d.s === 'build') {
+      const old = S.build, b = S.build = S.data.builds.find((x) => x.id === t.value);
+      if (!S.c) { S.gear = refGear(b, S.own, S.data); S.home = copy(S.gear); S.tal = copy(b.ranks); history.replaceState(null, '', '?build=' + b.id); }
+      else if (!S.mine && M.join(S.tal) === M.join(old.ranks)) { S.tal = copy(b.ranks); S.note = T.heal.replace('{x}', buildName(b)); }
+      paintHead();
+    } else if (d.s === 'race') S.race = t.value; else if (d.s === 'ench') S.gear[S.sel].ench = t.value ? { id: +t.value } : null; else return;
+    changed(); $('[data-s="' + d.s + '"]').focus({ preventScroll: true });
+  });
+  box.addEventListener('input', (e) => { if (e.target.id === 'smQ') { S.q = e.target.value.trim(); if (S.busy === 'slot') { halt(); paintStage(); paintWeights(); } paintSlot(true); } });
+  box.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id !== 'smFind') return; const f = new FormData(e.target), n = String(f.get('name')).trim().replace(/\s+/g, '-').toLowerCase(); if (!/.-./.test(n)) return say(T.e.bad_name, true); openChar(f.get('region'), n, true); });
+  $('#smLogin').addEventListener('click', () => B.login(D.page));
+  addEventListener('popstate', route);
+
+  // the DPS stays in sight once the stage has scrolled away
+  let eye = null;
+  function spy() { if (eye) eye.disconnect(); eye = new IntersectionObserver((e) => { const x = e[e.length - 1]; bar.hidden = !S || x.isIntersecting || x.boundingClientRect.top > 0; }); eye.observe($('#smStage')); }
+
+  /* ---------- the account's characters ---------- */
+  let ME = null;
+  async function mine() {
+    if (!B.token()) return;
+    if (!ME) { try { const r = await B.call('/me'); if (!r.ok) return; ME = await r.json(); } catch (e) { return say(T.e.network, true); } }
+    $('#smMine').innerHTML = '<h2>' + T.mine + '</h2>' + (ME.chars.length ? '<ul class="mc-mine">' + ME.chars.map((c, i) => '<li><button type="button" data-c="' + i + '"><img src="' + ico('classicon_' + M.CLS[c.cls], 'medium') + '" alt="" width="34" height="34"><span><b>' + esc(c.name + ' ' + c.surname) + '</b><small>' + T.lvl + ' ' + c.level + ' · ' + esc(c.region.toUpperCase()) + '</small></span></button></li>').join('') + '</ul>' : '<p>' + T.none + '</p>') + '<p class="mc-links"><button type="button" data-m="stale">' + T.stale + '</button><button type="button" data-m="out">' + T.out + '</button></p>';
+  }
+  $('#smMine').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c) { const c = ME.chars[+b.dataset.c]; openChar(c.region, c.slug, true); } else if (b.dataset.m === 'stale') B.login(D.page); else if (b.dataset.m === 'out') B.logout().then(() => location.reload()); });
+
+  // ?region=&c= a character; ?build= a WoWSims build; older links: ?ws=<build> and ?spec=<spec>
+  function route() {
+    const q = new URLSearchParams(location.search), b = q.get('build') || q.get('ws') || '', s = q.get('spec') || '', row = (x) => $('.sm-cls[data-cls="' + CSS.escape(x.split('_')[0]) + '"]');
+    if (q.get('c')) return openChar(q.get('region') || 'eu', q.get('c'));
+    if (row(b)) return openBuild(b);
+    if (row(s)) return openBuild(($('[data-spec="' + CSS.escape(s) + '"]', row(s)) || $('[data-build]', row(s))).dataset.build);
+    run++; show(false);
+  }
+  B.ready.then(() => { if (B.error) say(esc(T.e[B.error] || T.e.other), true); mine(); route(); });
+})();

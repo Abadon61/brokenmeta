@@ -49,7 +49,6 @@ import wow_spells  # noqa: E402
 import wow_dps_sim  # noqa: E402
 import wow_ah  # noqa: E402
 import wow_bis_optimizer  # noqa: E402
-import wow_sim60_texts  # noqa: E402
 import wow_transmog_texts  # noqa: E402
 import wow_news  # noqa: E402
 import game_news  # noqa: E402
@@ -73,7 +72,7 @@ import wow_sets  # noqa: E402
 import wow_dungeon_extras as dgx  # noqa: E402
 import wow_guide_rotation  # noqa: E402
 import wow_articles  # noqa: E402
-import sim60_bundle  # noqa: E402
+import wow_simulator  # noqa: E402
 
 # Level-1 base stats: race base + class bonus (both flat, additive tables -- this is how vanilla-style
 # character creation actually works, not a per-race-and-class combined lookup). Read by hand from
@@ -5942,7 +5941,6 @@ def main() -> None:
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
-    SIM60_BUILD = sim60_bundle.build(DIST)   # level-60 simulator: hashed lib + worker + data under dist/assets/sim60/
     images = ImageCache(DIST)
 
     # ---- Real champion + item image URLs (same CDragon source as the Artifact) ----
@@ -9235,15 +9233,6 @@ def main() -> None:
                        g_title=_gx["op_title"], g_desc=_gx["op_desc"], g_h1=_gx["op_h1"], g_intro=_gx["op_intro"],
                        breadcrumb_schema=breadcrumb_schema(_ocrumb),
                        article_schema=build_article_schema(_gx["op_h1"], canonical_for(_oppath, lang), _gx["op_desc"]))
-            # Level-60 DPS simulator (2026-10-02): JavaScript engine in sim60/, bundled by sim60_bundle.py.
-            _s60path = "/wow-forever/simulateur-dps/"
-            _s60 = wow_sim60_texts.TXT[lang]
-            assert len(_s60["title"]) <= 60 and len(_s60["desc"]) <= 155, (lang, len(_s60["title"]), len(_s60["desc"]))
-            _s60crumb = _gbase + [(_s60["h1"], canonical_for(_s60path, lang))]
-            render("wow_sim60.html", _s60path, lang, active_nav="wow", active_sub="wow-simulateur-dps", tx=_s60, tx_js=dict(_s60, **{"js": _s60["js"]}),
-                   s60=SIM60_BUILD, g_title=_s60["title"], g_desc=_s60["desc"], g_h1=_s60["h1"], g_intro=_s60["intro"],
-                   breadcrumb_schema=breadcrumb_schema(_s60crumb),
-                   article_schema=build_article_schema(_s60["h1"], canonical_for(_s60path, lang), _s60["desc"]))
             # Transmog simulator (2026-10-30): own WebGL engine, baked models/textures under assets/transmog/.
             _tmpath = "/wow-forever/transmogrification/"
             _tm = wow_transmog_texts.TXT[lang]
@@ -9254,13 +9243,21 @@ def main() -> None:
                    breadcrumb_schema=breadcrumb_schema(_tmcrumb),
                    article_schema=build_article_schema(_tm["h1"], canonical_for(_tmpath, lang), _tm["desc"]))
             # "Mon personnage" (2026-12-12): Battle.net character read by wow-worker, analysed in the browser (wow_char.py)
+            _ws_engine_v = hashlib.sha256((ROOT / "wowsims_web" / "lib.wasm.gz").read_bytes()).hexdigest()[:10]
             _mc = wow_char.TX[lang]
             assert len(_mc["title"]) <= 60 and len(_mc["desc"]) <= 155, (lang, len(_mc["title"]), len(_mc["desc"]))
             _mcgear = {_r["spec_id"]: (wow_rank_ws.page(lang, _r, _i, _wow_ranking, zone_path, _prof_info, zone_fr) or {}).get("gear") for _i, _r in enumerate(_wow_ranking) if _r.get("ws")}
             _mcv = wow_char.payload(DIST / "assets" / "data" / "wow-char", lang, wt_classes, _wow_ranking, _mcgear, wow_guide_rotation.G60[lang]["stats"], zone_fr, zone_path, _prof_info)
-            render("wow_character.html", wow_char.PATH, lang, active_nav="wow", active_sub="wow-mon-personnage", tx=_mc, data_v=_mcv, engine_v=hashlib.sha256((ROOT / "wowsims_web" / "lib.wasm.gz").read_bytes()).hexdigest()[:10], g_title=_mc["title"], g_desc=_mc["desc"],
+            render("wow_character.html", wow_char.PATH, lang, active_nav="wow", active_sub="wow-mon-personnage", tx=_mc, data_v=_mcv, engine_v=_ws_engine_v, g_title=_mc["title"], g_desc=_mc["desc"],
                    breadcrumb_schema=breadcrumb_schema(_gbase + [(_mc["h1"], canonical_for(wow_char.PATH, lang))]),
                    article_schema=build_article_schema(_mc["h1"], canonical_for(wow_char.PATH, lang), _mc["desc"]))
+            # DPS simulator (2026-12-18, wow_simulator.py): WoWSims in the browser on a Battle.net character or a WoWSims build; needs the files of wow_char.payload above
+            _sm = wow_simulator.TX[lang]
+            assert len(_sm["title"]) <= 60 and len(_sm["desc"]) <= 155, (lang, len(_sm["title"]), len(_sm["desc"]))
+            render("wow_simulator.html", wow_simulator.PATH, lang, active_nav="wow", active_sub="wow-simulateur-dps", tx=_sm, door=wow_simulator.door(lang, wt_classes), races=wow_simulator.races(lang),
+                   char_v=_mcv, sim_v=wow_simulator.payload(DIST / "assets" / "data" / "wow-sim", lang), engine_v=_ws_engine_v, g_title=_sm["title"], g_desc=_sm["desc"],
+                   breadcrumb_schema=breadcrumb_schema(_gbase + [(_sm["h1"], canonical_for(wow_simulator.PATH, lang))]),
+                   article_schema=build_article_schema(_sm["h1"], canonical_for(wow_simulator.PATH, lang), _sm["desc"]))
             # "Share my data" (2026-09-26): upload the addon's SavedVariables to wow-worker, with
             # consent + deletion code. Linked from the simulate page, the addon and /confidentialite/.
             _adroot = "/" if lang == "fr" else "/en/"
@@ -9318,6 +9315,12 @@ def main() -> None:
                 _top = _tl["top"]
                 _topv = _fmt_int(_top["value"])
                 wow_tierlist.add_content(_tl, lang, _tx)
+                if _ws_rank:      # 2026-12-16: second view, best gear with the raids and tier 1 (wowsims_rank/bis_sets.py)
+                    _rr, _rm = wow_tierlist_ws.raid_rows(_wow_ranking)
+                    if _rr:
+                        _tl["raid"] = wow_tierlist._tiers(_rr, "dps")
+                        _tl["raid_top"] = _tl["raid"][0]["rows"][0]
+                        _tl["raid_tx"] = {k: (v.format(date=_news_date(_rm["generated"], lang), iters=_fmt_int(_rm["iters"])) if k == "p_raid" else v) for k, v in wow_tierlist_ws.RAID_TX[lang].items()}
                 for _c in _tl["classes"]:
                     _c["banner"] = class_banner(_c["id"])
                 _tl["meth"] = [x.format(url='<a href="' + canonical_for("/wow-forever/simulateur-dps/", lang) + '">BrokenMeta.gg</a>', build=_tl["build"], fight=_tl["fight"], iters=_tl["iters"], **_tfmt) for x in _tx["meth"]]
@@ -10374,7 +10377,7 @@ def main() -> None:
     # mirrored under assets/wowsim/ in the repo's own layout (site_build/*.py next to data/...)
     # so the modules' ROOT path logic works unchanged inside Pyodide. manifest.json lists every
     # file with a content hash, used as the cache-buster.
-    for _js in ("wow-class-sets.js", "wow-share.js", "wow-crafters.js", "wow-profession-live.js", "wow-sim60.js", "tft-table-filter.js", "tft-page-tools.js", "wow-logs.js", "wow-logs-core.js", "wow-logs-worker.js", "wow-dungeon-finder.js", "lol-combo-seq.js", "wow-transmog.js", "wow-transmog-m2.js", "wow-transmog-viewer.js", "wow-wowsims.js", "wow-wowsims-worker.js"):
+    for _js in ("wow-class-sets.js", "wow-share.js", "wow-crafters.js", "wow-profession-live.js", "tft-table-filter.js", "tft-page-tools.js", "wow-logs.js", "wow-logs-core.js", "wow-logs-worker.js", "wow-dungeon-finder.js", "lol-combo-seq.js", "wow-transmog.js", "wow-transmog-m2.js", "wow-transmog-viewer.js", "wow-sim-core.js", "wow-sim-bench.js", "wow-wowsims-worker.js"):
         if (ROOT / "js" / _js).exists():
             shutil.copy(ROOT / "js" / _js, DIST / "assets" / "js" / _js)
     # Transmog simulator: three.js (r128 global build) and the baked models/textures/metadata (site_build/transmog_assets, see transmog_bake/).
