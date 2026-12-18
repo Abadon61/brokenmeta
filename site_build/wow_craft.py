@@ -93,7 +93,7 @@ def payload(out_dir, lang, zone_fr):
     items = {}
     for iid, (st, wpn, kinds, src, req, sid, fl) in db["items"].items():
         if not kinds:
-            txt = ""
+            txt = ("Provenance inconnue", "Unknown source")[en]
         elif kinds[0] == "c":
             txt = KIND["c"][en] + (" : " if not en else ": ") + PROF[src[0]][1 + en]
         elif kinds[0] in "rdw":

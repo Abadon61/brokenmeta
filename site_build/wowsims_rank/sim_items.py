@@ -13,7 +13,7 @@ ok = lambda n: n and not n.startswith("[")
 
 # French names: items from the client's transmog catalogue and Wowhead, spells from Wowhead and the client's spell tables
 fr_item = {r[0]: r[2] for r in load("data/wow_transmog_catalog.json")["items"] if ok(r[2])} | {int(k): v for k, v in wh["item"].items() if ok(v)}
-fr_spell, by_en = {}, {}
+fr_spell, by_en, item_en = {}, {}, {}
 for f in sorted((PROJECT / "data" / "wow_spells_all").glob("*.json")):
     for a in json.loads(f.read_text(encoding="utf-8"))["abilities"]:
         fr_spell[a["id"]] = a["name"]["fr"]
@@ -25,6 +25,8 @@ def pairs(o):                       # every {"en", "fr"} name of the ranking det
         n = o.get("name")
         if isinstance(n, dict) and ok(n.get("fr")) and n["fr"] != n.get("en"):
             by_en.setdefault(n["en"], n["fr"])
+            if not o.get("sid"):              # a trinket and the spell it triggers can share their English name, not the French one
+                item_en.setdefault(n["en"], n["fr"])
             if o.get("sid"):
                 fr_spell[o["sid"]] = n["fr"]
             if o.get("iid"):
@@ -44,13 +46,13 @@ fr_spell |= {int(k): v for k, v in wh["spell"].items() if ok(v)}
 bis = {x["id"] for s in load("data/wow_bis_slots.json")["specs"].values() for l in s["slots"].values() for x in l}
 items = []
 for it in db["items"]:
-    if not it.get("type") or (it.get("quality") or 0) < 3 and it["id"] not in bis or not (it.get("sources") or it.get("setId") or it["id"] in bis):
+    if not it.get("type") or (it.get("quality") or 0) < 3 and it["id"] not in bis or not (it.get("sources") or it.get("setId") or it["id"] in bis or it["scalingOptions"]["0"].get("ilvl", 0) >= 55):   # a level 60 item whose source nobody knows yet is still offered
         continue
     if it.get("randomSuffixOptions") and it["id"] not in bis:      # "of the Bear": without its suffix the item is worth nothing
         continue
-    if re.search(r"\b(test|deprecated|unused|monster)\b", it["name"], re.I):
+    if re.search(r"\b(test|deprecated|unused|monster|placeholder|dnt|dep)\b", it["name"], re.I):
         continue
-    f = fr_item.get(it["id"]) or by_en.get(it["name"]) or ""
+    f = fr_item.get(it["id"]) or item_en.get(it["name"]) or ""
     items.append([it["id"], it["name"], f if f != it["name"] else "", it["type"], it["quality"], it.get("armorType") or 0, it.get("weaponType") or 0, it.get("handType") or 0, it.get("rangedWeaponType") or 0, it.get("classAllowlist") or 0])
 
 def named(rows, fr):

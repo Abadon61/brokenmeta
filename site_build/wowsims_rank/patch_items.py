@@ -11,14 +11,15 @@ CLONE = Path(os.environ.get("WOWSIMS_DIR", PROJECT.parent / "wowsims-forever"))
 F = CLONE / "assets" / "database"
 P = json.loads((PROJECT / "data" / "wow_items" / "raid_patch_2026-12-14.json").read_text(encoding="utf-8"))
 LATER = [json.loads((PROJECT / "data" / "wow_items" / f).read_text(encoding="utf-8"))["changes"] for f in ("raid_patch_2026-12-15.json",)]   # later hotfix lists (Wowhead), applied in order after P
+NEW = json.loads((PROJECT / "data" / "wow_items" / "wowsims_items_new.json").read_text(encoding="utf-8"))   # items and sources of a newer WoWSims (upstream_items.py)
 STAT = {"Strength": [0], "Agility": [1], "Stamina": [2], "Intellect": [3], "Spellpower": [4, 5], "Healingspell": [4], "Damagespell": [5], "Arcanespell": [6], "Firespell": [7], "Frostspell": [8], "Holyspell": [9], "Naturespell": [10],
         "Shadowspell": [11], "Spellpenetration": [12], "Spirit": [13], "Attackpower": [14, 15], "Rangedattackpower": [15], "Hitrating": [17], "Criticalstrikerating": [18], "Hasterating": [19], "Expertiserating": [21], "Defenserating": [22],
         "Shieldblockrating": [23], "Dodgerating": [25], "Parryrating": [26], "Armor": [27], "Manaregeneration": [31], "Arcaneresistance": [32], "Fireresistance": [33], "Frostresistance": [34], "Natureresistance": [35],
         "Shadowresistance": [36], "Healthregeneration": [39]}
-# raid tier 1 (item level 65 before the buff): slot type -> where the token drops; gloves and legs: nobody knows yet
+# raid tier 1 (item level 65 before the buff): slot type -> where the token drops (gloves: Wowhead, 2026-12-18); legs: nobody knows yet
 TIER1_SETS = {"Battlegear of Glory", "Battleplate of Glory", "Demonheart Raiment", "Grimstitch Armor", "Grovekeeper Eclipse", "Grovekeeper Ferocity", "Grovekeeper Rage", "Grovekeeper Raiment", "Justice Armor", "Justice Battlegear",
               "Justice Battleplate", "Manaflare Regalia", "Raiments of Conviction", "The Spiritcaller", "The Spiritcaller's Rage", "The Spiritcaller's Storm", "Vestments of Conviction", "Wildstalker Armor"}
-TIER1 = {1: ("onyxias-lair", "Onyxia"), 3: ("hyjal-summit", "Kathris"), 5: ("hyjal-summit", "The Wild King"), 10: ("hyjal-summit", "Tracker Stillwind"), 7: ("", ""), 9: ("", "")}
+TIER1 = {1: ("onyxias-lair", "Onyxia"), 3: ("hyjal-summit", "Kathris"), 5: ("hyjal-summit", "The Wild King"), 10: ("hyjal-summit", "Tracker Stillwind"), 7: ("barrow-deeps", "Ravus"), 9: ("", "")}
 
 
 def is_tier1(i):
@@ -27,6 +28,9 @@ def is_tier1(i):
 
 
 def patch(db):
+    have = {i["id"] for i in db["items"]}
+    db["items"] += [i for i in NEW["items"] if i["id"] not in have]
+    db["npcs"] += [x for x in NEW["npcs"] if x["id"] not in {y["id"] for y in db["npcs"]}]
     by = {i["id"]: i for i in db["items"]}
     num = lambda s: float(s or 0)
     n = 0
@@ -57,6 +61,11 @@ def patch(db):
         by[int(k)]["sources"] = s
     for k, p in P["phase"].items():
         by[int(k)]["phase"] = p
+    for k, o in NEW["fixed"].items():                      # last: the newest stats win, our bonus armour stays
+        mine = by[int(k)]["scalingOptions"]["0"]
+        mine.update(o, stats=o.get("stats", {}) | {s: v for s, v in mine.get("stats", {}).items() if s in ("24", "27", "28")})
+    for k, x in NEW["sources"].items():
+        by[int(k)].setdefault("sources", x)
     return n
 
 

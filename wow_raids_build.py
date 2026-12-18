@@ -56,14 +56,14 @@ RESETS = [("EU", {"fr": "mercredi 04:00 GMT", "en": "Wednesday 04:00 GMT"}), ("N
           ("KR", {"fr": "jeudi 08:00 KST", "en": "Thursday 08:00 KST"}), ("TW", {"fr": "jeudi 07:00 CST", "en": "Thursday 07:00 CST"})]
 
 GUIDE_NOTE = {
-    "note": {"fr": "Raid ouvert le 9 décembre 2026. Le butin par boss vient du guide de butin de Wowhead, complété au fil des découvertes des joueurs : un boss sans objet listé n'a simplement pas encore été documenté. La plupart des objets sont de niveau 65, quelques objets rares de niveau 75.",
-             "en": "Raid opened on December 9, 2026. Loot per boss comes from Wowhead's loot guide, filled in as players discover items: a boss with no item listed simply has not been documented yet. Most items are item level 65, a few rare ones item level 75."},
+    "note": {"fr": "Raid ouvert le 9 décembre 2026. Le butin par boss vient de Wowhead, complété au fil des découvertes des joueurs : un boss sans objet listé n'a simplement pas encore été documenté. Les objets vont du niveau 65 au niveau 72 selon le boss, quelques pièces rares sont de niveau 75.",
+             "en": "Raid opened on December 9, 2026. Loot per boss comes from Wowhead, filled in as players discover items: a boss with no item listed simply has not been documented yet. Items range from item level 65 to 72 depending on the boss, a few rare ones are item level 75."},
     "method": {"fr": ["Liste et ordre des boss : guide du raid sur Wowhead, qui précise que l'ordre réel n'est pas encore confirmé.",
-                      "Butin : tableaux « loot by boss » du guide Wowhead. Pour chaque objet, les stats, le niveau d'objet et le taux de drop viennent de sa fiche Forever sur Wowhead, lue le 10 décembre 2026, au lendemain de l'ouverture : les taux reposent encore sur peu de kills.",
+                      "Butin : tableaux « loot by boss » du guide Wowhead. Pour chaque objet, les stats, le niveau d'objet et le taux de drop viennent de sa fiche Forever sur Wowhead, lue le 10 décembre 2026, puis complétée le 18 décembre avec les listes de butin des pages de zone.",
                       "Les jetons de set (tête sur Onyxia ; épaules, torse et bottes à Hyjal Summit) et les objets sans emplacement d'équipement ne sont pas dans le tableau : un jeton devient une pièce de set via une quête dans un donjon.",
                       "Les noms des boss et des objets sont en anglais : Wowhead n'a pas encore leur traduction française."],
                "en": ["Boss list and order: Wowhead's raid guide, which says the real order is not confirmed yet.",
-                      "Loot: the \"loot by boss\" tables of Wowhead's guide. Each item's stats, item level and drop rate come from its Forever page on Wowhead, read on December 10, 2026, the day after the raid opened: drop rates still rest on few kills.",
+                      "Loot: the \"loot by boss\" tables of Wowhead's guide. Each item's stats, item level and drop rate come from its Forever page on Wowhead, read on December 10, 2026, then completed on December 18 with the loot lists of the zone pages.",
                       "Tier tokens (helm from Onyxia; shoulders, chest and boots in Hyjal Summit) and items with no equipment slot are not in the table: a token turns into a set piece through a quest in a dungeon.",
                       "Boss and item names are in English, as on Wowhead."]},
 }
