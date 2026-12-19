@@ -474,7 +474,7 @@
   const legal = (r, trees) => total(r) <= 51 && trees.every((t, k) => t.cells.every((c, i) => !r[k][i] || (r[k][i] <= c[4] && t.cells.reduce((n, x, j) => n + (x[2] < c[2] ? r[k][j] : 0), 0) >= 5 * c[2] && (c[7] < 0 || r[k][c[7]] === t.cells[c[7]][4])))), valid = (r) => legal(r, S.data.trees);
   function paintTalents(no) {
     const el = $('#smTal'), CW = 58, RH = 62, RAIL = 38, TOP = 34, w = RAIL + 4 * CW, cur = M.join(S.tal), opts = S.data.builds.map((b) => [b.id, T.talb.replace('{x}', buildName(b)), M.join(b.ranks)]);
-    if (CRAFT) { for (const x of SPECS[S.data.cls]) x[4].forEach((y, n) => opts.push(['tank:' + n, K.tank.replace('{x}', y[0]), M.join(M.split(S.data.trees, y[1]))])); opts.push(['zero', K.zero, '']); }
+    if (CRAFT) { SPECS[S.data.cls].forEach((x, k) => x[4].forEach((y, n) => opts.push(['tank:' + k + ':' + n, x[2] === 'tank' ? K.tank.replace('{x}', y[0]) : x[3] + ' : ' + y[0], M.join(M.split(S.data.trees, y[1]))]))); opts.push(['zero', K.zero, '']); }
     if (S.mine) opts.unshift(['mine', T.talm, M.join(S.mine)]);
     const ring = (n, m) => m <= 1 ? (n ? '1 0' : '0 1') : n ? Array(n).fill('.84 .16').join(' ') + ' 0 ' + m : '0 ' + m;
     const trees = S.data.trees.map((t, ti) => {
@@ -618,7 +618,7 @@
     else if (d.put) equip(+d.put);
     else if (d.r) restore(S.runs[+d.r]);
     else if (d.p) { S.base = S.runs[+d.p]; paintStage(); }
-    else if (d.tb) { S.tal = d.tb === 'zero' ? M.split(S.data.trees, '') : d.tb.startsWith('tank:') ? M.split(S.data.trees, SPECS[S.data.cls].find((x) => x[4].length)[4][+d.tb.slice(5)][1]) : copy(d.tb === 'mine' ? S.mine : S.data.builds.find((x) => x.id === d.tb).ranks); changed(); }
+    else if (d.tb) { const tp = d.tb.startsWith('tank:') && SPECS[S.data.cls][+d.tb.split(':')[1]][4][+d.tb.split(':')[2]]; if (tp && tp[2]) { S.race = tp[2]; paintHead(); } S.tal = d.tb === 'zero' ? M.split(S.data.trees, '') : d.tb.startsWith('tank:') ? M.split(S.data.trees, SPECS[S.data.cls][+d.tb.split(':')[1]][4][+d.tb.split(':')[2]][1]) : copy(d.tb === 'mine' ? S.mine : S.data.builds.find((x) => x.id === d.tb).ranks); changed(); }
     else if (d.t) {
       const [k, i] = d.t.split(':').map(Number), r = copy(S.tal), c = S.data.trees[k].cells[i]; r[k][i] = r[k][i] >= c[4] ? 0 : r[k][i] + 1;
       if (!valid(r) && valid(S.tal)) paintTalents(true); else { S.tal = r; changed(1400); }
