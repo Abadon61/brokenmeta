@@ -67,7 +67,7 @@
     if (bmChartsState) return;
     bmChartsState = 1;
     var sc = document.createElement('script');
-    sc.src = (window.BM_ROOT || '/') + 'assets/js/bm-charts.js?v=f57ce7912d';
+    sc.src = (window.BM_ROOT || '/') + 'assets/js/bm-charts.js?v=c587e3849c';
     sc.async = true;
     document.head.appendChild(sc);
   }
