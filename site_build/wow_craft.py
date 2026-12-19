@@ -77,13 +77,14 @@ def door(lang, classes):
 
 def specs(lang):
     """For the script: {class: [[slug, WoWSims spec or "", sheet, name, [[tank build name, talents]]]]}"""
+    import wow_tuned
     tanks = {}
     for r in json.loads((PROJECT / "data" / "wow_tanks_wowsims.json").read_text(encoding="utf-8"))["rows"]:
         c = r["spec"].split("_")[0]
         if c != "druid":                              # the feral tree has its DPS builds
             tanks.setdefault(c, []).append([r["preset"].split(" - ")[-1], r["talents"]])
     fr = {"Offensive": "Offensif", "Balanced": "Équilibré", "Default": "WoWSims"} if lang == "fr" else {"Default": "WoWSims"}
-    return {c: [[s, ws or "", k, n if lang == "fr" else e, [[fr.get(x, x), t] for x, t in tanks.get(c, [])] if k == "tank" else []] for s, ws, k, n, e in l] for c, l in SPECS.items()}
+    return {c: [[s, ws or "", k, n if lang == "fr" else e, [[fr.get(x, x), t] for x, t in tanks.get(c, [])] if k == "tank" else wow_tuned.buttons(lang, ws) if ws else []] for s, ws, k, n, e in l] for c, l in SPECS.items()}
 
 
 def payload(out_dir, lang, zone_fr):

@@ -26,6 +26,7 @@ ap.add_argument("--spec", default=None)
 ap.add_argument("--out", default=str(PROJECT / "data" / "wow_bis_sets.json"))
 ap.add_argument("--start", action="store_true", help="second pass: the dungeon + quest set and the road from it to trans -> data/wow_bis_start.json")
 ap.add_argument("--tiers", action="store_true", help="third pass: the class sets of tier 0, 0.5 and 1 worn by the finished character -> data/wow_tier_dps.json")
+ap.add_argument("--final", action="store_true", help="new raid items only: the transition set is kept and the search for the final set starts from the one already found")
 ap.add_argument("--verbose", action="store_true")
 a = ap.parse_args()
 from patch_items import TIER1, is_tier1  # noqa: E402
@@ -576,9 +577,17 @@ for row in by["specs"]:
     if spec in SKIP or a.spec and spec not in a.spec.split(","):
         continue
     t0, S = time.time(), Spec(spec, reqs[row["label"]])
-    trans = S.best([S.begin], False)
-    t1 = time.time()
-    final = S.prune(align(trans, S.best([trans], True)), trans)
+    if a.final:
+        trans, was = (tuple(x["id"] if x else 0 for x in out["specs"][spec][k]["items"]) for k in ("trans", "final"))
+        t1 = time.time()
+        final = S.prune(align(trans, S.best([was], True)), trans)
+        if S.dps([was], 10000)[0] >= S.dps([final], 10000)[0]:    # never worse than what was there
+            final = was
+        S.two_now = not final[15]
+    else:
+        trans = S.best([S.begin], False)
+        t1 = time.time()
+        final = S.prune(align(trans, S.best([trans], True)), trans)
     two_f = S.two_now
     base, dt, df = S.dps([S.preset, trans, final], 10000)
     steps = walk(S, trans, final, dt)
@@ -610,7 +619,7 @@ for row in by["specs"]:
     sheets = sheets_of(S, {"preset": S.preset, "trans": trans, "final": final} | {f"s{n}": s["eq"] for n, s in enumerate(steps)})
     for s in steps:
         s.pop("eq")
-    out["specs"][spec] = {"label": row["label"], "pool": len({x for l in S.pool.values() for x in l}), "preset": {"dps": round(base, 1), "items": S.preset}, "trans": {"dps": round(dt, 1), "items": [info(x) if x else None for x in trans]},
+    out["specs"][spec] = (dict(out["specs"][spec]) if a.final else {}) | {"label": row["label"], "pool": len({x for l in S.pool.values() for x in l}), "preset": {"dps": round(base, 1), "items": S.preset}, "trans": {"dps": round(dt, 1), "items": [info(x) if x else None for x in trans]},
                           "final": {"dps": round(df, 1), "items": [info(x) if x else None for x in final]}, "ench": S.ench[:17], "path": steps, "slots": slots, "pvp": sorted(pv.values(), key=lambda x: -x["delta"]), "sheets": sheets}
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"{spec:22} preset {base:7.1f}  trans {dt:7.1f}  final {df:7.1f}  {len(S.cache)} fights sets, {t1 - t0:.0f}+{time.time() - t1:.0f}s", flush=True)

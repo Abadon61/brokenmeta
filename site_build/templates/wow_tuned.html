@@ -1,0 +1,19 @@
+{# The spec's tuned build (wow_tuned.view): talents moved from the reference build, measured on the BiS set. 2026-12-19 #}
+{% macro box(tb, root) %}
+<section class="gs-tile tb" id="gs-tuned">
+  <div class="gs-th"><h2 class="gs-h2">{{ tb.h2 }}</h2></div>
+  <p class="gs-lede">{{ tb.t.p }}</p>
+  <div class="tb-grid">{% for b in tb.builds %}
+    <article class="tb-b">
+      <h3 class="rs-sub">{{ b.h }}</h3>
+      <p class="tb-dps"><b class="nums">{{ b.dps }}</b> DPS <span class="nums">{{ b.gain }}</span></p>
+      <p class="rs-hint">{{ b.was }}</p>
+      <h4 class="wsr-k">{{ tb.t.chg }}</h4>
+      <ul class="tb-mv">{% for m in b.moves %}<li class="{{ 'is-up' if m.up else 'is-dn' }}"><span>{{ m.name }}</span><b class="nums">{{ m.a }} → {{ m.b }}/{{ m.max }}</b></li>{% endfor %}</ul>
+      <div class="rk-links"><a class="gh-btn is-primary" href="{{ root }}{{ b.href }}" rel="nofollow">{{ tb.t.open }}</a><a class="gh-btn" href="{{ b.calc }}" rel="noopener nofollow" target="_blank">{{ tb.t.calc }} ↗</a></div>
+    </article>{% endfor %}
+  </div>
+  {% for s in tb.side %}<p class="gs-lede"><b>{{ s.h }}.</b> {{ s.p }} <a class="wg-link" href="{{ root }}{{ s.href }}" rel="nofollow">{{ tb.t.open }} →</a></p>{% endfor %}
+  <p class="rs-hint">{{ tb.ench ~ ' ' if tb.ench }}{{ tb.n }}</p>
+</section>
+{% endmacro %}

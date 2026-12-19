@@ -3,7 +3,7 @@
 {% import "macros.html" as m %}
 {% import "wow_duo.html" as dm %}
 {% import "wow_race_box.html" as rb %}
-{% import "wow_bis_plan.html" as bp %}
+{% import "wow_bis_plan.html" as bp %}{% import "wow_tuned.html" as tbx %}
 {% block title %}{{ g_title }}{% endblock %}
 {% block description %}{{ g_desc }}{% endblock %}
 {% block og_type %}article{% endblock %}
@@ -120,6 +120,7 @@
     <a class="gh-btn" href="{{ wsb.calc_href }}" rel="noopener nofollow" target="_blank">{{ wstx.wh_calc }} ↗</a>
   </div>
 </section>
+{% if tuned %}{{ tbx.box(tuned, root) }}{% endif %}
 {% endif %}
 {# ---------------------------------------------------------------- Talents: only for the specs without a simulated build (healers, protection tanks). A guide shows ONE build (2026-12-08). #}
 {% if not wsb %}
