@@ -2463,9 +2463,6 @@
     .wh-share { flex-direction: column; align-items: flex-start; }
     .wh-share-actions { width: 100%; }
   }
-  .sh-drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 120px; margin: 12px 0; padding: 18px; border: 2px dashed var(--border); background: var(--bg-2); color: var(--text-dim); text-align: center; cursor: pointer; }
-  .sh-drop.is-over, .sh-drop:hover { border-color: var(--cyan); color: var(--cream); }
-  .sh-drop input { font-size: 12px; color: var(--text-faint); }
   .sh-consent { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; font-size: 13.5px; line-height: 1.5; color: var(--text-dim); }
   .sh-consent input { margin-top: 3px; }
   .sh-code { display: inline-block; padding: 6px 10px; background: var(--bg-2); border: 1px solid var(--cyan); color: var(--cream); font-size: 14px; user-select: all; }
@@ -3331,14 +3328,11 @@ footer { border-top: 1px solid var(--border); background: transparent; }
   @media (max-width: 1000px) { .art2-layout { grid-template-columns: 1fr; } .art2-side { position: static; order: -1; } .art2 .art-banner, .art2 .art-banner img { max-height: 180px; height: 180px; } }
 
   /* ---------- Partager mes données (2026-10-10) ---------- */
-  .ms2-steps.sd-steps .ms-steps { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .sd-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 16px; align-items: start; margin-top: 14px; }
   .sd-main { min-width: 0; }
   .sd-side { position: sticky; top: 78px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .sd-side .ms-limits { margin: 6px 0 0; font-size: 14px; }
   .sd-priv { margin: 6px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--text-dim); }
-  .sd-main .sh-drop { border-radius: 14px; }
-  .sd-main .ms-export { border-radius: 12px; background: var(--bg); }
   .sd-main .ms-btn, .sd-side .ms-btn { border-radius: 10px; background: var(--magenta); border-color: var(--magenta); font: 600 13.5px 'Afacad Flux', sans-serif; text-transform: none; letter-spacing: 0; padding: 9px 16px; }
   .sd-side .sh-code-input { border-radius: 10px; min-width: 0; width: 100%; }
   @media (max-width: 1000px) { .sd-layout { grid-template-columns: 1fr; } .sd-side { position: static; } }

@@ -9223,11 +9223,11 @@ def main() -> None:
                        rows=sorted((dict(r, cls=c["name"]) for c in _scls for r in c["rows"]), key=lambda r: -r["gain"]),
                        g_title=_sx["title"], g_desc=_sx["desc"], g_h1=_sx["h1"], g_intro=_sx["intro"], wow_disclaimer=wow_content.DISCLAIMER[lang],
                        breadcrumb_schema=breadcrumb_schema(_gbase + [(_sx["h1"], canonical_for("/wow-forever/sets/", lang))]))
-            # "Share my data" (2026-09-26): upload the addon's SavedVariables to wow-worker, with
-            # consent + deletion code. Reached from the in-game addon and /confidentialite/ only since 2026-12-19.
+            # Deletion of the data sent from the addon, by code (uploads closed on 2026-12-19). Reached
+            # from /confidentialite/ and from the copies of the addon still installed.
             _shpath = "/wow-forever/partager-mes-donnees/"
             assert len(_gx["sh_title"]) <= 60 and len(_gx["sh_desc"]) <= 155
-            render("wow_share.html", _shpath, lang, active_nav="wow", active_sub="wow-partager-mes-donnees", tx=_gx,
+            render("wow_share.html", _shpath, lang, active_nav="wow", active_sub="wow-partager-mes-donnees", tx=_gx, robots_noindex=True,
                    g_title=_gx["sh_title"], g_desc=_gx["sh_desc"], g_h1=_gx["sh_h1"], g_intro=_gx["sh_intro"],
                    breadcrumb_schema=breadcrumb_schema(_gbase + [(_gx["sh_h1"], canonical_for(_shpath, lang))]))
             _pcrumb = _gbase + [(_gx["professions"], canonical_for("/wow-forever/professions/", lang))]
@@ -10201,7 +10201,7 @@ def main() -> None:
         shutil.copy(ROOT / "vendor" / "three.min.js", DIST / "assets" / "js" / "three.min.js")
     if (ROOT / "transmog_assets").is_dir():
         shutil.copytree(ROOT / "transmog_assets", DIST / "assets" / "transmog", dirs_exist_ok=True)
-    # The addon is no longer zipped here: it is distributed on CurseForge, and
+    # The addon is no longer distributed (removed from CurseForge and the site, 2026-12-19), and
     # the old /assets/downloads/BrokenMeta-<version>.zip links redirect there (.htaccess below).
     (DIST / "assets" / "js" / "copy-comp.js").write_text(COPY_COMP_JS, encoding="utf-8")
     # Built by charts-ui/ (npm run build:embed) -- Bklit AreaChart island for the World Stat pages.
@@ -10357,7 +10357,7 @@ def main() -> None:
         "# Old manual-input DPS calculator and the level-20 \"simulate my character\" page (removed 2026-10-20) follow the level-60 simulator.\n"
         "Redirect 301 /wow-forever/simulateur/ /wow-forever/simulateur-dps/\n"
         "Redirect 301 /wow-forever/simuler-mon-personnage/ /wow-forever/simulateur-dps/\n"
-        "RedirectMatch 301 ^/assets/downloads/BrokenMeta-.*\\.zip$ https://www.curseforge.com/wow/addons/broken-meta-hub\n"
+        "RedirectMatch 301 ^/assets/downloads/BrokenMeta-.*\\.zip$ /wow-forever/\n"
         "Redirect 301 /en/wow-forever/simulateur/ /en/wow-forever/simulateur-dps/\n"
         "Redirect 301 /en/wow-forever/simuler-mon-personnage/ /en/wow-forever/simulateur-dps/\n"
         "# Ranged Survival ranking page removed 2026-10-10 (Survival is melee): its pages follow the melee one.\n"

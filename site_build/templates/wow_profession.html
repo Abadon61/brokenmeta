@@ -106,7 +106,7 @@
   </table></div>
   {% if prof.materials|length > 14 %}<button type="button" class="pf-more" id="pfMore" hidden data-more="{{ 'Voir les ' ~ (prof.materials|length - 14) ~ ' autres composants' if fr else 'Show the other ' ~ (prof.materials|length - 14) ~ ' reagents' }}" data-less="{{ 'Réduire la liste' if fr else 'Collapse the list' }}"></button>{% endif %}
   </div>
-  {% if prof.ah %}<p class="wow-note"><span id="pfAhNoteText">{{ tx.ah_note.format(realm=prof.ah.realm, faction=tx.factions.get(prof.ah.faction, prof.ah.faction), date=prof.ah.scanned.strftime('%d/%m/%Y' if lang == 'fr' else '%Y-%m-%d')) }} </span><a href="{{ root }}wow-forever/partager-mes-donnees/">{{ tx.ah_note_link }}</a></p>
+  {% if prof.ah %}<p class="wow-note"><span id="pfAhNoteText">{{ tx.ah_note.format(realm=prof.ah.realm, faction=tx.factions.get(prof.ah.faction, prof.ah.faction), date=prof.ah.scanned.strftime('%d/%m/%Y' if lang == 'fr' else '%Y-%m-%d')) }}</span></p>
   <p class="wow-note" id="pfThinNote"{% if not prof.ah.rows.values()|selectattr('thin')|list %} hidden{% endif %}>{{ tx.m_thin }}</p>
   {# Live prices: reprices this list from the worker's latest aggregates on every visit (js/wow-profession-live.js). #}
   <script>window.BM_WOW_API = "https://wow-worker.brokenmeta.workers.dev";</script>

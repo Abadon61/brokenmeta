@@ -12,11 +12,11 @@
 //     and crafting profile of crafters who tick "Show me on brokenmeta.gg" and consent on the site.
 //
 // Routes:
-//   POST   /v1/submit       JSON { format: "BMD1", addon, client, meas: [...], ah: [...] }
+//   POST   /v1/submit       CLOSED since 2026-12-19 (410), was: JSON { format: "BMD1", addon, client, meas: [...], ah: [...] }
 //   DELETE /v1/submission   JSON { code }
 //   GET    /v1/aggregates   public aggregates (latest price per realm/faction/item, counts)
 //   GET    /v1/export?kind= raw measurements for simulator calibration (Bearer ADMIN_TOKEN)
-//   POST   /v1/crafter      JSON { consent: true, card: "BMC1;..." }: publish / update a crafter card (opt-in)
+//   POST   /v1/crafter      CLOSED since 2026-12-19 (410), was: JSON { consent: true, card: "BMC1;..." }: publish / update a crafter card (opt-in)
 //   GET    /v1/crafters     public crafters directory (cards updated in the last 60 days)
 //   GET    /v1/crafter?realm=&name=   one card with its recipes
 //   DELETE /v1/crafter      JSON { code } or { card } (the crafter), or { realm, name } with Bearer ADMIN_TOKEN (moderation)
@@ -389,11 +389,11 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { headers: cors(origin) });
     const url = new URL(request.url);
     try {
-      if (url.pathname === "/v1/submit" && request.method === "POST") return await handleSubmit(request, env, origin);
+      // Uploads and crafter cards closed on 2026-12-19: only the deletion routes stay open.
+      if ((url.pathname === "/v1/submit" || url.pathname === "/v1/crafter") && request.method === "POST") return json({ error: "closed" }, 410, origin);
       if (url.pathname === "/v1/submission" && request.method === "DELETE") return await handleDelete(request, env, origin);
       if (url.pathname === "/v1/aggregates" && request.method === "GET") return await handleAggregates(env, origin);
       if (url.pathname === "/v1/export" && request.method === "GET") return await handleExport(request, url, env, origin);
-      if (url.pathname === "/v1/crafter" && request.method === "POST") return await handleCrafterPublish(request, env, origin);
       if (url.pathname === "/v1/crafter" && request.method === "GET") return await handleCrafterGet(url, env, origin);
       if (url.pathname === "/v1/crafter" && request.method === "DELETE") return await handleCrafterDelete(request, env, origin);
       if (url.pathname === "/v1/crafters" && request.method === "GET") return await handleCrafterList(env, origin);
