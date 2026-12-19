@@ -5787,70 +5787,6 @@ def localize_lol_runes_page(rune_trees: list[dict], summoner_spells: list[dict],
     return trees, spells
 
 
-ADDON_DIR = PROJECT / "wow_addon" / "BrokenMetaWeights"
-
-
-ADDON_CURSEFORGE_URL = "https://www.curseforge.com/wow/addons/broken-meta-hub"
-# The 3 addons of the suite (2026-09-30 split): same slugs as ns.SUITE in Hub.lua. Placeholders
-# until the CurseForge projects exist -- update both places once the real URLs are known.
-ADDON_CURSEFORGE_URLS = {
-    "dps": "https://www.curseforge.com/wow/addons/brokendps",
-    "crafter": "https://www.curseforge.com/wow/addons/brokencrafter",
-    "codex": "https://www.curseforge.com/wow/addons/brokencodex",
-}
-
-# The BrokenMeta addon family (2026-10-02): /wow-forever/addon/ shows one tile per addon (download on
-# CurseForge + "more info" -> /wow-forever/addon/<id>/). Art: logo/wow_addon_icons/<id>.png.
-ADDONS = [
-    {"id": "hub", "cf": ADDON_CURSEFORGE_URL, "name": "Broken Meta : Hub",
-     "tag": {"fr": "Le hub : DPS, métiers, économie et donjons dans une seule fenêtre.",
-             "en": "The hub: DPS, professions, economy and dungeons in one window."}},
-    {"id": "dps", "cf": "https://www.curseforge.com/wow/addons/brokendps", "name": "BrokenDPS",
-     "tag": {"fr": "La valeur en DPS de chaque objet pour ta spé, tes améliorations et tes poids de stats.",
-             "en": "Every item's DPS value for your spec, your upgrades and your stat weights."},
-     "title": {"fr": "BrokenDPS : addon DPS pour WoW: Forever (gratuit)", "en": "BrokenDPS: free DPS addon for WoW: Forever"},
-     "desc": {"fr": "BrokenDPS, addon gratuit WoW: Forever : valeur DPS de chaque objet dans l'infobulle, tes améliorations et tes poids de stats personnels.",
-              "en": "BrokenDPS, free WoW: Forever addon: every item's DPS value in its tooltip, your upgrades and your personal stat weights."},
-     "h1": {"fr": "BrokenDPS, l'addon DPS de WoW: Forever", "en": "BrokenDPS, the WoW: Forever DPS addon"},
-     "sections": ["dps"]},
-    {"id": "crafter", "cf": "https://www.curseforge.com/wow/addons/brokencrafter", "name": "BrokenCrafter",
-     "tag": {"fr": "Trouve un artisan disponible, consulte ses recettes ou monte ton métier au meilleur prix.",
-             "en": "Find an available crafter, browse their recipes or level a profession at the best price."},
-     "title": {"fr": "BrokenCrafter : addon artisans WoW: Forever (gratuit)", "en": "BrokenCrafter: free crafters addon for WoW: Forever"},
-     "desc": {"fr": "BrokenCrafter, addon gratuit WoW: Forever : annuaire des artisans disponibles avec leurs recettes, et montée de métier aux prix de l'HV.",
-              "en": "BrokenCrafter, free WoW: Forever addon: directory of available crafters with their recipes, and profession leveling at auction house prices."},
-     "h1": {"fr": "BrokenCrafter, l'addon artisans de WoW: Forever", "en": "BrokenCrafter, the WoW: Forever crafters addon"},
-     "sections": ["prof"]},
-    {"id": "codex", "cf": "https://www.curseforge.com/wow/addons/brokencodex", "name": "BrokenCodex",
-     "tag": {"fr": "Prix de l'hôtel des ventes, valeur de tes sacs, bonnes affaires et butin des donjons.",
-             "en": "Auction house prices, your bags' value, bargains and dungeon loot."},
-     "title": {"fr": "BrokenCodex : addon économie et donjons WoW: Forever", "en": "BrokenCodex: economy and dungeons addon, WoW: Forever"},
-     "desc": {"fr": "BrokenCodex, addon gratuit WoW: Forever : prix de l'HV dans l'infobulle, valeur de tes sacs, bonnes affaires et butin boss par boss.",
-              "en": "BrokenCodex, free WoW: Forever addon: auction prices in tooltips, your bags' value, bargains and boss-by-boss dungeon loot."},
-     "h1": {"fr": "BrokenCodex, l'addon économie et donjons de WoW: Forever", "en": "BrokenCodex, the WoW: Forever economy and dungeons addon"},
-     "sections": ["eco", "dg"]},
-]
-ADDON_INDEX_TX = {
-    "fr": {"title": "Addons BrokenMeta pour WoW: Forever (gratuits)", "h1": "Les addons BrokenMeta pour WoW: Forever",
-           "desc": "Les addons gratuits BrokenMeta pour WoW: Forever : Hub, BrokenDPS, BrokenCrafter et BrokenCodex. Téléchargement sur CurseForge.",
-           "intro": "Quatre addons gratuits, tous sur CurseForge : le Hub qui réunit tout, et trois addons dédiés pour ne garder que ce dont tu as besoin.",
-           "download": "Télécharger", "more": "Plus d'infos", "home": "Tous les addons"},
-    "en": {"title": "BrokenMeta addons for WoW: Forever (free)", "h1": "The BrokenMeta addons for WoW: Forever",
-           "desc": "Free BrokenMeta addons for WoW: Forever: Hub, BrokenDPS, BrokenCrafter and BrokenCodex. Download on CurseForge.",
-           "intro": "Four free addons, all on CurseForge: the Hub that brings everything together, and three dedicated addons so you only keep what you need.",
-           "download": "Download", "more": "More info", "home": "All addons"},
-}
-
-
-def addon_version():
-    """The BrokenMeta WoW addon's version, read from its .toc (None if the addon isn't there)."""
-    toc = ADDON_DIR / "BrokenMetaWeights.toc"
-    if not toc.exists():
-        return None
-    m = re.search(r"^## Version:\s*(\S+)", toc.read_text(encoding="utf-8"), re.M)
-    return m.group(1) if m else None
-
-
 def localize_en_links(dist: Path) -> int:
     """Point the relative page links of every /en/ page at the /en/ twin of their target (2026-10-13 audit).
     The pages are rendered with root = "../" * depth, and for an /en/ page that depth counts the "en" segment, so root climbs to the SITE root:
@@ -7588,19 +7524,14 @@ def main() -> None:
         _wnav.insert([s for s, _, _ in _wnav].index("talents" if wt_classes else "classes") + 1, ("glossaire", "Glossaire des sorts", "Spell glossary"))
     if wow_dungeons or wow_raids:
         _wnav.insert([s for s, _, _ in _wnav].index("faq"), ("optimisation", "Builder Craft", "Builder Craft"))
-    # BrokenLogs (2026-10-11): combat log analysis in the browser.
-    _wnav.insert([s for s, _, _ in _wnav].index("faq"), ("logs", "BrokenLogs", "BrokenLogs"))
     # Transmog simulator (2026-10-30): 3D try-on of every level 1-60 appearance.
     _wnav.insert([s for s, _, _ in _wnav].index("faq"), ("transmogrification", "Transmogrification", "Transmog"))
     _wnav.insert([s for s, _, _ in _wnav].index("classes"), ("tier-list", "Tier list", "Tier list"))   # 2026-10-13
     if wow_class_sets.available():
         _wnav.insert([x for x, _, _ in _wnav].index("transmogrification"), ("sets", "Sets de classe", "Class sets"))   # 2026-12-14 (user request)
-    # Addon page (2026-09-27): BrokenMeta Hub, DPS + Profession sections, download button.
     _wnav.append(("simulateur-dps", "Simulateur DPS", "DPS simulator"))
-    _wnav.append(("artisans", "Artisans", "Crafters"))
-    # 2026-12-12 (user request): the bar CTA is now the Battle.net login, the addon page moved to the Theorycraft menu
+    # 2026-12-12 (user request): the bar CTA is now the Battle.net login
     _wnav.append(("mon-personnage", "Mon personnage", "My character"))
-    _wnav.append(("addon", "Addon BrokenMeta", "BrokenMeta addon"))
     env.globals["wow_nav"] = _wnav
     # News feed (2026-10-04): public RSS headlines (Wowhead Forever, MMO-Champion, Blizzard posts) kept as an archive in data/wow_news/news.json
     try:
@@ -7621,7 +7552,7 @@ def main() -> None:
     env.globals["wow_launched"] = wow_content.launched()
     # (profession pages: the level-30 asterisks and their notes only describe the beta's cap, wow_launched drops them)      # after the launch the menu group is just "Forever" (BM_FORCE_LAUNCHED=1 previews it)
     # "Theorycraft" menu (2026-09-26, user request): talent calculator, Builder Craft (the Item builder until 2026-12-18), simulate my character.
-    env.globals["wow_theorycraft_group"] = ["mon-personnage", "talents", "optimisation", "logs", "simulateur-dps", "addon"]
+    env.globals["wow_theorycraft_group"] = ["mon-personnage", "talents", "optimisation", "simulateur-dps"]
     env.globals["trait_label"] = trait_label
     env.globals["gameplan_tab_label"] = gameplan_tab_label
     env.globals["short_date"] = short_date
@@ -7645,11 +7576,6 @@ def main() -> None:
     # Per-file cache-buster for scripts that change without style_base.css/build_site.py changing
     # (css_v would stay the same): the host's CDN caches /assets/*.js for a year by exact URL, so a
     # fixed ?v= kept serving the old wow-share.js after a deploy (seen live 2026-09-26).
-    env.globals["addon_version"] = addon_version()  # BrokenMeta WoW addon .toc version ("update available" notice)
-    # The addon is distributed on CurseForge only (2026-09-27, user decision: players get updates
-    # through the CurseForge app); the site no longer serves a zip.
-    env.globals["addon_url"] = ADDON_CURSEFORGE_URL
-    env.globals["addon_urls"] = ADDON_CURSEFORGE_URLS
     env.globals["js_v"] = lambda name: hashlib.sha256((ROOT / "js" / name).read_bytes()).hexdigest()[:10]
     env.globals["talent_matrix"] = wow_talent_matrix.build
     env.globals["page_css_v"] = lambda name: hashlib.sha256((ROOT / "css" / name).read_bytes()).hexdigest()[:10]   # per-page stylesheets (css/), own cache-buster
@@ -9187,39 +9113,6 @@ def main() -> None:
                    char_v=_mcv, sim_v=_simv, craft_v=wow_craft.payload(DIST / "assets" / "data" / "wow-sim", lang, zone_fr), engine_v=_ws_engine_v, g_title=_cr["title"], g_desc=_cr["desc"],
                    breadcrumb_schema=breadcrumb_schema(_gbase + [(_cr["h1"], canonical_for(wow_craft.PATH, lang))]),
                    article_schema=build_article_schema(_cr["h1"], canonical_for(wow_craft.PATH, lang), _cr["desc"]))
-            # "Share my data" (2026-09-26): upload the addon's SavedVariables to wow-worker, with
-            # consent + deletion code. Linked from the simulate page, the addon and /confidentialite/.
-            _adroot = "/" if lang == "fr" else "/en/"
-            _adx = ADDON_INDEX_TX[lang]
-            _adpath = "/wow-forever/addon/"
-            assert len(_adx["title"]) <= 60 and len(_adx["desc"]) <= 155
-            _faq_schema = {"@context": "https://schema.org", "@type": "FAQPage",
-                           "mainEntity": [{"@type": "Question", "name": q,
-                                           "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a.replace("{root}", _adroot))}}
-                                          for q, a in _gx["ad_faq"]]}
-            render("wow_addon.html", _adpath, lang, active_nav="wow", active_sub="wow-addon", tx=_gx, adx=_adx, addons=ADDONS,
-                   g_title=_adx["title"], g_desc=_adx["desc"], g_h1=_adx["h1"], g_intro=_adx["intro"],
-                   faq_schema=_faq_schema,
-                   breadcrumb_schema=breadcrumb_schema(_gbase + [(_adx["h1"], canonical_for(_adpath, lang))]))
-            for _ad in ADDONS:
-                _dpath = f"/wow-forever/addon/{_ad['id']}/"
-                if _ad["id"] == "hub":
-                    _dt, _dd, _dh, _di = _gx["ad_title"], _gx["ad_desc"], _gx["ad_h1"], _gx["ad_intro"]
-                else:
-                    _dt, _dd, _dh = _ad["title"][lang], _ad["desc"][lang], _ad["h1"][lang]
-                    _di = _ad["desc"][lang]
-                assert len(_dt) <= 60 and len(_dd) <= 155, (_ad["id"], lang, len(_dt), len(_dd))
-                render("wow_addon_detail.html", _dpath, lang, active_nav="wow", active_sub="wow-addon", tx=_gx, adx=_adx, ad=_ad,
-                       addon_version=addon_version(),
-                       g_title=_dt, g_desc=_dd, g_h1=_dh, g_intro=_di,
-                       faq_schema=_faq_schema,
-                       breadcrumb_schema=breadcrumb_schema(_gbase + [(_adx["h1"], canonical_for(_adpath, lang)), (_dh, canonical_for(_dpath, lang))]))
-            # Public crafters directory (2026-09-27): opt-in cards from the addon, loaded from wow-worker.
-            _crpath = "/wow-forever/artisans/"
-            assert len(_gx["cr_title"]) <= 60 and len(_gx["cr_desc"]) <= 155
-            render("wow_crafters.html", _crpath, lang, active_nav="wow", active_sub="wow-artisans", tx=_gx,
-                   g_title=_gx["cr_title"], g_desc=_gx["cr_desc"], g_h1=_gx["cr_h1"], g_intro=_gx["cr_intro"],
-                   breadcrumb_schema=breadcrumb_schema(_gbase + [(_gx["cr_h1"], canonical_for(_crpath, lang))]))
             _tl = wow_tierlist.build(_wow_ranking, _wow_ranking_tanks, wt_classes, lang) if _wow_ranking else None
             if _tl:
                 _tx = dict(wow_tierlist.TX[lang])
@@ -9330,11 +9223,8 @@ def main() -> None:
                        rows=sorted((dict(r, cls=c["name"]) for c in _scls for r in c["rows"]), key=lambda r: -r["gain"]),
                        g_title=_sx["title"], g_desc=_sx["desc"], g_h1=_sx["h1"], g_intro=_sx["intro"], wow_disclaimer=wow_content.DISCLAIMER[lang],
                        breadcrumb_schema=breadcrumb_schema(_gbase + [(_sx["h1"], canonical_for("/wow-forever/sets/", lang))]))
-            _lgpath = "/wow-forever/logs/"
-            assert len(_gx["lg_title"]) <= 60 and len(_gx["lg_desc"]) <= 155
-            render("wow_logs.html", _lgpath, lang, active_nav="wow", active_sub="wow-logs", tx=_gx,
-                   g_title=_gx["lg_title"], g_desc=_gx["lg_desc"], g_h1=_gx["lg_h1"], g_intro=_gx["lg_intro"],
-                   breadcrumb_schema=breadcrumb_schema(_gbase + [(_gx["lg_h1"], canonical_for(_lgpath, lang))]))
+            # "Share my data" (2026-09-26): upload the addon's SavedVariables to wow-worker, with
+            # consent + deletion code. Reached from the in-game addon and /confidentialite/ only since 2026-12-19.
             _shpath = "/wow-forever/partager-mes-donnees/"
             assert len(_gx["sh_title"]) <= 60 and len(_gx["sh_desc"]) <= 155
             render("wow_share.html", _shpath, lang, active_nav="wow", active_sub="wow-partager-mes-donnees", tx=_gx,
@@ -10248,11 +10138,6 @@ def main() -> None:
     _class_art_dst.mkdir(parents=True, exist_ok=True)
     for _art in sorted((LOGO_DIR / "wow_class_art").glob("*.jpg")):
         shutil.copy(_art, _class_art_dst / _art.name)
-    # Addon tiles/pages art (logo/wow_addon_icons: hub, dps, crafter, codex).
-    _addon_icon_dst = DIST / "assets" / "img" / "addon"
-    _addon_icon_dst.mkdir(parents=True, exist_ok=True)
-    for _icon in sorted((LOGO_DIR / "wow_addon_icons").glob("*.png")):
-        shutil.copy(_icon, _addon_icon_dst / _icon.name)
     manifest = {
         "name": "BrokenMeta.gg",
         "short_name": "BrokenMeta",
@@ -10308,7 +10193,7 @@ def main() -> None:
     # mirrored under assets/wowsim/ in the repo's own layout (site_build/*.py next to data/...)
     # so the modules' ROOT path logic works unchanged inside Pyodide. manifest.json lists every
     # file with a content hash, used as the cache-buster.
-    for _js in ("wow-class-sets.js", "wow-share.js", "wow-crafters.js", "wow-profession-live.js", "tft-table-filter.js", "tft-page-tools.js", "wow-logs.js", "wow-logs-core.js", "wow-logs-worker.js", "wow-dungeon-finder.js", "lol-combo-seq.js", "wow-transmog.js", "wow-transmog-m2.js", "wow-transmog-viewer.js", "wow-sim-core.js", "wow-sim-bench.js", "wow-wowsims-worker.js"):
+    for _js in ("wow-class-sets.js", "wow-share.js", "wow-profession-live.js", "tft-table-filter.js", "tft-page-tools.js", "wow-dungeon-finder.js", "lol-combo-seq.js", "wow-transmog.js", "wow-transmog-m2.js", "wow-transmog-viewer.js", "wow-sim-core.js", "wow-sim-bench.js", "wow-wowsims-worker.js"):
         if (ROOT / "js" / _js).exists():
             shutil.copy(ROOT / "js" / _js, DIST / "assets" / "js" / _js)
     # Transmog simulator: three.js (r128 global build) and the baked models/textures/metadata (site_build/transmog_assets, see transmog_bake/).
@@ -10316,7 +10201,7 @@ def main() -> None:
         shutil.copy(ROOT / "vendor" / "three.min.js", DIST / "assets" / "js" / "three.min.js")
     if (ROOT / "transmog_assets").is_dir():
         shutil.copytree(ROOT / "transmog_assets", DIST / "assets" / "transmog", dirs_exist_ok=True)
-    # The addon is no longer zipped here: it is distributed on CurseForge (ADDON_CURSEFORGE_URL), and
+    # The addon is no longer zipped here: it is distributed on CurseForge, and
     # the old /assets/downloads/BrokenMeta-<version>.zip links redirect there (.htaccess below).
     (DIST / "assets" / "js" / "copy-comp.js").write_text(COPY_COMP_JS, encoding="utf-8")
     # Built by charts-ui/ (npm run build:embed) -- Bklit AreaChart island for the World Stat pages.
@@ -10460,6 +10345,7 @@ def main() -> None:
     for _pfx in ("", "/en"):
         _guide_redirects += f"RedirectMatch 301 ^{_pfx}/wow-forever/leveling/meilleure-classe/?$ {_pfx}/wow-forever/classes/\n"
         _guide_redirects += f"RedirectMatch 301 ^{_pfx}/wow-forever/(leveling|progression)(/.*)?$ {_pfx}/wow-forever/\n"
+        _guide_redirects += f"RedirectMatch 301 ^{_pfx}/wow-forever/(addon|logs|artisans)(/.*)?$ {_pfx}/wow-forever/\n"      # BrokenLogs, the addon pages and the crafters directory, removed 2026-12-19 (user request)
     # Next TFT set (config/tft.json redirect_comps_to_tft, off until then): the comps kept in the index answer 301 to /tft/.
     for _slug in site_policy.comp_redirects():
         for _pfx in ("", "/en"):

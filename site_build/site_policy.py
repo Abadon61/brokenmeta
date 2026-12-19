@@ -104,7 +104,7 @@ def noindex(url_path: str, lang: str) -> bool:
 # WoW pages that are tools with little or no text: no ads there.
 WOW_TOOLS_NO_ADS = (
     "/wow-forever/simulateur-dps/*", "/wow-forever/optimisation/*", "/wow-forever/mon-personnage/*",
-    "/wow-forever/artisans/*", "/wow-forever/partager-mes-donnees/*", "/wow-forever/logs/*",
+    "/wow-forever/partager-mes-donnees/*",
 )
 LEGAL_PAGES = ("/cgu/", "/confidentialite/", "/mentions-legales/", "/a-propos/", "/contact/", "/methodologie/")
 
