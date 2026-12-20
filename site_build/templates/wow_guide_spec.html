@@ -3,7 +3,7 @@
 {% import "macros.html" as m %}
 {% import "wow_duo.html" as dm %}
 {% import "wow_race_box.html" as rb %}
-{% import "wow_bis_plan.html" as bp %}{% import "wow_tuned.html" as tbx %}
+{% import "wow_bis_plan.html" as bp %}
 {% block title %}{{ g_title }}{% endblock %}
 {% block description %}{{ g_desc }}{% endblock %}
 {% block og_type %}article{% endblock %}
@@ -37,7 +37,7 @@
     </div>
     <h1>{{ g_h1 }}</h1>
     <p class="axg-lede">{{ g_intro }}</p>
-    {% if wsb %}<div class="axg-chips"><span>{{ wstx.race }} <b>{{ wsb.race }}</b></span><span>Talents <b>{{ wsb.split }}</b></span><span>Build <b>Pre-BiS</b></span></div>{% endif %}
+    {% if wsb %}<div class="axg-chips"><span>{{ wstx.race }} <b>{{ wsb.race }}</b></span><span>Talents <b>{{ wsb.split }}</b></span><span>Build <b>{{ 'DPS max' if fr else 'Max DPS' }}</b></span></div>{% endif %}
     <div class="ax-btns">
       <a class="ax-btn is-primary" href="{{ root }}wow-forever/talents/{{ cls.id }}/">{{ tx.cta.format(cls=cls.name[lang]) }} →</a>
       {% if rank_links %}<a class="ax-btn" href="{{ root }}{{ rank_links[0].path }}">{{ 'Voir le classement' if fr else 'See the ranking' }}</a>{% endif %}
@@ -120,7 +120,6 @@
     <a class="gh-btn" href="{{ wsb.calc_href }}" rel="noopener nofollow" target="_blank">{{ wstx.wh_calc }} ↗</a>
   </div>
 </section>
-{% if tuned %}{{ tbx.box(tuned, root) }}{% endif %}
 {% endif %}
 {# ---------------------------------------------------------------- Talents: only for the specs without a simulated build (healers, protection tanks). A guide shows ONE build (2026-12-08). #}
 {% if not wsb %}

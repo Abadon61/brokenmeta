@@ -59,6 +59,7 @@
   const cache = {};
   const jget = (u) => cache[u] = cache[u] || fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); }).catch((e) => { delete cache[u]; throw e; });
   const say = (t, bad) => { msg.innerHTML = t || ''; msg.classList.toggle('is-bad', !!bad); };
+  const clsOf = (id) => id.replace(/^max_/, '').split('_')[0];      // mage_fire_x and max_mage_fire are both mages
   const copy = (o) => JSON.parse(JSON.stringify(o));
   const buildName = (b) => b.name + (b.preset && b.preset !== 'Default' ? ' · ' + b.preset : '');
   const flag = (id) => (ITEMS.i[id] || [0, 0, 0])[2];           // 1 two-hander, 2 unique, 4 shield, 8 held in the off hand
@@ -95,7 +96,7 @@
 
   async function openBuild(id, push) {
     const my = ++run; let k; say(T.loadb);
-    try { k = await classData(id.split('_')[0]); } catch (e) { return gone(my, T.e.network); }
+    try { k = await classData(clsOf(id)); } catch (e) { return gone(my, T.e.network); }
     if (my !== run) return;
     const { data, own } = k, of = data.builds.filter((b) => b.spec === id), build = data.builds.find((b) => b.id === id) || of.find((b) => b.best) || of[0] || data.builds.find((b) => b.best) || data.builds[0];
     start({ c: null, data, own, build, mine: null, gear: refGear(build, own, data), tal: copy(build.ranks), race: build.req.raid.parties[0].players[0].race.replace('Race', ''), prof: null, note: '' }, push && '?build=' + build.id);
@@ -677,7 +678,7 @@
 
   // ?region=&c= a character; ?build= a WoWSims build; older links: ?ws=<build> and ?spec=<spec>
   function route() {
-    const q = new URLSearchParams(location.search), b = q.get('build') || q.get('ws') || '', s = q.get('spec') || '', row = (x) => $('.sm-cls[data-cls="' + CSS.escape(x.split('_')[0]) + '"]');
+    const q = new URLSearchParams(location.search), b = q.get('build') || q.get('ws') || '', s = q.get('spec') || '', row = (x) => $('.sm-cls[data-cls="' + CSS.escape(clsOf(x)) + '"]');
     if (CRAFT) {
       const h = decodeURIComponent(location.hash.slice(1)), o = new URLSearchParams(h), m = /^([a-z]+)-([a-z-]+)$/.exec(q.get('s') || ''), c = o.get('class');
       if (h.startsWith('b=')) return openCode(h.slice(2));

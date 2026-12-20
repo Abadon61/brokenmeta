@@ -8,6 +8,8 @@ data/wow_ranking_wowsims_by_spec.json). usage: py details.py [--iterations 5000]
 import argparse, json, os, subprocess, tempfile
 from pathlib import Path
 
+import max_builds
+
 HERE = Path(__file__).parent
 PROJECT = HERE.parents[1]
 CLONE = Path(os.environ.get("WOWSIMS_DIR", PROJECT.parent / "wowsims-forever"))
@@ -193,11 +195,18 @@ def name_of(aid):
     return aid.get("otherId", "?")
 
 
-best = {r["spec"]: r for r in json.loads((PROJECT / "data" / "wow_ranking_wowsims_by_spec.json").read_text(encoding="utf-8"))["specs"]}
+WH_ICON = json.loads((HERE / "wh_item_icons.json").read_text(encoding="utf-8"))      # the engine database has no icon for some items (bis_sources.py asks Wowhead)
+BY = PROJECT / "data" / "wow_ranking_wowsims_by_spec.json"
+best = {r["spec"]: r for r in json.loads(BY.read_text(encoding="utf-8"))["specs"]}
+MAX = max_builds.requests()                              # 2026-12-19: the ranking's builds are the best ones found (max_dps.py), the preset only where there is none
+for s, r in best.items():
+    if "max_" + s in MAX:
+        best[s] = dict(r, base=r.get("base", r["label"]), label="max_" + s)
 reqs = {}
 for page in sorted((HERE / "requests").glob("page_*.json")):
     for label, req in json.loads(page.read_text(encoding="utf-8")).items():
         reqs[label] = req
+reqs.update(MAX)
 
 # character sheets, all presets in one Node run of the engine
 tmp = Path(tempfile.mkdtemp())
@@ -279,7 +288,7 @@ for spec, b in best.items():
             continue
         rec = ITEMS.get(it["id"], {})
         sc = (rec.get("scalingOptions") or {}).get("0", {})
-        items.append({"slot": slot, "id": it["id"], "name": {"en": rec.get("name", f"#{it['id']}"), "fr": FR_BY_ITEM.get(it["id"]) or rec.get("name", f"#{it['id']}")}, "q": rec.get("quality", 1), "ilvl": sc.get("ilvl"), "icon": rec.get("icon"), **source(rec)})
+        items.append({"slot": slot, "id": it["id"], "name": {"en": rec.get("name", f"#{it['id']}"), "fr": FR_BY_ITEM.get(it["id"]) or rec.get("name", f"#{it['id']}")}, "q": rec.get("quality", 1), "ilvl": sc.get("ilvl"), "icon": rec.get("icon") or WH_ICON.get(str(it["id"])), **source(rec)})
         e = enchant(it.get("enchant"), slot) if it.get("enchant") else None
         if e:
             enchants[slot] = e
@@ -318,6 +327,13 @@ for spec, b in best.items():
         "target_level": req["encounter"]["targets"][0].get("level"),
     }
     print(f"{spec:24} {total_dps:8.1f}  {len(items)} items  {len(out[spec]['talents'])} talents  {len(abilities)} sources  sets={out[spec]['sets']}", flush=True)
+
+M = max_builds.load()
+if MAX:                                                  # the ranking itself: these fights, plus what the same spec does with the WoWSims preset (`pre`)
+    old = json.loads(BY.read_text(encoding="utf-8"))
+    rows = [dict(best[s], dps=d["dps"], stdev=d["stdev"], iterations=d["iterations"], race="Race" + d["race"], talents=d["talents_string"], pre=best[s].get("pre") or (next(x["dps"] for x in old["specs"] if x["spec"] == s) if best[s]["label"] != best[s]["base"] else None))
+            if best[s]["label"].startswith("max_") else best[s] for s, d in out.items()]
+    BY.write_text(json.dumps({k: M.get(k) or old[k] for k in ("engine", "engine_commit", "source", "generated")} | {"iterations": a.iterations, "specs": sorted(rows, key=lambda r: -r["dps"])}, indent=1, ensure_ascii=False), encoding="utf-8")
 
 commit = subprocess.run(["git", "log", "-1", "--format=%h %cs"], cwd=CLONE, capture_output=True, text=True).stdout.strip()
 (PROJECT / "data" / "wow_ranking_wowsims_detail.json").write_text(json.dumps({"engine_commit": commit, "iterations": a.iterations, "specs": out}, ensure_ascii=False, indent=1), encoding="utf-8")

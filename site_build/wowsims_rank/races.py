@@ -9,6 +9,8 @@ import argparse, copy, json, os, subprocess, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import max_builds
+
 HERE = Path(__file__).parent
 PROJECT = HERE.parents[1]
 CLONE = Path(os.environ.get("WOWSIMS_DIR", PROJECT.parent / "wowsims-forever"))
@@ -34,6 +36,7 @@ by = load("wow_ranking_wowsims_by_spec.json")
 reqs = {}
 for page in (HERE / "requests").glob("page_*.json"):
     reqs.update(json.loads(page.read_text(encoding="utf-8")))
+reqs.update(max_builds.requests())
 label = {r["spec"]: r["label"] for r in by["specs"]} | TANKS
 
 

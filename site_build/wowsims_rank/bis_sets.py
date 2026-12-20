@@ -27,6 +27,7 @@ ap.add_argument("--out", default=str(PROJECT / "data" / "wow_bis_sets.json"))
 ap.add_argument("--start", action="store_true", help="second pass: the dungeon + quest set and the road from it to trans -> data/wow_bis_start.json")
 ap.add_argument("--tiers", action="store_true", help="third pass: the class sets of tier 0, 0.5 and 1 worn by the finished character -> data/wow_tier_dps.json")
 ap.add_argument("--final", action="store_true", help="new raid items only: the transition set is kept and the search for the final set starts from the one already found")
+ap.add_argument("--max", action="store_true", help="the final set is the gear of data/wow_max_dps.json (max_dps.py), only the road and the per-slot gaps are computed")
 ap.add_argument("--verbose", action="store_true")
 a = ap.parse_args()
 from patch_items import TIER1, is_tier1  # noqa: E402
@@ -496,6 +497,21 @@ by = load("wow_ranking_wowsims_by_spec.json")
 reqs = {}
 for page in (HERE / "requests").glob("page_*.json"):
     reqs.update(json.loads(page.read_text(encoding="utf-8")))
+sys.path.insert(0, str(HERE))
+import max_builds
+MAXB = max_builds.load()["specs"]
+
+
+def character(row):
+    """The spec with the race, talents and enchants of its best build (max_dps.py): the guide, the road and the ranking play the same character."""
+    S, m = Spec(row["spec"], reqs[row.get("base", row["label"])]), MAXB.get(row["spec"])
+    if m:
+        p = S.req["raid"]["parties"][0]["players"][0]
+        p["race"], p["talentsString"] = "Race" + m["race"], m["talents"]
+        S.ench = [e if g else S.ench[i] for i, (g, e) in enumerate(m["gear"])]
+    return S
+
+
 OUT = Path(a.out)
 if a.start:
     done, START = json.loads(OUT.read_text(encoding="utf-8"))["specs"], PROJECT / "data" / "wow_bis_start.json"
@@ -504,7 +520,7 @@ if a.start:
         spec = row["spec"]
         if spec not in done or a.spec and spec not in a.spec.split(","):
             continue
-        t0, S = time.time(), Spec(spec, reqs[row["label"]])
+        t0, S = time.time(), character(row)
         trans = tuple(x["id"] if x else 0 for x in done[spec]["trans"]["items"])
         S.home, S.two_now, S.free = False, not trans[15], False
         S.two = S.two_now
@@ -538,7 +554,7 @@ if a.tiers:
         spec = row["spec"]
         if spec not in done or a.spec and spec not in a.spec.split(","):
             continue
-        t0, S = time.time(), Spec(spec, reqs[row["label"]])
+        t0, S = time.time(), character(row)
         final = tuple(x["id"] if x else 0 for x in done[spec]["final"]["items"])
         S.two_now = not final[15]
         S.screen(final, True)
@@ -576,8 +592,17 @@ for row in by["specs"]:
     spec = row["spec"]
     if spec in SKIP or a.spec and spec not in a.spec.split(","):
         continue
-    t0, S = time.time(), Spec(spec, reqs[row["label"]])
-    if a.final:
+    stamp = json.dumps([MAXB[spec][k] for k in ("race", "talents", "gear")], separators=(",", ":")) if a.max else None
+    if a.max and (out["specs"].get(spec) or {}).get("max") == stamp:      # already done with this very build: an interrupted run goes on
+        continue
+    t0, S = time.time(), character(row)
+    if a.max:
+        S.pvp = {}                                         # max_dps.py already tried every PvP piece: the set holds those that win
+        t1, trans = time.time(), tuple(x["id"] if x else 0 for x in out["specs"][spec]["trans"]["items"])
+        final = align(trans, tuple(g for g, _ in MAXB[spec]["gear"]))
+        S.two_now = not final[15]
+        S.screen(final, True)                              # S.short: the items the per-slot table compares
+    elif a.final:
         trans, was = (tuple(x["id"] if x else 0 for x in out["specs"][spec][k]["items"]) for k in ("trans", "final"))
         t1 = time.time()
         final = S.prune(align(trans, S.best([was], True)), trans)
@@ -619,8 +644,8 @@ for row in by["specs"]:
     sheets = sheets_of(S, {"preset": S.preset, "trans": trans, "final": final} | {f"s{n}": s["eq"] for n, s in enumerate(steps)})
     for s in steps:
         s.pop("eq")
-    out["specs"][spec] = (dict(out["specs"][spec]) if a.final else {}) | {"label": row["label"], "pool": len({x for l in S.pool.values() for x in l}), "preset": {"dps": round(base, 1), "items": S.preset}, "trans": {"dps": round(dt, 1), "items": [info(x) if x else None for x in trans]},
-                          "final": {"dps": round(df, 1), "items": [info(x) if x else None for x in final]}, "ench": S.ench[:17], "path": steps, "slots": slots, "pvp": sorted(pv.values(), key=lambda x: -x["delta"]), "sheets": sheets}
+    out["specs"][spec] = (dict(out["specs"][spec]) if a.final or a.max else {}) | {"label": row.get("base", row["label"]), "pool": len({x for l in S.pool.values() for x in l}), "preset": {"dps": round(base, 1), "items": S.preset}, "trans": {"dps": round(dt, 1), "items": [info(x) if x else None for x in trans]},
+                          "final": {"dps": round(df, 1), "items": [info(x) if x else None for x in final]}, "ench": S.ench[:17], "path": steps, "slots": slots, "pvp": sorted(pv.values(), key=lambda x: -x["delta"]), "sheets": sheets} | ({"max": stamp} if a.max else {})
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"{spec:22} preset {base:7.1f}  trans {dt:7.1f}  final {df:7.1f}  {len(S.cache)} fights sets, {t1 - t0:.0f}+{time.time() - t1:.0f}s", flush=True)
     print("   trans:", ", ".join(D[x]["name"] for x in trans if x)); print("   final:", ", ".join(D[x]["name"] for x in final if x)); print("   path:", [(s["slot"], D[s["in"]]["name"], s["gain"], s["now"]) for s in steps]); print("   pvp:", [(x["name"], x["delta"]) for x in pv.values()], flush=True)

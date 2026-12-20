@@ -3736,10 +3736,3 @@ footer { border-top: 1px solid var(--border); background: transparent; }
 .comp-guide-draft{border:1px dashed var(--border-bright,#34419f);padding:10px 14px;border-radius:10px}
 .comp-guide-draft-note{font-size:12.5px;color:var(--text-dim,#a6b2e6);margin:0 0 6px}
 /* tier list: "no raid" / "with raids and T1" views (2026-12-16), radio tabs without script */
-.tlw-tabs > input { position: absolute; opacity: 0; pointer-events: none; }
-.tlw-tabs > label { display: inline-flex; align-items: center; margin: 4px 6px 6px 0; padding: 8px 14px; border: 1px solid var(--border, rgba(255,255,255,.14)); border-radius: 999px; font-weight: 600; font-size: 14px; cursor: pointer; color: var(--text-dim); transition: background .2s, color .2s, border-color .2s; }
-.tlw-tabs > label:hover { color: var(--text, #fff); }
-.tlw-tabs > input:focus-visible + label { outline: 2px solid #8a6cff; outline-offset: 2px; }
-.tlw-tabs > input:checked + label { color: var(--text, #fff); background: rgba(138,108,255,.18); border-color: #8a6cff; }
-.tlw-tabs .tlw-pane { display: none; }
-#tlw-v-pre:checked ~ .tlw-pane-pre, #tlw-v-raid:checked ~ .tlw-pane-raid { display: block; }

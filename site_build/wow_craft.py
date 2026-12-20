@@ -75,16 +75,23 @@ def door(lang, classes):
              "specs": [{"slug": s, "name": n if lang == "fr" else e, "sheet": k, "dps": best.get(ws)} for s, ws, k, n, e in SPECS[c]]} for c in wow_simulator.ORDER]
 
 
+def max_button(lang, spec):
+    """[[label, talents, race]]: the ranking's best build (data/wow_max_dps.json); the button sets the race too, the best talents depend on it."""
+    import wow_rank_ws
+    f = PROJECT / "data" / "wow_max_dps.json"
+    m = json.loads(f.read_text(encoding="utf-8"))["specs"].get(spec) if f.exists() else None
+    return [["DPS max, " + wow_rank_ws.RACES.get(m["race"], (m["race"],) * 2)[lang == "en"], m["talents"], m["race"]]] if m else []
+
+
 def specs(lang):
     """For the script: {class: [[slug, WoWSims spec or "", sheet, name, [[tank build name, talents]]]]}"""
-    import wow_tuned
     tanks = {}
     for r in json.loads((PROJECT / "data" / "wow_tanks_wowsims.json").read_text(encoding="utf-8"))["rows"]:
         c = r["spec"].split("_")[0]
         if c != "druid":                              # the feral tree has its DPS builds
             tanks.setdefault(c, []).append([r["preset"].split(" - ")[-1], r["talents"]])
     fr = {"Offensive": "Offensif", "Balanced": "Équilibré", "Default": "WoWSims"} if lang == "fr" else {"Default": "WoWSims"}
-    return {c: [[s, ws or "", k, n if lang == "fr" else e, [[fr.get(x, x), t] for x, t in tanks.get(c, [])] if k == "tank" else wow_tuned.buttons(lang, ws) if ws else []] for s, ws, k, n, e in l] for c, l in SPECS.items()}
+    return {c: [[s, ws or "", k, n if lang == "fr" else e, [[fr.get(x, x), t] for x, t in tanks.get(c, [])] if k == "tank" else max_button(lang, ws) if ws else []] for s, ws, k, n, e in l] for c, l in SPECS.items()}
 
 
 def payload(out_dir, lang, zone_fr):

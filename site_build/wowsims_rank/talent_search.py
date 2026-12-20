@@ -132,7 +132,7 @@ for row in B["by"]["specs"]:
         continue
     t0, cls = time.time(), spec.split("_")[0]
     T = trees.setdefault(cls, Tree(cls))
-    S = Spec(spec, B["reqs"][row["label"]])
+    S = Spec(spec, B["reqs"][row.get("base", row["label"])])
     p0 = S.req["raid"]["parties"][0]["players"][0]
     race0, ref = p0["race"], T.read(p0["talentsString"])
     gears = [S.request(S.preset), S.request(tuple(x["id"] if x else 0 for x in done[spec]["final"]["items"]))]

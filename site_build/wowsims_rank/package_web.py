@@ -5,6 +5,8 @@ the result's damage sources need. usage: py package_web.py   (after building the
 import gzip, json, os, shutil, subprocess
 from pathlib import Path
 
+import max_builds
+
 HERE = Path(__file__).parent
 PROJECT = HERE.parents[1]
 CLONE = Path(os.environ.get("WOWSIMS_DIR", PROJECT.parent / "wowsims-forever"))
@@ -68,6 +70,9 @@ for page in sorted((HERE / "requests").glob("page_*.json")):
             continue
         presets.append({"id": label, "spec": sid, "fr": NAMES[sid][0], "en": NAMES[sid][1], "preset": PRESET.get(label) or meta.get("preset", ""),
                         "race": p["race"], "request": req})
+for label, req in max_builds.requests().items():         # the ranking's builds (max_dps.py): what the simulator opens first for each spec
+    sid = label.removeprefix("max_")
+    presets.append({"id": label, "spec": sid, "fr": NAMES[sid][0], "en": NAMES[sid][1], "preset": "Max DPS", "race": req["raid"]["parties"][0]["players"][0]["race"], "request": {k: v for k, v in req.items() if k not in ("_bm", "requestId")}})
 best = {r["spec"]: r["label"] for r in json.loads((PROJECT / "data" / "wow_ranking_wowsims_by_spec.json").read_text(encoding="utf-8"))["specs"]}
 presets.sort(key=lambda x: (x["fr"], x["id"] != best.get(x["spec"]), x["preset"]))
 db = json.loads((CLONE / "assets" / "database" / "db.json").read_text(encoding="utf-8"))

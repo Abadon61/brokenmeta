@@ -67,7 +67,6 @@ import wow_racepick  # noqa: E402
 import wow_racepick_tx  # noqa: E402
 import wow_racebox  # noqa: E402
 import wow_bis_plan  # noqa: E402
-import wow_tuned  # noqa: E402
 import wow_class_sets  # noqa: E402
 import wow_sets  # noqa: E402
 import wow_dungeon_extras as dgx  # noqa: E402
@@ -8807,7 +8806,7 @@ def main() -> None:
                         _quick.insert(_ri if _ri is not None else 4, _ra2)
                     _duo_tank = next((_tank_duo(lang, r) for r in _own_rows if r["role"] == "tank" and r.get("aoe")), None)       # 1 enemy against 5 (sim60 ranking.mjs, 2026-11-28)
                     render("wow_guide_spec.html", _spath, lang, active_nav="wow", active_sub="wow-guides", tx=_gx, wow_ui=_wow_ui, cls=_cls, spec=_s, launch=_launch, lx=wow_launch.TX[lang], dg_spec_key=_dg_spec_key, sim_id=_sim_page_id, class_news=_class_news, duo_tank=_duo_tank,
-                           rbox=_rbox, bis=_bis, plan=_plan, tuned=wow_tuned.view(lang, _wsr["spec_id"]) if _wsb and _plan else None, quick=_quick, quick_h2=(wow_guide_seo.QA[lang]["h2"].format(cls=_cn, spec=_sn) if _quick else None), wsb=_wsb, wstx=wow_rank_ws.TX[lang], wsr=_wsr,
+                           rbox=_rbox, bis=_bis, plan=_plan, quick=_quick, quick_h2=(wow_guide_seo.QA[lang]["h2"].format(cls=_cn, spec=_sn) if _quick else None), wsb=_wsb, wstx=wow_rank_ws.TX[lang], wsr=_wsr,
                            faq_schema=({"@context": "https://schema.org", "@type": "FAQPage",
                                         "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in _quick]} if _quick else None),
                            rank_info=_rank_info, rotation_steps=_rotation_steps,
@@ -9129,9 +9128,6 @@ def main() -> None:
                 else:
                     wow_tierlist.freshness(_tl, lang)
                 _tl["modified"] = _tl["generated"]
-                if _ws_rank:      # the page is as fresh as its newest tab ("with raids and T1" is computed apart)
-                    _tl["modified"] = max(_tl["generated"], (wow_tierlist_ws.raid_rows(_wow_ranking)[1] or {}).get("generated", "")[:10])
-                    _tl["short_txt"] = wow_tierlist.date_txt(_tl["modified"], lang, short=True)
                 _tx["desc"] = _tx["desc"].format(date=_tl["date_txt"], build=_tl["build"], hotfix=_tl["hotfix_txt"])
                 _tx["title"] = _tx["title"].format(short=_tl["short_txt"])
                 assert len(_tx["title"]) <= 60 and len(_tx["desc"]) <= 155, (len(_tx["title"]), len(_tx["desc"]))
@@ -9141,12 +9137,6 @@ def main() -> None:
                 _top = _tl["top"]
                 _topv = _fmt_int(_top["value"])
                 wow_tierlist.add_content(_tl, lang, _tx)
-                if _ws_rank:      # 2026-12-16: second view, best gear with the raids and tier 1 (wowsims_rank/bis_sets.py)
-                    _rr, _rm = wow_tierlist_ws.raid_rows(_wow_ranking)
-                    if _rr:
-                        _tl["raid"] = wow_tierlist._tiers(_rr, "dps")
-                        _tl["raid_top"] = _tl["raid"][0]["rows"][0]
-                        _tl["raid_tx"] = {k: (v.format(date=_news_date(_rm["generated"], lang), iters=_fmt_int(_rm["iters"])) if k == "p_raid" else v) for k, v in wow_tierlist_ws.RAID_TX[lang].items()}
                 for _c in _tl["classes"]:
                     _c["banner"] = class_banner(_c["id"])
                 _tl["meth"] = [x.format(url='<a href="' + canonical_for("/wow-forever/simulateur-dps/", lang) + '">BrokenMeta.gg</a>', build=_tl["build"], fight=_tl["fight"], iters=_tl["iters"], **_tfmt) for x in _tx["meth"]]

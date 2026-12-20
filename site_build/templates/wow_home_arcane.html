@@ -30,7 +30,7 @@
     </div>
     <div class="ax-tele t1">Simulation <b><span id="axIter">1</span>/{{ wow_ranking|length }}</b><br>{{ 'Cible' if fr else 'Target' }} <b>Boss</b></div>
     <div class="ax-tele t2">{{ 'Temps' if fr else 'Time' }} <b id="axSimT">180</b> s<br>DPS <b>{{ 'moyen' if fr else 'average' }}</b></div>
-    <div class="ax-tele t3">Build <b>Pre-BiS</b><br>Raid <b>{{ 'aucun objet' if fr else 'no item' }}</b></div>
+    <div class="ax-tele t3">Build <b>{{ 'DPS max' if fr else 'Max DPS' }}</b><br>Raids + T1 <b>{{ 'inclus' if fr else 'included' }}</b></div>
     <div class="ax-tele t4">{{ 'Meilleur' if fr else 'Best' }} <b style="color:var(--gold)">{{ '{:,.0f}'.format(wow_ranking[0].dps).replace(',', sp) }}</b> DPS<br>{{ 'Écart haut/bas' if fr else 'Top/bottom gap' }} <b>{{ '{:,.0f}'.format(wow_ranking[0].dps - wow_ranking[-1].dps).replace(',', sp) }}</b></div>
   </div>
   <script type="application/json" id="axSpecs">[{% for r in wow_ranking %}[{{ (r.class_name ~ ' · ' ~ r.spec_name)|tojson }},{{ r.dps|round(1) }},{{ (r.class_color or "#5ef2ff")|tojson }}]{{ ',' if not loop.last }}{% endfor %}]</script>
@@ -68,7 +68,7 @@
     </div>
   </div>
   {# DPS numbers from the WoWSims Forever engine since 2026-11-26 (wow_tierlist_ws.py); tanks stay on our simulator #}
-  <p class="ax-note">{% if fr %}Chaque spécialisation DPS est simulée avec le moteur open source <a href="https://github.com/wowsims/forever" rel="noopener" target="_blank">WoWSims Forever</a> (licence MIT), sur le build Pre-BiS que WoWSims propose pour elle : combat de 180 secondes contre un boss, sans objet de raid (les raids ouvrent le 9 décembre). Les tanks restent classés par notre propre simulateur.{% else %}Each DPS specialization is simulated with the open-source <a href="https://github.com/wowsims/forever" rel="noopener" target="_blank">WoWSims Forever</a> engine (MIT license), on the Pre-BiS build WoWSims offers for it: a 180-second fight against a boss, with no raid items (raids open on December 9). Tanks are still ranked by our own simulator.{% endif %}</p>
+  <p class="ax-note">{% if fr %}Chaque spécialisation DPS est simulée avec le moteur open source <a href="https://github.com/wowsims/forever" rel="noopener" target="_blank">WoWSims Forever</a> (licence MIT), sur le meilleur build que nous ayons trouvé pour elle, raids et T1 compris : combat de 180 secondes contre un boss. Les tanks restent classés par notre propre simulateur.{% else %}Each DPS specialization is simulated with the open-source <a href="https://github.com/wowsims/forever" rel="noopener" target="_blank">WoWSims Forever</a> engine (MIT license), on the best build we have found for it, raids and tier 1 included: a 180-second fight against a boss. Tanks are still ranked by our own simulator.{% endif %}</p>
   {% for panel, rows, unit in [('dps', wow_ranking, 'DPS'), ('tank', wow_ranking_tanks, 'TPS')] %}{% if rows %}
   {% set top = rows[0].tps if panel == 'tank' else rows[0].dps %}
   <ol class="ax-lb" data-panel="{{ panel }}"{% if panel == 'tank' %} hidden{% endif %}>

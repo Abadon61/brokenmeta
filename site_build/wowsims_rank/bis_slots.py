@@ -207,7 +207,7 @@ for row in by_spec["specs"]:
         continue
     sid60 = SIM60.get(ws_spec, ws_spec)
     cls = ws_spec.split("_")[0]
-    base = copy.deepcopy(reqs[row["label"]])
+    base = copy.deepcopy(reqs[row.get("base", row["label"])])
     base.pop("_bm", None); base.pop("requestId", None)
     base["simOptions"] = {"iterations": a.iterations, "randomSeed": "101"}
     eq = base["raid"]["parties"][0]["players"][0]["equipment"]["items"]

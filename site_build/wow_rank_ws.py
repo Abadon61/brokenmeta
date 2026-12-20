@@ -21,7 +21,7 @@ ICON = "https://wow.zamimg.com/images/wow/icons/medium/{}.jpg"
 WH_CLASS = {"warrior": "warrior", "rogue": "rogue", "hunter": "hunter", "mage": "mage", "warlock": "warlock", "shaman": "shaman", "druid": "druid", "priest": "priest", "paladin": "paladin"}
 RACES = {"Orc": ("Orc", "Orc"), "Human": ("Humain", "Human"), "Dwarf": ("Nain", "Dwarf"), "NightElf": ("Elfe de la nuit", "Night Elf"), "Gnome": ("Gnome", "Gnome"),
          "Troll": ("Troll", "Troll"), "Undead": ("Mort-vivant", "Undead"), "Tauren": ("Tauren", "Tauren"),
-         "WindshaperSkyborne": ("Skyborne (Windshaper)", "Skyborne (Windshaper)"), "SkyborneHorde": ("Skyborne", "Skyborne"), "SkyborneAlliance": ("Skyborne", "Skyborne")}
+         "HighOrderSkyborne": ("Skyborne (High Order)", "Skyborne (High Order)"), "WindshaperSkyborne": ("Skyborne (Windshaper)", "Skyborne (Windshaper)"), "SkyborneHorde": ("Skyborne", "Skyborne"), "SkyborneAlliance": ("Skyborne", "Skyborne")}
 PROFS = {"Alchemy": ("Alchimie", "Alchemy"), "Blacksmithing": ("Forge", "Blacksmithing"), "Enchanting": ("Enchantement", "Enchanting"), "Engineering": ("Ingénierie", "Engineering"),
          "Herbalism": ("Herboristerie", "Herbalism"), "Leatherworking": ("Travail du cuir", "Leatherworking"), "Mining": ("Minage", "Mining"), "Skinning": ("Dépeçage", "Skinning"), "Tailoring": ("Couture", "Tailoring")}
 CONS_KIND = {"fr": {"flask": "Flacon", "elixir": "Élixir", "food": "Nourriture", "imbue_mh": "Arme (main droite)", "imbue_oh": "Arme (main gauche)", "potion": "Potion",
@@ -32,16 +32,16 @@ CONS_KIND = {"fr": {"flask": "Flacon", "elixir": "Élixir", "food": "Nourriture"
 TX = {
     "fr": {
         "title": "{cls} {spec} WoW Forever : build WoWSims et DPS",
-        "desc": "{cls} {spec} niveau 60 dans WoW Forever : talents, équipement Pre-BiS, enchantements et dégâts simulés avec le moteur WoWSims ({dps} DPS).",
+        "desc": "{cls} {spec} niveau 60 dans WoW Forever : talents, meilleur équipement, enchantements et dégâts simulés avec le moteur WoWSims ({dps} DPS).",
         "kicker": "WoW: Forever · Classement DPS · Fiche",
         "h1": "{cls} {spec} : le build simulé",
-        "intro": "Le build exact qui donne à {cls} {spec} sa place dans le classement : talents, équipement, enchantements, consommables et buffs du préréglage « Pre-BiS » de WoWSims, simulé avec leur moteur sur {iters} combats de {fight} secondes contre un boss de niveau 63.",
-        "dps": "DPS", "rank": "du classement", "of": "sur {n}", "race": "Race", "preset": "Préréglage",
+        "intro": "Le build qui donne à {cls} {spec} sa place dans le classement : le meilleur équipement, les enchantements, les talents et la race trouvés pour elle, raids et T1 compris, simulés avec le moteur WoWSims sur {iters} combats de {fight} secondes contre un boss de niveau 63.",
+        "dps": "DPS", "rank": "du classement", "of": "sur {n}", "race": "Race", "preset": "Rotation",
         "sim_btn": "Simuler ce build", "guide_btn": "Guide de la spécialisation",
         "check_h": "Vérifié avec les guides Wowhead",
         "chk_same": "Talents identiques au build « {b} » du guide Wowhead.",
         "chk_diff": "Talents à {n} point(s) près du build « {b} » du guide Wowhead.",
-        "chk_far": "Talents différents du build « {b} » du guide Wowhead ({n} points d'écart) : WoWSims retient une autre variante.",
+        "chk_far": "Talents différents du build « {b} » du guide Wowhead ({n} points d'écart) : le nôtre fait plus de DPS dans ces combats.",
         "chk_gear": "{a} objets sur {b} figurent dans la liste « Best in Slot » du guide Wowhead.",
         "chk_gear_none": "L'équipement n'a pas pu être comparé (la liste Wowhead n'est que dans un planificateur d'équipement).",
         "chk_trees": "Les arbres de talents sont ceux de Wowhead, vérifiés talent par talent.",
@@ -52,37 +52,37 @@ TX = {
         "sec_stats": "Fiche du personnage", "stats_p": "Caractéristiques finales calculées par le moteur, avec l'équipement, les talents, les buffs et les consommables.",
         "st_ap": "Puissance d'attaque", "st_rap": "Puissance d'attaque à distance", "st_sp": "Puissance des sorts", "st_hit": "Toucher (mêlée)", "st_crit": "Critique (mêlée)",
         "st_shit": "Toucher (sorts)", "st_scrit": "Critique (sorts)", "st_rcrit": "Critique (distance)", "st_mana": "Mana", "st_hp": "Points de vie", "st_mp5": "Mana / 5 s", "st_armor": "Armure",
-        "sec_gear": "Équipement", "gear_p": "Les objets du préréglage, avec leur provenance et leur enchantement. Le lien ouvre l'objet sur Wowhead.",
+        "sec_gear": "Équipement", "gear_p": "Les objets du build, toutes sources confondues, avec leur provenance et leur enchantement. Le lien ouvre l'objet sur Wowhead.",
         "src_craft": "Fabrication", "src_vendor": "Marchand", "src_quest": "Quête", "src_rep": "Réputation", "src_pvp": "JcJ", "src_drop": "Butin",
         "sets": "Bonus d'ensemble actifs",
         "sec_setup": "Consommables, buffs et affaiblissements", "cons": "Consommables", "buffs": "Buffs de raid", "debuffs": "Affaiblissements du boss", "profs": "Métiers",
         "sec_method": "Méthode", "method": [
-            "Build : le préréglage de WoWSims pour cette spécialisation, exporté tel quel depuis wowsims.com (Export > CLI). Quand la spécialisation a plusieurs préréglages, celui qui donne le DPS le plus haut est retenu. Nous n'avons rien changé.",
+            "Build : le meilleur que nous ayons trouvé. Nous partons du préréglage de wowsims.com, dont nous gardons la rotation, les consommables et les buffs, puis nous cherchons ensemble l'équipement, les enchantements, les talents et la race qui donnent le plus de DPS.",
             "Moteur : WoWSims Forever (licence MIT), lancé chez nous. Le DPS du classement vient de {iters_rank} combats ; le détail des dégâts de cette page, de {iters} combats (les parts sont les mêmes à quelques dixièmes près).",
-            "Limites : combat sur une cible, sans déplacements, pas d'objet de raid (les raids ouvrent le 9 décembre)."],
+            "Limites : combat sur une cible, sans déplacements, avec un équipement complet. C'est un plafond, pas le DPS d'un personnage qui débute les raids."],
         "credit": "Moteur et builds : <a href=\"" + REPO + "\" rel=\"noopener\" target=\"_blank\">WoWSims Forever</a> (licence MIT), préréglages de <a href=\"" + SITE + "\" rel=\"noopener\" target=\"_blank\">wowsims.com</a>. Vérification : guides de classe de <a href=\"https://www.wowhead.com/forever/guides/classes\" rel=\"noopener nofollow\" target=\"_blank\">Wowhead</a>.",
         "l_rank": "Tier list DPS", "l_sim": "Simulateur DPS", "l_calc": "Calculateur de talents",
         "auto": "attaque automatique", "pet": "familier", "proc": "effet", "others": "Autres",
         "p_tal": "Talents", "p_same": "Identiques", "p_pts": "{n} pts d'écart", "p_gear": "Objets dans la liste BiS", "p_trees": "Arbres de talents", "p_trees_v": "Conformes",
         "p_vs": "comparé au build « {b} » du guide Wowhead",
-        "g_h2": "Le build simulé (WoWSims)", "g_p": "Le build qui donne à {cls} {spec} sa place dans le classement DPS : celui que WoWSims publie, simulé avec leur moteur. Les arbres ci-dessous sont ceux du jeu actuel (identiques au calculateur Wowhead).",
-        "g_fiche": "Fiche complète : dégâts, équipement, statistiques", "g_gear_p": "Équipement du build simulé (préréglage WoWSims), avec la provenance et l'enchantement de chaque objet.",
+        "g_h2": "Le build simulé (WoWSims)", "g_p": "Le build qui donne à {cls} {spec} sa place dans le classement DPS : le meilleur équipement, les talents et la race trouvés, simulés avec le moteur WoWSims. Les arbres ci-dessous sont ceux du jeu actuel (identiques au calculateur Wowhead).",
+        "g_fiche": "Fiche complète : dégâts, équipement, statistiques", "g_gear_p": "Équipement du build simulé, avec la provenance et l'enchantement de chaque objet.",
         "g_cons_p": "Consommables du build simulé (préréglage WoWSims).",
-        "qa_good": "Avec le moteur WoWSims et le build Pre-BiS que WoWSims publie ({fight} secondes contre un boss de niveau 63, buffs de raid), {cls} {spec} est n°{pos} sur {n} spécialisations DPS avec {val} DPS. Le n°1 est {leader} ({lval} DPS). Un boss immobile ne dit pas tout : l'utilité en groupe et le jeu en déplacement comptent aussi.",
-        "qa_tal": "Le build simulé répartit ses points en {split} ({trees}). {check}", "qa_gear": "Le préréglage « {preset} » de WoWSims : objets de donjons, de quêtes et de fabrication, sans objet de raid. {check}", "p_prim": "Caractéristiques", "p_combat": "Combat", "comp_h": "Répartition des dégâts",
+        "qa_good": "Avec le moteur WoWSims et le meilleur build connu de chaque spécialisation ({fight} secondes contre un boss de niveau 63, buffs de raid), {cls} {spec} est n°{pos} sur {n} spécialisations DPS avec {val} DPS. Le n°1 est {leader} ({lval} DPS). Un boss immobile ne dit pas tout : l'utilité en groupe et le jeu en déplacement comptent aussi.",
+        "qa_tal": "Le build simulé répartit ses points en {split} ({trees}). {check}", "qa_gear": "Le meilleur équipement trouvé toutes sources confondues, raids, T1 et JcJ compris. La liste complète est plus bas. {check}", "p_prim": "Caractéristiques", "p_combat": "Combat", "comp_h": "Répartition des dégâts",
     },
     "en": {
         "title": "{spec} {cls} WoW Forever: WoWSims build and DPS",
-        "desc": "Level 60 {spec} {cls} in WoW Forever: talents, Pre-BiS gear, enchantments and damage simulated with the WoWSims engine ({dps} DPS).",
+        "desc": "Level 60 {spec} {cls} in WoW Forever: talents, best gear, enchantments and damage simulated with the WoWSims engine ({dps} DPS).",
         "kicker": "WoW: Forever · DPS ranking · Spec page",
         "h1": "{spec} {cls}: the simulated build",
-        "intro": "The exact build that gives {spec} {cls} its place in the ranking: talents, gear, enchantments, consumables and buffs of WoWSims' \"Pre-BiS\" preset, simulated with their engine over {iters} fights of {fight} seconds against a level 63 boss.",
-        "dps": "DPS", "rank": "in the ranking", "of": "of {n}", "race": "Race", "preset": "Preset",
+        "intro": "The build that gives {spec} {cls} its place in the ranking: the best gear, enchants, talents and race found for it, raids and tier 1 included, simulated with the WoWSims engine over {iters} fights of {fight} seconds against a level 63 boss.",
+        "dps": "DPS", "rank": "in the ranking", "of": "of {n}", "race": "Race", "preset": "Rotation",
         "sim_btn": "Simulate this build", "guide_btn": "Spec guide",
         "check_h": "Checked against the Wowhead guides",
         "chk_same": "Talents identical to the \"{b}\" build of the Wowhead guide.",
         "chk_diff": "Talents within {n} point(s) of the \"{b}\" build of the Wowhead guide.",
-        "chk_far": "Talents differ from the \"{b}\" build of the Wowhead guide ({n} points apart): WoWSims uses another variant.",
+        "chk_far": "Talents differ from the \"{b}\" build of the Wowhead guide ({n} points apart): ours does more DPS in these fights.",
         "chk_gear": "{a} of {b} items are on the Wowhead guide's Best in Slot list.",
         "chk_gear_none": "The gear could not be compared (the Wowhead list is only in a gear planner).",
         "chk_trees": "The talent trees are Wowhead's, checked talent by talent.",
@@ -93,24 +93,24 @@ TX = {
         "sec_stats": "Character sheet", "stats_p": "Final stats computed by the engine, with gear, talents, buffs and consumables.",
         "st_ap": "Attack power", "st_rap": "Ranged attack power", "st_sp": "Spell power", "st_hit": "Hit (melee)", "st_crit": "Crit (melee)",
         "st_shit": "Hit (spells)", "st_scrit": "Crit (spells)", "st_rcrit": "Crit (ranged)", "st_mana": "Mana", "st_hp": "Health", "st_mp5": "Mana / 5 s", "st_armor": "Armor",
-        "sec_gear": "Gear", "gear_p": "The preset's items, where they come from and their enchantment. The link opens the item on Wowhead.",
+        "sec_gear": "Gear", "gear_p": "The build's items, from any source, where they come from and their enchantment. The link opens the item on Wowhead.",
         "src_craft": "Crafted", "src_vendor": "Vendor", "src_quest": "Quest", "src_rep": "Reputation", "src_pvp": "PvP", "src_drop": "Drop",
         "sets": "Active set bonuses",
         "sec_setup": "Consumables, buffs and debuffs", "cons": "Consumables", "buffs": "Raid buffs", "debuffs": "Boss debuffs", "profs": "Professions",
         "sec_method": "Method", "method": [
-            "Build: WoWSims' preset for this spec, exported as is from wowsims.com (Export > CLI). When the spec has several presets, the one with the highest DPS is used. We changed nothing.",
+            "Build: the best one we have found. We start from the wowsims.com preset, keep its rotation, consumables and buffs, then search together the gear, enchants, talents and race that bring the most DPS.",
             "Engine: WoWSims Forever (MIT license), run on our side. The ranking DPS comes from {iters_rank} fights; the damage detail of this page from {iters} fights (shares agree within a few tenths).",
-            "Limits: single target, no movement, no raid items (raids open on December 9)."],
+            "Limits: single target, no movement, with complete gear. This is a ceiling, not the DPS of a character starting raids."],
         "credit": "Engine and builds: <a href=\"" + REPO + "\" rel=\"noopener\" target=\"_blank\">WoWSims Forever</a> (MIT license), presets from <a href=\"" + SITE + "\" rel=\"noopener\" target=\"_blank\">wowsims.com</a>. Check: <a href=\"https://www.wowhead.com/forever/guides/classes\" rel=\"noopener nofollow\" target=\"_blank\">Wowhead</a> class guides.",
         "l_rank": "DPS tier list", "l_sim": "DPS simulator", "l_calc": "Talent calculator",
         "auto": "auto attack", "pet": "pet", "proc": "effect", "others": "Others",
         "p_tal": "Talents", "p_same": "Identical", "p_pts": "{n} pts apart", "p_gear": "Items on the BiS list", "p_trees": "Talent trees", "p_trees_v": "Match",
         "p_vs": "compared with the \"{b}\" build of the Wowhead guide",
-        "g_h2": "The simulated build (WoWSims)", "g_p": "The build that gives {spec} {cls} its place in the DPS ranking: the one WoWSims publishes, simulated with their engine. The trees below are the current game's (identical to the Wowhead calculator).",
-        "g_fiche": "Full spec page: damage, gear, stats", "g_gear_p": "Gear of the simulated build (WoWSims preset), with where each item comes from and its enchantment.",
+        "g_h2": "The simulated build (WoWSims)", "g_p": "The build that gives {spec} {cls} its place in the DPS ranking: the best gear, talents and race found, simulated with the WoWSims engine. The trees below are the current game's (identical to the Wowhead calculator).",
+        "g_fiche": "Full spec page: damage, gear, stats", "g_gear_p": "Gear of the simulated build, with where each item comes from and its enchantment.",
         "g_cons_p": "Consumables of the simulated build (WoWSims preset).",
-        "qa_good": "With the WoWSims engine and the Pre-BiS build WoWSims publishes ({fight} seconds against a level 63 boss, raid buffs), {spec} {cls} is #{pos} of {n} DPS specs with {val} DPS. #1 is {leader} ({lval} DPS). A standing boss does not tell everything: group utility and movement matter too.",
-        "qa_tal": "The simulated build spends its points {split} ({trees}). {check}", "qa_gear": "WoWSims' \"{preset}\" preset: dungeon, quest and crafted items, no raid item. {check}", "p_prim": "Attributes", "p_combat": "Combat", "comp_h": "Damage breakdown",
+        "qa_good": "With the WoWSims engine and the best known build of each spec ({fight} seconds against a level 63 boss, raid buffs), {spec} {cls} is #{pos} of {n} DPS specs with {val} DPS. #1 is {leader} ({lval} DPS). A standing boss does not tell everything: group utility and movement matter too.",
+        "qa_tal": "The simulated build spends its points {split} ({trees}). {check}", "qa_gear": "The best gear found from any source, raids, tier 1 and PvP included. The full list is further down. {check}", "p_prim": "Attributes", "p_combat": "Combat", "comp_h": "Damage breakdown",
     },
 }
 
@@ -217,6 +217,8 @@ def page(lang, r, i, rlist, zone_path, prof_info, zone_fr):
             sheet.append((t["st_mana"], num(st["mana"], lang, 0)))
     sheet += [(t["st_hp"], num(st["health"], lang, 0)), (t["st_armor"], num(st["armor"], lang, 0))]
     # gear
+    import wow_bis_plan
+    plan_items = wow_bis_plan.data()["items"]
     labels, order = wow_rank_texts.SLOTS[lang], {k: n for n, k in enumerate(wow_rank_texts.SLOT_ORDER)}
     gear = []
     for it in sorted(d["items"], key=lambda x: order.get(x["slot"], 99)):
@@ -232,6 +234,10 @@ def page(lang, r, i, rlist, zone_path, prof_info, zone_fr):
             src, extra = t["src_vendor"], (it["src"] + (" (" + it["zone"] + ")" if it["zone"] else ""))
         elif it["from"] in ("rep", "pvp"):
             src = t["src_" + it["from"]]
+        full = plan_items.get(str(it["id"])) if r["role"] != "tank" else None      # same source as the guide's BiS table (tokens, PvP rank, profession lock, unknown)
+        if full:
+            o = wow_bis_plan.source(lang, full, zone_fr, zone_path, prof_info)
+            src, path, extra = o["src"], o["path"], o["extra"]
         e = d["enchants"].get(it["slot"])
         gear.append({"slot": labels.get(it["slot"], it["slot"]), "slot_key": it["slot"], "icon_name": it.get("icon"), "id": it["id"], "name": it["name"][lang], "q": it.get("q") or 1, "icon": ICON.format(it["icon"]) if it.get("icon") else None, "src": src, "path": path, "extra": extra,
                      "ench": {"name": cap(e["name"][lang]), "href": f"https://www.wowhead.com/forever/spell={e['id']}"} if e else None})

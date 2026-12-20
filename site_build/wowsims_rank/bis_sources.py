@@ -13,9 +13,11 @@ NPC_ZONE = {n["id"]: n.get("zoneId") for n in db["npcs"]}
 PROF = {1: "alchemy", 2: "blacksmithing", 3: "enchanting", 4: "engineering", 8: "leatherworking", 11: "tailoring"}
 raid = {i["id"]: (z["name"]["en"], i) for z in json.loads((PROJECT / "data/wow_raids/raids.json").read_text(encoding="utf-8"))["raids"] if (z.get("info") or {}).get("media") for i in z["items"]}
 RAID_NAME = {z["id"]: z["name"]["en"] for z in json.loads((PROJECT / "data/wow_raids/raids.json").read_text(encoding="utf-8"))["raids"]}
+PVP_RANK = {6: 8, 8: 8, 10: 9, 7: 10, 9: 12, 3: 12, 5: 13, 1: 13, 13: 14, 14: 14}      # rank an epic PvP piece asks for, by item type
 T05 = {1667, 1669, 1671, 1673, 1675, 1676, 1679, 1681, 1778}   # dungeon set 2
 RAID_ZONE = {z["zone"]: z["name"]["en"] for z in json.loads((PROJECT / "data/wow_raids/raids.json").read_text(encoding="utf-8"))["raids"]}
 dung = {i["id"]: i for z in json.loads((PROJECT / "data/wow_dungeons/dungeons.json").read_text(encoding="utf-8"))["dungeons"] for i in z.get("items", [])}
+LOCKED = json.loads((HERE / "wh_item_prof.json").read_text(encoding="utf-8"))      # items only the profession can wear
 cache = json.loads((HERE / "wh_item_icons.json").read_text(encoding="utf-8"))
 data = json.loads(OUT.read_text(encoding="utf-8"))
 ST = PROJECT / "data" / "wow_bis_start.json"
@@ -58,7 +60,7 @@ def source(i):
             own = dung.get(i["id"])
             return {"from": "drop", "zone": Z.get(v.get("zoneId") or NPC_ZONE.get(v.get("npcId")), ""), "src": ", ".join(b for b in (own or {}).get("src") or bosses[:2] if b), "more": len(many) - 1}
         if k == "crafted":
-            return {"from": "craft", "zone": PROF.get(v.get("profession"), ""), "src": "", "bop": i.get("requiredProfession") and 1 or 0}
+            return {"from": "craft", "zone": PROF.get(v.get("profession"), ""), "src": "", "bop": 1 if LOCKED.get(str(i["id"])) else 0}
         if k in ("quest", "soldBy"):
             by = {}
             for kk, x in s:
@@ -68,7 +70,7 @@ def source(i):
         if k == "rep":
             return {"from": "rep", "zone": F.get(v.get("repFactionId"), ""), "lvl": v.get("repLevel"), "src": ""}
         if k == "pvp":
-            return {"from": "pvp", "zone": "", "src": ""}
+            return {"from": "pvp", "zone": "", "src": "", "rank": PVP_RANK.get(i["type"], 0) if i.get("quality") == 4 else 0}
     return {"from": "", "zone": "", "src": ""}
 
 

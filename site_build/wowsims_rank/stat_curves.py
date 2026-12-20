@@ -84,7 +84,7 @@ for row in by_spec["specs"]:
     spec = row["spec"]
     if spec in SKIP or (a.spec and spec != a.spec):
         continue
-    base = copy.deepcopy(reqs[row["label"]])
+    base = copy.deepcopy(reqs[row.get("base", row["label"])])
     base.pop("_bm", None); base.pop("requestId", None)
     base["simOptions"] = {"iterations": a.iterations, "randomSeed": "101"}
     stats = stats_of(spec)
