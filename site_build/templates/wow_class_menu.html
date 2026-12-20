@@ -5,7 +5,7 @@
   <div class="axc-in">
     <ul class="axc-list">
     {% for g in wow_guides_nav %}
-      {% set current = active_sub == 'wow-guides' and cls is defined and cls.id == g.cls.id %}
+      {% set current = active_sub in ('wow-guides', 'wow-consumables', 'wow-trinkets') and cls is defined and cls.id == g.cls.id %}
       <li class="axc-cls{{ ' is-current' if current }}" style="--cc: {{ g.cls.color or '#8a6cff' }}">
         <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-{{ g.cls.id }}"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_{{ g.cls.id }}.jpg" alt="" width="30" height="30" loading="lazy"><span>{{ g.cls.name[lang] }}</span></button>
         <div class="axc-panel" id="axc-{{ g.cls.id }}">
@@ -19,6 +19,10 @@
             </a>
           {% endfor %}
           </div>
+          {% if wow_extras_on %}<div class="axc-more">
+            <a class="axc-xl" href="{{ root }}wow-forever/consommables/{{ g.cls.id }}/"{% if current and active_sub == 'wow-consumables' %} aria-current="page"{% endif %}><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>{{ 'Consommables' if fr else 'Consumables' }}</b><small>{{ 'Le DPS gagné avec chacun' if fr else 'The DPS each one adds' }}</small></span></a>
+            <a class="axc-xl" href="{{ root }}wow-forever/trinkets/{{ g.cls.id }}/"{% if current and active_sub == 'wow-trinkets' %} aria-current="page"{% endif %}><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>{{ 'Les meilleurs bijoux par spé' if fr else 'The best ones for each spec' }}</small></span></a>
+          </div>{% endif %}
         </div>
       </li>
     {% endfor %}

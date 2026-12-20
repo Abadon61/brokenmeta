@@ -63,6 +63,7 @@ import wow_talent_matrix  # noqa: E402
 import wow_article_bis  # noqa: E402 -- the "best BiS items per spec" article (2026-12-11)
 import wow_launch  # noqa: E402
 import wow_guide_seo  # noqa: E402
+import wow_extras  # noqa: E402
 import wow_racepick  # noqa: E402
 import wow_racepick_tx  # noqa: E402
 import wow_racebox  # noqa: E402
@@ -7507,6 +7508,7 @@ def main() -> None:
         for _pos, _r in enumerate(_rows):
             _menu_rank.setdefault(f"{_r['class_id']}/{_r['guide_spec']}", {"pos": _pos + 1, "val": _r["tps"] if _unit == "TPS" else _r["dps"], "unit": _unit})
     env.globals["wow_spec_rank"] = _menu_rank
+    env.globals["wow_extras_on"] = wow_extras.available()      # "Consommables" and "Trinkets" buttons of the class menu
     env.globals["wow_profs_nav"] = wow_profs
     wow_dungeons = wow_guides.load_dungeons()
     _art_path = PROJECT / "data" / "wow_dungeons" / "art.json"
@@ -9196,6 +9198,19 @@ def main() -> None:
                 render("wow_racepick_hub.html", "/wow-forever/races/", lang, active_nav="wow", active_sub="wow-races", tx=_rx, classes=_rhub,
                        g_title=_rx["hub_title"], g_desc=_rx["hub_desc"], g_h1=_rx["hub_h1"], g_intro=_rx["hub_intro"], wow_disclaimer=wow_content.DISCLAIMER[lang],
                        breadcrumb_schema=breadcrumb_schema(_gbase + [(_rx["hub_h1"], canonical_for("/wow-forever/races/", lang))]))
+            if wow_extras.available():
+                # Consumables and trinkets of each class, DPS simulated per spec (2026-12-20), see wow_extras.py
+                _xx = wow_extras.TX[lang]
+                for _c in wt_classes:
+                    for _kind in wow_extras.FILES:
+                        _xt = wow_extras.build(lang, _kind, _c, (zone_fr, zone_path, _prof_info))
+                        assert len(_xt["title"]) <= 60 and 110 <= len(_xt["desc"]) <= 155, (_xt["title"], len(_xt["title"]), len(_xt["desc"]))
+                        _xt["date_txt"] = _news_date(_xt["generated"], lang)
+                        _xurl = canonical_for("/" + _xt["path"], lang)
+                        _xfaq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _xt["faq"]]}
+                        render("wow_extras.html", "/" + _xt["path"], lang, active_nav="wow", active_sub="wow-" + _kind, tx=_xx, cls=_c, xt=_xt, classes=wt_classes, banner=class_banner(_c["id"]),
+                               g_title=_xt["title"], g_desc=_xt["desc"], g_h1=_xt["h1"], g_intro=_xt["intro"], wow_disclaimer=wow_content.DISCLAIMER[lang], faq_schema=_xfaq if _xt["faq"] else None,
+                               article_schema=build_article_schema(_xt["h1"], _xurl, _xt["desc"]), breadcrumb_schema=breadcrumb_schema(_gbase + [(_xt["h1"], _xurl)]))
             if wow_class_sets.available():
                 # Class sets: tier 0, 0.5 and 1 (2026-12-14), a hub and one page per class, see wow_class_sets.py; the older Sanctified sets stay folded at the bottom of each class page
                 _sx = wow_class_sets.TX[lang]
@@ -10186,7 +10201,7 @@ def main() -> None:
     # mirrored under assets/wowsim/ in the repo's own layout (site_build/*.py next to data/...)
     # so the modules' ROOT path logic works unchanged inside Pyodide. manifest.json lists every
     # file with a content hash, used as the cache-buster.
-    for _js in ("wow-class-sets.js", "wow-share.js", "wow-profession-live.js", "tft-table-filter.js", "tft-page-tools.js", "wow-dungeon-finder.js", "lol-combo-seq.js", "wow-transmog.js", "wow-transmog-m2.js", "wow-transmog-viewer.js", "wow-sim-core.js", "wow-sim-bench.js", "wow-wowsims-worker.js"):
+    for _js in ("wow-class-sets.js", "wow-extras.js", "wow-share.js", "wow-profession-live.js", "tft-table-filter.js", "tft-page-tools.js", "wow-dungeon-finder.js", "lol-combo-seq.js", "wow-transmog.js", "wow-transmog-m2.js", "wow-transmog-viewer.js", "wow-sim-core.js", "wow-sim-bench.js", "wow-wowsims-worker.js"):
         if (ROOT / "js" / _js).exists():
             shutil.copy(ROOT / "js" / _js, DIST / "assets" / "js" / _js)
     # Transmog simulator: three.js (r128 global build) and the baked models/textures/metadata (site_build/transmog_assets, see transmog_bake/).

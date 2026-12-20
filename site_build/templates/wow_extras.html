@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ g_title }}{% endblock %}
+{% block description %}{{ g_desc }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
+<script type="application/ld+json">{{ article_schema|tojson }}</script>
+{% if faq_schema %}<script type="application/ld+json">{{ faq_schema|tojson }}</script>{% endif %}
+{% endblock %}
+{# Consumables / trinkets of a class (2026-12-20): pick the spec, then the category. Everything is in the HTML, wow-extras.js only hides what is not picked. Data: wow_extras.py. #}
+{% macro row(r, s) %}<li class="xt-row{{ ' is-used' if r.used }}" data-cat="{{ r.cat }}">
+  <img class="xt-ic q{{ r.q }}" src="https://wow.zamimg.com/images/wow/icons/large/{{ r.icon }}.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q{{ r.q }}">{{ r.name }}</b>{% if r.used %} <span class="xt-tag">{{ xt.k.tag }}</span>{% endif %}
+    {% if r.fx %}<p>{{ r.fx }}</p>{% endif %}
+    {% if r.src and r.src.txt %}<p class="xt-src">{% if r.src.path %}<a href="{{ root }}{{ r.src.path }}">{{ r.src.txt }}</a>{% else %}{{ r.src.txt }}{% endif %}{% if r.src.extra %} · {{ r.src.extra }}{% endif %}</p>{% endif %}
+    {% if r.notes %}<p class="xt-note">{{ r.notes|join(' · ') }}</p>{% endif %}</div>
+  {% if r.heal %}<div class="xt-v is-heal"><strong>{{ r.txt }}</strong></div>
+  {% else %}<div class="xt-v"><strong>{{ r.txt }} <small>{{ tx.unit }}</small></strong>{% if s.tank and r.tps %}<span class="xt-tps">{{ r.tps }} {{ tx.tank_unit }}</span>{% endif %}<span class="xt-err">{{ r.err }} · {{ r.pct }}</span><i class="xt-bar" aria-hidden="true"><i style="width: {{ r.w }}%"></i></i></div>{% endif %}
+</li>{% endmacro %}
+{% block content %}
+{% set fr = lang == 'fr' %}
+<section class="gh-hero" style="--cc: {{ cls.color or '#8a6cff' }}">
+  {% if banner %}<div class="gh-art" style="background-image: url('{{ root }}{{ banner }}')"></div><span class="gh-credit">{{ 'Illustration : © Blizzard Entertainment' if fr else 'Artwork: © Blizzard Entertainment' }}</span>{% endif %}
+  <div class="gh-in"><div class="gh-main">
+    <div class="fiche-kicker">{{ xt.k.kicker }}</div>
+    <h1 class="gh-title">{{ g_h1 }}</h1>
+    <div class="gh-chips"><span class="gh-chip is-role">{{ tx.updated.format(d=xt.date_txt) }}</span><span class="gh-chip">{{ tx.fights.format(n=xt.n) }}</span><a class="gh-chip" href="{{ root }}{{ xt.other }}">{{ xt.k.other_page }} →</a></div>
+    <p class="gh-lede">{{ g_intro }}</p>
+  </div></div>
+</section>
+
+<div class="xt" id="xt" style="--cc: {{ cls.color or '#8a6cff' }}">
+  <div class="xt-specs" role="group" aria-label="{{ tx.pick }}">
+  {% for s in xt.specs %}<a class="xt-spec" href="#{{ s.slug }}" data-spec="{{ s.slug }}"{% if loop.first %} aria-current="true"{% endif %}><img src="{{ root }}{{ s.icon }}" alt="" width="44" height="44"><span><b>{{ s.name }}</b><small>{{ s.role }}{% if s.dps %} · {{ s.dps }} DPS{% endif %}</small></span></a>{% endfor %}
+  </div>
+  {% for s in xt.specs %}
+  <section class="xt-panel{{ ' is-on' if loop.first }}" id="{{ s.slug }}" data-panel="{{ s.slug }}">
+    <h2 class="xt-h2">{{ cls.name[lang] }} {{ s.name }}{% if s.tank %} ({{ s.role }}){% endif %}</h2>
+    {% if s.heal %}<p class="wow-note">{{ tx.heal_p }}</p>{% elif s.tank %}<p class="wow-note">{{ tx.tank_p }}</p>{% endif %}
+    <div class="xt-cats" role="group" aria-label="{{ tx.pick_cat }}">
+      {% if s.kit %}<button type="button" class="xt-catb" data-cat="kit" aria-pressed="true">{{ xt.k.kit }} <small>{{ s.kit|length }}</small></button>{% endif %}
+      {% for g in s.groups %}<button type="button" class="xt-catb" data-cat="{{ g.id }}" aria-pressed="{{ 'true' if loop.first and not s.kit else 'false' }}">{{ g.label }} <small>{{ g.n }}</small></button>{% endfor %}
+    </div>
+    {% if s.kit %}<div class="xt-group is-on" data-group="kit">
+      {% if not s.heal %}<div class="xt-kit">
+        <div class="xt-total"><strong>{{ s.kit_total }}</strong><span>DPS · {{ s.kit_pct }}</span></div>
+        <div class="xt-kt"><h3>{{ xt.k.kit_h }}</h3><p>{{ s.kit_p }}</p>{% if s.kit_up %}<p class="xt-up">{{ s.kit_up }}</p>{% endif %}</div>
+        {% if s.pair %}<div class="xt-pair">{% for p in s.pair %}<img class="xt-ic q{{ p.q }}" src="https://wow.zamimg.com/images/wow/icons/large/{{ p.icon }}.jpg" alt="" width="56" height="56">{% endfor %}</div>{% endif %}
+      </div>{% endif %}
+      {% if s.pairs %}<details class="gs-more"><summary>{{ xt.k.pair_h }}</summary><ul class="xt-pairs">{% for p in s.pairs %}<li><span>{{ p.a }} + {{ p.b }}{% if p.worn %} <span class="xt-tag">{{ xt.k.tag }}</span>{% endif %}</span><b>{{ p.g }} DPS</b></li>{% endfor %}</ul></details>{% endif %}
+      {# trinkets: this list holds every row, the script filters it by source #}
+      <ul class="xt-list">{% for r in s.kit %}{{ row(r, s) }}{% endfor %}</ul>
+    </div>{% endif %}
+    {% if xt.kind == 'consumables' %}{% for g in s.groups %}<div class="xt-group{{ ' is-on' if loop.first and not s.kit }}" data-group="{{ g.id }}">
+      <h3 class="xt-gh">{{ g.label }}</h3>{% if g.rule and not s.heal %}<p class="xt-rule">{{ g.rule }}</p>{% endif %}
+      <ul class="xt-list">{% for r in g.rows %}{{ row(r, s) }}{% endfor %}</ul>
+      {% if g.rest %}<details class="gs-more"><summary>{{ tx.more.format(n=g.rest|length) }}</summary><ul class="xt-list">{% for r in g.rest %}{{ row(r, s) }}{% endfor %}</ul></details>{% endif %}
+    </div>{% endfor %}{% endif %}
+    {% if s.none %}<p class="xt-none">{{ xt.k.none_h.format(n=s.none|length) }} : {{ s.none|join(', ') }}.</p>{% endif %}
+  </section>
+  {% endfor %}
+</div>
+
+<section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">{{ tx.method_h }}</h2></div>
+<ul class="gd-list">{% for m in xt.method %}<li>{{ m }}</li>{% endfor %}<li>{{ tx.credit|safe }}</li></ul>
+</section>
+
+{% if xt.faq %}<section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">{{ tx.faq_h }}</h2></div>
+{% for q, a in xt.faq %}<details class="fq-item"><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+</section>{% endif %}
+
+<section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">{{ tx.links_h }}</h2></div>
+<div class="gh-chips">
+  <a class="gh-chip" href="{{ root }}{{ xt.other }}">{{ xt.k.other_page }}</a>
+  {% for s in xt.specs %}{% if not s.slug.endswith('-tank') %}<a class="gh-chip" href="{{ root }}{{ s.guide }}">{{ tx.l_guide.format(x=s.name) }}</a>{% endif %}{% endfor %}
+  <a class="gh-chip" href="{{ root }}wow-forever/tier-list/">{{ tx.l_tier }}</a>
+  <a class="gh-chip" href="{{ root }}wow-forever/simulateur-dps/">{{ tx.l_sim }}</a>
+</div>
+<h3 class="gs-sub">{{ tx.l_others }}</h3>
+<div class="gh-chips">{% for c in classes %}{% if c.id != cls.id %}<a class="gh-chip" href="{{ root }}{{ xt.base }}{{ c.id }}/">{{ c.name[lang] }}</a>{% endif %}{% endfor %}</div>
+</section>
+<p class="wow-note">{{ wow_disclaimer }}</p>
+<script src="{{ root }}assets/js/wow-extras.js?v={{ js_v('wow-extras.js') }}" defer></script>
+{% endblock %}
