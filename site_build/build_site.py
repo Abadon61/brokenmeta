@@ -7520,7 +7520,7 @@ def main() -> None:
     if wt_classes:
         _wnav.insert([s for s, _, _ in _wnav].index("classes") + 1, ("talents", "Calculateur de talents", "Talent calculator"))
     if wow_spell_classes:
-        _wnav.insert([s for s, _, _ in _wnav].index("talents" if wt_classes else "classes") + 1, ("glossaire", "Glossaire des sorts", "Spell glossary"))
+        _wnav.insert([s for s, _, _ in _wnav].index("talents" if wt_classes else "classes") + 1, ("glossaire", "Glossaire", "Glossary"))
     if wow_dungeons or wow_raids:
         _wnav.insert([s for s, _, _ in _wnav].index("faq"), ("optimisation", "Builder Craft", "Builder Craft"))
     # Transmog simulator (2026-10-30): 3D try-on of every level 1-60 appearance.
@@ -7547,7 +7547,10 @@ def main() -> None:
         except Exception as _e:
             print(f"[game_news] {_g} refresh failed, using the stored archive: {_e}")
             _game_news[_g] = game_news.load(_g)
-    env.globals["wow_beta_group"] = ["", "sortie", "editions", "classes"]      # pages grouped under the "Bêta : Forever" menu, in this order
+    if _news_data["items"]:
+        _wnav.insert(1, ("actualites", "Actualités", "News"))
+    env.globals["wow_beta_group"] = ["", "actualites", "classes", "glossaire", "faq"]      # pages grouped under the "Forever" menu, in this order (user request 2026-12-20)
+    env.globals["wow_menu_off"] = ["sortie", "editions"]      # still published and linked from the info pages, no longer in the menu
     env.globals["wow_launched"] = wow_content.launched()
     # (profession pages: the level-30 asterisks and their notes only describe the beta's cap, wow_launched drops them)      # after the launch the menu group is just "Forever" (BM_FORCE_LAUNCHED=1 previews it)
     # "Theorycraft" menu (2026-09-26, user request): talent calculator, Builder Craft (the Item builder until 2026-12-18), simulate my character.

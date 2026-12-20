@@ -25,7 +25,7 @@
 <a class="nav-link mobile-nav-sublink" href="{{ root }}league/" {% if active_nav == 'league' %}data-active="true"{% endif %}>League of Legends</a>
 {% if active_nav == 'wow' %}
 <div class="mobile-nav-group-title" data-ico="forever">Forever</div>
-{% for want in wow_beta_group %}{% for slug, fr_label, en_label in wow_nav if slug == want %}<a class="nav-link mobile-nav-sublink" href="{{ root }}{{ 'wow-forever/' ~ slug ~ '/' if slug else ('' if root else './') }}" {% if active_sub == 'wow-' ~ (slug or 'index') %}data-active="true"{% endif %}>{{ fr_label if lang == 'fr' else en_label }}</a>
+{% for want in wow_beta_group %}{% for slug, fr_label, en_label in wow_nav if slug == want %}<a class="nav-link mobile-nav-sublink" href="{{ root }}{{ 'wow-forever/' ~ slug ~ '/' if slug else ('' if root else './') }}" {% if active_sub == ('wow-news' if slug == 'actualites' else 'wow-' ~ (slug or 'index')) %}data-active="true"{% endif %}>{{ fr_label if lang == 'fr' else en_label }}</a>
 {% endfor %}{% endfor %}
 {# 2026-10-02: no more "Guides de classe" group -- the spec banner (base.html .wow-specbar, also shown on mobile, scrolls sideways) links straight to every spec guide. #}
 {% if wow_profs_nav %}<div class="mobile-nav-group-title" data-ico="professions">Professions</div>
@@ -42,7 +42,7 @@
 <div class="mobile-nav-group-title" data-ico="theorycraft">Theorycraft</div>
 {% for want in wow_theorycraft_group %}{% for slug, fr_label, en_label in wow_nav if slug == want %}<a class="nav-link mobile-nav-sublink" href="{{ root }}wow-forever/{{ slug }}/" {% if active_sub == 'wow-' ~ slug %}data-active="true"{% endif %}>{{ fr_label if lang == 'fr' else en_label }}</a>
 {% endfor %}{% endfor %}
-{% for slug, fr_label, en_label in wow_nav if slug not in wow_beta_group and slug not in wow_theorycraft_group %}<a class="nav-link" data-ico="{{ slug }}" href="{{ root }}{{ 'wow-forever/' ~ slug ~ '/' if slug else ('' if root else './') }}" {% if active_sub == 'wow-' ~ (slug or 'index') %}data-active="true"{% endif %}>{{ fr_label if lang == 'fr' else en_label }}</a>
+{% for slug, fr_label, en_label in wow_nav if slug not in wow_beta_group and slug not in wow_theorycraft_group and slug not in wow_menu_off %}<a class="nav-link" data-ico="{{ slug }}" href="{{ root }}{{ 'wow-forever/' ~ slug ~ '/' if slug else ('' if root else './') }}" {% if active_sub == 'wow-' ~ (slug or 'index') %}data-active="true"{% endif %}>{{ fr_label if lang == 'fr' else en_label }}</a>
 {% endfor %}
 {% elif active_nav == 'league' %}
 <a class="nav-link" data-ico="tier-list" href="{{ root }}league/tier-list/" {% if active_sub == 'lol-tier-list' %}data-active="true"{% endif %}>{{ t(lang, 'nav_lol_tier_list') }}</a>
@@ -81,14 +81,13 @@
 <a class="nav-link mobile-nav-sublink" href="{{ root }}glossaire/objets/" {% if active_nav == 'glossary' %}data-active="true"{% endif %}>{{ t(lang, 'nav_glossary_items') }}</a>
 {% endif %}
 {% elif active_nav == 'wow' %}
-<details class="nav-dropdown" {% if active_sub in ('wow-index', 'wow-sortie', 'wow-editions', 'wow-classes') %}data-active="true"{% endif %}>
+<details class="nav-dropdown" {% if active_sub in ('wow-index', 'wow-news', 'wow-classes', 'wow-glossaire', 'wow-faq') %}data-active="true"{% endif %}>
   <summary class="nav-link" data-ico="forever">Forever</summary>
   <div class="nav-dropdown-menu">
     {% for want in wow_beta_group %}{% for slug, fr_label, en_label in wow_nav if slug == want %}<a href="{{ root }}{{ 'wow-forever/' ~ slug ~ '/' if slug else ('' if root else './') }}">{{ fr_label if lang == 'fr' else en_label }}</a>
     {% endfor %}{% endfor %}
   </div>
 </details>
-{% if wow_news_on %}<a class="nav-link" data-ico="news" href="{{ root }}wow-forever/actualites/" {% if active_sub == 'wow-news' %}data-active="true"{% endif %}>{{ 'Actualités' if lang == 'fr' else 'News' }}</a>{% endif %}
 {# "Guides de classe" dropdown removed 2026-10-02: replaced by the spec banner under this bar (base.html .wow-specbar). #}
 {% if wow_profs_nav %}<details class="nav-dropdown" {% if active_sub == 'wow-professions' %}data-active="true"{% endif %}>
   <summary class="nav-link" data-ico="professions">Professions</summary>
@@ -118,7 +117,7 @@
     {% endfor %}{% endfor %}
   </div>
 </details>
-{% for slug, fr_label, en_label in wow_nav if slug not in wow_beta_group and slug not in wow_theorycraft_group %}<a class="nav-link" data-ico="{{ slug }}" href="{{ root }}{{ 'wow-forever/' ~ slug ~ '/' if slug else ('' if root else './') }}" {% if active_sub == 'wow-' ~ (slug or 'index') %}data-active="true"{% endif %}>{{ {'glossaire': 'Glossaire', 'transmogrification': 'Transmo'}.get(slug, fr_label) if lang == 'fr' else {'glossaire': 'Glossary'}.get(slug, en_label) }}</a>
+{% for slug, fr_label, en_label in wow_nav if slug not in wow_beta_group and slug not in wow_theorycraft_group and slug not in wow_menu_off %}<a class="nav-link" data-ico="{{ slug }}" href="{{ root }}{{ 'wow-forever/' ~ slug ~ '/' if slug else ('' if root else './') }}" {% if active_sub == 'wow-' ~ (slug or 'index') %}data-active="true"{% endif %}>{{ {'transmogrification': 'Transmo'}.get(slug, fr_label) if lang == 'fr' else en_label }}</a>
 {% endfor %}
 {% elif active_nav == 'league' %}
 {# Menu rose du jeu actif. 5 entrées (au lieu de 9) : Tier list, Guides, puis 3 menus déroulants. #}
