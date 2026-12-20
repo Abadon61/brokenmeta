@@ -168,7 +168,7 @@ function armory(root, cfg){
       const ico = c.querySelector('.bma-ico'); if(it.icon && !ico.querySelector('img')) ico.innerHTML = `<img src="${ICON(it.icon)}" alt="" loading="lazy">`; });
     const T = window.THREE;
     const box = document.createElement('div'); box.className = 'bma-real'; stage.insertBefore(box, stage.firstChild);
-    const v = new TM.Viewer(box, SITE + '/assets/transmog/');
+    const v = new TM.Viewer(box, SITE + '/assets/transmog/'); v.noWheel = true;      // the wheel scrolls the page: it used to zoom into the model on the way down
     const race = RACES[cfg.race] || RACES.human;
     const ch = await v.setCharacter(race[cfg.sex ? 1 : 0]);
     await ch.setEquips(equips); if(weapons.length) await ch.setWeapons(weapons);

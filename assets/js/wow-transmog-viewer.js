@@ -534,7 +534,7 @@
       el.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; el.setPointerCapture(e.pointerId); });
       el.addEventListener('pointerup', () => drag = null);
       el.addEventListener('pointermove', e => { if (!drag) return; this.yaw += (e.clientX - drag[0]) * 0.01; this.pitch = Math.max(-0.6, Math.min(0.9, this.pitch + (e.clientY - drag[1]) * 0.005)); drag = [e.clientX, e.clientY]; });
-      el.addEventListener('wheel', e => { e.preventDefault(); this.dist = Math.max(1.5, Math.min(9, this.dist * (1 + e.deltaY * 0.001))); }, { passive: false });
+      el.addEventListener('wheel', e => { if (this.noWheel) return; e.preventDefault(); this.dist = Math.max(1.5, Math.min(9, this.dist * (1 + e.deltaY * 0.001))); }, { passive: false });
       const loop = () => { this.frame(); requestAnimationFrame(loop); }; loop();
     }
     frame() {
