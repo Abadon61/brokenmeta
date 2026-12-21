@@ -499,7 +499,7 @@ for page in (HERE / "requests").glob("page_*.json"):
     reqs.update(json.loads(page.read_text(encoding="utf-8")))
 sys.path.insert(0, str(HERE))
 import max_builds
-MAXB = max_builds.load()["specs"]
+MAXB, KITS = max_builds.load()["specs"], max_builds.kits()
 
 
 def character(row):
@@ -508,6 +508,8 @@ def character(row):
     if m:
         p = S.req["raid"]["parties"][0]["players"][0]
         p["race"], p["talentsString"] = "Race" + m["race"], m["talents"]
+        if row["spec"] in KITS:
+            p["consumables"] = copy.deepcopy(KITS[row["spec"]])
         S.ench = [e if g else S.ench[i] for i, (g, e) in enumerate(m["gear"])]
     return S
 
@@ -592,7 +594,7 @@ for row in by["specs"]:
     spec = row["spec"]
     if spec in SKIP or a.spec and spec not in a.spec.split(","):
         continue
-    stamp = json.dumps([MAXB[spec][k] for k in ("race", "talents", "gear")], separators=(",", ":")) if a.max else None
+    stamp = json.dumps([MAXB[spec][k] for k in ("race", "talents", "gear")] + [KITS.get(spec)], separators=(",", ":")) if a.max else None
     if a.max and (out["specs"].get(spec) or {}).get("max") == stamp:      # already done with this very build: an interrupted run goes on
         continue
     t0, S = time.time(), character(row)

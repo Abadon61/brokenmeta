@@ -44,6 +44,12 @@ def items():
     return load("wow_extras_items.json")["items"]
 
 
+def hidden(cls=None):
+    """Consumables nobody can get today (source not open, holiday item...)."""
+    d = load("wow_consumables_unobtainable.json") or {"ids": {}, "class_only": {}}
+    return set(d["ids"]) | {x for x, v in d["class_only"].items() if cls and cls not in v}
+
+
 def plus(v, lang, d=1):
     return ("+" if v >= 0 else "−") + num(abs(v), lang, d)
 
@@ -118,7 +124,7 @@ def _sim_spec(kind, sid, lang, t, helpers):
     if not d:
         return None
     k, cons = t[kind], kind == "consumables"
-    src = _stones(d["rows"]) if cons else [r for r in d["rows"] if _level_ok(r["id"])]
+    src = _stones([r for r in d["rows"] if str(r["id"]) not in hidden(sid.split("_")[0])]) if cons else [r for r in d["rows"] if _level_ok(r["id"])]
     good = [r for r in src if r["gain"] > 2 * r["err"] and r["gain"] >= .5]
     best = max([r["gain"] for r in good] or [1])
     gear = ((load("wow_max_dps.json") or {"specs": {}})["specs"].get(sid) or {}).get("gear") or []
@@ -149,6 +155,8 @@ def _sim_spec(kind, sid, lang, t, helpers):
 def _heal_spec(kind, cid, lang, t, helpers):
     rows = []
     for x, it in items().items():
+        if x in hidden(cid):
+            continue
         if ("kind" in it) != (kind == "trinkets") or (it.get("cls") and CLS_ID[cid] not in it["cls"]):
             continue
         st = {k: v for k, v in (it.get("st") or {}).items() if k in HEAL_STATS and v > 0}

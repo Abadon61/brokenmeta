@@ -207,6 +207,9 @@ for page in sorted((HERE / "requests").glob("page_*.json")):
     for label, req in json.loads(page.read_text(encoding="utf-8")).items():
         reqs[label] = req
 reqs.update(MAX)
+for r in reqs.values():                                  # the Paladin tank preset carries an oil nobody can craft yet (wow_consumables_unobtainable.json): the one below, as in extras.py
+    for p in (x for g in r["raid"]["parties"] for x in g["players"] if x.get("consumables", {}).get("mhImbueId") == 20749):
+        p["consumables"]["mhImbueId"] = 20750
 
 # character sheets, all presets in one Node run of the engine
 tmp = Path(tempfile.mkdtemp())

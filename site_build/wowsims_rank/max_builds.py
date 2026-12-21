@@ -58,14 +58,22 @@ def presets():
     return out
 
 
-def requests():
-    """{max_<spec>: request}: the preset with the gear, enchants, talents, race and professions of the best build, against a boss of no particular type."""
-    pre, out = presets(), {}
+def kits():
+    """{spec: consumables}: the best kit a player can get today (kit.py, 2026-12-21)."""
+    f = DATA / "wow_max_kits.json"
+    return {s: k["consumables"] for s, k in json.loads(f.read_text(encoding="utf-8"))["specs"].items()} if f.exists() else {}
+
+
+def requests(kits=True):
+    """{max_<spec>: request}: the preset with the gear, enchants, talents, race, professions and consumables of the best build, against a boss of no particular type."""
+    pre, out, kit = presets(), {}, globals()["kits"]() if kits else {}
     for spec, m in load()["specs"].items():
         q = copy.deepcopy(pre[m["label"]])
         for t in q["encounter"]["targets"]:
             t.pop("mobType", None)
         p = q["raid"]["parties"][0]["players"][0]
+        if spec in kit:
+            p["consumables"] = copy.deepcopy(kit[spec])
         suffix = {x["id"]: x["randomSuffix"] for x in p["equipment"]["items"] if x.get("randomSuffix")}
         p["race"], p["talentsString"] = "Race" + m["race"], m["talents"]
         p["equipment"] = {"items": [({"id": a} | ({"enchant": e} if e else {}) | ({"randomSuffix": suffix[a]} if a in suffix else {})) if a else {} for a, e in m["gear"]]}

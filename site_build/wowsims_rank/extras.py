@@ -28,6 +28,9 @@ C = {c["id"]: c for c in DB["consumables"]}
 TANKS = {"warrior_protection": "warrior_prot_offensive", "paladin_protection": "paladin_protection_default", "druid_bear": "druid_feralbear_bear"}
 MISSING = {int(x) for x in re.findall(r"^\t\t(\d+), //", (CLONE / "ui/sim/constants/missing_effects_auto_gen.ts").read_text(encoding="utf-8").split("MISSING_ENCHANT_EFFECTS")[0], re.M)}
 SEED = 101
+_un = json.loads((DATA / "wow_consumables_unobtainable.json").read_text(encoding="utf-8"))
+CLASS_ONLY = {int(x): v for x, v in _un["class_only"].items()}
+NOT_NOW = {int(x) for x in _un["ids"]}      # no source open today
 
 
 def sims(reqs, iters):
@@ -57,6 +60,8 @@ def base(spec, reqs, pre):
     for t in q["encounter"]["targets"]:
         t.pop("mobType", None)
     p = q["raid"]["parties"][0]["players"][0]
+    if p["consumables"].get("mhImbueId") == 20749:         # the Paladin tank preset carries an oil nobody can craft yet: the one below
+        p["consumables"]["mhImbueId"] = 20750
     rot = p["rotation"]
     if "autocastOtherCooldowns" not in json.dumps(rot):
         rot["priorityList"].insert(5, {"action": {"autocastOtherCooldowns": {}}})
@@ -94,6 +99,8 @@ def conflict(c, o):
 def candidates(cls, used):
     out = []
     for c in C.values():
+        if c["id"] in NOT_NOW or cls not in CLASS_ONLY.get(c["id"], [cls]):
+            continue
         if c.get("classAllowlist") and S.CLASS[cls] not in c["classAllowlist"] or c.get("type") == 10:
             continue
         lv = c.get("lvl") or 0
