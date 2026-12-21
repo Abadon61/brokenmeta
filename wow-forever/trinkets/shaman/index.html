@@ -1,0 +1,1215 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6W1LN5BM4N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Google Consent Mode v2: everything denied until the visitor chooses (js/consent.js), the stored choice (6 months) is applied right away
+  gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
+  try {
+    var bmc = JSON.parse(localStorage.getItem('bm_consent'));
+    if (bmc && bmc.v === 1 && bmc.s && Date.now() - bmc.t < 15552000000) {
+      var bma = bmc.s.analytics ? 'granted' : 'denied', bmd = bmc.s.ads ? 'granted' : 'denied';
+      gtag('consent', 'update', {analytics_storage: bma, ad_storage: bmd, ad_user_data: bmd, ad_personalization: bmd});
+      window.bmConsent = {analytics: !!bmc.s.analytics, ads: !!bmc.s.ads};
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6W1LN5BM4N');
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TKTX2HNH');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- AdSense site connection (ownership only, no cookie, no ad script; the ads load later, behind the consent banner). Only on the pages site_policy.ads_allowed() accepts. -->
+<meta name="google-adsense-account" content="ca-pub-4788078780190427">
+<!-- Warm the connection to Google Fonts as early as possible -- the
+     stylesheet below is render-blocking and lives on a third-party origin,
+     so the DNS+TLS handshake it needs is pure dead time if it only starts
+     once the browser reaches that <link> (SEO/perf audit, 2026-09-16).
+     fonts.gstatic.com (the actual font FILES, fetched with CORS once the
+     CSS resolves them) needs crossorigin on its preconnect or the browser
+     opens a second, separate connection for the real font request. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<title>Meilleurs trinkets Chaman WoW Forever (DPS simulé)</title>
+<meta name="description" content="Le gain de DPS de chaque trinket (bijou) pour chaque spé Chaman de WoW Forever, simulé seul sur le build du classement, avec sa source et son effet.">
+<link rel="canonical" href="https://brokenmeta.gg/wow-forever/trinkets/shaman/">
+<link rel="alternate" hreflang="fr" href="https://brokenmeta.gg/wow-forever/trinkets/shaman/">
+<link rel="alternate" hreflang="en" href="https://brokenmeta.gg/en/wow-forever/trinkets/shaman/">
+<link rel="alternate" hreflang="x-default" href="https://brokenmeta.gg/wow-forever/trinkets/shaman/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BrokenMeta.gg">
+<meta property="og:title" content="Meilleurs trinkets Chaman WoW Forever (DPS simulé)">
+<meta property="og:description" content="Le gain de DPS de chaque trinket (bijou) pour chaque spé Chaman de WoW Forever, simulé seul sur le build du classement, avec sa source et son effet.">
+<meta property="og:url" content="https://brokenmeta.gg/wow-forever/trinkets/shaman/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://brokenmeta.gg/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meilleurs trinkets Chaman WoW Forever (DPS simulé)">
+<meta name="twitter:description" content="Le gain de DPS de chaque trinket (bijou) pour chaque spé Chaman de WoW Forever, simulé seul sur le build du classement, avec sa source et son effet.">
+<meta name="twitter:image" content="https://brokenmeta.gg/assets/img/og-image.png">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=82e1b1d0f4">
+<link rel="icon" type="image/png" sizes="512x512" href="../../../favicon-google.png?v=82e1b1d0f4">
+<!-- PWA: installable "Add to Home Screen" -- manifest.webmanifest + sw.js
+     live at the site root (see build_site.py) so one registration covers
+     both FR and /en/ pages. -->
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#100b26">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Afacad+Flux:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=82e1b1d0f4">
+
+<!-- Wowhead's own tooltip widget (https://www.wowhead.com/tooltips): hovering any wowhead.com/forever/... link
+     on this page shows Wowhead's live tooltip (icon, real stats, quality colour) fetched straight from Wowhead
+     by the visitor's browser. Our own <img> icons stay as-is, so icons are not duplicated. -->
+<script>const whTooltips = {colorLinks: true, iconizeLinks: false};</script>
+<script src="https://wow.zamimg.com/js/tooltips.js"></script>
+
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "World of Warcraft: Forever", "item": "https://brokenmeta.gg/"}, {"@type": "ListItem", "position": 2, "name": "Trinkets Chaman : ce que chacun apporte en DPS", "item": "https://brokenmeta.gg/wow-forever/trinkets/shaman/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Trinkets Chaman : ce que chacun apporte en DPS", "description": "Le gain de DPS de chaque trinket (bijou) pour chaque sp\u00e9 Chaman de WoW Forever, simul\u00e9 seul sur le build du classement, avec sa source et son effet.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://brokenmeta.gg/wow-forever/trinkets/shaman/"}, "author": {"@type": "Organization", "name": "BrokenMeta.gg"}, "publisher": {"@type": "Organization", "name": "BrokenMeta.gg"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le meilleur trinket pour un Chaman El\u00e9mentaire ?", "acceptedAnswer": {"@type": "Answer", "text": "Petit dragon en arcanite (+16,2 DPS), Analyseur de faiblesse (+13,3 DPS), Royal Seal of Eldre'Thalas (+12,1 DPS). La meilleure paire mesur\u00e9e est Petit dragon en arcanite avec Analyseur de faiblesse : +29,5 DPS."}}, {"@type": "Question", "name": "Quel est le meilleur trinket pour un Chaman Am\u00e9lioration ?", "acceptedAnswer": {"@type": "Answer", "text": "Petit dragon en arcanite (+23,8 DPS), Heart of Wyrmthalak (+16,7 DPS), Tablette de recherches de Bien-n\u00e9 (+15,9 DPS). La meilleure paire mesur\u00e9e est Petit dragon en arcanite avec Heart of Wyrmthalak : +41,1 DPS."}}]}</script>
+
+</head>
+<body class="g-wow">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKTX2HNH"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="topbar">
+  <a class="wordmark" href="../../../" style="text-decoration:none"><img class="wordmark-logo" src="../../../assets/img/logo-mark.svg" alt="BrokenMeta.gg" width="30" height="30" loading="eager"><span class="broken">Broken</span><span class="meta">Meta</span><span class="gg">.gg</span></a>
+  <div class="game-toggle" role="group" aria-label="Jeux">
+    <a class="game-toggle-btn" href="../../../" data-active="true" title="WoW: Forever"><img class="game-toggle-icon game-toggle-icon--wow" src="../../../assets/img/game-wow-forever.png" alt="WoW: Forever" width="37" height="30" loading="eager"><span class="game-toggle-label">WoW: Forever</span></a>
+    <a class="game-toggle-btn" href="../../../tft/" title="Teamfight Tactics"><img class="game-toggle-icon" src="../../../assets/img/game-tft.png" alt="Teamfight Tactics" width="24" height="24" loading="eager"><span class="game-toggle-label">TFT</span></a>
+    <a class="game-toggle-btn" href="../../../league/" title="League of Legends"><img class="game-toggle-icon" src="../../../assets/img/game-lol.png" alt="League of Legends" width="24" height="24" loading="eager"><span class="game-toggle-label">LoL</span></a>
+  </div>
+  <div class="topbar-right">
+    <a class="favorites-topbar-link" href="../../../favoris/" aria-label="Mes favoris" title="Mes favoris">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M12 2.5l2.97 6.28 6.93.7-5.13 4.75 1.4 6.87L12 17.9l-6.17 3.2 1.4-6.87-5.13-4.75 6.93-.7z"/></svg>
+    </a>
+    <div class="site-search-wrap">
+      <button type="button" class="site-search-toggle" id="siteSearchToggle" aria-label="Rechercher un champion, un objet, une comp…" aria-expanded="false" title="Rechercher un champion, un objet, une comp…">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+      </button>
+      <div id="siteSearchPanel" class="site-search-panel" hidden>
+        <div class="search-row">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+          <input type="search" id="siteSearchInput" class="search-input" placeholder="Rechercher un champion, un objet, une comp…" autocomplete="off">
+        </div>
+        <div id="siteSearchResults" class="site-search-results"></div>
+      </div>
+    </div>
+    <div class="social-links">
+      <a class="social-icon" href="https://x.com/BrokenMetagg" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a class="social-icon" href="https://www.instagram.com/brokenmeta.gg/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"></rect><circle cx="12" cy="12" r="4.4"></circle><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"></circle></svg>
+      </a>
+    </div>
+    <div class="lang-toggle">
+      <a class="lang-btn" href="https://brokenmeta.gg/wow-forever/trinkets/shaman/" data-active="true">FR</a>
+      <a class="lang-btn" href="https://brokenmeta.gg/en/wow-forever/trinkets/shaman/" data-active="false">EN</a>
+    </div>
+    <!-- Lives here (not inside .navbar below) so the pink nav bar can
+         collapse away entirely on mobile instead of showing empty --
+         see .navbar's max-width:780px rule and the site-audit note there. -->
+    <details class="mobile-nav">
+      <summary class="mobile-nav-toggle" aria-label="Menu"><span></span><span></span><span></span></summary>
+      <div class="mobile-nav-panel">
+        <nav class="mobile-nav-links">
+
+
+<div class="mobile-nav-group-title">Jeux</div>
+<a class="nav-link mobile-nav-sublink" href="../../../" data-active="true">World of Warcraft: Forever</a>
+<a class="nav-link mobile-nav-sublink" href="../../../tft/" >Teamfight Tactics</a>
+<a class="nav-link mobile-nav-sublink" href="../../../league/" >League of Legends</a>
+
+<div class="mobile-nav-group-title" data-ico="forever">Forever</div>
+<a class="nav-link mobile-nav-sublink" href="../../../" >Aperçu</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/actualites/" >Actualités</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/classes/" >Classes et races</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/glossaire/" >Glossaire</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/faq/" >FAQ</a>
+
+
+<div class="mobile-nav-group-title" data-ico="professions">Professions</div>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/professions/alchemy/" >Alchimie</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/professions/blacksmithing/" >Forge</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/professions/enchanting/" >Enchantement</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/professions/engineering/" >Ingénierie</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/professions/leatherworking/" >Travail du cuir</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/professions/tailoring/" >Couture</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/professions/cooking/" >Cuisine</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/professions/first-aid/" >Secourisme</a>
+
+<div class="mobile-nav-group-title" data-ico="dungeons">Donjons</div>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/" >Tous les donjons</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/ragefire-chasm/">Gouffre de Ragefeu</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/deadmines/">Mortemines</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/wailing-caverns/">Cavernes des Lamentations</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/shadowfang-keep/">Donjon d&#39;Ombrecroc</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/blackfathom-deeps/">Profondeurs de Brassenoire</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/stockade/">Prison de Stormwind</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/gnomeregan/">Gnomeregan</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/scarlet-monastery/">Monastère écarlate</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/razorfen-kraul/">Kraal de Tranchebauge</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/razorfen-downs/">Souilles de Tranchebauge</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/uldaman/">Uldaman</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/zulfarrak/">Zul&#39;Farrak</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/maraudon/">Maraudon</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/sunken-temple/">Temple englouti</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/blackrock-depths/">Profondeurs de Blackrock</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/dire-maul/">Hache-tripes</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/stratholme/">Stratholme</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/scholomance/">Scholomance</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/ruins-of-lordaeron/">Ruines de Lordaeron</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/hall-of-thanes/">La salle des Thanes</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/alcaz-prison/">Prison d&#39;Alcaz</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/blackmaw-hold/">Repaire des Noiregueules</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/excavation-site-wetlands/">Excavations : les Paluns</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/city-of-dalaran/">Cité de Dalaran</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/drowned-city/">La cité Submergée</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/dungeons/kroldok-stronghold/">Bastion Krol&#39;dok</a>
+
+<div class="mobile-nav-group-title" data-ico="raids">Raids</div>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/raids/" >Tous les raids</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/raids/onyxias-lair/">Repaire d&#39;Onyxia</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/raids/molten-core/">Cœur du Magma</a>
+
+<div class="mobile-nav-group-title" data-ico="theorycraft">Theorycraft</div>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/mon-personnage/" >Mon personnage</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/talents/" >Calculateur de talents</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/optimisation/" >Builder Craft</a>
+<a class="nav-link mobile-nav-sublink" href="../../../wow-forever/simulateur-dps/" >Simulateur DPS</a>
+
+<a class="nav-link" data-ico="tier-list" href="../../../wow-forever/tier-list/" >Tier list</a>
+<a class="nav-link" data-ico="sets" href="../../../wow-forever/sets/" >Sets de classe</a>
+<a class="nav-link" data-ico="transmogrification" href="../../../wow-forever/transmogrification/" >Transmogrification</a>
+
+
+
+</nav>
+        <div class="mobile-nav-actions">
+
+
+<a class="nav-cta-button" href="../../../wow-forever/mon-personnage/" data-bnet data-page="/wow-forever/mon-personnage/" data-in="Mon personnage" >
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
+  <span>Connexion Battle.net</span>
+</a>
+
+</div>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="navbar navbar--center">
+  <a class="title" href="../../../wow-forever/">World of Warcraft: Forever</a>
+  <div class="navbar-right">
+    <nav class="nav-menu">
+      
+
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="forever">Forever</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../">Aperçu</a>
+    <a href="../../../wow-forever/actualites/">Actualités</a>
+    <a href="../../../wow-forever/classes/">Classes et races</a>
+    <a href="../../../wow-forever/glossaire/">Glossaire</a>
+    <a href="../../../wow-forever/faq/">FAQ</a>
+    
+  </div>
+</details>
+
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="professions">Professions</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../wow-forever/professions/">Toutes les professions</a>
+    <a href="../../../wow-forever/professions/alchemy/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_alchemy.jpg" alt="Alchimie" width="20" height="20" loading="lazy"><span>Alchimie</span></a><a href="../../../wow-forever/professions/blacksmithing/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_blacksmithing.jpg" alt="Forge" width="20" height="20" loading="lazy"><span>Forge</span></a><a href="../../../wow-forever/professions/enchanting/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engraving.jpg" alt="Enchantement" width="20" height="20" loading="lazy"><span>Enchantement</span></a><a href="../../../wow-forever/professions/engineering/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engineering.jpg" alt="Ingénierie" width="20" height="20" loading="lazy"><span>Ingénierie</span></a><a href="../../../wow-forever/professions/leatherworking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_leatherworking.jpg" alt="Travail du cuir" width="20" height="20" loading="lazy"><span>Travail du cuir</span></a><a href="../../../wow-forever/professions/tailoring/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_tailoring.jpg" alt="Couture" width="20" height="20" loading="lazy"><span>Couture</span></a><a href="../../../wow-forever/professions/cooking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_food_15.jpg" alt="Cuisine" width="20" height="20" loading="lazy"><span>Cuisine</span></a><a href="../../../wow-forever/professions/first-aid/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_sealofsacrifice.jpg" alt="Secourisme" width="20" height="20" loading="lazy"><span>Secourisme</span></a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="dungeons">Donjons</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../wow-forever/dungeons/">Tous les donjons</a>
+    <a href="../../../wow-forever/dungeons/ragefire-chasm/"><span>Gouffre de Ragefeu</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../../../wow-forever/dungeons/deadmines/"><span>Mortemines</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../../../wow-forever/dungeons/wailing-caverns/"><span>Cavernes des Lamentations</span><span class="nav-sub-lvl nums">17-27</span></a><a href="../../../wow-forever/dungeons/shadowfang-keep/"><span>Donjon d&#39;Ombrecroc</span><span class="nav-sub-lvl nums">22-30</span></a><a href="../../../wow-forever/dungeons/blackfathom-deeps/"><span>Profondeurs de Brassenoire</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../../../wow-forever/dungeons/stockade/"><span>Prison de Stormwind</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../../../wow-forever/dungeons/gnomeregan/"><span>Gnomeregan</span><span class="nav-sub-lvl nums">26-36</span></a><a href="../../../wow-forever/dungeons/scarlet-monastery/"><span>Monastère écarlate</span><span class="nav-sub-lvl nums">26-45</span></a><a href="../../../wow-forever/dungeons/razorfen-kraul/"><span>Kraal de Tranchebauge</span><span class="nav-sub-lvl nums">32-42</span></a><a href="../../../wow-forever/dungeons/razorfen-downs/"><span>Souilles de Tranchebauge</span><span class="nav-sub-lvl nums">37-47</span></a><a href="../../../wow-forever/dungeons/uldaman/"><span>Uldaman</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../../../wow-forever/dungeons/zulfarrak/"><span>Zul&#39;Farrak</span><span class="nav-sub-lvl nums">46-56</span></a><a href="../../../wow-forever/dungeons/maraudon/"><span>Maraudon</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../../../wow-forever/dungeons/sunken-temple/"><span>Temple englouti</span><span class="nav-sub-lvl nums">50-60</span></a><a href="../../../wow-forever/dungeons/blackrock-depths/"><span>Profondeurs de Blackrock</span><span class="nav-sub-lvl nums">52-60</span></a><a href="../../../wow-forever/dungeons/dire-maul/"><span>Hache-tripes</span><span class="nav-sub-lvl nums">44-54</span></a><a href="../../../wow-forever/dungeons/stratholme/"><span>Stratholme</span><span class="nav-sub-lvl nums">48-58</span></a><a href="../../../wow-forever/dungeons/scholomance/"><span>Scholomance</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../../../wow-forever/dungeons/ruins-of-lordaeron/"><span>Ruines de Lordaeron</span></a><a href="../../../wow-forever/dungeons/hall-of-thanes/"><span>La salle des Thanes</span></a><a href="../../../wow-forever/dungeons/alcaz-prison/"><span>Prison d&#39;Alcaz</span><span class="nav-sub-lvl nums">48-53</span></a><a href="../../../wow-forever/dungeons/blackmaw-hold/"><span>Repaire des Noiregueules</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../../../wow-forever/dungeons/excavation-site-wetlands/"><span>Excavations : les Paluns</span><span class="nav-sub-lvl nums">26-32</span></a><a href="../../../wow-forever/dungeons/city-of-dalaran/"><span>Cité de Dalaran</span><span class="nav-sub-lvl nums">28-34</span></a><a href="../../../wow-forever/dungeons/drowned-city/"><span>La cité Submergée</span><span class="nav-sub-lvl nums">35-42</span></a><a href="../../../wow-forever/dungeons/kroldok-stronghold/"><span>Bastion Krol&#39;dok</span><span class="nav-sub-lvl nums">40-45</span></a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="raids">Raids</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../wow-forever/raids/">Tous les raids</a>
+    <a href="../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a><a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a><a href="../../../wow-forever/raids/onyxias-lair/">Repaire d&#39;Onyxia</a><a href="../../../wow-forever/raids/molten-core/">Cœur du Magma</a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="theorycraft">Theorycraft</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../wow-forever/mon-personnage/">Mon personnage</a>
+    <a href="../../../wow-forever/talents/">Calculateur de talents</a>
+    <a href="../../../wow-forever/optimisation/">Builder Craft</a>
+    <a href="../../../wow-forever/simulateur-dps/">Simulateur DPS</a>
+    
+  </div>
+</details>
+<a class="nav-link" data-ico="tier-list" href="../../../wow-forever/tier-list/" >Tier list</a>
+<a class="nav-link" data-ico="sets" href="../../../wow-forever/sets/" >Sets de classe</a>
+<a class="nav-link" data-ico="transmogrification" href="../../../wow-forever/transmogrification/" >Transmo</a>
+
+
+
+    </nav>
+    
+
+
+<a class="nav-cta-button" href="../../../wow-forever/mon-personnage/" data-bnet data-page="/wow-forever/mon-personnage/" data-in="Mon personnage" >
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
+  <span>Connexion Battle.net</span>
+</a>
+
+
+  </div>
+</div>
+
+
+<nav class="axc" id="axc" aria-label="Guides de classe">
+  <div class="axc-in">
+    <ul class="axc-list">
+    
+      
+      <li class="axc-cls" style="--cc: #ff7c0a">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-druid"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_druid.jpg" alt="" width="30" height="30" loading="lazy"><span>Druide</span></button>
+        <div class="axc-panel" id="axc-druid">
+          <p class="axc-head"><span class="ax-mono">Druide · guides de spécialisation</span><a href="../../../wow-forever/talents/druid/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/druid/balance/">
+              <img src="../../../assets/img/spec/druid-balance.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Equilibre</b><small>DPS à distance</small></span>
+              <em>N°17<small>1 014 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/druid/feral-combat/">
+              <img src="../../../assets/img/spec/druid-feral-combat.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Combat farouche</b><small>DPS au corps à corps et tank</small></span>
+              <em>N°6<small>1 168 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/druid/restoration/">
+              <img src="../../../assets/img/spec/druid-restoration.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Restauration</b><small>Soigneur</small></span>
+              
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../wow-forever/consommables/druid/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../wow-forever/trinkets/druid/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #aad372">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-hunter"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_hunter.jpg" alt="" width="30" height="30" loading="lazy"><span>Chasseur</span></button>
+        <div class="axc-panel" id="axc-hunter">
+          <p class="axc-head"><span class="ax-mono">Chasseur · guides de spécialisation</span><a href="../../../wow-forever/talents/hunter/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/hunter/beast-mastery/">
+              <img src="../../../assets/img/spec/hunter-beast-mastery.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Maîtrise des bêtes</b><small>DPS à distance</small></span>
+              <em>N°9<small>1 123 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/hunter/marksmanship/">
+              <img src="../../../assets/img/spec/hunter-marksmanship.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Précision</b><small>DPS à distance</small></span>
+              <em>N°10<small>1 117 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/hunter/survival/">
+              <img src="../../../assets/img/spec/hunter-survival.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Survie</b><small>DPS au corps à corps</small></span>
+              <em>N°2<small>1 210 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../wow-forever/consommables/hunter/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../wow-forever/trinkets/hunter/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #3fc7eb">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-mage"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_mage.jpg" alt="" width="30" height="30" loading="lazy"><span>Mage</span></button>
+        <div class="axc-panel" id="axc-mage">
+          <p class="axc-head"><span class="ax-mono">Mage · guides de spécialisation</span><a href="../../../wow-forever/talents/mage/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/mage/arcane/">
+              <img src="../../../assets/img/spec/mage-arcane.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Arcanes</b><small>DPS à distance</small></span>
+              <em>N°18<small>1 014 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/mage/fire/">
+              <img src="../../../assets/img/spec/mage-fire.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Feu</b><small>DPS à distance</small></span>
+              <em>N°14<small>1 066 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/mage/frost/">
+              <img src="../../../assets/img/spec/mage-frost.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Givre</b><small>DPS à distance</small></span>
+              <em>N°20<small>985 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../wow-forever/consommables/mage/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../wow-forever/trinkets/mage/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #f48cba">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-paladin"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_paladin.jpg" alt="" width="30" height="30" loading="lazy"><span>Paladin</span></button>
+        <div class="axc-panel" id="axc-paladin">
+          <p class="axc-head"><span class="ax-mono">Paladin · guides de spécialisation</span><a href="../../../wow-forever/talents/paladin/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/paladin/holy/">
+              <img src="../../../assets/img/spec/paladin-holy.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Sacré</b><small>Soigneur</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/paladin/protection/">
+              <img src="../../../assets/img/spec/paladin-protection.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Protection</b><small>Tank</small></span>
+              <em>N°3<small>927 TPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/paladin/retribution/">
+              <img src="../../../assets/img/spec/paladin-retribution.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Vindicte</b><small>DPS au corps à corps</small></span>
+              <em>N°12<small>1 100 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../wow-forever/consommables/paladin/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../wow-forever/trinkets/paladin/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #ffffff">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-priest"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_priest.jpg" alt="" width="30" height="30" loading="lazy"><span>Prêtre</span></button>
+        <div class="axc-panel" id="axc-priest">
+          <p class="axc-head"><span class="ax-mono">Prêtre · guides de spécialisation</span><a href="../../../wow-forever/talents/priest/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/priest/discipline/">
+              <img src="../../../assets/img/spec/priest-discipline.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Discipline</b><small>Soigneur</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/priest/holy/">
+              <img src="../../../assets/img/spec/priest-holy.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Sacré</b><small>Soigneur</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/priest/shadow/">
+              <img src="../../../assets/img/spec/priest-shadow.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Ombre</b><small>DPS à distance</small></span>
+              <em>N°16<small>1 018 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../wow-forever/consommables/priest/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../wow-forever/trinkets/priest/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #fff468">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-rogue"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_rogue.jpg" alt="" width="30" height="30" loading="lazy"><span>Voleur</span></button>
+        <div class="axc-panel" id="axc-rogue">
+          <p class="axc-head"><span class="ax-mono">Voleur · guides de spécialisation</span><a href="../../../wow-forever/talents/rogue/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/rogue/assassination/">
+              <img src="../../../assets/img/spec/rogue-assassination.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Assassinat</b><small>DPS au corps à corps</small></span>
+              <em>N°3<small>1 204 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/rogue/combat/">
+              <img src="../../../assets/img/spec/rogue-combat.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Combat</b><small>DPS au corps à corps</small></span>
+              <em>N°5<small>1 172 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/rogue/subtlety/">
+              <img src="../../../assets/img/spec/rogue-subtlety.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Finesse</b><small>DPS au corps à corps</small></span>
+              <em class="is-top">N°1<small>1 263 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../wow-forever/consommables/rogue/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../wow-forever/trinkets/rogue/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls is-current" style="--cc: #0070dd">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-shaman"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_shaman.jpg" alt="" width="30" height="30" loading="lazy"><span>Chaman</span></button>
+        <div class="axc-panel" id="axc-shaman">
+          <p class="axc-head"><span class="ax-mono">Chaman · guides de spécialisation</span><a href="../../../wow-forever/talents/shaman/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/shaman/elemental/">
+              <img src="../../../assets/img/spec/shaman-elemental.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Elémentaire</b><small>DPS à distance</small></span>
+              <em>N°19<small>1 011 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/shaman/enhancement/">
+              <img src="../../../assets/img/spec/shaman-enhancement.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Amélioration</b><small>DPS au corps à corps</small></span>
+              <em>N°4<small>1 203 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/shaman/restoration/">
+              <img src="../../../assets/img/spec/shaman-restoration.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Restauration</b><small>Soigneur</small></span>
+              
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../wow-forever/consommables/shaman/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../wow-forever/trinkets/shaman/" aria-current="page"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #8788ee">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-warlock"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_warlock.jpg" alt="" width="30" height="30" loading="lazy"><span>Démoniste</span></button>
+        <div class="axc-panel" id="axc-warlock">
+          <p class="axc-head"><span class="ax-mono">Démoniste · guides de spécialisation</span><a href="../../../wow-forever/talents/warlock/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/warlock/affliction/">
+              <img src="../../../assets/img/spec/warlock-affliction.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Affliction</b><small>DPS à distance</small></span>
+              <em>N°11<small>1 107 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/warlock/demonology/">
+              <img src="../../../assets/img/spec/warlock-demonology.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Démonologie</b><small>DPS à distance</small></span>
+              <em>N°8<small>1 130 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/warlock/destruction/">
+              <img src="../../../assets/img/spec/warlock-destruction.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Destruction</b><small>DPS à distance</small></span>
+              <em>N°13<small>1 080 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../wow-forever/consommables/warlock/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../wow-forever/trinkets/warlock/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #c69b6d">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-warrior"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_warrior.jpg" alt="" width="30" height="30" loading="lazy"><span>Guerrier</span></button>
+        <div class="axc-panel" id="axc-warrior">
+          <p class="axc-head"><span class="ax-mono">Guerrier · guides de spécialisation</span><a href="../../../wow-forever/talents/warrior/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/warrior/arms/">
+              <img src="../../../assets/img/spec/warrior-arms.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Armes</b><small>DPS au corps à corps</small></span>
+              <em>N°15<small>1 041 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/warrior/fury/">
+              <img src="../../../assets/img/spec/warrior-fury.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Fureur</b><small>DPS au corps à corps</small></span>
+              <em>N°7<small>1 143 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../wow-forever/guides/warrior/protection/">
+              <img src="../../../assets/img/spec/warrior-protection.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Protection</b><small>Tank</small></span>
+              <em class="is-top">N°1<small>2 375 TPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../wow-forever/consommables/warrior/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../wow-forever/trinkets/warrior/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+    </ul>
+  </div>
+</nav>
+<div class="page">
+
+<nav class="crumbs" aria-label="Fil d&#39;Ariane"><ol>
+<li><a href="../../../">World of Warcraft: Forever</a></li><li><span aria-current="page">Trinkets Chaman : ce que chacun apporte en DPS</span></li>
+</ol></nav>
+
+
+
+
+<section class="gh-hero" style="--cc: #0070dd">
+  <div class="gh-art" style="background-image: url('../../../assets/img/wow-class/shaman.jpg')"></div><span class="gh-credit">Illustration : © Blizzard Entertainment</span>
+  <div class="gh-in"><div class="gh-main">
+    <div class="fiche-kicker">WoW Forever · Trinkets</div>
+    <h1 class="gh-title">Trinkets Chaman : ce que chacun apporte en DPS</h1>
+    <div class="gh-chips"><span class="gh-chip is-role">Calculé le 20 décembre 2026</span><span class="gh-chip">10 000 combats par mesure</span><a class="gh-chip" href="../../../wow-forever/consommables/shaman/">Consommables Chaman →</a></div>
+    <p class="gh-lede">Choisis ta spécialisation, puis l&#39;origine du bijou (niveau 48 à 60). Chaque ligne donne le DPS gagné avec ce trinket porté seul sur le build n°1 de la spé, en raid, buffs compris.</p>
+  </div></div>
+</section>
+
+<div class="xt" id="xt" style="--cc: #0070dd">
+  <div class="xt-specs" role="group" aria-label="Spécialisation">
+  <a class="xt-spec" href="#elemental" data-spec="elemental" aria-current="true"><img src="../../../assets/img/spec/shaman-elemental.png" alt="" width="44" height="44"><span><b>Elémentaire</b><small>DPS · 1 010 DPS</small></span></a><a class="xt-spec" href="#enhancement" data-spec="enhancement"><img src="../../../assets/img/spec/shaman-enhancement.png" alt="" width="44" height="44"><span><b>Amélioration</b><small>DPS · 1 203 DPS</small></span></a><a class="xt-spec" href="#restoration" data-spec="restoration"><img src="../../../assets/img/spec/shaman-restoration.png" alt="" width="44" height="44"><span><b>Restauration</b><small>Soigneur</small></span></a>
+  </div>
+  
+  <section class="xt-panel is-on" id="elemental" data-panel="elemental">
+    <h2 class="xt-h2">Chaman Elémentaire</h2>
+    
+    <div class="xt-cats" role="group" aria-label="Catégorie">
+      <button type="button" class="xt-catb" data-cat="kit" aria-pressed="true">Tous <small>19</small></button>
+      <button type="button" class="xt-catb" data-cat="raid" aria-pressed="false">Raid <small>1</small></button><button type="button" class="xt-catb" data-cat="dungeon" aria-pressed="false">Donjon <small>7</small></button><button type="button" class="xt-catb" data-cat="quest" aria-pressed="false">Quête <small>6</small></button><button type="button" class="xt-catb" data-cat="craft" aria-pressed="false">Artisanat <small>2</small></button><button type="button" class="xt-catb" data-cat="rep" aria-pressed="false">Réputation <small>1</small></button><button type="button" class="xt-catb" data-cat="vendor" aria-pressed="false">Marchand <small>2</small></button>
+    </div>
+    <div class="xt-group is-on" data-group="kit">
+      <div class="xt-kit">
+        <div class="xt-total"><strong>+29,5</strong><span>DPS · +3,0 %</span></div>
+        <div class="xt-kt"><h3>La meilleure paire</h3><p>Petit dragon en arcanite et Analyseur de faiblesse : ensemble, +29,5 DPS par rapport à deux emplacements vides.</p></div>
+        <div class="xt-pair"><img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_head_dragon_01.jpg" alt="" width="56" height="56"><img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_blizzcon09_graphicscard.jpg" alt="" width="56" height="56"></div>
+      </div>
+      <details class="gs-more"><summary>Les paires testées ensemble</summary><ul class="xt-pairs"><li><span>Petit dragon en arcanite + Analyseur de faiblesse <span class="xt-tag">Porté par le build</span></span><b>+29,5 DPS</b></li><li><span>Analyseur de faiblesse + Petit dragon en arcanite <span class="xt-tag">Porté par le build</span></span><b>+29,5 DPS</b></li><li><span>Petit dragon en arcanite + Royal Seal of Eldre&#39;Thalas</span><b>+28,3 DPS</b></li><li><span>Petit dragon en arcanite + Briarwood Reed</span><b>+26,3 DPS</b></li><li><span>Analyseur de faiblesse + Royal Seal of Eldre&#39;Thalas</span><b>+25,4 DPS</b></li><li><span>Petit dragon en arcanite + Lasso infernal</span><b>+25,0 DPS</b></li></ul></details>
+      
+      <ul class="xt-list"><li class="xt-row is-used" data-cat="craft">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_head_dragon_01.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Petit dragon en arcanite</b> <span class="xt-tag">Porté par le build</span>
+    <p>Utilise: Active votre petit dragon en arcanite qui se bat pour vous pendant 1 min. (1 Heure Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/professions/engineering/">Artisanat : Ingénierie</a> · métier obligatoire pour la porter</p>
+    </div>
+  <div class="xt-v"><strong>+16,2 <small>DPS</small></strong><span class="xt-err">± 0,5 · +1,6 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 100%"></i></i></div>
+</li><li class="xt-row is-used" data-cat="vendor">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_blizzcon09_graphicscard.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Analyseur de faiblesse</b> <span class="xt-tag">Porté par le build</span>
+    <p>Équipé : augmente les dégâts et les soins des sorts et effets magiques de 18 au maximum. · Utilise: Augmente vos chances de coup critique des sorts et attaques de 5 % pendant 20 sec ou jusqu’à ce que vous infligiez un effet critique non périodique. (6 Min Recharge)</p>
+    <p class="xt-src">Marchand · Pix Xizzix (Stranglethorn Vale)</p>
+    </div>
+  <div class="xt-v"><strong>+13,3 <small>DPS</small></strong><span class="xt-err">± 0,5 · +1,3 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 82%"></i></i></div>
+</li><li class="xt-row" data-cat="quest">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_talisman_10.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Royal Seal of Eldre&#39;Thalas</b>
+    <p>Équipé : Augmente les soins et dégâts des sorts de 18 au maximum. Inflige 18 points de dégâts supplémentaires aux démons.</p>
+    <p class="xt-src">Quête · Frost Shock and You (Dire Maul)</p>
+    </div>
+  <div class="xt-v"><strong>+12,1 <small>DPS</small></strong><span class="xt-err">± 0,5 · +1,2 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 74%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_root_02.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Briarwood Reed</b>
+    <p>Équipé : Augmente les dégâts infligés et les soins prodigués par les sorts et effets magiques de 15 au maximum. Cet effet est doublé dans les zones marécageuses. · Équipé : Impossible à traquer.</p>
+    <p class="xt-src">Blackrock Spire · Jed Runewatcher</p>
+    <p class="xt-note">effet non simulé : statistiques seules</p></div>
+  <div class="xt-v"><strong>+10,1 <small>DPS</small></strong><span class="xt-err">± 0,5 · +1,0 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 62%"></i></i></div>
+</li><li class="xt-row" data-cat="quest">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_slow.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Lasso infernal</b>
+    <p>Équipé : augmente les dégâts et les soins des sorts et effets magiques de 8 au maximum. · Utilise: Inflige 504 points de dégâts de feu pendant 12 sec. Les démons et les bêtes sont immobilisés pendant 6 sec. (5 Min Recharge)</p>
+    <p class="xt-src">Quête · Brought to Heel (Blasted Lands)</p>
+    </div>
+  <div class="xt-v"><strong>+9,6 <small>DPS</small></strong><span class="xt-err">± 0,5 · +1,0 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 59%"></i></i></div>
+</li><li class="xt-row" data-cat="quest">
+  <img class="xt-ic q2" src="https://wow.zamimg.com/images/wow/icons/large/inv_stone_03.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q2">Chained Essence of Eranikus</b>
+    <p>Utilise: Crée un nuage de poison dans un rayon de 0 m autour du lanceur ou de la lanceuse. Les adversaires se trouvant à l’intérieur du nuage subissent 140 points de dégâts de nature toutes les 2 s. Inflige 2 fois plus de dégâts aux cibles trolles. Dure 20 sec. (10 Min Recharge)</p>
+    <p class="xt-src">Quête · The Essence of Eranikus (Sunken Temple)</p>
+    </div>
+  <div class="xt-v"><strong>+8,3 <small>DPS</small></strong><span class="xt-err">± 0,5 · +0,8 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 51%"></i></i></div>
+</li><li class="xt-row" data-cat="quest">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_talisman_08.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Eye of the Beast</b>
+    <p>Équipé : Améliore de 1.0 % vos chances d’infliger un coup critique avec vos sorts. · Utilise: Augmente les chances de toucher de vos sorts de 7 % pendant 20 sec. (5 Min Recharge)</p>
+    <p class="xt-src">Quête · For The Horde! (Blackrock Spire) [Horde] ou General Drakkisath&#39;s Demise (Blackrock Spire) [Alliance]</p>
+    </div>
+  <div class="xt-v"><strong>+8,3 <small>DPS</small></strong><span class="xt-err">± 0,5 · +0,8 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 51%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_talisman_09.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Draconic Infused Emblem</b>
+    <p>Équipé : Lorsque vous lancez un sort néfaste, vous avez une chance d’augmenter les dégâts et soins des sorts de nature de 35 au maximum pendant 10 sec. Les dégâts de ce sort sont doublés contre les cibles draconiennes.</p>
+    <p class="xt-src">Blackrock Spire · General Drakkisath</p>
+    </div>
+  <div class="xt-v"><strong>+8,1 <small>DPS</small></strong><span class="xt-err">± 0,5 · +0,8 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 50%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_bag_06.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Zarla&#39;s Snack Pouch</b>
+    <p>Équipé : augmente les dégâts et les soins des sorts et effets magiques de 11 au maximum. · Utilise: Appelle un dragonnet noir pour vous protéger au combat pendant une courte période de temps. (15 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/alcaz-prison/">Prison d&#39;Alcaz</a> · Blazeroar</p>
+    <p class="xt-note">effet non simulé : statistiques seules</p></div>
+  <div class="xt-v"><strong>+7,4 <small>DPS</small></strong><span class="xt-err">± 0,5 · +0,7 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 46%"></i></i></div>
+</li><li class="xt-row" data-cat="quest">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_armorkit_09.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Blackhand&#39;s Breadth</b>
+    <p>Équipé : Augmente de 1.0 % vos chances d’infliger un coup critique avec vos attaques en mêlée et à distance. · Utilise: Vous marquez votre cible, ce qui augmente vos chances de coup critique contre elle de 5 % pendant 20 sec. Cet effet est doublé contre les Orcs et les Ogres. (5 Min Recharge)</p>
+    <p class="xt-src">Quête · For The Horde! (Blackrock Spire) [Horde] ou General Drakkisath&#39;s Demise (Blackrock Spire) [Alliance]</p>
+    </div>
+  <div class="xt-v"><strong>+5,0 <small>DPS</small></strong><span class="xt-err">± 0,5 · +0,5 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 31%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_eye_01.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Bolt&#39;s Charged Eyeball</b>
+    <p>Équipé : Infliger des dégâts a une chance d’infliger 60 points de dégâts de nature à vous-même ou à votre cible actuelle. Inflige 3 fois plus de dégâts aux dinosaures. (Chance d&#39;occurence :15%, 3sec de recharge)</p>
+    <p class="xt-src">The Shaper&#39;s Terrace · Bolt, Vitrix</p>
+    </div>
+  <div class="xt-v"><strong>+5,0 <small>DPS</small></strong><span class="xt-err">± 0,5 · +0,5 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 30%"></i></i></div>
+</li><li class="xt-row" data-cat="vendor">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_enggizmos_36.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Champ de sérénité</b>
+    <p>Équipé : augmente les soins d’un maximum de 21 et les dégâts d’un maximum de 7 pour tous les sorts et effets magiques. · Utilise: Augmente l’esprit de 72 pendant 15 sec. (6 Min Recharge)</p>
+    <p class="xt-src">Marchand · Pix Xizzix (Stranglethorn Vale)</p>
+    </div>
+  <div class="xt-v"><strong>+4,8 <small>DPS</small></strong><span class="xt-err">± 0,5 · +0,5 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 30%"></i></i></div>
+</li><li class="xt-row" data-cat="quest">
+  <img class="xt-ic q2" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_stonetablet_10.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q2">Tablette de recherches de Bien-né</b>
+    <p>Équipé : Quand vous touchez, vous avez des chances d’infliger 69 à 81 points de dégâts des arcanes. Inflige 2 fois plus de dégâts aux Nagas et aux Satyres.</p>
+    <p class="xt-src">Quête · Your Final Reward (Azshara)</p>
+    </div>
+  <div class="xt-v"><strong>+4,3 <small>DPS</small></strong><span class="xt-err">± 0,5 · +0,4 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 26%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_talisman_06.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Second Wind</b>
+    <p>Équipé : augmente les soins d’un maximum de 15 et les dégâts d’un maximum de 5 pour tous les sorts et effets magiques. · Utilise: Rend 63 points de mana toutes les 1 s pendant 10 sec. Cet effet est doublé dans les zones montagneuses. (15 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/blackrock-depths/">Profondeurs de Blackrock</a> · Golem Lord Argelmach</p>
+    </div>
+  <div class="xt-v"><strong>+3,6 <small>DPS</small></strong><span class="xt-err">± 0,5 · +0,4 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 22%"></i></i></div>
+</li><li class="xt-row" data-cat="rep">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_enggizmos_03.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Robot de livraison de Long-Guet</b>
+    <p>Utilise: Marque une cible pour la livraison. Après avoir touché des cibles avec 6 à 8 sorts ou attaques, vous infligez 467 points de dégâts de feu. Le nombre d’attaques ou de sorts requis est divisé par deux dans les zones enneigées. (5 Min Recharge)</p>
+    <p class="xt-src">Réputation : Everlook, Honoré</p>
+    </div>
+  <div class="xt-v"><strong>+3,2 <small>DPS</small></strong><span class="xt-err">± 0,5 · +0,3 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 20%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_gem_pearl_01.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Smolderweb&#39;s Eye</b>
+    <p>Équipé : augmente vos chances de toucher de 1.0%. · Utilise: Dissipe 1 effet de désarmement de la cible alliée. (8 Min Recharge)</p>
+    <p class="xt-src">Blackrock Spire · Mother Smolderweb</p>
+    <p class="xt-note">effet non simulé : statistiques seules</p></div>
+  <div class="xt-v"><strong>+1,5 <small>DPS</small></strong><span class="xt-err">± 0,5 · +0,1 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 9%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_bomb_04.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Cannonball Runner</b>
+    <p>Équipé : augmente vos chances de toucher de 0.5%. · Utilise: Invoque un canon écarlate qui tire sur les cibles et leur inflige 85 à 139 points de dégâts du sacré. Cet effet inflige 2 fois plus de dégâts aux cibles mortes-vivantes. (5 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/stratholme/">Stratholme</a> · Cannon Master Willey</p>
+    </div>
+  <div class="xt-v"><strong>+1,5 <small>DPS</small></strong><span class="xt-err">± 0,5 · +0,1 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 9%"></i></i></div>
+</li><li class="xt-row" data-cat="craft">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_gem_sapphire_01.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Cœur gelé de la montagne</b>
+    <p>Équipé : augmente vos chances de toucher de 0.9%. · Utilise: Augmente les dégâts infligés par les sorts de givre et d’ombre de 29 au maximum pendant 15 sec. Cet effet est doublé dans les zones enneigées. (5 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/professions/enchanting/">Artisanat : Enchantement</a> · métier obligatoire pour la porter</p>
+    </div>
+  <div class="xt-v"><strong>+1,5 <small>DPS</small></strong><span class="xt-err">± 0,5 · +0,1 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 9%"></i></i></div>
+</li><li class="xt-row" data-cat="raid">
+  <img class="xt-ic q4" src="https://wow.zamimg.com/images/wow/icons/large/ability_druid_eclipse.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q4">Prism of Duality</b>
+    <p>Équipé : augmente vos chances de toucher de 1.2%. · Équipé : Les sorts néfastes ont une chance d’infliger 123 à 185 points de dégâts de nature ou de dégâts des arcanes. Inflige 3 fois plus de dégâts aux Elfes. (100ms de recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> · Anara Chillwind</p>
+    <p class="xt-note">effet non simulé : statistiques seules</p></div>
+  <div class="xt-v"><strong>+1,5 <small>DPS</small></strong><span class="xt-err">± 0,5 · +0,1 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 9%"></i></i></div>
+</li></ul>
+    </div>
+    
+    
+  </section>
+  
+  <section class="xt-panel" id="enhancement" data-panel="enhancement">
+    <h2 class="xt-h2">Chaman Amélioration</h2>
+    
+    <div class="xt-cats" role="group" aria-label="Catégorie">
+      <button type="button" class="xt-catb" data-cat="kit" aria-pressed="true">Tous <small>27</small></button>
+      <button type="button" class="xt-catb" data-cat="raid" aria-pressed="false">Raid <small>2</small></button><button type="button" class="xt-catb" data-cat="dungeon" aria-pressed="false">Donjon <small>12</small></button><button type="button" class="xt-catb" data-cat="quest" aria-pressed="false">Quête <small>7</small></button><button type="button" class="xt-catb" data-cat="craft" aria-pressed="false">Artisanat <small>3</small></button><button type="button" class="xt-catb" data-cat="rep" aria-pressed="false">Réputation <small>2</small></button><button type="button" class="xt-catb" data-cat="vendor" aria-pressed="false">Marchand <small>1</small></button>
+    </div>
+    <div class="xt-group is-on" data-group="kit">
+      <div class="xt-kit">
+        <div class="xt-total"><strong>+41,1</strong><span>DPS · +3,5 %</span></div>
+        <div class="xt-kt"><h3>La meilleure paire</h3><p>Petit dragon en arcanite et Heart of Wyrmthalak : ensemble, +41,1 DPS par rapport à deux emplacements vides.</p></div>
+        <div class="xt-pair"><img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_head_dragon_01.jpg" alt="" width="56" height="56"><img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_gem_bloodstone_01.jpg" alt="" width="56" height="56"></div>
+      </div>
+      <details class="gs-more"><summary>Les paires testées ensemble</summary><ul class="xt-pairs"><li><span>Petit dragon en arcanite + Heart of Wyrmthalak</span><b>+41,1 DPS</b></li><li><span>Petit dragon en arcanite + Carte de Sombrelune : Maelström <span class="xt-tag">Porté par le build</span></span><b>+40,7 DPS</b></li><li><span>Carte de Sombrelune : Maelström + Petit dragon en arcanite <span class="xt-tag">Porté par le build</span></span><b>+40,7 DPS</b></li><li><span>Petit dragon en arcanite + Tablette de recherches de Bien-né</span><b>+39,5 DPS</b></li><li><span>Petit dragon en arcanite + Assistant de combat adaptatif</span><b>+38,0 DPS</b></li><li><span>Petit dragon en arcanite + Hand of Justice</span><b>+37,0 DPS</b></li></ul></details>
+      
+      <ul class="xt-list"><li class="xt-row is-used" data-cat="craft">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_head_dragon_01.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Petit dragon en arcanite</b> <span class="xt-tag">Porté par le build</span>
+    <p>Utilise: Active votre petit dragon en arcanite qui se bat pour vous pendant 1 min. (1 Heure Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/professions/engineering/">Artisanat : Ingénierie</a> · métier obligatoire pour la porter</p>
+    </div>
+  <div class="xt-v"><strong>+23,8 <small>DPS</small></strong><span class="xt-err">± 0,9 · +2,0 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 100%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_gem_bloodstone_01.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Heart of Wyrmthalak</b>
+    <p>Équipé : Les attaques en mêlée et à distance ont une chance d’infliger 112 à 168 points de dégâts de feu. Inflige 3 fois plus de dégâts aux cibles orques.</p>
+    <p class="xt-src">Blackrock Spire · Overlord Wyrmthalak</p>
+    </div>
+  <div class="xt-v"><strong>+16,7 <small>DPS</small></strong><span class="xt-err">± 0,9 · +1,4 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 70%"></i></i></div>
+</li><li class="xt-row" data-cat="quest">
+  <img class="xt-ic q2" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_stonetablet_10.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q2">Tablette de recherches de Bien-né</b>
+    <p>Équipé : Quand vous touchez, vous avez des chances d’infliger 69 à 81 points de dégâts des arcanes. Inflige 2 fois plus de dégâts aux Nagas et aux Satyres.</p>
+    <p class="xt-src">Quête · Your Final Reward (Azshara)</p>
+    </div>
+  <div class="xt-v"><strong>+15,9 <small>DPS</small></strong><span class="xt-err">± 0,9 · +1,3 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 67%"></i></i></div>
+</li><li class="xt-row is-used" data-cat="quest">
+  <img class="xt-ic q4" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_ticket_tarot_maelstrom_01.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q4">Carte de Sombrelune : Maelström</b> <span class="xt-tag">Porté par le build</span>
+    <p>Équipé : Vous avez une chance de frapper votre cible en mêlée avec la foudre, ce qui lui inflige 200 à 300 points de dégâts de nature. Inflige 2 fois plus de dégâts aux adversaires aquatiques.</p>
+    <p class="xt-src">Quête · Darkmoon Elementals Deck</p>
+    </div>
+  <div class="xt-v"><strong>+15,7 <small>DPS</small></strong><span class="xt-err">± 0,9 · +1,3 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 66%"></i></i></div>
+</li><li class="xt-row" data-cat="vendor">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_engineering_90_lightningbox.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Assistant de combat adaptatif</b>
+    <p>Équipé : réduit les chances que vos attaques soient esquivées ou parées de 1.1%. · Utilise: Absorbe 450 points de dégâts pendant 15 sec. Si le bouclier expire avant 15 sec, inflige 90 à 110 points de dégâts de nature à l’ensemble des adversaires à portée des attaques en mêlée. (5 Min Recharge)</p>
+    <p class="xt-src">Marchand · Pix Xizzix (Stranglethorn Vale)</p>
+    </div>
+  <div class="xt-v"><strong>+13,7 <small>DPS</small></strong><span class="xt-err">± 0,9 · +1,1 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 58%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_talisman_01.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Hand of Justice</b>
+    <p>Équiper : +12 de puissance d’attaque. · Équipé : Les coups en mêlée vous confèrent 1 % de chances de bénéficier de 1 attaque supplémentaire. Les attaques contre les cibles naines ont 3 fois plus de chances d’activer cet effet. (Chance d&#39;occurence :3%, 2sec de recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/blackrock-depths/">Profondeurs de Blackrock</a> · Emperor Dagran Thaurissan</p>
+    </div>
+  <div class="xt-v"><strong>+13,7 <small>DPS</small></strong><span class="xt-err">± 0,9 · +1,1 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 57%"></i></i></div>
+</li><li class="xt-row" data-cat="quest">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_armorkit_09.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Blackhand&#39;s Breadth</b>
+    <p>Équipé : Augmente de 1.0 % vos chances d’infliger un coup critique avec vos attaques en mêlée et à distance. · Utilise: Vous marquez votre cible, ce qui augmente vos chances de coup critique contre elle de 5 % pendant 20 sec. Cet effet est doublé contre les Orcs et les Ogres. (5 Min Recharge)</p>
+    <p class="xt-src">Quête · For The Horde! (Blackrock Spire) [Horde] ou General Drakkisath&#39;s Demise (Blackrock Spire) [Alliance]</p>
+    </div>
+  <div class="xt-v"><strong>+13,2 <small>DPS</small></strong><span class="xt-err">± 0,9 · +1,1 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 55%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_bomb_04.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Cannonball Runner</b>
+    <p>Équipé : augmente vos chances de toucher de 0.5%. · Utilise: Invoque un canon écarlate qui tire sur les cibles et leur inflige 85 à 139 points de dégâts du sacré. Cet effet inflige 2 fois plus de dégâts aux cibles mortes-vivantes. (5 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/stratholme/">Stratholme</a> · Cannon Master Willey</p>
+    </div>
+  <div class="xt-v"><strong>+10,8 <small>DPS</small></strong><span class="xt-err">± 0,9 · +0,9 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 45%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_bone_01.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Behemoth Bones</b>
+    <p>Équiper : +34 de puissance d’attaque. · Utilise: Briser cet os vous rend 480 à 530 points de vie et rend 480 à 530 points de vie à votre personnage allié le plus proche. (5 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/blackmaw-hold/">Repaire des Noiregueules</a> · Blackmaw Behemoth</p>
+    </div>
+  <div class="xt-v"><strong>+8,0 <small>DPS</small></strong><span class="xt-err">± 0,9 · +0,7 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 34%"></i></i></div>
+</li><li class="xt-row" data-cat="craft">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_gem_sapphire_01.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Cœur gelé de la montagne</b>
+    <p>Équipé : augmente vos chances de toucher de 0.9%. · Utilise: Augmente les dégâts infligés par les sorts de givre et d’ombre de 29 au maximum pendant 15 sec. Cet effet est doublé dans les zones enneigées. (5 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/professions/enchanting/">Artisanat : Enchantement</a> · métier obligatoire pour la porter</p>
+    </div>
+  <div class="xt-v"><strong>+7,4 <small>DPS</small></strong><span class="xt-err">± 0,9 · +0,6 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 31%"></i></i></div>
+</li><li class="xt-row" data-cat="quest">
+  <img class="xt-ic q2" src="https://wow.zamimg.com/images/wow/icons/large/inv_stone_03.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q2">Chained Essence of Eranikus</b>
+    <p>Utilise: Crée un nuage de poison dans un rayon de 0 m autour du lanceur ou de la lanceuse. Les adversaires se trouvant à l’intérieur du nuage subissent 140 points de dégâts de nature toutes les 2 s. Inflige 2 fois plus de dégâts aux cibles trolles. Dure 20 sec. (10 Min Recharge)</p>
+    <p class="xt-src">Quête · The Essence of Eranikus (Sunken Temple)</p>
+    </div>
+  <div class="xt-v"><strong>+7,4 <small>DPS</small></strong><span class="xt-err">± 0,8 · +0,6 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 31%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_gem_pearl_01.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Smolderweb&#39;s Eye</b>
+    <p>Équipé : augmente vos chances de toucher de 1.0%. · Utilise: Dissipe 1 effet de désarmement de la cible alliée. (8 Min Recharge)</p>
+    <p class="xt-src">Blackrock Spire · Mother Smolderweb</p>
+    <p class="xt-note">effet non simulé : statistiques seules</p></div>
+  <div class="xt-v"><strong>+7,2 <small>DPS</small></strong><span class="xt-err">± 0,9 · +0,6 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 30%"></i></i></div>
+</li><li class="xt-row" data-cat="raid">
+  <img class="xt-ic q4" src="https://wow.zamimg.com/images/wow/icons/large/ability_druid_eclipse.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q4">Prism of Duality</b>
+    <p>Équipé : augmente vos chances de toucher de 1.2%. · Équipé : Les sorts néfastes ont une chance d’infliger 123 à 185 points de dégâts de nature ou de dégâts des arcanes. Inflige 3 fois plus de dégâts aux Elfes. (100ms de recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a> · Anara Chillwind</p>
+    <p class="xt-note">effet non simulé : statistiques seules</p></div>
+  <div class="xt-v"><strong>+7,2 <small>DPS</small></strong><span class="xt-err">± 0,9 · +0,6 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 30%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_stone_02.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Counterattack Lodestone</b>
+    <p>Équipé : +30 à la puissance d’attaque. Valeur doublée contre les unités mécaniques. · Utilise: Excite la magnétite pendant 10 sec, amplifiant son attraction magnétique et attirant l’arme du prochain personnage assaillant qui tente de vous attaquer en mêlée, ce qui le désarme pendant 8 sec. (8 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/dire-maul/">Hache-tripes</a> · Tribute</p>
+    <p class="xt-note">effet non simulé : statistiques seules</p></div>
+  <div class="xt-v"><strong>+7,0 <small>DPS</small></strong><span class="xt-err">± 0,8 · +0,6 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 30%"></i></i></div>
+</li><li class="xt-row" data-cat="raid">
+  <img class="xt-ic q4" src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_web.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q4">The Hanging Thread</b>
+    <p>+10 Endurance · Équiper : +30 de puissance d’attaque. · Utilise: Annule le prochain effet de repoussement subi dans les 10 sec, mais vous empêche de sauter tant que l’effet est actif. (3 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a> · Khalith the Dreadspinner</p>
+    <p class="xt-note">effet non simulé : statistiques seules</p></div>
+  <div class="xt-v"><strong>+7,0 <small>DPS</small></strong><span class="xt-err">± 0,8 · +0,6 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 30%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_eye_01.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Bolt&#39;s Charged Eyeball</b>
+    <p>Équipé : Infliger des dégâts a une chance d’infliger 60 points de dégâts de nature à vous-même ou à votre cible actuelle. Inflige 3 fois plus de dégâts aux dinosaures. (Chance d&#39;occurence :15%, 3sec de recharge)</p>
+    <p class="xt-src">The Shaper&#39;s Terrace · Bolt, Vitrix</p>
+    </div>
+  <div class="xt-v"><strong>+7,0 <small>DPS</small></strong><span class="xt-err">± 0,8 · +0,6 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 30%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_pet_boar.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Lucky Shovelnose Tuft</b>
+    <p>+11 Force · +11 Esprit · Utilise: Augmente vos chances d’esquiver de 5 % pendant 15 sec. (5 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/blackmaw-hold/">Repaire des Noiregueules</a> · Bonesnout the Unbroken</p>
+    </div>
+  <div class="xt-v"><strong>+6,1 <small>DPS</small></strong><span class="xt-err">± 0,8 · +0,5 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 26%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_foot_centaur.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Scalding Flamehoof</b>
+    <p>+4 Force · +4 Agilité · +4 Endurance · +4 Intelligence · +4 Esprit · Utilise: Augmente les dégâts de feu subis de 14 % et la vitesse de déplacement de 14 % pendant 20 sec. (5 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/blackmaw-hold/">Repaire des Noiregueules</a> · Varrox Bleakhoof</p>
+    <p class="xt-note">effet non simulé : statistiques seules</p></div>
+  <div class="xt-v"><strong>+5,6 <small>DPS</small></strong><span class="xt-err">± 0,8 · +0,5 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 24%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_stonetablet_04.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Vigilance Charm</b>
+    <p>+10 Force · Utilise: Augmente vos chances d’esquiver de 20 % pendant 20 sec ou jusqu’à ce que vous esquiviez 3 attaques. (6 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/dire-maul/">Hache-tripes</a> · Immol&#39;thar</p>
+    </div>
+  <div class="xt-v"><strong>+5,2 <small>DPS</small></strong><span class="xt-err">± 0,8 · +0,4 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 22%"></i></i></div>
+</li><li class="xt-row" data-cat="quest">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_talisman_08.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Eye of the Beast</b>
+    <p>Équipé : Améliore de 1.0 % vos chances d’infliger un coup critique avec vos sorts. · Utilise: Augmente les chances de toucher de vos sorts de 7 % pendant 20 sec. (5 Min Recharge)</p>
+    <p class="xt-src">Quête · For The Horde! (Blackrock Spire) [Horde] ou General Drakkisath&#39;s Demise (Blackrock Spire) [Alliance]</p>
+    </div>
+  <div class="xt-v"><strong>+4,8 <small>DPS</small></strong><span class="xt-err">± 0,8 · +0,4 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 20%"></i></i></div>
+</li><li class="xt-row" data-cat="quest">
+  <img class="xt-ic q2" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_talisman_09.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q2">Talisman de Thaelemaches</b>
+    <p>Équiper : +18 de puissance d’attaque. · Utilise: Effraie tous les démons à moins de 15 m pendant 6 sec. (5 Min Recharge)</p>
+    <p class="xt-src">Quête · Blind Vengeance (Mount Hyjal)</p>
+    <p class="xt-note">effet non simulé : statistiques seules</p></div>
+  <div class="xt-v"><strong>+4,2 <small>DPS</small></strong><span class="xt-err">± 0,8 · +0,4 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 18%"></i></i></div>
+</li><li class="xt-row" data-cat="craft">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_gem_ruby_01.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Cœur brûlant de la montagne</b>
+    <p>Équiper : +2 de dégâts des armes. · Utilise: Augmente la puissance d’attaque de 55 pendant 15 sec. Cet effet est doublé dans les zones volcaniques. (5 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/professions/enchanting/">Artisanat : Enchantement</a> · métier obligatoire pour la porter</p>
+    </div>
+  <div class="xt-v"><strong>+3,8 <small>DPS</small></strong><span class="xt-err">± 0,8 · +0,3 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 16%"></i></i></div>
+</li><li class="xt-row" data-cat="quest">
+  <img class="xt-ic q2" src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_searingtotem.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q2">Smokey&#39;s Lighter</b>
+    <p>Utilise: Vous allumez le briquet, ce qui inflige 210 points de dégâts de feu aux adversaires dans un cône devant vous. Inflige 2 fois plus de dégâts aux plantes. (1 Min, 30 S Recharge)</p>
+    <p class="xt-src">Quête · The Great Ezra Grimm (Stratholme)</p>
+    </div>
+  <div class="xt-v"><strong>+3,5 <small>DPS</small></strong><span class="xt-err">± 0,8 · +0,3 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 15%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_talisman_09.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Draconic Infused Emblem</b>
+    <p>Équipé : Lorsque vous lancez un sort néfaste, vous avez une chance d’augmenter les dégâts et soins des sorts de nature de 35 au maximum pendant 10 sec. Les dégâts de ce sort sont doublés contre les cibles draconiennes.</p>
+    <p class="xt-src">Blackrock Spire · General Drakkisath</p>
+    </div>
+  <div class="xt-v"><strong>+3,4 <small>DPS</small></strong><span class="xt-err">± 0,9 · +0,3 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 14%"></i></i></div>
+</li><li class="xt-row" data-cat="rep">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_enggizmos_03.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Robot de livraison de Long-Guet</b>
+    <p>Utilise: Marque une cible pour la livraison. Après avoir touché des cibles avec 6 à 8 sorts ou attaques, vous infligez 467 points de dégâts de feu. Le nombre d’attaques ou de sorts requis est divisé par deux dans les zones enneigées. (5 Min Recharge)</p>
+    <p class="xt-src">Réputation : Everlook, Honoré</p>
+    </div>
+  <div class="xt-v"><strong>+3,0 <small>DPS</small></strong><span class="xt-err">± 0,9 · +0,2 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 13%"></i></i></div>
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_qirajicrystal_02.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Flamebreak Talisman</b>
+    <p>Utilise: Augmente votre Agilité de 33 pendant 30 sec. Si un élémentaire se trouve à proximité, vous gagnez encore 33 d’Agilité. (5 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/blackmaw-hold/">Repaire des Noiregueules</a> · Unbound Spirit</p>
+    </div>
+  <div class="xt-v"><strong>+2,8 <small>DPS</small></strong><span class="xt-err">± 0,9 · +0,2 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 12%"></i></i></div>
+</li><li class="xt-row" data-cat="rep">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_enggizmos_16.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Sculpte-chemin de Long-Guet</b>
+    <p>Utilise: Inflige 607 points de dégâts physiques répartis entre un maximum de 4 adversaires. Inflige 2 fois plus de dégâts aux plantes. (5 Min Recharge)</p>
+    <p class="xt-src">Réputation : Everlook, Honoré</p>
+    </div>
+  <div class="xt-v"><strong>+2,4 <small>DPS</small></strong><span class="xt-err">± 0,9 · +0,2 %</span><i class="xt-bar" aria-hidden="true"><i style="width: 10%"></i></i></div>
+</li></ul>
+    </div>
+    
+    
+  </section>
+  
+  <section class="xt-panel" id="restoration" data-panel="restoration">
+    <h2 class="xt-h2">Chaman Restauration</h2>
+    <p class="wow-note">Aucun simulateur ne joue encore un soigneur dans WoW Forever. Cette liste n&#39;est donc pas un classement simulé : elle montre ce que chaque objet donne, trié par puissance des soins.</p>
+    <div class="xt-cats" role="group" aria-label="Catégorie">
+      <button type="button" class="xt-catb" data-cat="kit" aria-pressed="true">Tous <small>15</small></button>
+      <button type="button" class="xt-catb" data-cat="raid" aria-pressed="false">Raid <small>1</small></button><button type="button" class="xt-catb" data-cat="dungeon" aria-pressed="false">Donjon <small>7</small></button><button type="button" class="xt-catb" data-cat="quest" aria-pressed="false">Quête <small>3</small></button><button type="button" class="xt-catb" data-cat="rep" aria-pressed="false">Réputation <small>2</small></button><button type="button" class="xt-catb" data-cat="vendor" aria-pressed="false">Marchand <small>2</small></button>
+    </div>
+    <div class="xt-group is-on" data-group="kit">
+      
+      
+      
+      <ul class="xt-list"><li class="xt-row" data-cat="vendor">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_enggizmos_36.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Champ de sérénité</b>
+    <p>Équipé : augmente les soins d’un maximum de 21 et les dégâts d’un maximum de 7 pour tous les sorts et effets magiques. · Utilise: Augmente l’esprit de 72 pendant 15 sec. (6 Min Recharge)</p>
+    <p class="xt-src">Marchand · Pix Xizzix (Stranglethorn Vale)</p>
+    </div>
+  <div class="xt-v is-heal"><strong>+21 soins</strong></div>
+  
+</li><li class="xt-row" data-cat="quest">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_talisman_10.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Royal Seal of Eldre&#39;Thalas</b>
+    <p>Équipé : Augmente les soins et dégâts des sorts de 18 au maximum. Inflige 18 points de dégâts supplémentaires aux démons.</p>
+    <p class="xt-src">Quête · Frost Shock and You (Dire Maul)</p>
+    </div>
+  <div class="xt-v is-heal"><strong>+18 soins</strong></div>
+  
+</li><li class="xt-row" data-cat="vendor">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_blizzcon09_graphicscard.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Analyseur de faiblesse</b>
+    <p>Équipé : augmente les dégâts et les soins des sorts et effets magiques de 18 au maximum. · Utilise: Augmente vos chances de coup critique des sorts et attaques de 5 % pendant 20 sec ou jusqu’à ce que vous infligiez un effet critique non périodique. (6 Min Recharge)</p>
+    <p class="xt-src">Marchand · Pix Xizzix (Stranglethorn Vale)</p>
+    </div>
+  <div class="xt-v is-heal"><strong>+18 soins</strong></div>
+  
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_talisman_06.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Second Wind</b>
+    <p>Équipé : augmente les soins d’un maximum de 15 et les dégâts d’un maximum de 5 pour tous les sorts et effets magiques. · Utilise: Rend 63 points de mana toutes les 1 s pendant 10 sec. Cet effet est doublé dans les zones montagneuses. (15 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/blackrock-depths/">Profondeurs de Blackrock</a> · Golem Lord Argelmach</p>
+    </div>
+  <div class="xt-v is-heal"><strong>+15 soins</strong></div>
+  
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_root_02.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Briarwood Reed</b>
+    <p>Équipé : Augmente les dégâts infligés et les soins prodigués par les sorts et effets magiques de 15 au maximum. Cet effet est doublé dans les zones marécageuses. · Équipé : Impossible à traquer.</p>
+    <p class="xt-src">Blackrock Spire · Jed Runewatcher</p>
+    </div>
+  <div class="xt-v is-heal"><strong>+15 soins</strong></div>
+  
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_bag_06.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Zarla&#39;s Snack Pouch</b>
+    <p>Équipé : augmente les dégâts et les soins des sorts et effets magiques de 11 au maximum. · Utilise: Appelle un dragonnet noir pour vous protéger au combat pendant une courte période de temps. (15 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/alcaz-prison/">Prison d&#39;Alcaz</a> · Blazeroar</p>
+    </div>
+  <div class="xt-v is-heal"><strong>+11 soins</strong></div>
+  
+</li><li class="xt-row" data-cat="quest">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_slow.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Lasso infernal</b>
+    <p>Équipé : augmente les dégâts et les soins des sorts et effets magiques de 8 au maximum. · Utilise: Inflige 504 points de dégâts de feu pendant 12 sec. Les démons et les bêtes sont immobilisés pendant 6 sec. (5 Min Recharge)</p>
+    <p class="xt-src">Quête · Brought to Heel (Blasted Lands)</p>
+    </div>
+  <div class="xt-v is-heal"><strong>+8 soins</strong></div>
+  
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_amulet_07.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Burst of Knowledge</b>
+    <p>Rend +8 points de mana toutes les 5 secondes. · Utilise: Réduit de 150 le coût en mana de tous vos sorts pendant 10 sec. (6 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/blackrock-depths/">Profondeurs de Blackrock</a> · Ambassador Flamelash</p>
+    </div>
+  <div class="xt-v is-heal"><strong>+8 mana / 5 s</strong></div>
+  
+</li><li class="xt-row" data-cat="raid">
+  <img class="xt-ic q4" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_monsterscales_15.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q4">Shard of the Scale</b>
+    <p>Rend +8 points de mana toutes les 5 secondes. · Équipé : augmente les dégâts des sorts et effets magiques contre les draconiens d’un maximum de 33. · Équipé : Rend 235 points de mana lorsque vous tuez une cible draconienne qui rapporte de l’expérience. Cet effet ne peut pas se produire plus d’une fois toutes les 10 s. (10sec de recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/raids/onyxias-lair/">Repaire d&#39;Onyxia</a> · Onyxia</p>
+    </div>
+  <div class="xt-v is-heal"><strong>+8 mana / 5 s</strong></div>
+  
+</li><li class="xt-row" data-cat="quest">
+  <img class="xt-ic q2" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_gem_diamond_02.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q2">Éclat des Sabots-Fendus</b>
+    <p>Rend +6 points de mana toutes les 5 secondes. · Rend +6 points de vie toutes les 5 secondes. · Équipé : +21 à la puissance d’attaque contre les démons.</p>
+    <p class="xt-src">Quête · Heroes of Old (Blasted Lands)</p>
+    </div>
+  <div class="xt-v is-heal"><strong>+6 mana / 5 s</strong></div>
+  
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_battery_02.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Mindtap Talisman</b>
+    <p>Rend +6 points de mana toutes les 5 secondes. · Utilise: Sape votre esprit, ce qui rend 1250 points de mana en 10 sec, mais réduit l’Intelligence de 60 pendant 2 min. (7 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/dire-maul/">Hache-tripes</a> · Magister Kalendris</p>
+    </div>
+  <div class="xt-v is-heal"><strong>+6 mana / 5 s</strong></div>
+  
+</li><li class="xt-row" data-cat="rep">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_rune_06.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Sceau enrichi</b>
+    <p>+10 Endurance · Équipé : Rend 5 points de mana toutes les 5 s, plus 10 dans les forêts et les prairies.</p>
+    <p class="xt-src">Réputation : Theramore Expeditionary Force, Amical (Alliance)</p>
+    </div>
+  <div class="xt-v is-heal"><strong>+5 mana / 5 s</strong></div>
+  
+</li><li class="xt-row" data-cat="rep">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_rune_06.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Sceau vaudou sombrelance</b>
+    <p>+10 Endurance · Équipé : Rend 5 points de mana toutes les 5 s, plus 10 dans les forêts et les prairies.</p>
+    <p class="xt-src">Réputation : Darkspear Raiders, Amical (Horde)</p>
+    </div>
+  <div class="xt-v is-heal"><strong>+5 mana / 5 s</strong></div>
+  
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_foot_centaur.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Scalding Flamehoof</b>
+    <p>+4 Force · +4 Agilité · +4 Endurance · +4 Intelligence · +4 Esprit · Utilise: Augmente les dégâts de feu subis de 14 % et la vitesse de déplacement de 14 % pendant 20 sec. (5 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/blackmaw-hold/">Repaire des Noiregueules</a> · Varrox Bleakhoof</p>
+    </div>
+  <div class="xt-v is-heal"><strong>+4 Intelligence · +4 Esprit</strong></div>
+  
+</li><li class="xt-row" data-cat="dungeon">
+  <img class="xt-ic q3" src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_pet_boar.jpg" alt="" width="44" height="44" loading="lazy">
+  <div class="xt-tx"><b class="xt-n q3">Lucky Shovelnose Tuft</b>
+    <p>+11 Force · +11 Esprit · Utilise: Augmente vos chances d’esquiver de 5 % pendant 15 sec. (5 Min Recharge)</p>
+    <p class="xt-src"><a href="../../../wow-forever/dungeons/blackmaw-hold/">Repaire des Noiregueules</a> · Bonesnout the Unbroken</p>
+    </div>
+  <div class="xt-v is-heal"><strong>+11 Esprit</strong></div>
+  
+</li></ul>
+    </div>
+    
+    
+  </section>
+  
+</div>
+
+<section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">Comment c&#39;est calculé</h2></div>
+<ul class="gd-list"><li>10 000 combats de 180 secondes par mesure, un seul boss sans type particulier. Les objets qui ne servent que contre les démons, les morts-vivants ou les élémentaires n&#39;affichent donc pas leur bonus.</li><li>Personnage : le build n°1 de la spécialisation dans notre classement (équipement, talents, rotation, buffs de raid). Pour les tanks, le préréglage WoWSims.</li><li>Les deux emplacements sont vides, puis le trinket est porté seul. Les effets à activer sont utilisés dès qu&#39;ils sont prêts. Seuls les trinkets de niveau 48 à 60 qui apportent un gain à la spécialisation sont affichés.</li><li>L&#39;écart entre deux lignes ne veut rien dire s&#39;il est plus petit que la marge d&#39;erreur indiquée (±).</li><li>Moteur de simulation : <a href="https://github.com/wowsims/forever" rel="noopener" target="_blank">WoWSims Forever</a> (licence MIT).</li></ul>
+</section>
+
+<section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">Questions fréquentes</h2></div>
+<details class="fq-item"><summary>Quel est le meilleur trinket pour un Chaman Elémentaire ?</summary><p>Petit dragon en arcanite (+16,2 DPS), Analyseur de faiblesse (+13,3 DPS), Royal Seal of Eldre&#39;Thalas (+12,1 DPS). La meilleure paire mesurée est Petit dragon en arcanite avec Analyseur de faiblesse : +29,5 DPS.</p></details><details class="fq-item"><summary>Quel est le meilleur trinket pour un Chaman Amélioration ?</summary><p>Petit dragon en arcanite (+23,8 DPS), Heart of Wyrmthalak (+16,7 DPS), Tablette de recherches de Bien-né (+15,9 DPS). La meilleure paire mesurée est Petit dragon en arcanite avec Heart of Wyrmthalak : +41,1 DPS.</p></details>
+</section>
+
+<section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">À voir aussi</h2></div>
+<div class="gh-chips">
+  <a class="gh-chip" href="../../../wow-forever/consommables/shaman/">Consommables Chaman</a>
+  <a class="gh-chip" href="../../../wow-forever/guides/shaman/elemental/">Guide Elémentaire</a><a class="gh-chip" href="../../../wow-forever/guides/shaman/enhancement/">Guide Amélioration</a><a class="gh-chip" href="../../../wow-forever/guides/shaman/restoration/">Guide Restauration</a>
+  <a class="gh-chip" href="../../../wow-forever/tier-list/">Tier list</a>
+  <a class="gh-chip" href="../../../wow-forever/simulateur-dps/">Simulateur DPS</a>
+</div>
+<h3 class="gs-sub">Les autres classes</h3>
+<div class="gh-chips"><a class="gh-chip" href="../../../wow-forever/trinkets/druid/">Druide</a><a class="gh-chip" href="../../../wow-forever/trinkets/hunter/">Chasseur</a><a class="gh-chip" href="../../../wow-forever/trinkets/mage/">Mage</a><a class="gh-chip" href="../../../wow-forever/trinkets/paladin/">Paladin</a><a class="gh-chip" href="../../../wow-forever/trinkets/priest/">Prêtre</a><a class="gh-chip" href="../../../wow-forever/trinkets/rogue/">Voleur</a><a class="gh-chip" href="../../../wow-forever/trinkets/warlock/">Démoniste</a><a class="gh-chip" href="../../../wow-forever/trinkets/warrior/">Guerrier</a></div>
+</section>
+<p class="wow-note">World of Warcraft, Warcraft et Blizzard Entertainment sont des marques de Blizzard Entertainment, Inc. BrokenMeta.gg est un site indépendant : il n&#39;est ni affilié à Blizzard, ni approuvé ou sponsorisé par elle.</p>
+<script src="../../../assets/js/wow-extras.js?v=ee6adee05e" defer></script>
+
+</div>
+<footer>
+  <div class="footer-top">
+    <nav class="footer-nav">
+      <a href="../../../wow-forever/">WoW: Forever</a>
+      <a href="../../../league/">League of Legends</a>
+      <a href="../../../tft/">Compo List</a>
+      <a href="../../../champions/">Champion List</a>
+      <a href="../../../glossaire/">Glossaire</a>
+      <a href="../../../patch-notes/">Patch Notes</a>
+
+
+      <a href="../../../team-builder/">Team Builder</a>
+      <a href="../../../discord/">Alertes Discord</a>
+      <a href="../../../methodologie/">Méthodologie</a>
+      <a href="../../../confidentialite/">Confidentialité</a>
+      <a href="../../../cgu/">CGU</a>
+      <a href="../../../a-propos/">À propos</a>
+      <a href="../../../contact/">Contact</a>
+      <a href="../../../mentions-legales/">Mentions légales</a>
+      <a href="../../../confidentialite/#cookies" data-bm-consent>Gérer les cookies</a>
+      <a href="../../../sitemap.xml">sitemap</a>
+    </nav>
+    <span class="footer-generated">Généré le 2026-12-07 · Set TFTSet19</span>
+  </div>
+  <p class="footer-disclaimer">World of Warcraft, Warcraft et Blizzard Entertainment sont des marques de Blizzard Entertainment, Inc. BrokenMeta.gg est un site indépendant : il n&#39;est ni affilié à Blizzard, ni approuvé ou sponsorisé par elle.</p>
+</footer>
+<div id="tooltip" data-visible="false"></div>
+
+<script src="../../../assets/js/bm-bnet.js?v=087b02143f" defer></script>
+
+<script src="../../../assets/js/bm-arcane.js?v=14b02df57d" defer></script>
+<script src="../../../assets/js/bm-tft.js?v=ce89648e8e" defer></script>
+<script>
+/* Menus déroulants (<details class="nav-dropdown">) : un seul ouvert à la fois, fermeture au clic ailleurs et à Échap. */
+(function () {
+  var menus = document.querySelectorAll('.nav-dropdown');
+  if (!menus.length) return;
+  function closeAll(except) { menus.forEach(function (m) { if (m !== except) m.removeAttribute('open'); }); }
+  menus.forEach(function (m) {
+    m.addEventListener('toggle', function () { if (m.open) closeAll(m); });
+  });
+  document.addEventListener('click', function (e) {
+    var inside = e.target.closest && e.target.closest('.nav-dropdown');
+    closeAll(inside);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var open = document.querySelector('.nav-dropdown[open] summary');
+      closeAll(null);
+      if (open) open.focus();
+    }
+  });
+})();
+</script>
+<script>window.BM_ROOT = "../../../";</script>
+<script src="../../../assets/js/copy-comp.js?v=82e1b1d0f4" defer></script>
+<script src="../../../assets/js/champ-icons.js?v=82e1b1d0f4" defer></script>
+<script src="../../../assets/js/site-search.js?v=82e1b1d0f4" defer></script>
+<script src="../../../assets/js/favorites.js?v=82e1b1d0f4" defer></script>
+<script src="../../../assets/js/consent.js?v=bd19999519" defer></script>
+
+<script>
+  // sw.js sits at the site root (see build_site.py) regardless of the
+  // current page's own depth, so it's registered with an absolute path
+  // rather than the relative "root" prefix every other asset link uses.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+</script>
+</body>
+</html>
