@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Logo BrokenMeta : tornade en lames</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a0719;color:#cfc8ea;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:40px 24px 64px}
+h1{color:#fff;font-size:26px;margin:0 0 28px;font-weight:600}
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+figure{margin:0;grid-column:span 6;background:#100b26;border:1px solid #2a2150;border-radius:10px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:220px}
+figure.w{grid-column:span 12}figure.t{grid-column:span 4}
+figure.l{background:#f6f5fb;color:#4a4370}
+.c{flex:1;display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap}
+figcaption{font-size:14px}
+img{display:block;max-width:100%}
+button{background:#5ef2ff;color:#100b26;border:0;border-radius:6px;padding:8px 14px;font:600 14px "Segoe UI",sans-serif;cursor:pointer}
+.bar{display:flex;align-items:center;gap:14px;border-bottom:1px solid #2a2150;padding-bottom:16px;width:100%}
+.tab{display:flex;align-items:center;gap:10px;border-radius:8px 8px 0 0;padding:9px 14px;font-size:13px}
+@media(max-width:760px){figure,figure.t{grid-column:span 12}}
+</style></head><body><main>
+<h1>Logo BrokenMeta : tornade en lames</h1>
+<div class="g">
+<figure><div class="c"><img src="symbole-fond-sombre.svg" width="250" alt="Symbole sur fond sombre"></div><figcaption>Symbole, fond sombre</figcaption></figure>
+<figure class="l"><div class="c"><img src="symbole-fond-clair.svg" width="250" alt="Symbole sur fond clair"></div><figcaption>Symbole, fond clair</figcaption></figure>
+<figure class="w"><div class="c"><img src="logo-nom-fond-sombre.svg" width="760" alt="BrokenMeta.gg"></div><figcaption>Logo avec le nom, dans la police du site</figcaption></figure>
+<figure class="t"><div class="c"><img src="photo-profil.svg" width="170" style="border-radius:50%;border:1px solid #4a3f80" alt="Photo de profil"></div><figcaption>Photo de profil, recadrée en rond</figcaption></figure>
+<figure class="t"><div class="c"><img src="icone-application.svg" width="150" style="border-radius:34px;border:1px solid #4a3f80" alt="Icône d'application"></div><figcaption>Icône sur l'écran du téléphone</figcaption></figure>
+<figure class="t"><div class="c"><img id="an" src="symbole-anime.svg" width="215" alt="Symbole animé"></div><figcaption style="display:flex;justify-content:space-between;align-items:center">Version animée <button onclick="an.src='symbole-anime.svg?'+Date.now()">Rejouer</button></figcaption></figure>
+<figure><div class="c"><span class="tab" style="background:#2b2738;color:#fff"><img src="icone-onglet-16.png" width="16" height="16" alt="">Tier list DPS WoW</span><img src="icone-onglet-32.png" width="32" height="32" alt=""><img src="icone-onglet-48.png" width="48" height="48" alt=""></div><figcaption>Icône d'onglet simplifiée : 16, 32 et 48 pixels, taille réelle</figcaption></figure>
+<figure><div class="c"><div style="display:grid;gap:22px;justify-items:start"><span><small>Aujourd'hui</small><br><img src="../../site_build/dist/assets/img/logo-mark.svg" width="60" alt="Logo actuel"></span></div><div style="display:grid;gap:22px"><span><small>Proposition</small><br><img src="symbole-fond-sombre.svg" width="60" alt="Nouveau logo"></span></div></div><figcaption>Comparaison à la même taille</figcaption></figure>
+<figure class="l"><div class="c"><img src="logo-nom-fond-clair.svg" width="420" alt="BrokenMeta.gg"></div><figcaption>Logo avec le nom, fond clair</figcaption></figure>
+<figure><div class="c" style="gap:48px"><img src="symbole-blanc.svg" width="110" alt="Symbole blanc"><span style="background:#fff;border-radius:8px;padding:12px"><img src="symbole-noir.svg" width="86" alt="Symbole noir"></span></div><figcaption>Une seule couleur : blanc ou noir</figcaption></figure>
+</div></main></body></html>

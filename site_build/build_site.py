@@ -10090,41 +10090,22 @@ def main() -> None:
     for _pcss in (ROOT / "css").glob("*.css"):         # per-page stylesheets (the transmog simulator): not part of style.css, so editing one re-versions only its page
         shutil.copy(_pcss, DIST / "assets" / "css" / _pcss.name)
 
-    # Real brand assets (PROJECT/logo/) -- the "coupon icon" mark
-    # (logo/couponicone clair|sombre carre.svg) replaced the old sword as
-    # THE brand logo everywhere, each variant picked for the background it
-    # actually sits on:
-    # - logo-mark.svg: the CLAIR (white) variant, in the header next to the
-    #   wordmark on the site's own dark top bar -- the site is always dark,
-    #   never adapts to a light host theme, so no need for a switching copy
-    #   here.
-    # - favicon.svg: both variants merged into one file (favicon-auto.svg)
-    #   with prefers-color-scheme picking sombre (navy) by default and
-    #   clair (white) when the browser/OS is in dark mode -- modern
-    #   browsers apply that media query inside an SVG favicon, so the tab
-    #   icon adapts on its own in both directions from one file.
-    # - favicon-google.png: Google Search does NOT support SVG favicons and
-    #   does not re-render per visitor's own theme -- it crawls and caches
-    #   one static image. Sourced from the SOMBRE (navy) variant since a
-    #   SERP is normally a light background; rasterized once via
-    #   rasterize_favicon.py (Cairo/rsvg isn't installed locally, so that
-    #   script renders through a headless canvas instead -- see its
-    #   comment) rather than at every build.
+    # Brand assets: the "tornade en lames" logo (2026-12-21), every file made by logo/tornade-lames/generer.py.
+    # - logo-mark.svg: white and cyan, in the header (the site is always dark).
+    # - favicon.svg: simplified shapes, dark or white with the browser's theme (prefers-color-scheme).
+    # - favicon-google.png: Google Search does not support SVG favicons and shows one static image to everybody: the mark on its dark square.
     LOGO_DIR = PROJECT / "logo"
     (DIST / "assets" / "img").mkdir(parents=True, exist_ok=True)
-    shutil.copy(LOGO_DIR / "couponicone clair carre.svg", DIST / "assets" / "img" / "logo-mark.svg")
-    shutil.copy(LOGO_DIR / "favicon-auto.svg", DIST / "favicon.svg")
-    shutil.copy(LOGO_DIR / "favicon_google_only.png", DIST / "favicon-google.png")
+    shutil.copy(LOGO_DIR / "tornade-lames" / "symbole-fond-sombre.svg", DIST / "assets" / "img" / "logo-mark.svg")
+    shutil.copy(LOGO_DIR / "tornade-lames" / "icone-onglet.svg", DIST / "favicon.svg")
+    shutil.copy(LOGO_DIR / "tornade-lames" / "icone-google-512.png", DIST / "favicon-google.png")
 
-    # PWA: installable "Add to Home Screen" support. icon-192/512.png reuse
-    # the same circular badge as the favicon (logo_google_512.png -- see
-    # above); icon-192.png is a pre-resized copy (pwa_icon_192.png) rather
-    # than letting the browser downscale the 512 on the fly. manifest.webmanifest
+    # PWA: installable "Add to Home Screen" support. manifest.webmanifest
     # and sw.js live at the DIST root (not under a lang prefix) since a
     # service worker's scope is its own directory -- putting it at root
     # covers the whole site, FR and /en/ alike, with one registration.
-    shutil.copy(LOGO_DIR / "pwa_icon_192.png", DIST / "assets" / "img" / "icon-192.png")
-    shutil.copy(LOGO_DIR / "logo_google_512.png", DIST / "assets" / "img" / "icon-512.png")
+    shutil.copy(LOGO_DIR / "tornade-lames" / "icone-192.png", DIST / "assets" / "img" / "icon-192.png")
+    shutil.copy(LOGO_DIR / "tornade-lames" / "icone-512.png", DIST / "assets" / "img" / "icon-512.png")
     # Game-switcher icons (topbar .game-toggle, 2026-09-30/10-02): all three are the user's own
     # provided art -- the official "World of Warcraft: Forever" badge (kept whole, shown a bit
     # taller than the two crests), and the TFT / LoL crests cropped to clean squares.
@@ -10156,8 +10137,8 @@ def main() -> None:
         "background_color": "#100b26",
         "theme_color": "#100b26",
         "icons": [
-            {"src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-            {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "/assets/img/icon-192.png?v=2", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "/assets/img/icon-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any"},
         ],
     }
     (DIST / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")

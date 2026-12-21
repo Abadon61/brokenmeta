@@ -68,7 +68,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      both FR and /en/ pages. -->
 <link rel="manifest" href="{{ root }}manifest.webmanifest">
 <meta name="theme-color" content="#100b26">
-<link rel="apple-touch-icon" href="{{ root }}assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="{{ root }}assets/img/icon-192.png?v={{ css_v }}">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Afacad+Flux:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
@@ -88,7 +88,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <div class="topbar">
-  <a class="wordmark" href="{{ root or './' }}" style="text-decoration:none"><img class="wordmark-logo" src="{{ root }}assets/img/logo-mark.svg" alt="BrokenMeta.gg" width="30" height="30" loading="eager"><span class="broken">Broken</span><span class="meta">Meta</span><span class="gg">.gg</span></a>
+  <a class="wordmark" href="{{ root or './' }}" style="text-decoration:none"><img class="wordmark-logo" src="{{ root }}assets/img/logo-mark.svg?v={{ css_v }}" alt="BrokenMeta.gg" width="30" height="30" loading="eager"><span class="broken">Broken</span><span class="meta">Meta</span><span class="gg">.gg</span></a>
   <div class="game-toggle" role="group" aria-label="{{ t(lang, 'nav_games') }}">
     <a class="game-toggle-btn" href="{{ root or './' }}"{% if active_nav == 'wow' %} data-active="true"{% endif %} title="WoW: Forever"><img class="game-toggle-icon game-toggle-icon--wow" src="{{ root }}assets/img/game-wow-forever.png" alt="WoW: Forever" width="37" height="30" loading="eager"><span class="game-toggle-label">WoW: Forever</span></a>
     <a class="game-toggle-btn" href="{{ root }}tft/"{% if active_nav not in ('league', 'wow') %} data-active="true"{% endif %} title="Teamfight Tactics"><img class="game-toggle-icon" src="{{ root }}assets/img/game-tft.png" alt="Teamfight Tactics" width="24" height="24" loading="eager"><span class="game-toggle-label">TFT</span></a>
