@@ -108,7 +108,7 @@ var ART = '/site_build/dist/wow-forever/actualites/meilleurs-objets-bis-wow-fore
 var SLIDE = +(new URLSearchParams(location.search).get('s') || 1);
 var NAMES = ['01-couverture', '02-top-10', '03-specs-11-a-20', '04-sources'];
 document.getElementById('card').dataset.filename = 'carrousel-bis-wow-forever-' + NAMES[SLIDE - 1];
-var BRAND = '<div class="brand"><img src="../logo/couponicone-clair-carre.png" alt=""><span class="wm"><span class="b1">Broken</span><span class="b2">Meta</span><span class="b3">.gg</span></span></div>';
+var BRAND = '<div class="brand"><img src="../logo/tornade-lames/symbole-fond-sombre-1024.png" alt=""><span class="wm"><span class="b1">Broken</span><span class="b2">Meta</span><span class="b3">.gg</span></span></div>';
 function hud(right) { return '<div class="hud"><span><b>BIS-SCAN</b> // WOW: FOREVER</span><span>' + right + '</span></div>'; }
 function foot(txt) { return '<div class="foot">' + BRAND + '<span class="swipe">' + txt + '</span></div>'; }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
