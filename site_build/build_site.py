@@ -10150,6 +10150,7 @@ def main() -> None:
     # existed at all, so links posted on Discord/Twitter/Reddit -- where
     # this community actually lives -- unfurled as bare text).
     shutil.copy(LOGO_DIR / "og-image.png", DIST / "assets" / "img" / "og-image.png")
+    shutil.copy(LOGO_DIR / "og-image-en.png", DIST / "assets" / "img" / "og-image-en.png")
 
     # ---- Custom 404 page (site-audit finding, 2026-09-09) -- a single
     # top-level dist/404.html, not run through render() (which always

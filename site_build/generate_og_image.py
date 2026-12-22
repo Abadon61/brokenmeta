@@ -1,133 +1,64 @@
-"""One-off generator for the sitewide social-share image (og:image /
-twitter:image) -- see base.html. Not part of build_site.py's per-build
-pipeline: the output is a static PNG committed to logo/og-image.png, same
-as the other hand-placed brand assets there (couponicone clair/sombre
-carre.svg, favicon-auto.svg). Re-run this manually only when the brand or
-the headline numbers change enough to be worth a refresh -- this file
-still bakes in the OLD sword mark and hasn't been regenerated yet.
+"""Sitewide social-share image (og:image / twitter:image of base.html), French and English, 1200 x 630.
+New logo "tornade en lames" (2026-12-21). Not part of the build: run it by hand when the brand or the headline changes.
+Drawn as an HTML page with the site's own fonts and colors, captured by Edge in headless mode.
 
-Run: py site_build/generate_og_image.py
+Run: py site_build/generate_og_image.py   -> logo/og-image.png, logo/og-image-en.png
 """
-from __future__ import annotations
-
+import subprocess, tempfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
-
 ROOT = Path(__file__).resolve().parent
-PROJECT = ROOT.parent
+LOGO = ROOT.parent / "logo"
 FONTS = ROOT / "assets_src" / "fonts"
-OUT = PROJECT / "logo" / "og-image.png"
+EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
 
-W, H = 1200, 630
-
-# Same palette as style_base.css's :root -- kept in sync by hand (this
-# script runs standalone, not through Jinja/build_site.py's token setup).
-BG = (11, 2, 33)
-MAGENTA = (255, 45, 149)
-CYAN = (5, 217, 232)
-GOLD = (255, 194, 60)
-TEAL = (45, 230, 196)
-GRAY = (154, 143, 196)
-CREAM = (243, 238, 255)
-TEXT_DIM = (183, 169, 224)
-TEXT_FAINT = (111, 95, 168)
-RED = (255, 56, 100)
+TX = {
+    "fr": {"eyebrow": "World of Warcraft: Forever · niveau 60", "h": "Tier list, guides et<br>simulateur DPS", "accent": "Calculé, pas deviné.",
+           "chips": ["Moteur WoWSims", "20 spés DPS simulées", "Raids et T1 inclus"]},
+    "en": {"eyebrow": "World of Warcraft: Forever · level 60", "h": "Tier list, guides and<br>DPS simulator", "accent": "Computed, not guessed.",
+           "chips": ["WoWSims engine", "20 DPS specs simulated", "Raids and tier 1 included"]},
+}
 
 
-def lerp(a: tuple, b: tuple, t: float) -> tuple:
-    return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
+def page(t):
+    mark = (LOGO / "tornade-lames" / "symbole-fond-sombre.svg").read_text(encoding="utf-8")
+    big = mark.replace("<svg ", '<svg class="big" ', 1)
+    small = mark.replace("<svg ", '<svg class="sm" ', 1)
+    chips = "".join(f"<li>{c}</li>" for c in t["chips"])
+    return f"""<!doctype html><meta charset="utf-8"><style>
+@font-face{{font-family:Cal;src:url("{(FONTS / 'CalSans-Regular.ttf').as_uri()}")}}
+@font-face{{font-family:Mono;src:url("{(FONTS / 'SpaceMono-Regular.ttf').as_uri()}")}}
+html,body{{margin:0}}
+.c{{position:relative;width:1200px;height:630px;overflow:hidden;background:#100b26;color:#f3f0ff;font-family:Cal,sans-serif}}
+.c:before{{content:"";position:absolute;inset:0;background:radial-gradient(620px 420px at 930px 330px,rgba(94,242,255,.13),transparent 70%),radial-gradient(500px 300px at 120px 640px,rgba(141,132,184,.16),transparent 70%)}}
+.grid{{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.4px);background-size:26px 26px}}
+.big{{position:absolute;right:58px;top:96px;width:430px;height:430px}}
+.ring{{position:absolute;right:20px;top:58px;width:506px;height:506px;border-radius:50%;border:1px dashed rgba(94,242,255,.25)}}
+.brand{{position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:14px;font-size:34px;letter-spacing:-.01em}}
+.brand .sm{{width:44px;height:44px}}.brand i{{font-style:normal;color:#8d84b8}}
+.eb{{position:absolute;left:72px;top:196px;font:20px Mono,monospace;letter-spacing:.08em;text-transform:uppercase;color:#5ef2ff}}
+h1{{position:absolute;left:68px;top:226px;margin:0;font-weight:400;font-size:70px;line-height:1.04;letter-spacing:-.02em}}
+.ac{{position:absolute;left:72px;top:394px;font-size:34px;color:#a8f8ff}}
+ul{{position:absolute;left:72px;bottom:62px;margin:0;padding:0;list-style:none;display:flex;gap:12px;font:19px Mono,monospace;color:#cfc8ea}}
+li{{border:1px solid rgba(94,242,255,.35);border-radius:6px;padding:9px 14px;background:rgba(16,11,38,.7)}}
+.k{{position:absolute;width:34px;height:34px;border-color:#5ef2ff;border-style:solid;border-width:0}}
+</style><div class="c"><div class="grid"></div><div class="ring"></div>{big}
+<div class="brand">{small}<span>BrokenMeta<i>.gg</i></span></div>
+<div class="eb">{t['eyebrow']}</div><h1>{t['h']}</h1><div class="ac">{t['accent']}</div><ul>{chips}</ul>
+<span class="k" style="left:24px;top:24px;border-left-width:3px;border-top-width:3px"></span><span class="k" style="right:24px;top:24px;border-right-width:3px;border-top-width:3px"></span>
+<span class="k" style="left:24px;bottom:24px;border-left-width:3px;border-bottom-width:3px"></span><span class="k" style="right:24px;bottom:24px;border-right-width:3px;border-bottom-width:3px"></span>
+</div>"""
 
 
-def main() -> None:
-    img = Image.new("RGB", (W, H), BG)
-
-    # ---- Background: soft magenta glow top-center + faint cyan scanlines,
-    # same idea as body's background in style_base.css. ----
-    glow = Image.new("RGB", (W, H), BG)
-    gd = ImageDraw.Draw(glow)
-    cx, cy = W * 0.5, -40
-    max_r = 720
-    for r in range(max_r, 0, -4):
-        t = 1 - (r / max_r)
-        alpha = t * t * 0.55
-        color = lerp(BG, MAGENTA, alpha)
-        gd.ellipse([cx - r, cy - r * 0.55, cx + r, cy + r * 0.55], fill=color)
-    img = Image.blend(img, glow, 1.0)
-    draw = ImageDraw.Draw(img)
-    for y in range(0, H, 26):
-        draw.line([(0, y), (W, y)], fill=lerp(BG, CYAN, 0.05), width=1)
-
-    # ---- Corner brackets, same motif as .corner on every comp-row card ----
-    def bracket(x: int, y: int, dx: int, dy: int, size: int = 34, w: int = 3) -> None:
-        draw.line([(x, y), (x + dx * size, y)], fill=CYAN, width=w)
-        draw.line([(x, y), (x, y + dy * size)], fill=CYAN, width=w)
-
-    m = 28
-    bracket(m, m, 1, 1)
-    bracket(W - m, m, -1, 1)
-    bracket(m, H - m, 1, -1)
-    bracket(W - m, H - m, -1, -1)
-
-    # ---- Fonts ----
-    cal_sans_72 = ImageFont.truetype(str(FONTS / "CalSans-Regular.ttf"), 72)
-    cal_sans_48 = ImageFont.truetype(str(FONTS / "CalSans-Regular.ttf"), 46)
-    mono_28 = ImageFont.truetype(str(FONTS / "SpaceMono-Regular.ttf"), 26)
-    mono_22b = ImageFont.truetype(str(FONTS / "SpaceMono-Bold.ttf"), 22)
-
-    left = 96
-    y = 150
-
-    # ---- Wordmark: "Broken" (cream) + "Meta" (magenta->cyan gradient) +
-    # ".gg" (faint mono) -- exact same color split as .wordmark in
-    # style_base.css. ----
-    w_broken = draw.textlength("Broken", font=cal_sans_72)
-    w_meta = draw.textlength("Meta", font=cal_sans_72)
-    draw.text((left, y), "Broken", font=cal_sans_72, fill=CREAM)
-
-    meta_x = left + w_broken
-    meta_grad = Image.new("RGB", (round(w_meta) + 4, 90), BG)
-    mgd = ImageDraw.Draw(meta_grad)
-    for i in range(mgd.im.size[0]):
-        t = i / max(1, mgd.im.size[0] - 1)
-        mgd.line([(i, 0), (i, 90)], fill=lerp(MAGENTA, CYAN, t))
-    mask = Image.new("L", meta_grad.size, 0)
-    ImageDraw.Draw(mask).text((0, -6), "Meta", font=cal_sans_72, fill=255)
-    img.paste(meta_grad, (round(meta_x), y - 6), mask)
-
-    gg_x = meta_x + w_meta + 6
-    draw.text((gg_x, y + 30), ".gg", font=mono_22b, fill=TEXT_FAINT)
-
-    # ---- Tagline ----
-    y2 = y + 110
-    draw.text((left, y2), "TFT SET 18", font=cal_sans_48, fill=CYAN)
-    w_tft = draw.textlength("TFT SET 18 ", font=cal_sans_48)
-    draw.text((left + w_tft, y2), "TIER LIST", font=cal_sans_48, fill=CREAM)
-
-    # ---- Divider ----
-    y3 = y2 + 78
-    draw.line([(left, y3), (left + 420, y3)], fill=TEXT_FAINT, width=2)
-
-    # ---- Subtitle: real numbers, no invented stats ----
-    y4 = y3 + 26
-    draw.text((left, y4), "184 compositions réelles  ·  25 618 parties classées", font=mono_28, fill=TEXT_DIM)
-    draw.text((left, y4 + 40), "Données Riot Match-V1 officielles, aucune stat inventée", font=mono_28, fill=TEXT_FAINT)
-
-    # ---- Decorative tier-badge chips (S/A/B/C), same colors as the real
-    # tier badges -- a little visual anchor to what the site actually is. ----
-    chip_y = y4 + 108
-    chip_w, chip_h, gap = 64, 64, 14
-    chips = [("S", RED), ("A", GOLD), ("B", TEAL), ("C", GRAY)]
-    cx0 = left
-    for label, color in chips:
-        draw.rectangle([cx0, chip_y, cx0 + chip_w, chip_y + chip_h], fill=color)
-        tw = draw.textlength(label, font=cal_sans_48)
-        draw.text((cx0 + chip_w / 2 - tw / 2, chip_y + 6), label, font=cal_sans_48, fill=BG)
-        cx0 += chip_w + gap
-
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    img.save(OUT, "PNG", optimize=True)
-    print(f"Wrote {OUT} ({OUT.stat().st_size / 1024:.0f} KB)")
+def main():
+    for lang, t in TX.items():
+        out = LOGO / ("og-image.png" if lang == "fr" else "og-image-en.png")
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+            f = Path(d) / "og.html"
+            f.write_text(page(t), encoding="utf-8")
+            subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", f"--user-data-dir={d}/u", "--force-device-scale-factor=1",
+                            "--window-size=1200,630", "--virtual-time-budget=3000", f"--screenshot={out}", f.as_uri()], check=True, capture_output=True, timeout=60)
+        print(out, out.stat().st_size // 1024, "KB")
 
 
 if __name__ == "__main__":
