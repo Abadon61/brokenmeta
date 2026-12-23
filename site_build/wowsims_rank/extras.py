@@ -15,6 +15,7 @@ DATA = PROJECT / "data"
 CLONE = Path(os.environ.get("WOWSIMS_DIR", PROJECT.parent / "wowsims-forever"))
 ap = argparse.ArgumentParser()
 ap.add_argument("--only"); ap.add_argument("--spec"); ap.add_argument("--iterations", type=int, default=10000); ap.add_argument("--screen", type=int, default=3000)
+ap.add_argument("--items", help="comma-separated consumable ids: re-measure only these, keep the other rows of the spec (2026-12-23)")
 a = ap.parse_args()
 sys.argv = sys.argv[:1]
 import types              # noqa: E402
@@ -192,6 +193,8 @@ def consumables(spec, q):
     cls, k = spec.split("_")[0], player(q)["consumables"]
     used = set(ids_of(k))
     cs = candidates(cls, used)
+    if a.items:
+        keep = {int(x) for x in a.items.split(",")}; cs = [c for c in cs if c["id"] in keep]
     bare = copy.deepcopy(q); player(bare)["consumables"] = {}
     hands = cls == "rogue"        # rogues: each poison measured on one hand, the other keeps the build's poison
     ps = [pair(q, c) if not (hands and C[c["id"]].get("type") == 13) else poison(q, c, "mhWeaponImbueId") for c in cs]
@@ -207,6 +210,9 @@ def consumables(spec, q):
     rows = [{"id": c["id"], "cat": cat(c), "gain": g, "err": e, "tps": t, "used": c["id"] in used} | ({"hands": [k2.get("mhImbueId"), k2.get("ohImbueId")]} if c["id"] in STONES else {}) | ({"hand": hand[c["id"]]} if c["id"] in hand else {}) for c, (g, e, t, k2) in ((c, v) for c, v in zip(cs, m) if v)]
     refused = [c["id"] for c, v in zip(cs, m) if not v]
     full, none = sims([copy.deepcopy(q), bare], a.iterations)
+    if a.items:       # the other rows of the spec stay as they were measured
+        rows += [r for r in OLD.get(spec, {}).get("rows", []) if r["id"] not in keep]
+        refused = sorted(set(refused) | {i for i in OLD.get(spec, {}).get("refused", []) if i not in keep})
     # the kit made of the best of each exclusive place, when it beats the one the build carries
     best = copy.deepcopy(q); kb = player(best)["consumables"]; by = {r["id"]: r for r in rows}; swaps = []
     for f, t in (("flaskId", 2), ("foodId", 3), ("conjuredId", 12), ("mhImbueId", 6), ("mhWeaponImbueId", 13)):
@@ -266,9 +272,10 @@ if __name__ == "__main__":
             continue
         f = DATA / f"wow_{name}_dps.json"
         out = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"specs": {}}
+        OLD = copy.deepcopy(out["specs"])
         out.update(engine_commit=commit, generated=time.strftime("%Y-%m-%d"), iterations=a.iterations, screen=a.screen, fight=180)
         for s in specs:
-            if a.spec and s != a.spec:
+            if a.spec and s not in a.spec.split(","):
                 continue
             t0 = time.time(); r = fn(s, base(s, reqs, pre)); out["specs"][s] = r
             f.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
