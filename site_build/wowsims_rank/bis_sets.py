@@ -29,6 +29,7 @@ ap.add_argument("--tiers", action="store_true", help="third pass: the class sets
 ap.add_argument("--final", action="store_true", help="new raid items only: the transition set is kept and the search for the final set starts from the one already found")
 ap.add_argument("--max", action="store_true", help="the final set is the gear of data/wow_max_dps.json (max_dps.py), only the road and the per-slot gaps are computed")
 ap.add_argument("--rev", default=None, help="git revision whose published sets are also tried (--start, --tiers), on top of those of the current file")
+ap.add_argument("--redo", action="store_true", help="with --max: measure again even if the build is the same (needed when the engine changed)")
 ap.add_argument("--verbose", action="store_true")
 a = ap.parse_args()
 from patch_items import TIER1, is_tier1  # noqa: E402
@@ -618,7 +619,7 @@ for row in by["specs"]:
     if spec in SKIP or a.spec and spec not in a.spec.split(","):
         continue
     stamp = json.dumps([MAXB[spec][k] for k in ("race", "talents", "gear")] + [KITS.get(spec)], separators=(",", ":")) if a.max else None
-    if a.max and (out["specs"].get(spec) or {}).get("max") == stamp:      # already done with this very build: an interrupted run goes on
+    if a.max and not a.redo and (out["specs"].get(spec) or {}).get("max") == stamp:      # already done with this very build: an interrupted run goes on
         continue
     t0, S = time.time(), character(row)
     if a.max:
