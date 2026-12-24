@@ -102,3 +102,47 @@ TX = {
         "updated": "Calculated on {d}", "fights": "{n} fights per measure", "sep": " and ", "healer": "Healer",
     },
 }
+
+# hubs: /wow-forever/consommables/ and /wow-forever/trinkets/ (2026-12-24)
+HUB_TX = {
+    ("fr", "consumables"): {
+        "hub_title": "Meilleurs consommables par classe | WoW Forever",
+        "hub_desc": "Quels consommables prendre dans WoW Forever ? Choisis ta classe : le gain de DPS simulé du kit complet et du meilleur consommable de chaque spé.",
+        "hub_h1": "Consommables WoW Forever : choisis ta classe",
+        "hub_intro": "Pour chaque spécialisation, le DPS que rapporte le kit complet, et le consommable qui rapporte le plus à lui seul. Clique sur ta spé pour voir la liste entière.",
+        "hub_h2": "Les 9 classes",
+        "hub_total": "kit complet",
+        "hub_other": "Les trinkets par classe",
+        "hub_back": "Toutes les classes",
+    },
+    ("fr", "trinkets"): {
+        "hub_title": "Meilleurs trinkets par classe | WoW Forever",
+        "hub_desc": "Quels trinkets porter dans WoW Forever ? Choisis ta classe : le gain de DPS simulé de la meilleure paire et du meilleur bijou de chaque spé.",
+        "hub_h1": "Trinkets WoW Forever : choisis ta classe",
+        "hub_intro": "Pour chaque spécialisation, le DPS que rapporte la meilleure paire de bijoux, et le bijou qui rapporte le plus porté seul. Clique sur ta spé pour voir la liste entière.",
+        "hub_h2": "Les 9 classes",
+        "hub_total": "meilleure paire",
+        "hub_other": "Les consommables par classe",
+        "hub_back": "Toutes les classes",
+    },
+    ("en", "consumables"): {
+        "hub_title": "Best consumables by class | WoW Forever",
+        "hub_desc": "Which consumables should you use in WoW Forever? Pick your class: the simulated DPS gain of the full kit and of the best consumable for each spec.",
+        "hub_h1": "WoW Forever consumables: pick your class",
+        "hub_intro": "For each specialization, the DPS the full kit adds, and the consumable that adds the most on its own. Click your spec to see the whole list.",
+        "hub_h2": "The 9 classes",
+        "hub_total": "full kit",
+        "hub_other": "Trinkets by class",
+        "hub_back": "All classes",
+    },
+    ("en", "trinkets"): {
+        "hub_title": "Best trinkets by class | WoW Forever",
+        "hub_desc": "Which trinkets should you wear in WoW Forever? Pick your class: the simulated DPS gain of the best pair and of the best single trinket for each spec.",
+        "hub_h1": "WoW Forever trinkets: pick your class",
+        "hub_intro": "For each specialization, the DPS the best pair of trinkets adds, and the trinket that adds the most worn alone. Click your spec to see the whole list.",
+        "hub_h2": "The 9 classes",
+        "hub_total": "best pair",
+        "hub_other": "Consumables by class",
+        "hub_back": "All classes",
+    },
+}

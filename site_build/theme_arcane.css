@@ -782,3 +782,21 @@ body .fiche-section-title::after { content: ""; flex: 1; height: 1px; background
   .xt-row { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 11px; padding: 11px 4px; align-items: start; } .xt-row .xt-ic { width: 40px; height: 40px; }
   .xt-v { max-width: 112px; } .xt-v strong { font-size: 19px; } .xt-err { font-size: 10.5px; }
 }
+
+/* class picker of the consumables and trinkets pages (2026-12-24), templates/wow_extras_hub.html */
+.xth { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr)); gap: 14px; margin-top: 12px; }
+.xth-c { position: relative; overflow: hidden; border: 1px solid var(--line); border-top: 3px solid var(--cc); border-radius: 14px; background: var(--surface); padding: 14px; }
+.xth-art { position: absolute; inset: 0 0 auto; height: 110px; background-size: cover; background-position: center 25%; opacity: .45; -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.xth-c h3 { position: relative; margin: 0 0 12px; font: 400 22px/1.15 var(--font-display); }
+.xth-c h3 a { display: flex; align-items: center; gap: 10px; color: var(--cc); text-decoration: none; }
+.xth-c h3 img { border-radius: 9px; }
+.xth-c ul { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.xth-c li a { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: rgba(8, 8, 20, .72); color: var(--text); text-decoration: none; transition: border-color .2s; }
+.xth-c li a:hover, .xth-c li a:focus-visible { border-color: var(--cc); }
+.xth-c li img { flex: none; border-radius: 8px; }
+.xth-t { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.xth-t b { font-size: 15px; }
+.xth-c small { font-size: 12.5px; line-height: 1.35; color: var(--text-2); }
+.xth-t i { font-style: normal; white-space: nowrap; color: var(--text); }
+.xth-v { flex: none; display: grid; gap: 2px; text-align: right; }
+.xth-v b { font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; color: #5ee08a; }

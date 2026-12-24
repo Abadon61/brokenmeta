@@ -77,7 +77,7 @@
   <a class="gh-chip" href="{{ root }}wow-forever/simulateur-dps/">{{ tx.l_sim }}</a>
 </div>
 <h3 class="gs-sub">{{ tx.l_others }}</h3>
-<div class="gh-chips">{% for c in classes %}{% if c.id != cls.id %}<a class="gh-chip" href="{{ root }}{{ xt.base }}{{ c.id }}/">{{ c.name[lang] }}</a>{% endif %}{% endfor %}</div>
+<div class="gh-chips"><a class="gh-chip" href="{{ root }}{{ xt.base }}">{{ 'Toutes les classes' if fr else 'All classes' }}</a>{% for c in classes %}{% if c.id != cls.id %}<a class="gh-chip" href="{{ root }}{{ xt.base }}{{ c.id }}/">{{ c.name[lang] }}</a>{% endif %}{% endfor %}</div>
 </section>
 <p class="wow-note">{{ wow_disclaimer }}</p>
 <script src="{{ root }}assets/js/wow-extras.js?v={{ js_v('wow-extras.js') }}" defer></script>

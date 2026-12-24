@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ g_title }}{% endblock %}
+{% block description %}{{ g_desc }}{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
+{% endblock %}
+{# Class picker of the consumables and trinkets pages (2026-12-24), data: wow_extras.hub_tile(). #}
+{% block content %}
+{% set fr = lang == 'fr' %}
+<section class="gh-hero is-flat"><div class="gh-in"><div class="gh-main">
+  <div class="fiche-kicker">{{ kicker }}</div>
+  <h1 class="gh-title">{{ g_h1 }}</h1>
+  <div class="gh-chips"><span class="gh-chip is-role">{{ tx.updated.format(d=classes[0].date_txt) }}</span><span class="gh-chip">{{ tx.fights.format(n=classes[0].n) }}</span><a class="gh-chip" href="{{ root }}{{ other }}">{{ hx.hub_other }} →</a></div>
+  <p class="gh-lede">{{ g_intro }}</p>
+</div></div></section>
+
+<section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">{{ hx.hub_h2 }}</h2></div>
+<div class="xth">
+  {% for c in classes %}<article class="xth-c" style="--cc: {{ c.color or '#8a6cff' }}">
+    {% if c.banner %}<div class="xth-art" style="background-image: url('{{ root }}{{ c.banner }}')"></div>{% endif %}
+    <h3><a href="{{ root }}{{ c.path }}"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_{{ c.id }}.jpg" alt="" width="40" height="40" loading="lazy">{{ c.name }}</a></h3>
+    <ul>{% for r in c.rows %}<li><a href="{{ root }}{{ r.href }}">
+      <img src="{{ root }}{{ r.icon }}" alt="" width="40" height="40" loading="lazy">
+      <span class="xth-t"><b>{{ r.name }}</b>{% if r.top %}<small>{{ r.top.name }} <i>{{ r.top.txt }}</i></small>{% elif r.total is not defined %}<small>{{ r.role }}</small>{% endif %}</span>
+      {% if r.total %}<span class="xth-v"><b>{{ r.total }} DPS</b><small>{{ hx.hub_total }}</small></span>{% else %}<span class="xth-v" aria-hidden="true">→</span>{% endif %}
+    </a></li>{% endfor %}</ul>
+  </article>{% endfor %}
+</div>
+<p class="tlw-note">{{ tx.credit|safe }}</p>
+</section>
+<p class="wow-note">{{ wow_disclaimer }}</p>
+{% endblock %}

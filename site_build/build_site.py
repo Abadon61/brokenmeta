@@ -9201,6 +9201,7 @@ def main() -> None:
             if wow_extras.available():
                 # Consumables and trinkets of each class, DPS simulated per spec (2026-12-20), see wow_extras.py
                 _xx = wow_extras.TX[lang]
+                _xhub = {k: [] for k in wow_extras.FILES}
                 for _c in wt_classes:
                     for _kind in wow_extras.FILES:
                         _xt = wow_extras.build(lang, _kind, _c, (zone_fr, zone_path, _prof_info))
@@ -9210,7 +9211,14 @@ def main() -> None:
                         _xfaq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _xt["faq"]]}
                         render("wow_extras.html", "/" + _xt["path"], lang, active_nav="wow", active_sub="wow-" + _kind, tx=_xx, cls=_c, xt=_xt, classes=wt_classes, banner=class_banner(_c["id"]),
                                g_title=_xt["title"], g_desc=_xt["desc"], g_h1=_xt["h1"], g_intro=_xt["intro"], wow_disclaimer=wow_content.DISCLAIMER[lang], faq_schema=_xfaq if _xt["faq"] else None,
-                               article_schema=build_article_schema(_xt["h1"], _xurl, _xt["desc"]), breadcrumb_schema=breadcrumb_schema(_gbase + [(_xt["h1"], _xurl)]))
+                               article_schema=build_article_schema(_xt["h1"], _xurl, _xt["desc"]), breadcrumb_schema=breadcrumb_schema(_gbase + [(_xt["k"]["kicker"].split(" · ")[1], canonical_for("/" + _xt["base"], lang)), (_c["name"][lang], _xurl)]))
+                        _xhub[_kind].append(dict(wow_extras.hub_tile(_c, _xt), name=_c["name"][lang], banner=class_banner(_c["id"]), date_txt=_xt["date_txt"], n=_xt["n"]))
+                for _kind, _tiles in _xhub.items():        # class picker at the short address (2026-12-24)
+                    _hx2, _xhp = wow_extras.HUB_TX[(lang, _kind)], "/" + wow_extras.PATHS[_kind]
+                    render("wow_extras_hub.html", _xhp, lang, active_nav="wow", active_sub="wow-" + _kind, tx=_xx, hx=_hx2, classes=_tiles, kicker=_xx[_kind]["kicker"],
+                           other=wow_extras.PATHS["trinkets" if _kind == "consumables" else "consumables"],
+                           g_title=_hx2["hub_title"], g_desc=_hx2["hub_desc"], g_h1=_hx2["hub_h1"], g_intro=_hx2["hub_intro"], wow_disclaimer=wow_content.DISCLAIMER[lang],
+                           breadcrumb_schema=breadcrumb_schema(_gbase + [(_xx[_kind]["kicker"].split(" · ")[1], canonical_for(_xhp, lang))]))
             if wow_class_sets.available():
                 # Class sets: tier 0, 0.5 and 1 (2026-12-14), a hub and one page per class, see wow_class_sets.py; the older Sanctified sets stay folded at the bottom of each class page
                 _sx = wow_class_sets.TX[lang]

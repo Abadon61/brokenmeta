@@ -9,7 +9,7 @@ from pathlib import Path
 import wow_bis_plan
 import wow_rank_ws
 import wow_racebox
-from wow_extras_tx import TX
+from wow_extras_tx import HUB_TX, TX
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 FILES = {"consumables": "wow_consumables_dps.json", "trinkets": "wow_trinkets_dps.json"}
@@ -170,6 +170,18 @@ def _heal_spec(kind, cid, lang, t, helpers):
         rows.append(r)
     rows.sort(key=lambda r: r["key"])
     return {"heal": True, "kit": rows if kind == "trinkets" else [], "groups": _groups(kind, rows, t), "none": []}
+
+
+def hub_tile(cls, xt):
+    """One class of the hub (/wow-forever/consommables/, /wow-forever/trinkets/): each spec with its full kit or best pair and its best single item."""
+    rows = []
+    for s in xt["specs"]:
+        r = {"name": s["name"] + (" (Tank)" if s["slug"].endswith("-tank") else ""), "icon": s["icon"], "href": f"{xt['path']}#{s['slug']}", "role": s["role"]}
+        if not s.get("heal"):
+            top = max((x for g in s["groups"] for x in [*g["rows"], *g["rest"]]), key=lambda x: x["gain"], default=None)
+            r["total"], r["top"] = s["kit_total"], {k: top[k] for k in ("name", "icon", "q", "txt")} if top else None
+        rows.append(r)
+    return {"id": cls["id"], "color": cls.get("color"), "path": xt["path"], "rows": rows}
 
 
 def build(lang, kind, cls, helpers):
