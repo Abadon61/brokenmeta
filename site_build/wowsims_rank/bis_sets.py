@@ -28,6 +28,7 @@ ap.add_argument("--start", action="store_true", help="second pass: the dungeon +
 ap.add_argument("--tiers", action="store_true", help="third pass: the class sets of tier 0, 0.5 and 1 worn by the finished character -> data/wow_tier_dps.json")
 ap.add_argument("--final", action="store_true", help="new raid items only: the transition set is kept and the search for the final set starts from the one already found")
 ap.add_argument("--max", action="store_true", help="the final set is the gear of data/wow_max_dps.json (max_dps.py), only the road and the per-slot gaps are computed")
+ap.add_argument("--rev", default=None, help="git revision whose published sets are also tried (--start, --tiers), on top of those of the current file")
 ap.add_argument("--verbose", action="store_true")
 a = ap.parse_args()
 from patch_items import TIER1, is_tier1  # noqa: E402
@@ -514,6 +515,20 @@ def character(row):
     return S
 
 
+def published(name, get):
+    """Sets already published for a spec (current file, and --rev): the search also starts from them, so a rerun is never worse than what was there."""
+    files = [json.loads((PROJECT / "data" / name).read_text(encoding="utf-8"))] if (PROJECT / "data" / name).exists() else []
+    if a.rev:
+        files.append(json.loads(subprocess.run(["git", "show", f"{a.rev}:data/{name}"], capture_output=True, cwd=PROJECT, check=True).stdout))
+    out = []
+    for f in files:
+        try:
+            out.append(tuple((x["id"] if isinstance(x, dict) else x) or 0 if x else 0 for x in get(f["specs"])))
+        except KeyError:
+            pass
+    return list(dict.fromkeys(out))
+
+
 OUT = Path(a.out)
 if a.start:
     done, START = json.loads(OUT.read_text(encoding="utf-8"))["specs"], PROJECT / "data" / "wow_bis_start.json"
@@ -534,7 +549,11 @@ if a.start:
                 if l:
                     v = S.dps(l, 150)
                     eq = l[v.index(max(v))]
-        start = align(trans, S.best([eq], "start"))
+        src = [set(S.cand(i, "start")) for i in range(17)]     # an old piece must still be a dungeon or quest item, or fill a slot where none exists
+        was = [w for w in published("wow_bis_start.json", lambda f: f[spec]["start"]["items"]) if S.ok(w) and (not w[15]) == S.two and all(x in src[i] or x == eq[i] for i, x in enumerate(w))]
+        l = [S.best([eq] + was, "start")] + was
+        v = S.dps(l, 10000)
+        start = align(trans, l[v.index(max(v))])
         dt, ds = S.dps([trans, start], 10000)
         steps = walk(S, start, trans, ds)
         sh = sheets_of(S, {"start": start} | {f"p{n}": s["eq"] for n, s in enumerate(steps)})
@@ -580,7 +599,11 @@ if a.tiers:
                         if eq[i] and D[eq[i]].get("limitCategory") and D[eq[i]].get("setId") != sid:
                             eq = S.put(eq, i, next((x for x in short.get(i, []) if not D[x].get("limitCategory")), 0))
                     S.need = (sid, n)
-                best = S.climb(eq, pairs=False)
+                known = {x for q in [*S.pool.values(), *S.pvp.values()] for x in q} | {x for q in own.values() for x in q} | set(final) | set(S.preset)
+                was = [w for w in published("wow_tier_dps.json", lambda f: f[spec]["tiers"][tier][str(n)]["items"]) if S.ok(w) and (not w[15]) == S.two_now and all(not x or x in known for x in w)]
+                l = [S.climb(w, pairs=False) for w in [eq] + was] + was
+                v = S.dps(l, 10000)
+                best = l[v.index(max(v))]
                 o["tiers"][tier][str(n)] = {"dps": round(S.dps([best], 10000)[0], 1), "worn": sum(D[x].get("setId") == sid for x in best if x), "items": best}
                 eq = best
         S.need = None

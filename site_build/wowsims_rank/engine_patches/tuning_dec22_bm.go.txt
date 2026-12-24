@@ -1,0 +1,36 @@
+package mage
+
+import "github.com/wowsims/forever/sim/core"
+
+// BrokenMeta local patch: Mage tuning announced by Blizzard on 2026-12-21, live with the weekly
+// maintenance of 22 Dec (US) / 23 Dec (EU). Source: https://www.wowhead.com/news=384317
+//
+//	Pyroblast (non-periodic) impact damage +11%, Fire Blast base damage +9%, Fireball (non-periodic)
+//	impact damage +13%, Scorch damage +12%, Arcane Missiles damage +13%, Arcane Blast damage +14%,
+//	Arcane Wrath damage +19%.
+//
+// "Damage increased" is read as a multiplier on the whole hit (base and spell power part), like a change
+// to the spell's effect. Fire Blast's note names the base damage only, so its spell power part is left
+// as it was (fireBlastBaseDec22 in fire_blast.go). The periodic parts of Pyroblast and Fireball do not
+// change. Remove this file once upstream WoWSims carries the hotfixed spell data.
+const fireBlastBaseDec22 = 1.09
+
+func (mage *Mage) registerDec22Tuning() {
+	for _, m := range []struct {
+		mask  int64
+		value float64
+	}{
+		{MageSpellPyroblast, 0.11},
+		{MageSpellFireball, 0.13},
+		{MageSpellScorch, 0.12},
+		{MageSpellArcaneMissilesTick, 0.13},
+		{MageSpellArcaneBlast, 0.14},
+		{MageSpellArcaneWrath, 0.19},
+	} {
+		mage.AddStaticMod(core.SpellModConfig{
+			Kind:       core.SpellMod_DamageDone_Pct,
+			ClassMask:  m.mask,
+			FloatValue: m.value,
+		})
+	}
+}

@@ -2422,7 +2422,7 @@ ARTICLES = [
                 ("h2", "Ce que ça change pour toi"),
                 ("list", [
                     "**Coefficients retirés** : Dragonbreath Chili (1), Shadow Oil (0,56), Frost Oil (0,269) et Arcane Infused Gem (1) passent tous à [nerf]0[/nerf].",
-                    "**Chaman Amélioration et Paladin Vindicte** : avant le nerf, le chili pesait 23,4 et 19,7 DPS dans nos simulations, soit un peu moins de 2 % de leurs dégâts. Après le nerf, il ne vaut plus que 4,2 et 1,2 DPS.",
+                    "**Chaman Amélioration et Paladin Vindicte** : avant le nerf, le chili pesait 24,3 et 19,1 DPS dans nos simulations, soit environ 2 % de leurs dégâts. Après le nerf, il ne vaut plus que 4,2 et 1,2 DPS.",
                     "**Voleur, Druide Farouche** : le chili y valait moins de 10 DPS, la perte est faible. **Guerrier et Chasseur** : [eq]aucun changement[/eq], ils n'ont pas de puissance des sorts.",
                     "**Classement recalculé le 23 décembre** : Chaman Amélioration [nerf]1 202,7 → 1 170,6 DPS[/nerf] (4e → 6e), Paladin Vindicte [nerf]1 100,4 → 1 072,7 DPS[/nerf] (14e → 15e), Druide Farouche [nerf]−6,0 DPS[/nerf], Voleurs entre −3,5 et +0,5 DPS (dans la marge de la simulation).",
                 ]),
@@ -2444,7 +2444,7 @@ ARTICLES = [
                 ("h2", "What it means for you"),
                 ("list", [
                     "**Coefficients removed**: Dragonbreath Chili (1), Shadow Oil (0.56), Frost Oil (0.269) and Arcane Infused Gem (1) all drop to [nerf]0[/nerf].",
-                    "**Enhancement Shaman and Retribution Paladin**: before the nerf, the chili was worth 23.4 and 19.7 DPS in our simulations, just under 2% of their damage. After the nerf it is worth only 4.2 and 1.2 DPS.",
+                    "**Enhancement Shaman and Retribution Paladin**: before the nerf, the chili was worth 24.3 and 19.1 DPS in our simulations, about 2% of their damage. After the nerf it is worth only 4.2 and 1.2 DPS.",
                     "**Rogue, Feral Druid**: the chili was worth less than 10 DPS, so the loss is small. **Warrior and Hunter**: [eq]no change[/eq], they have no spell power.",
                     "**Ranking recomputed on December 23**: Enhancement Shaman [nerf]1,202.7 → 1,170.6 DPS[/nerf] (4th → 6th), Retribution Paladin [nerf]1,100.4 → 1,072.7 DPS[/nerf] (14th → 15th), Feral Druid [nerf]−6.0 DPS[/nerf], Rogues between −3.5 and +0.5 DPS (within the simulation margin).",
                 ]),

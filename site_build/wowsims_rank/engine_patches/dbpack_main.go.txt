@@ -1,0 +1,32 @@
+package main
+
+import (
+	"os"
+
+	"github.com/wowsims/forever/sim/core/proto"
+	"google.golang.org/protobuf/encoding/protojson"
+	googleProto "google.golang.org/protobuf/proto"
+)
+
+func main() {
+	b, _ := os.ReadFile(os.Args[1])
+	db := &proto.UIDatabase{}
+	if err := protojson.Unmarshal(b, db); err != nil {
+		panic(err)
+	}
+	if len(os.Args) > 3 { // check: same content as an existing binary?
+		old := &proto.UIDatabase{}
+		c, _ := os.ReadFile(os.Args[3])
+		if err := googleProto.Unmarshal(c, old); err != nil {
+			panic(err)
+		}
+		println("equal", googleProto.Equal(db, old))
+	}
+	out, err := googleProto.Marshal(db)
+	if err != nil {
+		panic(err)
+	}
+	if err := os.WriteFile(os.Args[2], out, 0666); err != nil {
+		panic(err)
+	}
+}
