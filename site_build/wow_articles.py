@@ -33,7 +33,12 @@ Inline markup (rendered by the `artfmt` filter in build_site.py, after HTML-esca
   [up]x[/up] [nerf]x[/nerf] [eq]x[/eq]   text coloured green / red / orange (numbers, verdicts)
   {i:icon_name}                 small game icon (wow.zamimg.com icon name, the CDN the site already uses)
 
-Visual blocks (so an article is not a wall of text): ("cards", [(icon_name, title, subtitle, kind), ...]) tiles with a
+  {item:18329|inv_misc_gem_02|Name}   icon + name linked to Wowhead, tooltip on hover (also spell:, quest:, npc:; the icon may be empty). Use it for every item, spell or quest named
+  {spec:mage-fire} {spec:mage-fire|Fire}   icon of a spec (assets/img/spec), alone or kept on the same line as its name
+
+User rule of 2026-12-27: a short news item is written as a real article too (intro, context, change, explanation with our own figures, what to do, conclusion), never three lines and a list.
+
+Visual blocks: ("duel", {"a": text, "b": text, "rows": [(spec image, label, colour, value a, value b, verdict), ...]}) two options compared spec by spec. More (so an article is not a wall of text): ("cards", [(icon_name, title, subtitle, kind), ...]) tiles with a
 big icon and a UP/NERF/ÉQUILIBRAGE badge; ("bars", {"unit": "DPS", "rows": [(label, before, after), ...]}) a
 before/after bar chart drawn in CSS.
 """
@@ -2460,57 +2465,300 @@ ARTICLES = [
     },
     {
         "slug": "arcanum-of-rapidity-hate-des-sorts-wow-forever",
-        "format": "brief",
         "date": "2026-12-23",
-        "updated": "2026-12-23",
+        "updated": "2026-12-27",
         "draft": False,
         "tag": "tuning",
         "kind": "up",
         "class": None,
-        "image": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_book_09.jpg",
+        "image": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_gem_02.jpg",
         "sources": [
-            ("Wowhead : Arcanum of Rapidity Enchant Buffed for Casters in WoW: Forever Hotfix (22 déc. 2026)",
-             "https://www.wowhead.com/news=384328/arcanum-of-rapidity-enchant-buffed-for-casters-in-wow-forever-hotfix"),
+            ("Wowhead : Arcanum of Rapidity Enchant Buffed for Casters in WoW: Forever Hotfix (22 déc. 2026)", "https://www.wowhead.com/news=384328/arcanum-of-rapidity-enchant-buffed-for-casters-in-wow-forever-hotfix"),
+            ("Wowhead : quête Libram of Rapidity", "https://www.wowhead.com/forever/quest=7483/libram-of-rapidity"),
+            ("Wowhead : quête Libram of Focus", "https://www.wowhead.com/forever/quest=7484/libram-of-focus"),
+            ("WoWSims Forever (moteur de simulation, licence MIT)", "https://github.com/wowsims/forever"),
         ],
         "fr": {
-            "title": "WoW Forever : Arcanum of Rapidity donne la hâte des sorts",
-            "description": "WoW Forever : l'enchantement de tête et de jambes Arcanum of Rapidity donne maintenant 1 % de hâte des sorts aux lanceurs. Ce que ça change.",
-            "h1": "WoW Forever : l'Arcanum of Rapidity devient utile aux lanceurs de sorts",
-            "lede": "Un hotfix de **WoW Forever** améliore l'**Arcanum of Rapidity**, l'enchantement de tête et de jambes obtenu avec le **Libram of Rapidity**. Son infobulle annonçait 1 % de hâte, mais il n'accélérait que les attaques en mêlée et à distance. Il donne désormais aussi [up]1 % de hâte des sorts[/up], et le texte de l'enchantement passe de « vitesse d'attaque » à « hâte ». Les **lanceurs de sorts** ont donc une vraie option de plus sur ces deux emplacements.",
-            "body": [
-                ("h2", "Ce que ça change pour toi"),
-                ("list", [
-                    "**Lanceurs de sorts** : enchanter la tête et les jambes apporte [up]1 % de hâte par pièce[/up], sorts compris.",
-                    "**Mêlée et chasseurs** : rien de nouveau, le bonus de vitesse d'attaque existait déjà.",
-                    "**Avant de changer** : dans nos simulations faites avant le hotfix, toutes les spécialisations DPS à sorts portent l'**Arcanum of Focus** en tête. Nous n'avons [eq]pas encore comparé[/eq] les deux depuis le changement.",
-                ]),
+            "title": "Arcanum de rapidité ou focalisation ? WoW Forever, simulé",
+            "description": "Rapidité donne 1 % de hâte des sorts depuis le hotfix de WoW Forever. On l’a comparé à Focalisation sur 9 spés : seules 3 ont intérêt à changer.",
+            "h1": "Arcanum de rapidité : quels lanceurs de sorts doivent vraiment changer ?",
+            "lede": "Depuis le hotfix du 22 décembre, {item:18329|inv_misc_gem_02|Arcanum de rapidité} (Arcanum of Rapidity) donne enfin **1 % de hâte aux sorts** dans **WoW Forever**. Faut-il pour autant remplacer {item:18330|inv_misc_gem_02|Arcanum de focalisation} (Arcanum of Focus) ? Nous avons simulé les 9 spécialisations DPS à sorts : [up]trois gagnent à changer[/up], une ne voit pas la différence, et [nerf]cinq y perdent[/nerf].",
+            "summary": [
+                "{spec:druid-balance}{spec:shaman-elemental} **Druide Équilibre et Chaman Élémentaire** : Rapidité sur la tête et les jambes, [up]+3 à +4 DPS[/up].",
+                "{spec:mage-frost} **Mage Givre** : une Rapidité et une Focalisation, [up]+4 DPS[/up]. Avec deux Rapidité, il perd.",
+                "{spec:mage-fire}{spec:warlock-affliction}{spec:warlock-destruction}{spec:warlock-demonology}{spec:priest-shadow} **Feu, Démonistes et Ombre** : garde Focalisation, tu perdrais [nerf]4 à 10 DPS[/nerf].",
+                "{spec:mage-arcane} **Mage Arcanes** : égalité, garde ce que tu as.",
             ],
-            "faq": [],
+            "body": [
+                ("h2", "Contexte : un enchantement que les lanceurs ignoraient"),
+                ("p", "Les arcanums sont des enchantements réservés à deux emplacements : **la tête et les jambes**. On n’en pose qu’un par pièce, donc chaque choix en élimine un autre."),
+                ("p", "Tu les obtiens au niveau 60 en rapportant un libram et quelques composants au {npc:14368||gardien du savoir Lydros}, à **Hache-tripes** (Dire Maul). Pour un lanceur de sorts, la question ne se posait pas : tout le monde prenait la puissance des sorts."),
+                ("table", {
+                    "head": [
+                        "Arcanum",
+                        "Bonus par pièce",
+                        "Ce qu’il faut rapporter",
+                    ],
+                    "rows": [
+                        [
+                            "{item:18329|inv_misc_gem_02|Arcanum de rapidité}",
+                            "1 % de hâte",
+                            "{item:18332|inv_misc_book_02|Libram de rapidité}, 1 × {item:18335|inv_misc_gem_02|Diamant noir parfait}, 2 × {item:14344|inv_enchant_shardbrilliantlarge|Grand éclat brillant}, 2 × {item:12938|inv_potion_33|Sang des héros}",
+                        ],
+                        [
+                            "{item:18330|inv_misc_gem_02|Arcanum de focalisation}",
+                            "8 dégâts et soins des sorts",
+                            "{item:18333|inv_misc_book_04|Libram de focalisation}, 1 × {item:18335|inv_misc_gem_02|Diamant noir parfait}, 4 × {item:14344|inv_enchant_shardbrilliantlarge|Grand éclat brillant}, 2 × {item:12753|inv_misc_shadowegg|Peau des ombres}",
+                        ],
+                    ],
+                }),
+                ("h2", "Ce que le hotfix du 22 décembre a changé"),
+                ("p", "L’infobulle promettait « 1 % de hâte », mais l’effet n’accélérait que les attaques en mêlée et à distance. Un Mage qui l’équipait ne gagnait **rien du tout**. Blizzard a ajouté la partie manquante, et le texte affiché sur la pièce enchantée est passé de « vitesse d’attaque » à « hâte »."),
+                ("table", {
+                    "head": [
+                        "Effet de l’Arcanum de rapidité",
+                        "Avant",
+                        "Depuis le 22 décembre",
+                    ],
+                    "rows": [
+                        [
+                            "Vitesse d’attaque en mêlée",
+                            "1 %",
+                            "1 %",
+                        ],
+                        [
+                            "Vitesse d’attaque à distance",
+                            "1 %",
+                            "1 %",
+                        ],
+                        [
+                            "**Vitesse d’incantation des sorts**",
+                            "[nerf]0 %[/nerf]",
+                            "[up]1 %[/up]",
+                        ],
+                    ],
+                }),
+                ("p", "Wowhead y voyait peut-être le nouveau meilleur enchantement des lanceurs. C’est ce que nous avons voulu vérifier."),
+                ("h2", "Rapidité contre Focalisation : le duel, spé par spé"),
+                ("p", "Le graphique montre les **DPS gagnés par rapport à une tête et des jambes sans enchantement**. À chaque ligne, le même personnage porte deux fois Focalisation, puis deux fois Rapidité."),
+                ("duel", {
+                    "a": "{item:18330|inv_misc_gem_02|Arcanum de focalisation}",
+                    "b": "{item:18329|inv_misc_gem_02|Arcanum de rapidité}",
+                    "rows": [
+                        ("druid-balance", "Druide Équilibre", "#ff7d0a", 13.4, 16.1, "[up]Rapidité sur les deux pièces[/up]"),
+                        ("shaman-elemental", "Chaman Élémentaire", "#5b8cff", 10.8, 14.4, "[up]Rapidité sur les deux pièces[/up]"),
+                        ("mage-frost", "Mage Givre", "#69ccf0", 11.8, 10.0, "[eq]Une de chaque : +15,4[/eq]"),
+                        ("mage-arcane", "Mage Arcanes", "#69ccf0", 11.1, 11.0, "Égalité"),
+                        ("warlock-demonology", "Démoniste Démonologie", "#9482c9", 13.5, 9.9, "Focalisation"),
+                        ("warlock-affliction", "Démoniste Affliction", "#9482c9", 14.1, 4.2, "Focalisation, largement"),
+                        ("warlock-destruction", "Démoniste Destruction", "#9482c9", 13.2, 3.6, "Focalisation, largement"),
+                        ("mage-fire", "Mage Feu", "#69ccf0", 12.7, 2.6, "Focalisation, largement"),
+                        ("priest-shadow", "Prêtre Ombre", "#ffffff", 9.2, -0.3, "Focalisation : Rapidité n’apporte rien"),
+                    ],
+                }),
+                ("p", "Deux enseignements. D’abord, **Focalisation est régulière** : 9 à 14 DPS partout. Ensuite, **Rapidité est un pari** : de 16 DPS pour le Druide à zéro pour le Prêtre Ombre. Les écarts restent petits, moins de 1 % de tes dégâts dans tous les cas."),
+                ("h2", "Pourquoi 1 % de hâte ne vaut pas la même chose pour tous"),
+                ("p", "La hâte raccourcit le temps d’incantation. Elle rapporte donc à ceux qui enchaînent un gros sort sans pause, et presque rien aux autres. En comptant les sorts lancés dans nos combats de 3 minutes, la différence saute aux yeux :"),
+                ("list", [
+                    "{spec:shaman-elemental}**Chaman Élémentaire** : il passe de 69,3 à [up]70,8[/up] {spell:15208|spell_nature_lightning|Éclair} par combat. Un sort et demi de plus, et c’est son attaque principale.",
+                    "{spec:druid-balance}**Druide Équilibre** : [up]un {spell:9876|spell_arcane_starfire|Feu stellaire} de plus[/up] par combat (de 48,4 à 49,4), soit son sort le plus puissant.",
+                    "{spec:mage-fire}**Mage Feu** : le temps gagné part dans deux {spell:10207|spell_fire_soulburn|Brûlure} de plus, un petit sort. Le nombre d’{spell:11366|spell_fire_fireball02|Explosion pyrotechnique} ne bouge pas (15,3).",
+                    "{spec:warlock-affliction}**Démoniste Affliction** : [nerf]aucun sort de plus[/nerf]. Environ neuf dixièmes de ses dégâts viennent de {spell:1316697|ability_deathknight_hemorrhagicfever|Calvaire}, {spell:11713|spell_shadow_curseofsargeras|Plaie d’agonie}, {spell:11672|spell_shadow_abominationexplosion|Corruption} et {spell:18265|spell_shadow_requiem|Siphon de vie}, qu’il relance au même rythme.",
+                    "{spec:priest-shadow}**Prêtre Ombre** : 0,3 {spell:15407|spell_shadow_siphonmana|Fouet mental} de plus par combat. Autant dire rien.",
+                ]),
+                ("p", "À l’inverse, les 8 points de {item:18330|inv_misc_gem_02|Arcanum de focalisation} renforcent **chaque** sort et **chaque** battement de tes dégâts sur la durée. Voilà pourquoi les spés à effets sur la durée la gardent."),
+                ("p", "Le **Mage Givre** est un cas à part : chaque Rapidité lui donne 0,6 {spell:10181|spell_frost_frostbolt02|Éclair de givre} de plus par combat. La première rembourse la puissance perdue, la deuxième non. Le mélange bat les deux options pures : [up]+15,4 DPS[/up], contre 11,8 et 10,0."),
+                ("h2", "Quel arcanum pour ta spé ? Le tableau complet"),
+                ("p", "Pour les spés physiques, le hotfix ne change rien : la vitesse d’attaque marchait déjà. Voici ce que portent nos builds les plus forts, sur la tête et les jambes."),
+                ("table", {
+                    "head": [
+                        "Arcanum à prendre",
+                        "Spécialisations",
+                    ],
+                    "rows": [
+                        [
+                            "{item:18329|inv_misc_gem_02|Arcanum de rapidité}",
+                            "{spec:druid-balance|Équilibre} · {spec:shaman-elemental|Élémentaire} · {spec:shaman-enhancement|Amélioration} · {spec:rogue-combat|Combat} · {spec:warrior-fury|Fureur} · {spec:warrior-arms|Armes} · {spec:paladin-retribution|Vindicte} · {spec:hunter-beast-mastery|Maîtrise des bêtes}",
+                        ],
+                        [
+                            "{item:18330|inv_misc_gem_02|Arcanum de focalisation}",
+                            "{spec:mage-fire|Feu} · {spec:mage-arcane|Arcanes} · {spec:warlock-affliction|Affliction} · {spec:warlock-demonology|Démonologie} · {spec:warlock-destruction|Destruction} · {spec:priest-shadow|Ombre}",
+                        ],
+                        [
+                            "Un de chaque",
+                            "{spec:mage-frost|Givre}",
+                        ],
+                        [
+                            "{item:11647|inv_misc_gem_03|Arcanum inférieur de voracité} (8 Agilité)",
+                            "{spec:rogue-assassination|Assassinat} · {spec:rogue-subtlety|Finesse} · {spec:druid-feral-combat|Farouche} · {spec:hunter-marksmanship|Précision} · {spec:hunter-survival|Survie}",
+                        ],
+                    ],
+                }),
+                ("h2", "Faut-il payer pour changer ?"),
+                ("list", [
+                    "**Tu n’as encore rien sur la tête ou les jambes** : prends directement l’arcanum du tableau. C’est là que se trouve le vrai gain, 9 à 16 DPS pour les deux pièces.",
+                    "**Tu as déjà {item:18330|inv_misc_gem_02|Arcanum de focalisation} et tu joues Équilibre, Élémentaire ou Givre** : le changement vaut 3 à 4 DPS. Garde-le pour une pièce que tu ne remplaceras pas bientôt, car l’enchantement part avec elle.",
+                    "**Tu joues une autre spé à sorts** : ne dépense rien.",
+                    "**Le coût** : Rapidité demande deux {item:14344|inv_enchant_shardbrilliantlarge|Grand éclat brillant} de moins que Focalisation. Attention aux 2 × {item:12938|inv_potion_33|Sang des héros} : ce composant est lié quand on le ramasse, tu dois donc le trouver toi-même. C’est aussi le cas de la {item:12753|inv_misc_shadowegg|Peau des ombres} pour Focalisation.",
+                ]),
+                ("h2", "Conclusion"),
+                ("p", "Le hotfix répare un enchantement qui mentait aux lanceurs, et c’est une bonne nouvelle. Mais {item:18329|inv_misc_gem_02|Arcanum de rapidité} ne devient pas le choix par défaut : il récompense les spés qui incantent sans arrêt, **Équilibre** et **Élémentaire** en tête. Pour les autres, la puissance des sorts reste la valeur sûre."),
+                ("note", "Méthode : moteur WoWSims Forever, builds de notre classement au niveau 60, 20 000 combats de 3 minutes par ligne contre un boss, avec les buffs de raid, le 27 décembre 2026. Sorts comptés sur 4 000 combats. En dessous de 1 DPS d’écart, nous parlons d’égalité. Seuls les deux enchantements changent : une recherche d’équipement autour de la hâte pourrait donner un peu plus aux trois spés gagnantes. Notre classement n’inclut pas encore ce gain. Les soigneurs ne sont pas simulés ici."),
+            ],
+            "faq": [
+                ("L’Arcanum de rapidité marche-t-il pour les lanceurs de sorts ?", "Oui, depuis le hotfix du 22 décembre 2026 : il donne 1 % de hâte des sorts par pièce, en plus de la vitesse d’attaque."),
+                ("Rapidité ou Focalisation pour un Mage Feu ?", "Focalisation. Elle rapporte 12,7 DPS sur la tête et les jambes dans nos simulations, contre 2,6 DPS pour Rapidité."),
+                ("Peut-on cumuler Rapidité et Focalisation ?", "Pas sur la même pièce. Tu peux en mettre un sur la tête et l’autre sur les jambes : c’est le meilleur choix pour le Mage Givre."),
+                ("Où obtenir l’Arcanum de rapidité ?", "Rapporte un Libram de rapidité, 1 Diamant noir parfait, 2 Grands éclats brillants et 2 Sang des héros au gardien du savoir Lydros, à Hache-tripes."),
+            ],
             "links": [
                 ("Simulateur DPS WoW Forever", "wow-forever/simulateur-dps/"),
-                ("Guide Mage Feu", "wow-forever/guides/mage/fire/"),
-                ("Guide Démoniste Destruction", "wow-forever/guides/warlock/destruction/"),
+                ("Guide Druide Équilibre", "wow-forever/guides/druid/balance/"),
+                ("Guide Chaman Élémentaire", "wow-forever/guides/shaman/elemental/"),
+                ("Guide Mage Givre", "wow-forever/guides/mage/frost/"),
+                ("Hache-tripes (Dire Maul) : butin et boss", "wow-forever/dungeons/dire-maul/"),
                 ("Tier list WoW Forever : meilleures classes", "wow-forever/tier-list/"),
             ],
         },
         "en": {
-            "title": "WoW Forever: Arcanum of Rapidity Now Gives Spell Haste",
-            "description": "WoW Forever: the Arcanum of Rapidity head and leg enchant now grants 1% spell haste to casters. What the hotfix changes for you.",
-            "h1": "WoW Forever: Arcanum of Rapidity becomes useful for casters",
-            "lede": "A **WoW Forever** hotfix improves **Arcanum of Rapidity**, the head and leg enchant that comes from the **Libram of Rapidity**. Its tooltip promised 1% haste, but it only sped up melee and ranged attacks. It now also grants [up]1% spell haste[/up], and the enchant text changes from \"attack speed\" to \"haste\". That gives **casters** a real extra option on both slots.",
-            "body": [
-                ("h2", "What it means for you"),
-                ("list", [
-                    "**Casters**: enchanting head and legs brings [up]1% haste per piece[/up], spells included.",
-                    "**Melee and hunters**: nothing new, the attack speed bonus was already there.",
-                    "**Before you switch**: in our simulations from before the hotfix, every caster DPS spec wears **Arcanum of Focus** on the head. We have [eq]not compared[/eq] the two since the change.",
-                ]),
+            "title": "Arcanum of Rapidity or Focus? WoW Forever, simulated",
+            "description": "Arcanum of Rapidity now gives 1% spell haste in WoW Forever. We compared it with Focus on 9 caster specs: only 3 of them should switch.",
+            "h1": "Arcanum of Rapidity: which casters should really switch?",
+            "lede": "Since the December 22 hotfix, {item:18329|inv_misc_gem_02|Arcanum of Rapidity} finally gives **1% haste to spells** in **WoW Forever**. Does that mean dropping {item:18330|inv_misc_gem_02|Arcanum of Focus}? We simulated all 9 caster DPS specs: [up]three gain by switching[/up], one sees no difference, and [nerf]five lose damage[/nerf].",
+            "summary": [
+                "{spec:druid-balance}{spec:shaman-elemental} **Balance Druid and Elemental Shaman**: Rapidity on head and legs, [up]+3 to +4 DPS[/up].",
+                "{spec:mage-frost} **Frost Mage**: one Rapidity and one Focus, [up]+4 DPS[/up]. Two Rapidity is a loss.",
+                "{spec:mage-fire}{spec:warlock-affliction}{spec:warlock-destruction}{spec:warlock-demonology}{spec:priest-shadow} **Fire, Warlocks and Shadow**: keep Focus, you would lose [nerf]4 to 10 DPS[/nerf].",
+                "{spec:mage-arcane} **Arcane Mage**: a tie, keep what you have.",
             ],
-            "faq": [],
+            "body": [
+                ("h2", "Background: an enchant casters used to ignore"),
+                ("p", "Arcanums are enchants for two slots only: **head and legs**. Each piece takes a single one, so every choice rules out another."),
+                ("p", "You get them at level 60 by bringing a libram and a few reagents to {npc:14368||Lorekeeper Lydros} in **Dire Maul**. For casters there was nothing to think about: everyone took spell power."),
+                ("table", {
+                    "head": [
+                        "Arcanum",
+                        "Bonus per piece",
+                        "What to bring",
+                    ],
+                    "rows": [
+                        [
+                            "{item:18329|inv_misc_gem_02|Arcanum of Rapidity}",
+                            "1% haste",
+                            "{item:18332|inv_misc_book_02|Libram of Rapidity}, 1 × {item:18335|inv_misc_gem_02|Pristine Black Diamond}, 2 × {item:14344|inv_enchant_shardbrilliantlarge|Large Brilliant Shard}, 2 × {item:12938|inv_potion_33|Blood of Heroes}",
+                        ],
+                        [
+                            "{item:18330|inv_misc_gem_02|Arcanum of Focus}",
+                            "8 spell damage and healing",
+                            "{item:18333|inv_misc_book_04|Libram of Focus}, 1 × {item:18335|inv_misc_gem_02|Pristine Black Diamond}, 4 × {item:14344|inv_enchant_shardbrilliantlarge|Large Brilliant Shard}, 2 × {item:12753|inv_misc_shadowegg|Skin of Shadow}",
+                        ],
+                    ],
+                }),
+                ("h2", "What the December 22 hotfix changed"),
+                ("p", "The tooltip promised \"1% haste\", yet the effect only sped up melee and ranged attacks. A Mage wearing it gained **nothing at all**. Blizzard added the missing part, and the text shown on the enchanted piece went from \"attack speed\" to \"haste\"."),
+                ("table", {
+                    "head": [
+                        "Arcanum of Rapidity effect",
+                        "Before",
+                        "Since December 22",
+                    ],
+                    "rows": [
+                        [
+                            "Melee attack speed",
+                            "1%",
+                            "1%",
+                        ],
+                        [
+                            "Ranged attack speed",
+                            "1%",
+                            "1%",
+                        ],
+                        [
+                            "**Spell casting speed**",
+                            "[nerf]0%[/nerf]",
+                            "[up]1%[/up]",
+                        ],
+                    ],
+                }),
+                ("p", "Wowhead suggested it might now be the best caster enchant. That is what we set out to check."),
+                ("h2", "Rapidity vs Focus: the duel, spec by spec"),
+                ("p", "The chart shows the **DPS gained over a head and legs with no enchant**. On each row, the same character wears Focus twice, then Rapidity twice."),
+                ("duel", {
+                    "a": "{item:18330|inv_misc_gem_02|Arcanum of Focus}",
+                    "b": "{item:18329|inv_misc_gem_02|Arcanum of Rapidity}",
+                    "rows": [
+                        ("druid-balance", "Balance Druid", "#ff7d0a", 13.4, 16.1, "[up]Rapidity on both pieces[/up]"),
+                        ("shaman-elemental", "Elemental Shaman", "#5b8cff", 10.8, 14.4, "[up]Rapidity on both pieces[/up]"),
+                        ("mage-frost", "Frost Mage", "#69ccf0", 11.8, 10.0, "[eq]One of each: +15.4[/eq]"),
+                        ("mage-arcane", "Arcane Mage", "#69ccf0", 11.1, 11.0, "Tie"),
+                        ("warlock-demonology", "Demonology Warlock", "#9482c9", 13.5, 9.9, "Focus"),
+                        ("warlock-affliction", "Affliction Warlock", "#9482c9", 14.1, 4.2, "Focus, by far"),
+                        ("warlock-destruction", "Destruction Warlock", "#9482c9", 13.2, 3.6, "Focus, by far"),
+                        ("mage-fire", "Fire Mage", "#69ccf0", 12.7, 2.6, "Focus, by far"),
+                        ("priest-shadow", "Shadow Priest", "#ffffff", 9.2, -0.3, "Focus: Rapidity adds nothing"),
+                    ],
+                }),
+                ("p", "Two takeaways. First, **Focus is steady**: 9 to 14 DPS for everyone. Second, **Rapidity is a gamble**: from 16 DPS for the Druid down to zero for the Shadow Priest. The gaps stay small, under 1% of your damage in every case."),
+                ("h2", "Why 1% haste is not worth the same to everyone"),
+                ("p", "Haste shortens cast times. It pays off for specs that chain one big spell without a break, and does almost nothing for the rest. Counting the spells cast in our 3-minute fights makes it obvious:"),
+                ("list", [
+                    "{spec:shaman-elemental}**Elemental Shaman**: from 69.3 to [up]70.8[/up] {spell:15208|spell_nature_lightning|Lightning Bolt} per fight. One and a half extra casts of its main attack.",
+                    "{spec:druid-balance}**Balance Druid**: [up]one more {spell:9876|spell_arcane_starfire|Starfire}[/up] per fight (48.4 to 49.4), its hardest-hitting spell.",
+                    "{spec:mage-fire}**Fire Mage**: the time saved goes into two extra {spell:10207|spell_fire_soulburn|Scorch}, a small spell. The number of {spell:11366|spell_fire_fireball02|Pyroblast} casts does not move (15.3).",
+                    "{spec:warlock-affliction}**Affliction Warlock**: [nerf]not a single extra cast[/nerf]. About nine tenths of its damage comes from {spell:1316697|ability_deathknight_hemorrhagicfever|Wrack}, {spell:11713|spell_shadow_curseofsargeras|Bane of Agony}, {spell:11672|spell_shadow_abominationexplosion|Corruption} and {spell:18265|spell_shadow_requiem|Siphon Life}, refreshed at the same pace.",
+                    "{spec:priest-shadow}**Shadow Priest**: 0.3 more {spell:15407|spell_shadow_siphonmana|Mind Flay} per fight. Next to nothing.",
+                ]),
+                ("p", "The 8 points of {item:18330|inv_misc_gem_02|Arcanum of Focus}, on the other hand, strengthen **every** spell and **every** tick of your damage over time. That is why the damage-over-time specs keep it."),
+                ("p", "The **Frost Mage** is a special case: each Rapidity adds 0.6 {spell:10181|spell_frost_frostbolt02|Frostbolt} per fight. The first one pays back the spell power you give up, the second does not. The mix beats both pure options: [up]+15.4 DPS[/up], against 11.8 and 10.0."),
+                ("h2", "Which arcanum for your spec? The full table"),
+                ("p", "For physical specs the hotfix changes nothing: attack speed already worked. Here is what our strongest builds wear on head and legs."),
+                ("table", {
+                    "head": [
+                        "Arcanum to take",
+                        "Specs",
+                    ],
+                    "rows": [
+                        [
+                            "{item:18329|inv_misc_gem_02|Arcanum of Rapidity}",
+                            "{spec:druid-balance|Balance} · {spec:shaman-elemental|Elemental} · {spec:shaman-enhancement|Enhancement} · {spec:rogue-combat|Combat} · {spec:warrior-fury|Fury} · {spec:warrior-arms|Arms} · {spec:paladin-retribution|Retribution} · {spec:hunter-beast-mastery|Beast Mastery}",
+                        ],
+                        [
+                            "{item:18330|inv_misc_gem_02|Arcanum of Focus}",
+                            "{spec:mage-fire|Fire} · {spec:mage-arcane|Arcane} · {spec:warlock-affliction|Affliction} · {spec:warlock-demonology|Demonology} · {spec:warlock-destruction|Destruction} · {spec:priest-shadow|Shadow}",
+                        ],
+                        [
+                            "One of each",
+                            "{spec:mage-frost|Frost}",
+                        ],
+                        [
+                            "{item:11647|inv_misc_gem_03|Lesser Arcane Amalgamation} (8 Agility)",
+                            "{spec:rogue-assassination|Assassination} · {spec:rogue-subtlety|Subtlety} · {spec:druid-feral-combat|Feral} · {spec:hunter-marksmanship|Marksmanship} · {spec:hunter-survival|Survival}",
+                        ],
+                    ],
+                }),
+                ("h2", "Is it worth paying to switch?"),
+                ("list", [
+                    "**Your head or legs have no enchant yet**: go straight for the arcanum in the table. That is where the real gain is, 9 to 16 DPS for both pieces.",
+                    "**You already have {item:18330|inv_misc_gem_02|Arcanum of Focus} and play Balance, Elemental or Frost**: switching is worth 3 to 4 DPS. Save it for a piece you will not replace soon, since the enchant goes with it.",
+                    "**You play another caster spec**: spend nothing.",
+                    "**The cost**: Rapidity asks for two fewer {item:14344|inv_enchant_shardbrilliantlarge|Large Brilliant Shard} than Focus. Mind the 2 × {item:12938|inv_potion_33|Blood of Heroes}: they bind when picked up, so you have to find them yourself. The same goes for the {item:12753|inv_misc_shadowegg|Skin of Shadow} needed for Focus.",
+                ]),
+                ("h2", "Conclusion"),
+                ("p", "The hotfix repairs an enchant that was misleading casters, and that is good news. Yet {item:18329|inv_misc_gem_02|Arcanum of Rapidity} does not become the default pick: it rewards specs that never stop casting, **Balance** and **Elemental** first. For everyone else, spell power remains the safe choice."),
+                ("note", "Method: WoWSims Forever engine, the level 60 builds of our ranking, 20,000 three-minute boss fights per row with raid buffs, December 27, 2026. Casts counted over 4,000 fights. Below 1 DPS we call it a tie. Only the two enchants change: a gear search built around haste could give the three winning specs a little more. Our ranking does not include this gain yet. Healers are not simulated here."),
+            ],
+            "faq": [
+                ("Does Arcanum of Rapidity work for casters?", "Yes, since the December 22, 2026 hotfix: it gives 1% spell haste per piece, on top of attack speed."),
+                ("Rapidity or Focus for a Fire Mage?", "Focus. It is worth 12.7 DPS on head and legs in our simulations, against 2.6 DPS for Rapidity."),
+                ("Can you use Rapidity and Focus together?", "Not on the same piece. You can put one on the head and the other on the legs: that is the best choice for the Frost Mage."),
+                ("Where do you get Arcanum of Rapidity?", "Bring a Libram of Rapidity, 1 Pristine Black Diamond, 2 Large Brilliant Shards and 2 Blood of Heroes to Lorekeeper Lydros in Dire Maul."),
+            ],
             "links": [
                 ("WoW Forever DPS simulator", "wow-forever/simulateur-dps/"),
-                ("Fire Mage guide", "wow-forever/guides/mage/fire/"),
-                ("Destruction Warlock guide", "wow-forever/guides/warlock/destruction/"),
+                ("Balance Druid guide", "wow-forever/guides/druid/balance/"),
+                ("Elemental Shaman guide", "wow-forever/guides/shaman/elemental/"),
+                ("Frost Mage guide", "wow-forever/guides/mage/frost/"),
+                ("Dire Maul: loot and bosses", "wow-forever/dungeons/dire-maul/"),
                 ("WoW Forever tier list: best classes", "wow-forever/tier-list/"),
             ],
         },

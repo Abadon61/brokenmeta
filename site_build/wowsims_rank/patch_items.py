@@ -64,6 +64,9 @@ def patch(db):
     for k, o in NEW["fixed"].items():                      # last: the newest stats win, our bonus armour stays
         mine = by[int(k)]["scalingOptions"]["0"]
         mine.update(o, stats=o.get("stats", {}) | {s: v for s, v in mine.get("stats", {}).items() if s in ("24", "27", "28")})
+    for e in db["enchants"]:
+        if e["effectId"] == 2543:                          # Arcanum of Rapidity: 1 % spell haste too since the hotfix of 2026-12-22 (Wowhead 384328); index 22 = PseudoStatSpellHastePercent
+            e["pseudoStats"][22] = 1
     for k, x in NEW["sources"].items():
         by[int(k)].setdefault("sources", x)
     return n

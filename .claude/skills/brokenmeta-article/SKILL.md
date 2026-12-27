@@ -16,6 +16,10 @@ scannable headings). Applies to `site_build/wow_articles*.py` (format documented
 - Google's test: "do you add original value, or just rewrite someone else's news?" Our value is
   numbers nobody else has: sim60 / WoWSims DPS and TPS before vs after, our tier list rank, our dungeon / raid
   data, our guides. If an article has no such added value, make it a brief that sends the reader to our tools.
+- User rule, 2026-12-27: a brief is a real, detailed article too: intro, context, what changed, explanation, what to do, conclusion.
+  It must teach the reader something. The conclusion gives the decision (who, what), it does not repeat the lede.
+  Name every item, spell and quest with `{item:id|icon|Name}` / `{spell:..}` / `{quest:..}` (icon + Wowhead tooltip), specs with
+  `{spec:mage-fire}`, and use a visual block (`duel`, `bars`, `cards`, `table`) as soon as there are figures.
 - Read the primary source (Blizzard post, then Wowhead/MMO-Champion). Note the date each change goes live.
   Never invent a number. Anything not in the source or our simulators is flagged ("non chiffré", "ASSUMED").
 
@@ -47,7 +51,7 @@ Rules:
 - Player point of view, second person "tu" (FR) / "you" (EN), active voice, present tense.
 - Every number has its unit and its context (level 60, preset, 180 s fight, iterations).
 - Spell names: French name then English in parentheses the first time (FR), English (EN).
-- No filler, no conclusion paragraph that repeats the lede, no word-count padding.
+- No filler, no conclusion that only repeats the lede, no word-count padding.
 
 ## 5. Trust (E-E-A-T)
 - `sources`: Blizzard first, then Wowhead / MMO-Champion, with the date in the label.

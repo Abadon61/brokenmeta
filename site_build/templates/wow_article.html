@@ -44,6 +44,19 @@
     {% elif kind_ == 'note' %}<p class="wow-note art-note">{{ x|artfmt(lang) }}</p>
     {% elif kind_ == 'table' %}<div class="wow-table-wrap"><table class="wow-table"><thead><tr>{% for h in x.head %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for r in x.rows %}<tr>{% for c in r %}<td>{{ c|artfmt(lang) }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
     {% elif kind_ == 'cards' %}<div class="art-cards">{% for icon, t, sub, k in x %}<div class="art-card art-card-{{ k }}"><img src="{{ I ~ icon }}.jpg" alt="" width="56" height="56" loading="lazy"><div><span class="chg chg-{{ k }}">{{ ('{' ~ k ~ '}')|artfmt(lang)|striptags }}</span><b>{{ t }}</b><span>{{ sub }}</span></div></div>{% endfor %}</div>
+    {% elif kind_ == 'duel' %}{% set mx = [x.rows|map(attribute=3)|max, x.rows|map(attribute=4)|max]|max %}
+    <div class="art-duel">
+      <div class="art-duel-key"><span class="is-a">{{ x.a|artfmt(lang) }}</span><span class="is-b">{{ x.b|artfmt(lang) }}</span></div>
+      {% for img, label, col, a, b, verdict in x.rows %}{% set w = 'eq' if (a - b)|abs < 1 else ('a' if a > b else 'b') %}
+      <div class="art-duel-row" style="--cc: {{ col }}">
+        <img src="{{ root }}assets/img/spec/{{ img }}.png" alt="" width="40" height="40" loading="lazy">
+        <div class="art-duel-name"><b>{{ label }}</b><span>{{ verdict|artfmt(lang) }}</span></div>
+        <div class="art-duel-bars">
+          {% for v, k in ((a, 'a'), (b, 'b')) %}<div class="art-duel-bar is-{{ k }}{{ ' is-win' if w in (k, 'eq') }}"><i style="width: {{ ([v, 0]|max / mx * 100)|round(1) }}%"></i><em>{{ ('%+.1f'|format(v))|replace('.', ',' if fr else '.')|replace('-', '−') }}</em></div>{% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
     {% elif kind_ == 'bislab_hero' and bislab %}{{ bl.hero(bislab, lang, root) }}
     {% elif kind_ == 'bislab_board' and bislab %}{{ bl.board(bislab, lang, root) }}
     {% elif kind_ == 'bislab_sources' and bislab %}{{ bl.sources(bislab, lang, root) }}

@@ -7641,6 +7641,13 @@ def main() -> None:
             h = h.replace("{" + k + "}", f'<span class="chg chg-{k}">{fr_l if lang == "fr" else en_l}</span>')
             h = re.sub(r"\[" + k + r"\](.+?)\[/" + k + r"\]", r'<span class="t-' + k + r'">\1</span>', h)
         h = re.sub(r"\{i:([a-z0-9_]+)\}", r'<img class="art-ico" src="https://wow.zamimg.com/images/wow/icons/large/\1.jpg" alt="" width="20" height="20" loading="lazy">', h)
+        h = re.sub(r"\{spec:([a-z-]+)\|([^{}|]+)\}", r'<span class="art-nw">{spec:\1}\2</span>', h)
+        h = re.sub(r"\{spec:([a-z-]+)\}", r'<img class="art-ico art-ico-spec" src="/assets/img/spec/\1.png" alt="" width="24" height="24" loading="lazy">', h)
+
+        def wh(m):                                         # {item:18329|icon|Name}: icon + name, Wowhead tooltip on hover (base.html loads its script), in the page's language
+            img = f'<img src="https://wow.zamimg.com/images/wow/icons/large/{m[3]}.jpg" alt="" width="20" height="20" loading="lazy">' if m[3] else ""
+            return f'<a class="art-wh" href="https://www.wowhead.com/forever/{"fr/" if lang == "fr" else ""}{m[1]}={m[2]}" rel="noopener nofollow" target="_blank">{img}{m[4]}</a>'
+        h = re.sub(r"\{(item|spell|quest|npc):(\d+)\|([a-z0-9_]*)\|([^{}|]+)\}", wh, h)
         return Markup(h)
     env.filters["artfmt"] = artfmt
 

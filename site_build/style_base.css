@@ -2644,6 +2644,35 @@
 .art-bar-up { background: color-mix(in srgb, #3ddc84 75%, transparent); }
 .art-bar-nerf { background: color-mix(in srgb, #ff5a6e 75%, transparent); }
 .art-bar em { position: relative; font-style: normal; font-size: 12px; padding-left: 8px; line-height: 22px; color: var(--cream); }
+/* item / spell / quest link with its icon (Wowhead tooltip on hover) */
+.art-wh { white-space: nowrap; font-weight: 600; text-decoration: none; }
+.art-wh img { width: 20px; height: 20px; vertical-align: -4px; margin: 0 5px 0 2px; border: 1px solid var(--border-bright); border-radius: 4px; transition: transform .18s ease; }
+.art-wh:hover img { transform: scale(1.25); }
+.art-wh:hover { text-decoration: underline; }
+.art-nw { white-space: nowrap; }
+.art-ico-spec { width: 24px; height: 24px; vertical-align: -7px; border-radius: 6px; margin-right: 6px; }
+/* two options compared for each spec */
+.art-duel { margin: 16px 0 20px; display: grid; gap: 8px; }
+.art-duel-key { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; }
+.art-duel-key > span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; background: var(--duel); }
+.art-duel .is-a { --duel: #a98bff; }
+.art-duel .is-b { --duel: #ffc25c; }
+.art-duel-row { display: grid; grid-template-columns: 40px minmax(150px, 1fr) 2fr; gap: 12px; align-items: center; padding: 10px 14px; background: var(--bg-2); border: 1px solid var(--border); border-left: 3px solid var(--cc); border-radius: 10px; }
+.art-duel-row > img { border-radius: 8px; }
+.art-duel-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.35; }
+.art-duel-name b { color: var(--cc); font-weight: 600; font-size: 15px; }
+.art-duel-name span { font-size: 13px; }
+.art-duel-bars { display: grid; gap: 5px; }
+.art-duel-bar { display: flex; align-items: center; gap: 8px; padding-right: 52px; position: relative; height: 16px; }
+.art-duel-bar i { display: block; height: 12px; min-width: 2px; border-radius: 3px; background: var(--duel); opacity: .4; }
+.art-duel-bar em { font-style: normal; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--text-faint); white-space: nowrap; margin-right: -52px; }
+.art-duel-bar.is-win i { opacity: 1; }
+.art-duel-bar.is-win em { color: var(--cream); font-weight: 700; }
+@media (max-width: 620px) { .art-duel-row { grid-template-columns: 40px 1fr; } .art-duel-bars { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .art-duel-bar i { transform-origin: 0 50%; animation: duel-grow linear both; animation-timeline: view(); animation-range: entry 0% entry 140%; }
+  @keyframes duel-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+} }
 /* class illustration banners (official Blizzard class art, logo/wow_class_art) */
 .art-banner { margin: 6px 0 18px; position: relative; }
 .art-banner img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border: 1px solid var(--border); }
