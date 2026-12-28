@@ -9085,7 +9085,7 @@ def main() -> None:
                         _rphases.append({"d": _arc(_a0 + 4, _a1 - 4), "label": f"{_ph['from']}→{_ph['to']} %", "text": _ph[lang],
                                          "lx": round(300 + 186 * _m.cos(_mid), 1), "ly": round(300 + 186 * _m.sin(_mid), 1)})
                     _lv = sorted({it["lvl"] for it in _r["items"] if it.get("lvl")})
-                    _oxv = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((ROOT / "video" / "onyxia").iterdir()))).hexdigest()[:8] if _r["id"] == "onyxias-lair" else None      # version of the clips and page backgrounds
+                    _oxv = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((ROOT / "video").rglob("*.*")))).hexdigest()[:8]      # version of the clips and page backgrounds
                     render("wow_raid.html", _rpath, lang, active_nav="wow", active_sub="wow-raids", fond_v=_oxv, tx=_gx, dd=wow_raids, raid=_r, items=_ritems,
                            picks_by_class=_rpicks_by_class, n_picks=len(_rpicks), ring=_ring, ring_open=_ring_open, ring_locked=_ring_locked,
                            ring_phases=_rphases, ilvls=_lv, n_chaser=sum(1 for it in _r["items"] if (it.get("lvl") or 0) >= 75),

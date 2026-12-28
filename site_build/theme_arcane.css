@@ -872,14 +872,16 @@ body .fiche-section-title::after { content: ""; flex: 1; height: 1px; background
 .ox-ft th:first-child { width: 22%; } .ox-ft th:nth-child(2) { width: 19%; } .ox-ft th:nth-child(4) { width: 23%; } .ox-ft .ox-m { color: var(--gold); }
 .ox-card { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 0 28px; align-items: center; margin: 0 0 24px; border: 1px solid var(--line-strong); border-radius: var(--r-md); overflow: hidden; background: var(--surface); color: var(--text-2); text-decoration: none; }
 .ox-card img { display: block; width: 100%; height: 100%; object-fit: cover; } .ox-card span { padding: 20px 24px 20px 0; line-height: 1.55; } .ox-card b { display: block; margin-bottom: 6px; font: 400 26px/1.1 var(--font-display); color: var(--text); } .ox-card em { display: block; margin-top: 10px; font-style: normal; font-weight: 600; color: var(--cyan); } .ox-card:hover { border-color: var(--cyan); }
-/* page background of the two Onyxia pages: her lair, full strength at the top, dimmed for reading once scrolled */
+/* page background of the raid pages and of the Onyxia guide: the raid itself, full strength at the top, dimmed for reading once scrolled */
 .ox-fond { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: var(--bg); }
 .ox-fond img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: .34; }
 .ox-fond::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 7, 25, .82) 0%, rgba(10, 7, 25, .5) 45%, rgba(10, 7, 25, 0) 75%), linear-gradient(0deg, rgba(16, 11, 38, .85) 0%, transparent 40%); }
 @supports (animation-timeline: scroll()) { .ox-fond img { animation: ox-fond linear both; animation-timeline: scroll(); animation-range: 0 90vh; } .ox-fond ~ .gs-toc { background: none; animation: ox-toc linear both; animation-timeline: scroll(); animation-range: 45vh 75vh; } }
 @keyframes ox-toc { from { background-color: transparent; } to { background-color: rgba(16, 11, 38, .94); } }
-@media (max-width: 720px) { .ox-fond::after { background: linear-gradient(0deg, rgba(16, 11, 38, .85) 0%, rgba(10, 7, 25, .5) 45%); } .rr-hero.is-fond .rr-hero-in { padding: 24px 0; } }
+@media (max-width: 720px) { .ox-fond.is-molten-core img { filter: brightness(.55); } .ox-fond::after { background: linear-gradient(0deg, rgba(16, 11, 38, .85) 0%, rgba(10, 7, 25, .5) 45%); } .rr-hero.is-fond .rr-hero-in { padding: 24px 0; } }
 @keyframes ox-fond { from { opacity: .95; } to { opacity: .2; } }
+.ox-fond.is-barrow-deeps img { filter: brightness(1.7) contrast(1.05); object-position: 50% 50%; } .ox-fond.is-hyjal-summit img { filter: brightness(.62) saturate(1.1); }
+@media (min-width: 861px) { .ox-fond.is-barrow-deeps { overflow: hidden; } .ox-fond.is-barrow-deeps img { transform: scale(1.4) translateX(14%); } }
 .rr-hero.is-fond { border-color: transparent; background: none; } .rr-hero.is-fond::before { content: none; }
 @media (max-width: 860px) {
   .ox-ft thead { display: none; } .ox-ft, .ox-ft tbody, .ox-ft caption { display: block; } .ox-ft tr { display: block; padding: 14px 0; border-top: 1px solid var(--line); } .ox-ft th, .ox-ft td { display: block; width: auto !important; padding: 0 0 3px; border: 0; }
