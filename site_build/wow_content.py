@@ -664,14 +664,14 @@ RAID_FAQ = {
     "barrow-deeps": {
         "fr": [
             ("Quand ouvre The Barrow Deeps dans WoW Forever ?", "Le raid est ouvert depuis le 9 décembre 2026 (23:00 GMT en Europe, 15:00 PST en Amérique du Nord), avec un verrouillage hebdomadaire : réinitialisation le mercredi à 04:00 GMT en Europe."),
-            ("Combien de joueurs et de boss dans The Barrow Deeps ?", "10 joueurs, niveau 60, 8 boss. Les 3 derniers (Well of Sorrow, Del'lynar Songwood, Sonya Darkhallow) sont derrière une porte verrouillée."),
-            ("Comment ouvrir la porte des 3 derniers boss ?", "Avec la Brooch of the Wardens : chacun des 5 premiers boss donne un fragment, et la broche ne se fabrique qu'avec assez de réputation auprès de The Watchers. Blizzard s'attend à ce qu'il faille plus d'une semaine pour y arriver."),
+            ("Combien de joueurs et de boss dans The Barrow Deeps ?", "10 joueurs, niveau 60, 9 boss. Les 4 derniers (Ravus and Darlissa, Del'lynar Songwood, Sonya Darkhallow, Umbrinoth) sont derrière une porte verrouillée."),
+            ("Comment ouvrir la porte des 4 derniers boss ?", "Avec la Brooch of the Wardens : chacun des 5 premiers boss donne un fragment, et la broche ne se fabrique qu'au rang Honoré auprès de The Watchers."),
             ("Où est l'entrée de The Barrow Deeps ?", "{loc}."),
         ],
         "en": [
             ("When does The Barrow Deeps open in WoW Forever?", "The raid has been open since December 9, 2026 (23:00 GMT in Europe, 15:00 PST in North America), with a weekly lockout: it resets on Wednesday at 04:00 GMT in Europe and Tuesday at 07:00 PST in North America."),
-            ("How many players and bosses in The Barrow Deeps?", "10 players, level 60, 8 bosses. The last 3 (Well of Sorrow, Del'lynar Songwood, Sonya Darkhallow) are behind a locked door."),
-            ("How do you open the door to the last 3 bosses?", "With the Brooch of the Wardens: each of the first 5 bosses drops a fragment, and the brooch can only be made with enough reputation with The Watchers. Blizzard expects it to take more than a week."),
+            ("How many players and bosses in The Barrow Deeps?", "10 players, level 60, 9 bosses. The last 4 (Ravus and Darlissa, Del'lynar Songwood, Sonya Darkhallow, Umbrinoth) are behind a locked door."),
+            ("How do you open the door to the last 4 bosses?", "With the Brooch of the Wardens: each of the first 5 bosses drops a fragment, and the brooch can only be made once you are Honored with The Watchers."),
             ("Where is the entrance to The Barrow Deeps?", "{loc}."),
         ],
     },

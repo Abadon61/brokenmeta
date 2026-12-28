@@ -50,7 +50,7 @@ RAID_MEDIA = {
     2159: {"hero": "79191.jpg", "art": None, "maps": [], "shots": {"Onyxia": "79191.jpg"}},
 }
 # Bosses behind the Barrow Deeps door (Brooch of the Wardens + The Watchers reputation), per Wowhead's overview guide
-LOCKED = {16871: ["Well of Sorrow", "Del'lynar Songwood", "Sonya Darkhallow"]}
+LOCKED = {16871: ["Ravus and Darlissa", "Del'lynar Songwood", "Sonya Darkhallow", "Umbrinoth"]}
 # Weekly reset, the same for every raid of a region (Blizzard, 4 Dec 2026, relayed by Wowhead's guides)
 RESETS = [("EU", {"fr": "mercredi 04:00 GMT", "en": "Wednesday 04:00 GMT"}), ("NA", {"fr": "mardi 07:00 PST", "en": "Tuesday 07:00 PST"}),
           ("KR", {"fr": "jeudi 08:00 KST", "en": "Thursday 08:00 KST"}), ("TW", {"fr": "jeudi 07:00 CST", "en": "Thursday 07:00 CST"})]
@@ -59,12 +59,12 @@ GUIDE_NOTE = {
     "note": {"fr": "Raid ouvert le 9 décembre 2026. Le butin par boss vient de Wowhead, complété au fil des découvertes des joueurs : un boss sans objet listé n'a simplement pas encore été documenté. Les objets vont du niveau 65 au niveau 72 selon le boss, quelques pièces rares sont de niveau 75.",
              "en": "Raid opened on December 9, 2026. Loot per boss comes from Wowhead, filled in as players discover items: a boss with no item listed simply has not been documented yet. Items range from item level 65 to 72 depending on the boss, a few rare ones are item level 75."},
     "method": {"fr": ["Liste et ordre des boss : guide du raid sur Wowhead, qui précise que l'ordre réel n'est pas encore confirmé.",
-                      "Butin : tableaux « loot by boss » du guide Wowhead. Pour chaque objet, les stats, le niveau d'objet et le taux de drop viennent de sa fiche Forever sur Wowhead, lue le 10 décembre 2026, puis complétée le 18 décembre avec les listes de butin des pages de zone et les fiches des objets.",
-                      "Les jetons de set (tête sur Onyxia ; épaules, torse et bottes à Hyjal Summit) et les objets sans emplacement d'équipement ne sont pas dans le tableau : un jeton devient une pièce de set via une quête dans un donjon.",
+                      "Butin : tableaux « loot by boss » du guide Wowhead. Pour chaque objet, les stats, le niveau d'objet et le taux de drop viennent de sa fiche Forever sur Wowhead, lue le 10 décembre 2026, puis complétée le 18 décembre avec les listes de butin des pages de zone et les fiches des objets, et le 28 décembre pour les trois derniers boss de Barrow Deeps.",
+                      "Les jetons de set (tête sur Onyxia ; épaules, torse et bottes à Hyjal Summit ; gants et jambes à Barrow Deeps) et les objets sans emplacement d'équipement ne sont pas dans le tableau : un jeton devient une pièce de set via une quête dans un donjon.",
                       "Les noms des boss et des objets sont en anglais : Wowhead n'a pas encore leur traduction française."],
                "en": ["Boss list and order: Wowhead's raid guide, which says the real order is not confirmed yet.",
-                      "Loot: the \"loot by boss\" tables of Wowhead's guide. Each item's stats, item level and drop rate come from its Forever page on Wowhead, read on December 10, 2026, then completed on December 18 with the loot lists of the zone pages and the item pages.",
-                      "Tier tokens (helm from Onyxia; shoulders, chest and boots in Hyjal Summit) and items with no equipment slot are not in the table: a token turns into a set piece through a quest in a dungeon.",
+                      "Loot: the \"loot by boss\" tables of Wowhead's guide. Each item's stats, item level and drop rate come from its Forever page on Wowhead, read on December 10, 2026, then completed on December 18 with the loot lists of the zone pages and the item pages, and on December 28 for the last three Barrow Deeps bosses.",
+                      "Tier tokens (helm from Onyxia; shoulders, chest and boots in Hyjal Summit; gloves and legs in Barrow Deeps) and items with no equipment slot are not in the table: a token turns into a set piece through a quest in a dungeon.",
                       "Boss and item names are in English, as on Wowhead."]},
 }
 EXTRA_NOTE = {2159: {"fr": "Wowhead prévient que sa table de butin d'Onyxia peut encore contenir des données de WoW Classic.",
@@ -106,8 +106,8 @@ RAID_INFO = {
         "level": 60, "players": "10", "territory": {"en": "Contested", "fr": "Contesté"}, "patch": "1.60.1", "opened": "2026-12-09",
         "location": {"en": "Inside Mount Hyjal: entrances in Mount Hyjal (70.0, 62.0), Winterspring (52.8, 40.4) and through Blackmaw Hold",
                      "fr": "Sous le mont Hyjal : entrées au mont Hyjal (70.0, 62.0), au Berceau-de-l'Hiver (52.8, 40.4) et par Blackmaw Hold"},
-        "attunement_text": {"en": "None, but the last 3 bosses sit behind a door opened with the Brooch of the Wardens (5 boss shards + reputation with The Watchers)",
-                            "fr": "Aucune, mais les 3 derniers boss sont derrière une porte qui s'ouvre avec la Brooch of the Wardens (5 fragments lâchés par les boss + réputation auprès de The Watchers)"},
+        "attunement_text": {"en": "None, but the last 4 bosses sit behind a door opened with the Brooch of the Wardens (5 boss shards + Honored with The Watchers)",
+                            "fr": "Aucune, mais les 4 derniers boss sont derrière une porte qui s'ouvre avec la Brooch of the Wardens (5 fragments lâchés par les boss + rang Honoré auprès de The Watchers)"},
         "screenshots": [],
     },
     16597: {
@@ -138,8 +138,8 @@ RAID_INFO = {
 # does not preserve encounter order, so this fills that gap from the (identical, decades-old) real raid's own documented order.
 BOSS_ORDER = {
     # Wowhead's guide order; Wowhead says the real order is not confirmed yet (Hyjal Summit has several paths after the first boss)
-    16871: ["Chillhowl", "Khalith the Dreadspinner", "Amethrax", "Ravus and Darlissa", "Elder Tangleclaw", "Well of Sorrow",
-            "Del'lynar Songwood", "Sonya Darkhallow"],
+    16871: ["Chillhowl", "Khalith the Dreadspinner", "Amethrax", "Elder Tangleclaw", "Well of Sorrow", "Ravus and Darlissa",
+            "Del'lynar Songwood", "Sonya Darkhallow", "Umbrinoth"],
     16597: ["Bandalar", "Time-Lost Battalion", "Old Gloomlurker", "Kathris the Haunted", "Elder Minderel", "Council of Thorns",
             "Ancient of Decay", "Sylvestris Dusksong", "Gharalis the Abyssal", "Anara Chillwind", "Tracker Stillwind",
             "Nythus the Dreambound", "The Wild King"],
@@ -154,7 +154,8 @@ BOSS_INFO = {
     # NPC ids from the Wowhead Forever zone pages' NPC lists (10 Dec 2026); None = not in Wowhead's list yet, or a multi-NPC encounter
     "Chillhowl": {"npc": 259867, "type": "", "abilities": []}, "Khalith the Dreadspinner": {"npc": 259902, "type": "", "abilities": []},
     "Amethrax": {"npc": 259907, "type": "", "abilities": []}, "Elder Tangleclaw": {"npc": 259904, "type": "", "abilities": []},
-    "Well of Sorrow": {"npc": 259866, "type": "", "abilities": []},
+    "Well of Sorrow": {"npc": 259866, "type": "", "abilities": []}, "Del'lynar Songwood": {"npc": 259911, "type": "", "abilities": []},
+    "Sonya Darkhallow": {"npc": 278397, "type": "", "abilities": []}, "Umbrinoth": {"npc": 259913, "type": "", "abilities": []},
     "Bandalar": {"npc": 249790, "type": "", "abilities": []}, "Old Gloomlurker": {"npc": 250070, "type": "", "abilities": []},
     "Kathris the Haunted": {"npc": 250077, "type": "", "abilities": []}, "Elder Minderel": {"npc": 253861, "type": "", "abilities": []},
     "Ancient of Decay": {"npc": 250076, "type": "", "abilities": []}, "Sylvestris Dusksong": {"npc": 257638, "type": "", "abilities": []},

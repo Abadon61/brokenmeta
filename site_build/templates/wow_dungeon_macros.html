@@ -1,6 +1,6 @@
 {% macro stats_text(it, tx) %}{% set ns = namespace(parts=[]) %}
 {%- for k in ['str','agi','int','spi','sta','splpwr','spldmg','splheal','holsplpwr','atkpwr','rgdatkpwr','manargn','critstrkrtng','hastertng','hitrtng','exprtng','defrtng','armor'] -%}
-{%- if it.st.get(k) %}{% set ns.parts = ns.parts + ['+' ~ it.st[k] ~ ' ' ~ tx.stat_names[k]] %}{% endif -%}
+{%- if it.st.get(k) %}{% set ns.parts = ns.parts + [('+' if it.st[k] > 0 else '') ~ it.st[k] ~ ' ' ~ tx.stat_names[k]] %}{% endif -%}
 {%- endfor -%}
 {%- if it.st.get('dps') %}{% set ns.parts = ns.parts + [it.st['dps'] ~ ' DPS' ~ (' (' ~ it.st['speed'] ~ ' s)' if it.st.get('speed') else '')] %}{% endif -%}
 {{ ns.parts|join(' · ') }}{% endmacro %}
