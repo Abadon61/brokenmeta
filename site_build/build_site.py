@@ -57,6 +57,7 @@ import wow_rank_texts  # noqa: E402
 import wow_tierlist  # noqa: E402
 import wow_tierlist_ws  # noqa: E402 -- the DPS ranking from the WoWSims Forever engine
 import wow_rank_ws  # noqa: E402 -- its spec pages (/wow-forever/classement/<spec>/)
+import wow_onyxia
 import wow_char  # noqa: E402
 import wow_stat_bench  # noqa: E402
 import wow_talent_matrix  # noqa: E402
@@ -9091,6 +9092,12 @@ def main() -> None:
                            faq_schema=({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _rfaq]} if _rfaq else None),
                            breadcrumb_schema=breadcrumb_schema(_rcrumb + [(_rn, canonical_for(_rpath, lang))]),
                            article_schema=build_article_schema(_rh1, canonical_for(_rpath, lang), _rd_))
+                    if _r["id"] == "onyxias-lair":      # boss strategy page with clips (2026-12-28, wow_onyxia.py)
+                        _ox = wow_onyxia.page(lang, BASE_URL)
+                        render("wow_onyxia.html", wow_onyxia.PATH, lang, active_nav="wow", active_sub="wow-raids",
+                               clip_v=hashlib.sha256(b"".join(f.read_bytes() for f in sorted((ROOT / "video" / "onyxia").iterdir()))).hexdigest()[:8], **_ox,
+                               breadcrumb_schema=breadcrumb_schema(_rcrumb + [(_rn, canonical_for(_rpath, lang)), (_ox["tx"]["crumb"], canonical_for(wow_onyxia.PATH, lang))]),
+                               article_schema=build_article_schema(_ox["tx"]["h1"], canonical_for(wow_onyxia.PATH, lang), _ox["tx"]["desc"]))
             # Transmog simulator (2026-10-30): own WebGL engine, baked models/textures under assets/transmog/.
             _tmpath = "/wow-forever/transmogrification/"
             _tm = wow_transmog_texts.TXT[lang]
@@ -10184,7 +10191,8 @@ def main() -> None:
     (DIST / "assets" / "js" / "list-filters.js").write_text(LIST_FILTERS_JS, encoding="utf-8")
     if wt_classes:
         shutil.copy(ROOT / "js" / "wow-talents.js", DIST / "assets" / "js" / "wow-talents.js")
-    for _js in ("consent.js", "ads.js", "bm-arcane.js", "bm-armory.js", "bm-tft.js", "bm-raid.js", "wow-talent-matrix.js", "bm-bnet.js", "wow-character.js"):
+    shutil.copytree(ROOT / "video", DIST / "assets" / "video", dirs_exist_ok=True)      # boss guide clips
+    for _js in ("consent.js", "ads.js", "bm-arcane.js", "bm-armory.js", "bm-tft.js", "bm-raid.js", "bm-clips.js", "bm-onyxia.js", "wow-talent-matrix.js", "bm-bnet.js", "wow-character.js"):
         shutil.copy(ROOT / "js" / _js, DIST / "assets" / "js" / _js)
     if (ROOT / "js" / "wow-dungeons.js").exists():
         shutil.copy(ROOT / "js" / "wow-dungeons.js", DIST / "assets" / "js" / "wow-dungeons.js")

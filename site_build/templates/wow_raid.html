@@ -98,6 +98,7 @@
     <p>{{ raid.info.note[lang] if raid.info.note else tx.rd_attribution_note }}{% if raid.info.extra_note %} {{ raid.info.extra_note[lang] }}{% endif %}</p>
   </div>
 
+  {% if raid.id == 'onyxias-lair' %}<a class="ox-card" href="{{ root }}wow-forever/raids/onyxias-lair/guide/"><img src="{{ root }}assets/video/onyxia/placement.jpg" alt="" width="320" height="180" loading="lazy"><span><b>{{ 'Comment tuer Onyxia' if fr else 'How to kill Onyxia' }}</b>{{ 'Placement, Souffle profond, gardes et peur, expliqués en clips à partir de 49 victoires.' if fr else 'Positioning, Deep Breath, guards and fear, explained in clips from 49 kills.' }}<em>{{ 'Voir la stratégie' if fr else 'See the strategy' }} →</em></span></a>{% endif %}
   {% if ring_phases %}
   <ol class="rr-phases" data-reveal>
     {% for ph in raid.info.phases %}<li><span class="ax-mono">{{ 'Phase' }} {{ loop.index }}</span><b class="nums">{{ ph['from'] }} → {{ ph.to }} %</b><span>{{ ph[lang] }}</span></li>{% endfor %}

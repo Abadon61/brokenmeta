@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% import "wow_related.html" as rel %}
+{% block title %}{{ tx.title }}{% endblock %}
+{% block description %}{{ tx.desc }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
+<script type="application/ld+json">{{ article_schema|tojson }}</script>
+<script type="application/ld+json">{{ faq_schema|tojson }}</script>
+{% for v in video_schemas %}<script type="application/ld+json">{{ v|tojson }}</script>
+{% endfor %}{% endblock %}
+{% macro clip(k, alt, cap) %}
+<figure class="ox-clip"><span class="ox-rec">{{ tx.rec }}</span>
+  <div class="ox-v"><video muted loop playsinline preload="none" width="1280" height="720" poster="{{ root }}assets/video/onyxia/{{ k }}.jpg?v={{ clip_v }}" src="{{ root }}assets/video/onyxia/{{ k }}.mp4?v={{ clip_v }}" aria-label="{{ alt }}"></video>
+  <button type="button" class="ox-play" data-play="{{ tx.play }}" data-pause="{{ tx.pause }}">{{ tx.play }}</button></div>
+  <figcaption>{{ rich(cap) }}</figcaption>
+</figure>{% endmacro %}
+{% block content %}
+<header class="ox-hero">
+  <div class="ox-top"><p class="ax-mono">{{ tx.kicker }}</p>
+    <h1>{{ tx.h1 }}</h1>
+    <p class="ox-lede">{{ tx.lede }}</p></div>
+  <div class="ox-table" data-mode="air" role="group" aria-label="{{ tx.tb.label }}" data-t="{{ tx.tb.js|tojson|forceescape }}" data-vol="{{ root }}assets/video/onyxia/onyxia-vol.webp?v={{ clip_v }}" data-sol="{{ root }}assets/video/onyxia/onyxia-sol.webp?v={{ clip_v }}">
+    <div class="ox-stage"><div class="ox-zoom"><img src="{{ root }}assets/video/onyxia/salle.webp?v={{ clip_v }}" width="2000" height="1400" alt="{{ tx.tb.alt }}" fetchpriority="high"><canvas tabindex="0" aria-label="{{ tx.tb.adv['air-all']|replace('{', '')|replace('}', '') }}"></canvas></div></div>
+    <div class="ox-ctl">
+      <p class="ox-say" aria-live="off">{{ tx.tb.js.start.air }}</p>
+      <div class="ox-btns"><div class="ox-seg">{% for k, n in tx.tb.modes %}<button type="button" data-mode-set="{{ k }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ n }}</button>{% endfor %}</div>
+        <div class="ox-rolesel" role="group" aria-label="{{ tx.tb.who }}">{% for k, n in tx.roles %}<button type="button" class="ox-r ox-{{ k }}" data-role="{{ k }}" aria-pressed="false">{{ n }}</button>{% endfor %}</div></div>
+      <div class="ox-advs">{% for k, v in tx.tb.adv.items() %}<p class="ox-adv" data-k="{{ k }}"{% if not loop.first %} hidden{% endif %}>{{ rich(v) }}</p>{% endfor %}</div>
+      <p class="ox-tnote">{{ tx.tb.note }}</p>
+    </div>
+  </div>
+</header>
+
+<nav class="gs-toc rr-toc" aria-label="{{ tx.toc }}">{% for p in tx.phases %}<a href="#{{ p.id }}">{{ p.tag.split(' // ')[0] if p.id != 'gardes' else p.tag.split(' // ')[1]|capitalize }}</a>{% endfor %}<a href="#ox-data">{{ tx.num_h }}</a><a href="#ox-faq">FAQ</a><a href="{{ root }}wow-forever/raids/onyxias-lair/">{{ tx.back }}</a><span class="ox-hp" data-u="{{ tx.hpu }}" aria-hidden="true">{{ tx.hp }}<span><i></i></span><b class="nums">100{{ tx.hpu }}</b></span></nav>
+
+<section class="ox-start">
+  <div class="ox-rules"><h2>{{ tx.key_h }}</h2><ol>{% for k in tx.key %}<li><span>{{ rich(k) }}</span></li>{% endfor %}</ol></div>
+  <div class="ox-prep"><h2>{{ tx.prep_h }}</h2><ul>{% for k in tx.prep %}<li>{{ rich(k) }}</li>{% endfor %}</ul></div>
+</section>
+
+<p class="ox-legend">{% for k, n in tx.roles %}<span class="ox-r ox-{{ k }}">{{ n }}</span>{% endfor %}<small>{{ tx.legend }}</small></p>
+
+{% for p in tx.phases %}
+<section class="rr-block ox-phase{{ ' is-vs' if not p.clip }}" id="{{ p.id }}">
+  <div class="ox-ph"><div><p class="ax-mono">{{ p.tag }}</p><h2 class="rr-h2">{{ p.h }}</h2></div>
+    <p class="ox-life" aria-hidden="true"><b class="nums">{{ hp[p.id][0] }}<small> → </small>{{ hp[p.id][1] }}{{ tx.hpu }}</b><span><i style="left: {{ hp[p.id][1] }}%; right: {{ 100 - hp[p.id][0] }}%"></i></span></p></div>
+  {% if p.clip %}{{ clip(p.clip, p.alt, p.cap) }}{% else %}<div class="ox-vs">{% for v in tx.vs %}<div class="{{ 'is-bad' if loop.first else 'is-good' }}"><h3>{{ v.h }}</h3>{{ clip(v.clip, v.alt, v.cap) }}</div>{% endfor %}</div>{% endif %}
+  <div class="ox-txt">
+    <dl>{% for t, d in p.steps %}<div><dt>{{ t }}</dt><dd>{{ rich(d) }}</dd></div>{% endfor %}</dl>
+    <p class="ox-fact"><b class="nums">{{ p.fact[0] }}</b><span>{{ rich(p.fact[1]) }}</span></p>
+  </div>
+  {% if not p.clip %}<div class="ox-fear" id="ox-fear"><h3>{{ tx.fear.h }}</h3><p>{{ rich(tx.fear.p) }}</p>
+    {% for h, sub, rows in tx.fear.groups %}<table class="ox-ft"><caption><b>{{ h }}</b> {{ sub }}</caption><thead><tr>{% for c in tx.fear.cols %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for r in rows %}<tr><th scope="row">{{ rich(r[0]) }}</th><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td class="ox-m">{{ r[3] }}{% if r[4] %}<i style="width: {{ r[4] * 25 }}%"></i>{% endif %}</td></tr>{% endfor %}</tbody></table>{% endfor %}
+    <p>{{ rich(tx.fear.note) }}</p></div>{% endif %}
+</section>
+{% endfor %}
+
+<section class="rr-block" id="ox-data">
+  <h2 class="rr-h2">{{ tx.num_h }}</h2>
+  <div class="ox-data">
+    <div><h3>{{ tx.chart_h }}</h3><p>{{ rich(tx.chart_p) }}</p>
+      <ul class="ox-bars">{% for c in chart %}<li><span>{{ c.label }}</span><i style="width: {{ c.w }}%"{% if loop.last %} class="is-hot"{% endif %}></i><b class="nums">{{ c.v }}</b><small>{{ c.u }}</small></li>{% endfor %}</ul></div>
+    <div><h3>{{ tx.pace_h }}</h3><p>{{ tx.pace_p }}</p>
+      <table class="pf-table ox-pace"><thead><tr>{% for c in tx.pace_cols %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>{% for r in pace %}<tr><td data-first>{{ r.label }}</td><td class="nums">{{ r.a }}</td><td class="nums">{{ r.b }}</td></tr>{% endfor %}</tbody></table></div>
+  </div>
+</section>
+
+<section class="rr-block" id="ox-faq"><h2 class="rr-h2">{{ 'Questions fréquentes' if lang == 'fr' else 'Frequently asked questions' }}</h2>
+  <div class="rr-faq">{% for q, a in tx.faq %}<details class="gs-more"{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><p class="gs-lede">{{ rich(a) }}</p></details>{% endfor %}</div></section>
+
+<section class="rr-block" id="ox-method"><h2 class="rr-h2">{{ tx.method_h }}</h2>
+  <ul class="gd-list">{% for m in tx.method %}<li>{{ m }}</li>{% endfor %}
+    <li><a href="https://www.warcraftlogs.com/" rel="noopener nofollow" target="_blank">{{ tx.src }}</a></li><li>{{ tx.legal }}</li></ul></section>
+<script src="{{ root }}assets/js/bm-onyxia.js?v={{ js_v('bm-onyxia.js') }}" defer></script>
+<script src="{{ root }}assets/js/bm-clips.js?v={{ js_v('bm-clips.js') }}" defer></script>
+{{ rel.related(root, lang == 'fr', ['tier', 'races']) }}
+{% endblock %}
