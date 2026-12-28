@@ -28,7 +28,7 @@
 
 {% for b in bosses %}
 <section class="rr-block hy-boss" id="{{ b.id }}">
-  <div class="hy-head"><h2 class="rr-h2">{{ b.name }}</h2>
+  <div class="hy-head"><div class="hy-name"><h2 class="rr-h2">{{ b.name }}</h2><a class="ax-btn" href="{{ root }}wow-forever/raids/{{ raid_id }}/#boss-{{ b.loot }}" aria-label="{{ tx.loot }} : {{ b.name }}">{{ tx.loot }}</a></div>
     <dl><div><dt>{{ tx.lay }}</dt><dd class="hy-lay is-{{ b.lay }}">{{ b.lay_n }}</dd></div><div><dt>{{ tx.dur }}</dt><dd class="nums">{{ b.dur }}</dd></div><div><dt>{{ tx.tanks.replace('{s}', 's' if b.tanks > 1 else '') }}</dt><dd class="nums">{{ b.tanks }}</dd></div><div><dt>{{ tx.deaths.replace('{s}', b.d_s) }}</dt><dd class="nums">{{ b.deaths }}</dd></div></dl></div>
   <p class="hy-plan">{{ rich(b.plan) }}</p>
   <div class="hy-play">

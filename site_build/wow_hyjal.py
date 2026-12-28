@@ -240,7 +240,7 @@ TX = {
  "h1": "Hyjal Summit : la stratégie de chaque boss", "crumb": "Stratégie",
  "kicker": "Guide de raid // 20 joueurs // {k} victoires analysées",
  "lede": "Où se placer, quoi couper, quoi dissiper, et à quelle seconde. Pour chaque boss, choisis une mécanique : le schéma la rejoue.",
- "back": "Butin et accès du raid", "toc": "Boss", "pick": "Choisis ton boss", "u": "m",
+ "back": "Butin et accès du raid", "loot": "Accéder au butin", "toc": "Boss", "pick": "Choisis ton boss", "u": "m",
  "play": "Lire", "pause": "Pause", "map": "Schéma du combat contre {b}, vu de dessus",
  "roles": [("tank", "Tanks"), ("melee", "Mêlée"), ("ranged", "Distants"), ("heal", "Soigneurs"), ("add", "Ennemis")],
  "types": [("magic", "Magie"), ("curse", "Malédiction"), ("poison", "Poison"), ("disease", "Maladie"), ("none", "Ne se dissipe pas")], "types_p": "La couleur du cadre autour de l'icône dit ce qu'il faut pour retirer l'effet. Le trait vert montre une dissipation.",
@@ -266,7 +266,7 @@ TX = {
  "h1": "Hyjal Summit: a strategy for every boss", "crumb": "Strategy",
  "kicker": "Raid guide // 20 players // {k} kills analyzed",
  "lede": "Where to stand, what to interrupt, what to dispel, and at which second. For each boss, pick a mechanic and the diagram replays it.",
- "back": "Raid loot and access", "toc": "Bosses", "pick": "Pick your boss", "u": "yd",
+ "back": "Raid loot and access", "loot": "See the loot", "toc": "Bosses", "pick": "Pick your boss", "u": "yd",
  "play": "Play", "pause": "Pause", "map": "Top-down diagram of the {b} fight",
  "roles": [("tank", "Tanks"), ("melee", "Melee"), ("ranged", "Ranged"), ("heal", "Healers"), ("add", "Enemies")],
  "types": [("magic", "Magic"), ("curse", "Curse"), ("poison", "Poison"), ("disease", "Disease"), ("none", "Cannot be dispelled")], "types_p": "The color of the frame around the icon tells what removes the effect. A green line shows a dispel.",
@@ -334,6 +334,8 @@ def page(lang, base_url, raid=None):
         t[x] = t[x].format(**fill)
     t["faq"] = [(q, a.replace("{kd}", kd)) for q, a in t["faq"]]
     assert len(t["title"]) <= 60 and 120 <= len(t["desc"]) <= 155, (lang, len(t["title"]), len(t["desc"]))
+    raids = json.loads((Path(__file__).resolve().parent.parent / "data" / "wow_raids" / "raids.json").read_text(encoding="utf-8"))["raids"]
+    loot = {x["name"]["en"]: n for r in raids if r["id"] == R.RAID for n, x in enumerate(r["bosses"], 1)}      # #boss-<n> on the raid page
     out = []
     for i, b in enumerate(bs, 1):
         s = STATS[b["id"]]; dpk = s["deaths"] / s["n"]; ms = []; scenes = []
@@ -341,7 +343,7 @@ def page(lang, base_url, raid=None):
             c = [x for x in s["casts"].get(str(cid), []) if x < s["dur"]] if cid and not isinstance(cid, tuple) else []
             scenes.append(R.get_scene(b["id"], sid, lang, SPELLS))
             ms.append({"id": sid, "name": _name(sid, lang, SPELLS), "icon": SPELLS[str(sid)][0], "when": cid[k] if isinstance(cid, tuple) else when(c, t) if cid else "", "ticks": [round(100 * x / s["dur"], 1) for x in c], "text": te if k else tf})
-        out.append({"i": i, "id": b["id"], "name": b["name"], "shot": b["shot"], "lay": b["lay"], "lay_n": LAY[b["lay"]][k], "plan": b["plan"][k], "mechs": ms, "scenes": scenes,
+        out.append({"i": i, "loot": next(n for x, n in loot.items() if x.startswith(b["name"])), "id": b["id"], "name": b["name"], "shot": b["shot"], "lay": b["lay"], "lay_n": LAY[b["lay"]][k], "plan": b["plan"][k], "mechs": ms, "scenes": scenes,
                     "dur": f"{s['dur'] // 60} min {s['dur'] % 60:02d}", "end": _mss(s["dur"]), "deaths": f1(dpk), "dpk": dpk, "d_s": "s" if dpk >= (2 if fr else 1.05) or (not fr and dpk < .95) else "", "tanks": s["tanks"],
                     "fact": (b["fact"][3 * k if len(b["fact"]) > 3 else 0], b["fact"][1 + k]), "tip": b["tip"][k] if b["tip"] else None})
     top = max(b["dpk"] for b in out)
