@@ -11,7 +11,7 @@
 <script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
 <script type="application/ld+json">{{ article_schema|tojson }}</script>
 {% if faq_schema %}<script type="application/ld+json">{{ faq_schema|tojson }}</script>{% endif %}
-{% if _hero %}<link rel="preload" as="image" href="https://wow.zamimg.com/uploads/screenshots/normal/{{ _hero }}">{% endif %}
+{% if _hero and not fond_v %}<link rel="preload" as="image" href="https://wow.zamimg.com/uploads/screenshots/normal/{{ _hero }}">{% endif %}
 {% endblock %}
 {% block content %}{% set _media = raid.info.media or {} %}{% set _hero = _media.hero or (raid.info.screenshots[0] ~ '.jpg' if raid.info.screenshots else None) %}
 {#
@@ -31,8 +31,9 @@
 {% if opened %}{% set _d = opened.split('-') %}{% set opened_label = (_d[2]|int ~ ' ' ~ months_fr[_d[1]|int - 1] ~ ' ' ~ _d[0]) if fr else (months_en[_d[1]|int - 1] ~ ' ' ~ _d[2]|int ~ ', ' ~ _d[0]) %}{% endif %}
 {% set h1_parts = g_h1.split(' : ' if fr else ': ', 1) %}
 
-<section class="rr-hero{{ ' has-img' if _hero }}" id="rrHero">
-  {% if _hero %}<div class="rr-hero-img" style="background-image: url('{{ shot }}{{ _hero }}')" aria-hidden="true"></div>{% endif %}
+{% if fond_v %}<picture class="ox-fond" aria-hidden="true"><source media="(max-width: 720px)" srcset="{{ root }}assets/video/onyxia/fond-m-vol.webp?v={{ fond_v }}"><img src="{{ root }}assets/video/onyxia/fond-vol.webp?v={{ fond_v }}" alt="" width="1920" height="1080" fetchpriority="high"></picture>{% endif %}
+<section class="rr-hero{{ ' is-fond' if fond_v else (' has-img' if _hero else '') }}" id="rrHero">
+  {% if _hero and not fond_v %}<div class="rr-hero-img" style="background-image: url('{{ shot }}{{ _hero }}')" aria-hidden="true"></div>{% endif %}
   <div class="rr-hero-in">
     <div class="rr-copy">
       <p class="rr-eyebrow ax-mono"><span class="ax-dot"></span><span>Raid</span><span>//</span><span><b>{{ raid.info.players }}</b> {{ 'joueurs' if fr else 'players' }}</span><span>//</span><span>{{ 'Niveau' if fr else 'Level' }} {{ raid.info.level }}</span>{% if opened %}<span>//</span><span>{{ 'Ouvert le' if fr else 'Open since' }} {{ opened_label }}</span>{% else %}<span>//</span><span class="rr-warn">{{ 'Pas encore annoncé' if fr else 'Not announced yet' }}</span>{% endif %}</p>
@@ -46,6 +47,7 @@
       </dl>
       <div class="ax-btns">
         <a class="ax-btn is-primary" href="#rr-boss">{{ 'Boss et butin' if fr else 'Bosses and loot' }} →</a>
+        {% if raid.id == 'onyxias-lair' %}<a class="ax-btn" href="{{ root }}wow-forever/raids/onyxias-lair/guide/">{{ 'Stratégie du boss' if fr else 'Boss strategy' }}</a>{% endif %}
         {% if n_picks %}<a class="ax-btn" href="#rr-spec">{{ 'Meilleur butin par spé' if fr else 'Best loot per spec' }}</a>{% endif %}
         <a class="ax-btn" href="#rr-loot">{{ 'Tableau complet' if fr else 'Full table' }}</a>
       </div>

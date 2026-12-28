@@ -9085,7 +9085,8 @@ def main() -> None:
                         _rphases.append({"d": _arc(_a0 + 4, _a1 - 4), "label": f"{_ph['from']}→{_ph['to']} %", "text": _ph[lang],
                                          "lx": round(300 + 186 * _m.cos(_mid), 1), "ly": round(300 + 186 * _m.sin(_mid), 1)})
                     _lv = sorted({it["lvl"] for it in _r["items"] if it.get("lvl")})
-                    render("wow_raid.html", _rpath, lang, active_nav="wow", active_sub="wow-raids", tx=_gx, dd=wow_raids, raid=_r, items=_ritems,
+                    _oxv = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((ROOT / "video" / "onyxia").iterdir()))).hexdigest()[:8] if _r["id"] == "onyxias-lair" else None      # version of the clips and page backgrounds
+                    render("wow_raid.html", _rpath, lang, active_nav="wow", active_sub="wow-raids", fond_v=_oxv, tx=_gx, dd=wow_raids, raid=_r, items=_ritems,
                            picks_by_class=_rpicks_by_class, n_picks=len(_rpicks), ring=_ring, ring_open=_ring_open, ring_locked=_ring_locked,
                            ring_phases=_rphases, ilvls=_lv, n_chaser=sum(1 for it in _r["items"] if (it.get("lvl") or 0) >= 75),
                            g_title=_rt, g_desc=_rd_, g_h1=_rh1, g_intro=_ri, raid_faq=_rfaq,
@@ -9095,7 +9096,7 @@ def main() -> None:
                     if _r["id"] == "onyxias-lair":      # boss strategy page with clips (2026-12-28, wow_onyxia.py)
                         _ox = wow_onyxia.page(lang, BASE_URL)
                         render("wow_onyxia.html", wow_onyxia.PATH, lang, active_nav="wow", active_sub="wow-raids",
-                               clip_v=hashlib.sha256(b"".join(f.read_bytes() for f in sorted((ROOT / "video" / "onyxia").iterdir()))).hexdigest()[:8], **_ox,
+                               clip_v=_oxv, **_ox,
                                breadcrumb_schema=breadcrumb_schema(_rcrumb + [(_rn, canonical_for(_rpath, lang)), (_ox["tx"]["crumb"], canonical_for(wow_onyxia.PATH, lang))]),
                                article_schema=build_article_schema(_ox["tx"]["h1"], canonical_for(wow_onyxia.PATH, lang), _ox["tx"]["desc"]))
             # Transmog simulator (2026-10-30): own WebGL engine, baked models/textures under assets/transmog/.
