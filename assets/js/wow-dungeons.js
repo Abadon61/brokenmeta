@@ -44,7 +44,8 @@
       if (secondary.length) parts.push('secondary=' + secondary.join(','));
       if (minL !== null || maxL !== null) parts.push('level=' + (minL === null ? '' : minL) + '-' + (maxL === null ? '' : maxL));
       if (reqSort !== null) parts.push('sort=' + (reqSort ? 'asc' : 'desc'));
-      history.replaceState(null, '', parts.length ? '#' + parts.join('&') : location.pathname + location.search);
+      // a plain anchor (#boss-9, from the strategy pages) stays in the URL until a filter is used
+      if (parts.length || location.hash.indexOf('=') !== -1) history.replaceState(null, '', parts.length ? '#' + parts.join('&') : location.pathname + location.search);
     }
   }
 
