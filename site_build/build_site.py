@@ -58,6 +58,8 @@ import wow_tierlist  # noqa: E402
 import wow_tierlist_ws  # noqa: E402 -- the DPS ranking from the WoWSims Forever engine
 import wow_rank_ws  # noqa: E402 -- its spec pages (/wow-forever/classement/<spec>/)
 import wow_onyxia
+import wow_hyjal
+import wow_barrow
 import wow_char  # noqa: E402
 import wow_stat_bench  # noqa: E402
 import wow_talent_matrix  # noqa: E402
@@ -9099,6 +9101,12 @@ def main() -> None:
                                clip_v=_oxv, **_ox,
                                breadcrumb_schema=breadcrumb_schema(_rcrumb + [(_rn, canonical_for(_rpath, lang)), (_ox["tx"]["crumb"], canonical_for(wow_onyxia.PATH, lang))]),
                                article_schema=build_article_schema(_ox["tx"]["h1"], canonical_for(wow_onyxia.PATH, lang), _ox["tx"]["desc"]))
+                    _gm = {"hyjal-summit": wow_hyjal, "barrow-deeps": wow_barrow}.get(_r["id"])      # strategy of every boss (2026-12-28)
+                    if _gm:
+                        _hy = wow_hyjal.page(lang, BASE_URL, _gm)
+                        render("wow_hyjal.html", _gm.PATH, lang, active_nav="wow", active_sub="wow-raids", hero=_gm.HERO, **_hy,
+                               breadcrumb_schema=breadcrumb_schema(_rcrumb + [(_rn, canonical_for(_rpath, lang)), (_hy["tx"]["crumb"], canonical_for(_gm.PATH, lang))]),
+                               article_schema=build_article_schema(_hy["tx"]["h1"], canonical_for(_gm.PATH, lang), _hy["tx"]["desc"]))
             # Transmog simulator (2026-10-30): own WebGL engine, baked models/textures under assets/transmog/.
             _tmpath = "/wow-forever/transmogrification/"
             _tm = wow_transmog_texts.TXT[lang]
@@ -10193,7 +10201,7 @@ def main() -> None:
     if wt_classes:
         shutil.copy(ROOT / "js" / "wow-talents.js", DIST / "assets" / "js" / "wow-talents.js")
     shutil.copytree(ROOT / "video", DIST / "assets" / "video", dirs_exist_ok=True)      # boss guide clips
-    for _js in ("consent.js", "ads.js", "bm-arcane.js", "bm-armory.js", "bm-tft.js", "bm-raid.js", "bm-clips.js", "bm-onyxia.js", "wow-talent-matrix.js", "bm-bnet.js", "wow-character.js"):
+    for _js in ("consent.js", "ads.js", "bm-arcane.js", "bm-armory.js", "bm-tft.js", "bm-raid.js", "bm-clips.js", "bm-onyxia.js", "bm-boss.js", "wow-talent-matrix.js", "bm-bnet.js", "wow-character.js"):
         shutil.copy(ROOT / "js" / _js, DIST / "assets" / "js" / _js)
     if (ROOT / "js" / "wow-dungeons.js").exists():
         shutil.copy(ROOT / "js" / "wow-dungeons.js", DIST / "assets" / "js" / "wow-dungeons.js")

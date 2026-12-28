@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% import "wow_related.html" as rel %}
+{% block title %}{{ tx.title }}{% endblock %}
+{% block description %}{{ tx.desc }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_image %}https://wow.zamimg.com/uploads/screenshots/normal/{{ hero }}{% endblock %}
+{% block og_image_size %}{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
+<script type="application/ld+json">{{ article_schema|tojson }}</script>
+<script type="application/ld+json">{{ faq_schema|tojson }}</script>
+{% endblock %}
+{% block content %}{% set shot = 'https://wow.zamimg.com/uploads/screenshots/' %}
+<picture class="ox-fond is-guide is-{{ raid_id }}" aria-hidden="true"><img src="{{ shot }}normal/{{ hero }}" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+<header class="hy-hero">
+  <div class="ox-top"><p class="ax-mono">{{ tx.kicker }}</p>
+    <h1>{{ tx.h1 }}</h1>
+    <p class="ox-lede">{{ tx.lede }}</p></div>
+  <nav class="hy-pick is-{{ raid_id }}" aria-label="{{ tx.pick }}">{% for b in bosses %}
+    <a href="#{{ b.id }}"{% if not b.shot %} class="is-bare"{% endif %}>{% if b.shot %}<img src="{{ shot }}normal/{{ b.shot }}" alt="" loading="lazy" decoding="async">{% endif %}<span><b>{{ b.name }}</b><small class="hy-lay is-{{ b.lay }}">{{ b.lay_n }}</small></span></a>{% endfor %}
+  </nav>
+</header>
+
+<nav class="gs-toc rr-toc" aria-label="{{ tx.toc }}">{% for b in bosses %}<a href="#{{ b.id }}">{{ b.name }}</a>{% endfor %}<a href="#hy-faq">FAQ</a><a href="{{ root }}wow-forever/raids/{{ raid_id }}/">{{ tx.back }}</a></nav>
+
+<p class="ox-legend">{% for k, n in tx.roles %}<span class="ox-r ox-{{ k }}">{{ n }}</span>{% endfor %}<small>{{ tx.legend }}</small></p>
+<p class="ox-legend hy-types">{% for k, n in tx.types %}<span class="hy-t is-{{ k }}">{{ n }}</span>{% endfor %}<small>{{ tx.types_p }}</small></p>
+
+{% for b in bosses %}
+<section class="rr-block hy-boss" id="{{ b.id }}">
+  <div class="hy-head"><h2 class="rr-h2">{{ b.name }}</h2>
+    <dl><div><dt>{{ tx.lay }}</dt><dd class="hy-lay is-{{ b.lay }}">{{ b.lay_n }}</dd></div><div><dt>{{ tx.dur }}</dt><dd class="nums">{{ b.dur }}</dd></div><div><dt>{{ tx.tanks.replace('{s}', 's' if b.tanks > 1 else '') }}</dt><dd class="nums">{{ b.tanks }}</dd></div><div><dt>{{ tx.deaths.replace('{s}', b.d_s) }}</dt><dd class="nums">{{ b.deaths }}</dd></div></dl></div>
+  <p class="hy-plan">{{ rich(b.plan) }}</p>
+  <div class="hy-play">
+    <div class="hy-see"><div class="hy-map" data-n="{{ b.name }}" data-u="{{ tx.u }}" data-r="{{ size }}" data-k="{{ b.tanks }}" data-s="{{ b.scenes|tojson|forceescape }}"><canvas role="img" aria-label="{{ tx.map.replace('{b}', b.name) }}"></canvas><button type="button" class="hy-pause" data-play="{{ tx.play }}" data-pause="{{ tx.pause }}">{{ tx.pause }}</button></div><ol class="hy-cap">{% for x in b.scenes[0].say %}<li>{{ x[1] }}</li>{% endfor %}</ol></div>
+    <ol class="hy-list">{% for m in b.mechs %}
+      <li class="hy-m{{ ' is-on' if loop.first }}">
+        {# the icon carries the Wowhead tooltip, the name picks the diagram (1269532 has no tooltip) #}<h3>{% if m.id != 1269532 %}<a class="hy-ic" href="https://www.wowhead.com/forever/{{ 'fr/' if lang == 'fr' }}spell={{ m.id }}" rel="noopener nofollow" target="_blank" aria-label="{{ m.name }} (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/{{ m.icon }}.jpg" alt="" width="40" height="40" loading="lazy"></a>{% else %}<img src="https://wow.zamimg.com/images/wow/icons/large/{{ m.icon }}.jpg" alt="" width="40" height="40" loading="lazy">{% endif %}<button type="button" data-i="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><span>{{ m.name }}</span></button></h3>
+        {% if m.when %}<p class="hy-when">{{ m.when }}</p>{% endif %}
+        {% if m.ticks %}<div class="hy-line" aria-hidden="true">{% for x in m.ticks %}<i style="left: {{ x }}%"></i>{% endfor %}</div>{% endif %}
+        <p>{{ rich(m.text) }}</p>
+      </li>{% endfor %}
+    </ol>
+  </div>
+  <div class="hy-foot"><p class="ox-fact"><b class="nums">{{ b.fact[0] }}</b><span>{{ rich(b.fact[1]) }}</span></p>{% if b.tip %}<p class="hy-tip"><b>{{ tx.tip }}</b>{{ rich(b.tip) }}</p>{% endif %}</div>
+</section>
+{% endfor %}
+
+<section class="rr-block" id="hy-rank"><h2 class="rr-h2">{{ tx.rank_h }}</h2><p class="hy-rp">{{ tx.rank_p }}</p>
+  <ul class="ox-bars hy-bars">{% for r in rank %}<li><span><a href="#{{ r.id }}">{{ r.name }}</a></span><i style="width: {{ r.w }}%"{% if loop.first %} class="is-hot"{% endif %}></i><b class="nums">{{ r.v }}</b></li>{% endfor %}</ul></section>
+
+<section class="rr-block" id="hy-faq"><h2 class="rr-h2">{{ 'Questions fréquentes' if lang == 'fr' else 'Frequently asked questions' }}</h2>
+  <div class="rr-faq">{% for q, a in tx.faq %}<details class="gs-more"{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><p class="gs-lede">{{ a }}</p></details>{% endfor %}</div></section>
+
+<section class="rr-block" id="hy-method"><h2 class="rr-h2">{{ tx.method_h }}</h2>
+  <ul class="gd-list">{% for m in tx.method %}<li>{{ m }}</li>{% endfor %}
+    <li><a href="https://www.warcraftlogs.com/" rel="noopener nofollow" target="_blank">{{ tx.src }}</a></li><li><a href="{{ src_url }}" rel="noopener nofollow" target="_blank">{{ tx.src2 }}</a></li><li>{{ tx.legal }}</li></ul></section>
+<script src="{{ root }}assets/js/bm-boss.js?v={{ js_v('bm-boss.js') }}" defer></script>
+{{ rel.related(root, lang == 'fr', ['tier', 'races']) }}
+{% endblock %}

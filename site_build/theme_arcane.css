@@ -892,3 +892,45 @@ body .fiche-section-title::after { content: ""; flex: 1; height: 1px; background
 }
 
 @media (prefers-reduced-motion: reduce) { .ox-zoom, .ox-stage { transition: none; } }
+
+/* ---- Hyjal Summit: one strategy per boss (2026-12-28, wow_hyjal.html, bm-boss.js) ---- */
+.hy-hero .ox-top { padding-bottom: clamp(24px, 3vw, 40px); } .hy-hero h1 { max-width: 13em; }
+.hy-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.hy-pick a { position: relative; display: flex; align-items: flex-end; min-height: 124px; border: 1px solid var(--line-strong); border-radius: var(--r-md); overflow: hidden; background: var(--surface); color: var(--text); text-decoration: none; transition: border-color .2s; }
+.hy-pick a:hover { border-color: var(--cyan); } .hy-pick a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.hy-pick img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; transition: transform .5s var(--ease-out); } .hy-pick a:hover img { transform: scale(1.05); }
+.hy-pick span { position: relative; width: 100%; padding: 34px 12px 10px; background: linear-gradient(0deg, rgba(10, 7, 25, .94) 30%, transparent); } .hy-pick b { display: block; font: 400 19px/1.1 var(--font-display); }
+.hy-lay { --lc: #6fe58f; } .hy-lay.is-spread { --lc: #ff9d4a; } .hy-lay.is-mixed { --lc: #ffd75e; } .hy-lay.is-move { --lc: #5ef2ff; }
+small.hy-lay { font-size: 14px; color: var(--lc); }
+.hy-boss { scroll-margin-top: 90px; }
+.hy-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 40px; }
+.hy-head dl { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 0; } .hy-head dl > div { display: flex; flex-direction: column-reverse; } .hy-head dt { font-size: 14px; color: var(--text-2); } .hy-head dd { margin: 0; font: 400 21px/1.2 var(--font-display); color: var(--text); font-variant-numeric: normal; } .hy-head dd.hy-lay { color: var(--lc); }
+.hy-plan { max-width: 58em; margin: 16px 0 24px; font-size: 19px; line-height: 1.6; color: var(--text-2); } .hy-plan b, .hy-m b, .hy-tip b { color: var(--text); font-weight: 600; }
+.hy-play { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0 clamp(24px, 3vw, 44px); align-items: start; }
+.hy-see { position: sticky; top: 124px; }
+.hy-map { position: relative; top: 0; border: 1px solid var(--line-strong); border-radius: var(--r-md); overflow: hidden; background: radial-gradient(circle at 50% 50%, rgba(47, 36, 96, .92), rgba(14, 10, 32, .95) 75%); }
+.hy-map canvas { display: block; width: 100%; aspect-ratio: 64 / 44; }
+.hy-pause { position: absolute; right: 10px; bottom: 10px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: rgba(10, 7, 25, .82); color: var(--text); font: 600 15px var(--font-body); cursor: pointer; } .hy-pause:hover { border-color: var(--cyan); }
+.hy-cap { list-style: none; margin: 14px 0 0; padding: 0; counter-reset: st; } .hy-cap li { counter-increment: st; display: grid; grid-template-columns: 30px minmax(0, 1fr); padding: 5px 0; color: var(--text-3); line-height: 1.45; transition: color .2s; } .hy-cap li::before { content: counter(st); font: 400 18px/1.3 var(--font-display); }
+.hy-cap li.is-past { color: var(--text-2); } .hy-cap li.is-on { color: var(--text); font-weight: 600; } .hy-cap li.is-on::before { color: var(--cyan); }
+.hy-types { margin-top: 12px; } .hy-t { --tc: #ffd75e; display: inline-flex; align-items: center; gap: 9px; } .hy-t::before { content: ""; width: 15px; height: 15px; border: 3px solid var(--tc); border-radius: 2px; } .hy-t.is-magic { --tc: #4aa8ff; } .hy-t.is-curse { --tc: #c07bff; } .hy-t.is-poison { --tc: #5fe07a; } .hy-t.is-disease { --tc: #d9a05a; }
+.hy-list { list-style: none; margin: 0; padding: 0; }
+.hy-m { padding: 14px 16px 16px; border-top: 1px solid var(--line); transition: background-color .25s; } .hy-m:last-child { border-bottom: 1px solid var(--line); } .hy-m.is-on { background: rgba(94, 242, 255, .07); }
+.hy-m h3 { display: flex; align-items: center; gap: 12px; margin: 0; } .hy-ic { flex: none; display: block; line-height: 0; border-radius: 4px; } .hy-ic:hover, .hy-ic:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; } .hy-m button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: 400 21px/1.15 var(--font-display); text-align: left; cursor: pointer; } .hy-m h3 img { flex: none; display: block; border-radius: 4px; } .hy-m button:hover, .hy-m.is-on button { color: var(--cyan); } .hy-m button:focus-visible, .hy-pause:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.hy-when { margin: 8px 0 0 52px; font-size: 15px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.hy-line { position: relative; height: 8px; margin: 8px 0 0 52px; border-radius: 2px; background: var(--surface-2); } .hy-line i { position: absolute; top: -2px; width: 3px; height: 12px; border-radius: 1px; background: var(--gold); }
+.hy-m > p:last-child { margin: 9px 0 0 52px; line-height: 1.55; color: var(--text-2); }
+.hy-boss a.art-wh { color: var(--text) !important; text-decoration: underline dotted var(--cyan) 1.5px; text-underline-offset: 4px; } .hy-boss a.art-wh:hover { color: var(--cyan) !important; text-decoration-style: solid; }
+.hy-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px 56px; margin-top: 26px; } .hy-foot .ox-fact { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 18px; align-items: center; } .hy-foot .ox-fact b { margin: 0; white-space: nowrap; }
+.hy-tip { margin: 0; line-height: 1.6; color: var(--text-2); } .hy-tip > b:first-child { display: block; }
+.hy-rp { max-width: 58em; margin: 12px 0 22px; color: var(--text-2); line-height: 1.6; } .hy-bars { max-width: 860px; } .hy-bars li { grid-template-columns: 220px minmax(0, 1fr) 3em; align-items: center; margin-bottom: 9px; } .hy-bars i { grid-column: 2; grid-row: 1; } .hy-bars b { grid-column: 3; text-align: right; } .hy-bars a { color: var(--text); }
+#hy-faq .rr-h2, #hy-method .rr-h2 { margin-bottom: 22px; }
+@media (max-width: 860px) {
+  .hy-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .hy-pick a { min-height: 104px; } .hy-pick b { font-size: 17px; }
+  .hy-play, .hy-foot { grid-template-columns: minmax(0, 1fr); } .hy-play { gap: 14px; } .hy-see { position: static; } .hy-map { margin: 0 -8px; } .hy-map canvas { aspect-ratio: 64 / 48; }
+  .hy-m { padding: 12px 4px 14px; } .hy-when, .hy-line, .hy-m > p:last-child { margin-left: 0; } .hy-head dl { gap: 10px 24px; } .hy-bars li { grid-template-columns: 9.5em minmax(0, 1fr) 2.4em; }
+}
+/* Barrow Deeps guide: darker page background, tighter crop on the bosses */
+.ox-fond.is-guide.is-barrow-deeps img { filter: brightness(.8); } .ox-fond.is-guide::after { background: linear-gradient(0deg, rgba(16, 11, 38, .85) 0%, rgba(10, 7, 25, .55) 45%); }
+.hy-pick.is-barrow-deeps img { transform: scale(1.45); transform-origin: 50% 35%; } .hy-pick.is-barrow-deeps a:hover img { transform: scale(1.52); }
+@media (prefers-reduced-motion: reduce) { .hy-pick img { transition: none; } }
