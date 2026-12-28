@@ -1,0 +1,1195 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6W1LN5BM4N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Google Consent Mode v2: everything denied until the visitor chooses (js/consent.js), the stored choice (6 months) is applied right away
+  gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
+  try {
+    var bmc = JSON.parse(localStorage.getItem('bm_consent'));
+    if (bmc && bmc.v === 1 && bmc.s && Date.now() - bmc.t < 15552000000) {
+      var bma = bmc.s.analytics ? 'granted' : 'denied', bmd = bmc.s.ads ? 'granted' : 'denied';
+      gtag('consent', 'update', {analytics_storage: bma, ad_storage: bmd, ad_user_data: bmd, ad_personalization: bmd});
+      window.bmConsent = {analytics: !!bmc.s.analytics, ads: !!bmc.s.ads};
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6W1LN5BM4N');
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TKTX2HNH');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- AdSense site connection (ownership only, no cookie, no ad script; the ads load later, behind the consent banner). Only on the pages site_policy.ads_allowed() accepts. -->
+<meta name="google-adsense-account" content="ca-pub-4788078780190427">
+<!-- Warm the connection to Google Fonts as early as possible -- the
+     stylesheet below is render-blocking and lives on a third-party origin,
+     so the DNS+TLS handshake it needs is pure dead time if it only starts
+     once the browser reaches that <link> (SEO/perf audit, 2026-09-16).
+     fonts.gstatic.com (the actual font FILES, fetched with CORS once the
+     CSS resolves them) needs crossorigin on its preconnect or the browser
+     opens a second, separate connection for the real font request. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<title>Hyjal Summit WoW Forever : stratégie des 13 boss</title>
+<meta name="description" content="Comment battre les 13 boss de Hyjal Summit dans WoW Forever : placement, sorts à couper, dissipations et rythme des combats, mesurés sur 156 victoires.">
+<link rel="canonical" href="https://brokenmeta.gg/wow-forever/raids/hyjal-summit/guide/">
+<link rel="alternate" hreflang="fr" href="https://brokenmeta.gg/wow-forever/raids/hyjal-summit/guide/">
+<link rel="alternate" hreflang="en" href="https://brokenmeta.gg/en/wow-forever/raids/hyjal-summit/guide/">
+<link rel="alternate" hreflang="x-default" href="https://brokenmeta.gg/wow-forever/raids/hyjal-summit/guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BrokenMeta.gg">
+<meta property="og:title" content="Hyjal Summit WoW Forever : stratégie des 13 boss">
+<meta property="og:description" content="Comment battre les 13 boss de Hyjal Summit dans WoW Forever : placement, sorts à couper, dissipations et rythme des combats, mesurés sur 156 victoires.">
+<meta property="og:url" content="https://brokenmeta.gg/wow-forever/raids/hyjal-summit/guide/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://wow.zamimg.com/uploads/screenshots/normal/1300026.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hyjal Summit WoW Forever : stratégie des 13 boss">
+<meta name="twitter:description" content="Comment battre les 13 boss de Hyjal Summit dans WoW Forever : placement, sorts à couper, dissipations et rythme des combats, mesurés sur 156 victoires.">
+<meta name="twitter:image" content="https://wow.zamimg.com/uploads/screenshots/normal/1300026.jpg">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg?v=80165bfa66">
+<link rel="icon" type="image/png" sizes="512x512" href="../../../../favicon-google.png?v=80165bfa66">
+<!-- PWA: installable "Add to Home Screen" -- manifest.webmanifest + sw.js
+     live at the site root (see build_site.py) so one registration covers
+     both FR and /en/ pages. -->
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<meta name="theme-color" content="#100b26">
+<link rel="apple-touch-icon" href="../../../../assets/img/icon-192.png?v=80165bfa66">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Afacad+Flux:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../../../assets/css/style.css?v=80165bfa66">
+
+<!-- Wowhead's own tooltip widget (https://www.wowhead.com/tooltips): hovering any wowhead.com/forever/... link
+     on this page shows Wowhead's live tooltip (icon, real stats, quality colour) fetched straight from Wowhead
+     by the visitor's browser. Our own <img> icons stay as-is, so icons are not duplicated. -->
+<script>const whTooltips = {colorLinks: true, iconizeLinks: false};</script>
+<script src="https://wow.zamimg.com/js/tooltips.js"></script>
+
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "World of Warcraft: Forever", "item": "https://brokenmeta.gg/"}, {"@type": "ListItem", "position": 2, "name": "Raids", "item": "https://brokenmeta.gg/wow-forever/raids/"}, {"@type": "ListItem", "position": 3, "name": "Hyjal Summit", "item": "https://brokenmeta.gg/wow-forever/raids/hyjal-summit/"}, {"@type": "ListItem", "position": 4, "name": "Strat\u00e9gie", "item": "https://brokenmeta.gg/wow-forever/raids/hyjal-summit/guide/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Hyjal Summit : la strat\u00e9gie de chaque boss", "description": "Comment battre les 13 boss de Hyjal Summit dans WoW Forever : placement, sorts \u00e0 couper, dissipations et rythme des combats, mesur\u00e9s sur 156 victoires.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://brokenmeta.gg/wow-forever/raids/hyjal-summit/guide/"}, "author": {"@type": "Organization", "name": "BrokenMeta.gg"}, "publisher": {"@type": "Organization", "name": "BrokenMeta.gg"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Dans quel ordre faire les boss de Hyjal Summit ?", "acceptedAnswer": {"@type": "Answer", "text": "Bandalar d'abord, puis trois ailes dans l'ordre de ton choix : Old Gloomlurker, Gharalis et Kathris ; Ancient of Decay, Time-Lost Battalion et Sylvestris ; Anara, Elder Minderel et Tracker Stillwind. Le conseil, Nythus et The Wild King terminent le raid."}}, {"@type": "Question", "name": "Quel est le boss le plus dur de Hyjal Summit ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans nos victoires, Kathris the Haunted est celle qui tue le plus : 3,2 morts par victoire. La plupart viennent des \u00e2mes qui l'atteignent."}}, {"@type": "Question", "name": "Quel est le boss le plus facile ?", "acceptedAnswer": {"@type": "Answer", "text": "Ancient of Decay : une seule mort en 12 victoires, pour un combat d'environ 1 min 17."}}, {"@type": "Question", "name": "Combien de tanks faut-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Deux suffisent pour tout le raid. Bandalar, Time-Lost Battalion, Elder Minderel, Nythus et The Wild King en demandent deux, les autres se jouent le plus souvent avec un seul."}}, {"@type": "Question", "name": "Quelles dissipations pr\u00e9voir ?", "acceptedAnswer": {"@type": "Answer", "text": "Au moins un druide ou un mage pour les mal\u00e9dictions de Kathris et de Stormwraith, un paladin ou un pr\u00eatre pour la magie d'Anara et de Vaelorian, et un paladin, un pr\u00eatre ou un chaman pour les maladies d'Ancient of Decay. Contre le poison du Wild King, c'est un druide, un paladin ou un chaman."}}]}</script>
+
+</head>
+<body class="g-wow">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKTX2HNH"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="topbar">
+  <a class="wordmark" href="../../../../" style="text-decoration:none"><img class="wordmark-logo" src="../../../../assets/img/logo-mark.svg?v=80165bfa66" alt="BrokenMeta.gg" width="30" height="30" loading="eager"><span class="broken">Broken</span><span class="meta">Meta</span><span class="gg">.gg</span></a>
+  <div class="game-toggle" role="group" aria-label="Jeux">
+    <a class="game-toggle-btn" href="../../../../" data-active="true" title="WoW: Forever"><img class="game-toggle-icon game-toggle-icon--wow" src="../../../../assets/img/game-wow-forever.png" alt="WoW: Forever" width="37" height="30" loading="eager"><span class="game-toggle-label">WoW: Forever</span></a>
+    <a class="game-toggle-btn" href="../../../../tft/" title="Teamfight Tactics"><img class="game-toggle-icon" src="../../../../assets/img/game-tft.png" alt="Teamfight Tactics" width="24" height="24" loading="eager"><span class="game-toggle-label">TFT</span></a>
+    <a class="game-toggle-btn" href="../../../../league/" title="League of Legends"><img class="game-toggle-icon" src="../../../../assets/img/game-lol.png" alt="League of Legends" width="24" height="24" loading="eager"><span class="game-toggle-label">LoL</span></a>
+  </div>
+  <div class="topbar-right">
+    <a class="favorites-topbar-link" href="../../../../favoris/" aria-label="Mes favoris" title="Mes favoris">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M12 2.5l2.97 6.28 6.93.7-5.13 4.75 1.4 6.87L12 17.9l-6.17 3.2 1.4-6.87-5.13-4.75 6.93-.7z"/></svg>
+    </a>
+    <div class="site-search-wrap">
+      <button type="button" class="site-search-toggle" id="siteSearchToggle" aria-label="Rechercher un champion, un objet, une comp…" aria-expanded="false" title="Rechercher un champion, un objet, une comp…">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+      </button>
+      <div id="siteSearchPanel" class="site-search-panel" hidden>
+        <div class="search-row">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+          <input type="search" id="siteSearchInput" class="search-input" placeholder="Rechercher un champion, un objet, une comp…" autocomplete="off">
+        </div>
+        <div id="siteSearchResults" class="site-search-results"></div>
+      </div>
+    </div>
+    <div class="social-links">
+      <a class="social-icon" href="https://x.com/BrokenMetagg" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a class="social-icon" href="https://www.instagram.com/brokenmeta.gg/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"></rect><circle cx="12" cy="12" r="4.4"></circle><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"></circle></svg>
+      </a>
+    </div>
+    <div class="lang-toggle">
+      <a class="lang-btn" href="https://brokenmeta.gg/wow-forever/raids/hyjal-summit/guide/" data-active="true">FR</a>
+      <a class="lang-btn" href="https://brokenmeta.gg/en/wow-forever/raids/hyjal-summit/guide/" data-active="false">EN</a>
+    </div>
+    <!-- Lives here (not inside .navbar below) so the pink nav bar can
+         collapse away entirely on mobile instead of showing empty --
+         see .navbar's max-width:780px rule and the site-audit note there. -->
+    <details class="mobile-nav">
+      <summary class="mobile-nav-toggle" aria-label="Menu"><span></span><span></span><span></span></summary>
+      <div class="mobile-nav-panel">
+        <nav class="mobile-nav-links">
+
+
+<div class="mobile-nav-group-title">Jeux</div>
+<a class="nav-link mobile-nav-sublink" href="../../../../" data-active="true">World of Warcraft: Forever</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../tft/" >Teamfight Tactics</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../league/" >League of Legends</a>
+
+<div class="mobile-nav-group-title" data-ico="forever">Forever</div>
+<a class="nav-link mobile-nav-sublink" href="../../../../" >Aperçu</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/actualites/" >Actualités</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/classes/" >Classes et races</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/glossaire/" >Glossaire</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/faq/" >FAQ</a>
+
+
+<div class="mobile-nav-group-title" data-ico="professions">Professions</div>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/professions/alchemy/" >Alchimie</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/professions/blacksmithing/" >Forge</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/professions/enchanting/" >Enchantement</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/professions/engineering/" >Ingénierie</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/professions/leatherworking/" >Travail du cuir</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/professions/tailoring/" >Couture</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/professions/cooking/" >Cuisine</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/professions/first-aid/" >Secourisme</a>
+
+<div class="mobile-nav-group-title" data-ico="dungeons">Donjons</div>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/" >Tous les donjons</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/ragefire-chasm/">Gouffre de Ragefeu</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/deadmines/">Mortemines</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/wailing-caverns/">Cavernes des Lamentations</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/shadowfang-keep/">Donjon d&#39;Ombrecroc</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/blackfathom-deeps/">Profondeurs de Brassenoire</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/stockade/">Prison de Stormwind</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/gnomeregan/">Gnomeregan</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/scarlet-monastery/">Monastère écarlate</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/razorfen-kraul/">Kraal de Tranchebauge</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/razorfen-downs/">Souilles de Tranchebauge</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/uldaman/">Uldaman</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/zulfarrak/">Zul&#39;Farrak</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/maraudon/">Maraudon</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/sunken-temple/">Temple englouti</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/blackrock-depths/">Profondeurs de Blackrock</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/dire-maul/">Hache-tripes</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/stratholme/">Stratholme</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/scholomance/">Scholomance</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/ruins-of-lordaeron/">Ruines de Lordaeron</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/hall-of-thanes/">La salle des Thanes</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/alcaz-prison/">Prison d&#39;Alcaz</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/blackmaw-hold/">Repaire des Noiregueules</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/excavation-site-wetlands/">Excavations : les Paluns</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/city-of-dalaran/">Cité de Dalaran</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/drowned-city/">La cité Submergée</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/dungeons/kroldok-stronghold/">Bastion Krol&#39;dok</a>
+
+<div class="mobile-nav-group-title" data-ico="raids">Raids</div>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/raids/" data-active="true">Tous les raids</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/raids/onyxias-lair/">Repaire d&#39;Onyxia</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/raids/molten-core/">Cœur du Magma</a>
+
+<div class="mobile-nav-group-title" data-ico="theorycraft">Theorycraft</div>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/mon-personnage/" >Mon personnage</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/talents/" >Calculateur de talents</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/optimisation/" >Builder Craft</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../wow-forever/simulateur-dps/" >Simulateur DPS</a>
+
+<a class="nav-link" data-ico="tier-list" href="../../../../wow-forever/tier-list/" >Tier list</a>
+<a class="nav-link" data-ico="sets" href="../../../../wow-forever/sets/" >Sets de classe</a>
+<a class="nav-link" data-ico="transmogrification" href="../../../../wow-forever/transmogrification/" >Transmogrification</a>
+
+
+
+</nav>
+        <div class="mobile-nav-actions">
+
+
+<a class="nav-cta-button" href="../../../../wow-forever/mon-personnage/" data-bnet data-page="/wow-forever/mon-personnage/" data-in="Mon personnage" >
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
+  <span>Connexion Battle.net</span>
+</a>
+
+</div>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="navbar navbar--center">
+  <a class="title" href="../../../../wow-forever/">World of Warcraft: Forever</a>
+  <div class="navbar-right">
+    <nav class="nav-menu">
+      
+
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="forever">Forever</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../../">Aperçu</a>
+    <a href="../../../../wow-forever/actualites/">Actualités</a>
+    <a href="../../../../wow-forever/classes/">Classes et races</a>
+    <a href="../../../../wow-forever/glossaire/">Glossaire</a>
+    <a href="../../../../wow-forever/faq/">FAQ</a>
+    
+  </div>
+</details>
+
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="professions">Professions</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../../wow-forever/professions/">Toutes les professions</a>
+    <a href="../../../../wow-forever/professions/alchemy/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_alchemy.jpg" alt="Alchimie" width="20" height="20" loading="lazy"><span>Alchimie</span></a><a href="../../../../wow-forever/professions/blacksmithing/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_blacksmithing.jpg" alt="Forge" width="20" height="20" loading="lazy"><span>Forge</span></a><a href="../../../../wow-forever/professions/enchanting/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engraving.jpg" alt="Enchantement" width="20" height="20" loading="lazy"><span>Enchantement</span></a><a href="../../../../wow-forever/professions/engineering/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engineering.jpg" alt="Ingénierie" width="20" height="20" loading="lazy"><span>Ingénierie</span></a><a href="../../../../wow-forever/professions/leatherworking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_leatherworking.jpg" alt="Travail du cuir" width="20" height="20" loading="lazy"><span>Travail du cuir</span></a><a href="../../../../wow-forever/professions/tailoring/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_tailoring.jpg" alt="Couture" width="20" height="20" loading="lazy"><span>Couture</span></a><a href="../../../../wow-forever/professions/cooking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_food_15.jpg" alt="Cuisine" width="20" height="20" loading="lazy"><span>Cuisine</span></a><a href="../../../../wow-forever/professions/first-aid/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_sealofsacrifice.jpg" alt="Secourisme" width="20" height="20" loading="lazy"><span>Secourisme</span></a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="dungeons">Donjons</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../../wow-forever/dungeons/">Tous les donjons</a>
+    <a href="../../../../wow-forever/dungeons/ragefire-chasm/"><span>Gouffre de Ragefeu</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../../../../wow-forever/dungeons/deadmines/"><span>Mortemines</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../../../../wow-forever/dungeons/wailing-caverns/"><span>Cavernes des Lamentations</span><span class="nav-sub-lvl nums">17-27</span></a><a href="../../../../wow-forever/dungeons/shadowfang-keep/"><span>Donjon d&#39;Ombrecroc</span><span class="nav-sub-lvl nums">22-30</span></a><a href="../../../../wow-forever/dungeons/blackfathom-deeps/"><span>Profondeurs de Brassenoire</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../../../../wow-forever/dungeons/stockade/"><span>Prison de Stormwind</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../../../../wow-forever/dungeons/gnomeregan/"><span>Gnomeregan</span><span class="nav-sub-lvl nums">26-36</span></a><a href="../../../../wow-forever/dungeons/scarlet-monastery/"><span>Monastère écarlate</span><span class="nav-sub-lvl nums">26-45</span></a><a href="../../../../wow-forever/dungeons/razorfen-kraul/"><span>Kraal de Tranchebauge</span><span class="nav-sub-lvl nums">32-42</span></a><a href="../../../../wow-forever/dungeons/razorfen-downs/"><span>Souilles de Tranchebauge</span><span class="nav-sub-lvl nums">37-47</span></a><a href="../../../../wow-forever/dungeons/uldaman/"><span>Uldaman</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../../../../wow-forever/dungeons/zulfarrak/"><span>Zul&#39;Farrak</span><span class="nav-sub-lvl nums">46-56</span></a><a href="../../../../wow-forever/dungeons/maraudon/"><span>Maraudon</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../../../../wow-forever/dungeons/sunken-temple/"><span>Temple englouti</span><span class="nav-sub-lvl nums">50-60</span></a><a href="../../../../wow-forever/dungeons/blackrock-depths/"><span>Profondeurs de Blackrock</span><span class="nav-sub-lvl nums">52-60</span></a><a href="../../../../wow-forever/dungeons/dire-maul/"><span>Hache-tripes</span><span class="nav-sub-lvl nums">44-54</span></a><a href="../../../../wow-forever/dungeons/stratholme/"><span>Stratholme</span><span class="nav-sub-lvl nums">48-58</span></a><a href="../../../../wow-forever/dungeons/scholomance/"><span>Scholomance</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../../../../wow-forever/dungeons/ruins-of-lordaeron/"><span>Ruines de Lordaeron</span></a><a href="../../../../wow-forever/dungeons/hall-of-thanes/"><span>La salle des Thanes</span></a><a href="../../../../wow-forever/dungeons/alcaz-prison/"><span>Prison d&#39;Alcaz</span><span class="nav-sub-lvl nums">48-53</span></a><a href="../../../../wow-forever/dungeons/blackmaw-hold/"><span>Repaire des Noiregueules</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../../../../wow-forever/dungeons/excavation-site-wetlands/"><span>Excavations : les Paluns</span><span class="nav-sub-lvl nums">26-32</span></a><a href="../../../../wow-forever/dungeons/city-of-dalaran/"><span>Cité de Dalaran</span><span class="nav-sub-lvl nums">28-34</span></a><a href="../../../../wow-forever/dungeons/drowned-city/"><span>La cité Submergée</span><span class="nav-sub-lvl nums">35-42</span></a><a href="../../../../wow-forever/dungeons/kroldok-stronghold/"><span>Bastion Krol&#39;dok</span><span class="nav-sub-lvl nums">40-45</span></a>
+  </div>
+</details>
+<details class="nav-dropdown" data-active="true">
+  <summary class="nav-link" data-ico="raids">Raids</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../../wow-forever/raids/">Tous les raids</a>
+    <a href="../../../../wow-forever/raids/barrow-deeps/">The Barrow Deeps</a><a href="../../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a><a href="../../../../wow-forever/raids/onyxias-lair/">Repaire d&#39;Onyxia</a><a href="../../../../wow-forever/raids/molten-core/">Cœur du Magma</a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="theorycraft">Theorycraft</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../../wow-forever/mon-personnage/">Mon personnage</a>
+    <a href="../../../../wow-forever/talents/">Calculateur de talents</a>
+    <a href="../../../../wow-forever/optimisation/">Builder Craft</a>
+    <a href="../../../../wow-forever/simulateur-dps/">Simulateur DPS</a>
+    
+  </div>
+</details>
+<a class="nav-link" data-ico="tier-list" href="../../../../wow-forever/tier-list/" >Tier list</a>
+<a class="nav-link" data-ico="sets" href="../../../../wow-forever/sets/" >Sets de classe</a>
+<a class="nav-link" data-ico="transmogrification" href="../../../../wow-forever/transmogrification/" >Transmo</a>
+
+
+
+    </nav>
+    
+
+
+<a class="nav-cta-button" href="../../../../wow-forever/mon-personnage/" data-bnet data-page="/wow-forever/mon-personnage/" data-in="Mon personnage" >
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
+  <span>Connexion Battle.net</span>
+</a>
+
+
+  </div>
+</div>
+
+
+<nav class="axc" id="axc" aria-label="Guides de classe">
+  <div class="axc-in">
+    <ul class="axc-list">
+    
+      
+      <li class="axc-cls" style="--cc: #ff7c0a">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-druid"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_druid.jpg" alt="" width="30" height="30" loading="lazy"><span>Druide</span></button>
+        <div class="axc-panel" id="axc-druid">
+          <p class="axc-head"><span class="ax-mono">Druide · guides de spécialisation</span><a href="../../../../wow-forever/talents/druid/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/druid/balance/">
+              <img src="../../../../assets/img/spec/druid-balance.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Equilibre</b><small>DPS à distance</small></span>
+              <em>N°19<small>1 014 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/druid/feral-combat/">
+              <img src="../../../../assets/img/spec/druid-feral-combat.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Combat farouche</b><small>DPS au corps à corps et tank</small></span>
+              <em>N°7<small>1 165 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/druid/restoration/">
+              <img src="../../../../assets/img/spec/druid-restoration.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Restauration</b><small>Soigneur</small></span>
+              
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../../wow-forever/consommables/druid/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../../wow-forever/trinkets/druid/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #aad372">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-hunter"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_hunter.jpg" alt="" width="30" height="30" loading="lazy"><span>Chasseur</span></button>
+        <div class="axc-panel" id="axc-hunter">
+          <p class="axc-head"><span class="ax-mono">Chasseur · guides de spécialisation</span><a href="../../../../wow-forever/talents/hunter/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/hunter/beast-mastery/">
+              <img src="../../../../assets/img/spec/hunter-beast-mastery.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Maîtrise des bêtes</b><small>DPS à distance</small></span>
+              <em>N°11<small>1 130 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/hunter/marksmanship/">
+              <img src="../../../../assets/img/spec/hunter-marksmanship.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Précision</b><small>DPS à distance</small></span>
+              <em>N°13<small>1 120 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/hunter/survival/">
+              <img src="../../../../assets/img/spec/hunter-survival.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Survie</b><small>DPS au corps à corps</small></span>
+              <em>N°3<small>1 217 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../../wow-forever/consommables/hunter/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../../wow-forever/trinkets/hunter/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #3fc7eb">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-mage"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_mage.jpg" alt="" width="30" height="30" loading="lazy"><span>Mage</span></button>
+        <div class="axc-panel" id="axc-mage">
+          <p class="axc-head"><span class="ax-mono">Mage · guides de spécialisation</span><a href="../../../../wow-forever/talents/mage/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/mage/arcane/">
+              <img src="../../../../assets/img/spec/mage-arcane.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Arcanes</b><small>DPS à distance</small></span>
+              <em>N°8<small>1 155 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/mage/fire/">
+              <img src="../../../../assets/img/spec/mage-fire.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Feu</b><small>DPS à distance</small></span>
+              <em>N°4<small>1 196 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/mage/frost/">
+              <img src="../../../../assets/img/spec/mage-frost.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Givre</b><small>DPS à distance</small></span>
+              <em>N°20<small>998 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../../wow-forever/consommables/mage/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../../wow-forever/trinkets/mage/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #f48cba">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-paladin"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_paladin.jpg" alt="" width="30" height="30" loading="lazy"><span>Paladin</span></button>
+        <div class="axc-panel" id="axc-paladin">
+          <p class="axc-head"><span class="ax-mono">Paladin · guides de spécialisation</span><a href="../../../../wow-forever/talents/paladin/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/paladin/holy/">
+              <img src="../../../../assets/img/spec/paladin-holy.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Sacré</b><small>Soigneur</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/paladin/protection/">
+              <img src="../../../../assets/img/spec/paladin-protection.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Protection</b><small>Tank</small></span>
+              <em>N°3<small>927 TPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/paladin/retribution/">
+              <img src="../../../../assets/img/spec/paladin-retribution.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Vindicte</b><small>DPS au corps à corps</small></span>
+              <em>N°15<small>1 073 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../../wow-forever/consommables/paladin/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../../wow-forever/trinkets/paladin/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #ffffff">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-priest"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_priest.jpg" alt="" width="30" height="30" loading="lazy"><span>Prêtre</span></button>
+        <div class="axc-panel" id="axc-priest">
+          <p class="axc-head"><span class="ax-mono">Prêtre · guides de spécialisation</span><a href="../../../../wow-forever/talents/priest/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/priest/discipline/">
+              <img src="../../../../assets/img/spec/priest-discipline.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Discipline</b><small>Soigneur</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/priest/holy/">
+              <img src="../../../../assets/img/spec/priest-holy.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Sacré</b><small>Soigneur</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/priest/shadow/">
+              <img src="../../../../assets/img/spec/priest-shadow.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Ombre</b><small>DPS à distance</small></span>
+              <em>N°18<small>1 025 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../../wow-forever/consommables/priest/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../../wow-forever/trinkets/priest/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #fff468">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-rogue"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_rogue.jpg" alt="" width="30" height="30" loading="lazy"><span>Voleur</span></button>
+        <div class="axc-panel" id="axc-rogue">
+          <p class="axc-head"><span class="ax-mono">Voleur · guides de spécialisation</span><a href="../../../../wow-forever/talents/rogue/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/rogue/assassination/">
+              <img src="../../../../assets/img/spec/rogue-assassination.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Assassinat</b><small>DPS au corps à corps</small></span>
+              <em>N°2<small>1 231 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/rogue/combat/">
+              <img src="../../../../assets/img/spec/rogue-combat.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Combat</b><small>DPS au corps à corps</small></span>
+              <em>N°5<small>1 186 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/rogue/subtlety/">
+              <img src="../../../../assets/img/spec/rogue-subtlety.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Finesse</b><small>DPS au corps à corps</small></span>
+              <em class="is-top">N°1<small>1 280 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../../wow-forever/consommables/rogue/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../../wow-forever/trinkets/rogue/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #0070dd">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-shaman"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_shaman.jpg" alt="" width="30" height="30" loading="lazy"><span>Chaman</span></button>
+        <div class="axc-panel" id="axc-shaman">
+          <p class="axc-head"><span class="ax-mono">Chaman · guides de spécialisation</span><a href="../../../../wow-forever/talents/shaman/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/shaman/elemental/">
+              <img src="../../../../assets/img/spec/shaman-elemental.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Elémentaire</b><small>DPS à distance</small></span>
+              <em>N°17<small>1 030 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/shaman/enhancement/">
+              <img src="../../../../assets/img/spec/shaman-enhancement.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Amélioration</b><small>DPS au corps à corps</small></span>
+              <em>N°6<small>1 171 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/shaman/restoration/">
+              <img src="../../../../assets/img/spec/shaman-restoration.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Restauration</b><small>Soigneur</small></span>
+              
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../../wow-forever/consommables/shaman/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../../wow-forever/trinkets/shaman/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #8788ee">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-warlock"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_warlock.jpg" alt="" width="30" height="30" loading="lazy"><span>Démoniste</span></button>
+        <div class="axc-panel" id="axc-warlock">
+          <p class="axc-head"><span class="ax-mono">Démoniste · guides de spécialisation</span><a href="../../../../wow-forever/talents/warlock/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/warlock/affliction/">
+              <img src="../../../../assets/img/spec/warlock-affliction.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Affliction</b><small>DPS à distance</small></span>
+              <em>N°12<small>1 124 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/warlock/demonology/">
+              <img src="../../../../assets/img/spec/warlock-demonology.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Démonologie</b><small>DPS à distance</small></span>
+              <em>N°10<small>1 148 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/warlock/destruction/">
+              <img src="../../../../assets/img/spec/warlock-destruction.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Destruction</b><small>DPS à distance</small></span>
+              <em>N°14<small>1 096 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../../wow-forever/consommables/warlock/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../../wow-forever/trinkets/warlock/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #c69b6d">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-warrior"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_warrior.jpg" alt="" width="30" height="30" loading="lazy"><span>Guerrier</span></button>
+        <div class="axc-panel" id="axc-warrior">
+          <p class="axc-head"><span class="ax-mono">Guerrier · guides de spécialisation</span><a href="../../../../wow-forever/talents/warrior/">Calculateur de talents →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/warrior/arms/">
+              <img src="../../../../assets/img/spec/warrior-arms.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Armes</b><small>DPS au corps à corps</small></span>
+              <em>N°16<small>1 049 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/warrior/fury/">
+              <img src="../../../../assets/img/spec/warrior-fury.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Fureur</b><small>DPS au corps à corps</small></span>
+              <em>N°9<small>1 149 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../../wow-forever/guides/warrior/protection/">
+              <img src="../../../../assets/img/spec/warrior-protection.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Protection</b><small>Tank</small></span>
+              <em class="is-top">N°1<small>2 375 TPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../../wow-forever/consommables/warrior/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consommables</b><small>Le DPS gagné avec chacun</small></span></a>
+            <a class="axc-xl" href="../../../../wow-forever/trinkets/warrior/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>Les meilleurs bijoux par spé</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+    </ul>
+  </div>
+</nav>
+<div class="page">
+
+<nav class="crumbs" aria-label="Fil d&#39;Ariane"><ol>
+<li><a href="../../../../">World of Warcraft: Forever</a></li><li><a href="../../../../wow-forever/raids/">Raids</a></li><li><a href="../../../../wow-forever/raids/hyjal-summit/">Hyjal Summit</a></li><li><span aria-current="page">Stratégie</span></li>
+</ol></nav>
+
+
+
+<picture class="ox-fond is-guide is-hyjal-summit" aria-hidden="true"><img src="https://wow.zamimg.com/uploads/screenshots/normal/1300026.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+<header class="hy-hero">
+  <div class="ox-top"><p class="ax-mono">Guide de raid // 20 joueurs // 156 victoires analysées</p>
+    <h1>Hyjal Summit : la stratégie de chaque boss</h1>
+    <p class="ox-lede">Où se placer, quoi couper, quoi dissiper, et à quelle seconde. Pour chaque boss, choisis une mécanique : le schéma la rejoue.</p></div>
+  <nav class="hy-pick is-hyjal-summit" aria-label="Choisis ton boss">
+    <a href="#bandalar"><img src="https://wow.zamimg.com/uploads/screenshots/normal/1312451.jpg" alt="" loading="lazy" decoding="async"><span><b>Bandalar</b><small class="hy-lay is-mixed">Groupé puis écarté</small></span></a>
+    <a href="#gloomlurker"><img src="https://wow.zamimg.com/uploads/screenshots/normal/1312459.jpg" alt="" loading="lazy" decoding="async"><span><b>Old Gloomlurker</b><small class="hy-lay is-stack">Groupé</small></span></a>
+    <a href="#gharalis" class="is-bare"><span><b>Gharalis the Abyssal</b><small class="hy-lay is-spread">Écarté</small></span></a>
+    <a href="#kathris"><img src="https://wow.zamimg.com/uploads/screenshots/normal/1312461.png" alt="" loading="lazy" decoding="async"><span><b>Kathris the Haunted</b><small class="hy-lay is-spread">Écarté</small></span></a>
+    <a href="#decay"><img src="https://wow.zamimg.com/uploads/screenshots/normal/1312463.jpg" alt="" loading="lazy" decoding="async"><span><b>Ancient of Decay</b><small class="hy-lay is-mixed">Groupé puis écarté</small></span></a>
+    <a href="#battalion" class="is-bare"><span><b>Time-Lost Battalion</b><small class="hy-lay is-move">En mouvement</small></span></a>
+    <a href="#sylvestris"><img src="https://wow.zamimg.com/uploads/screenshots/normal/1312464.png" alt="" loading="lazy" decoding="async"><span><b>Sylvestris Dusksong</b><small class="hy-lay is-spread">Écarté</small></span></a>
+    <a href="#anara"><img src="https://wow.zamimg.com/uploads/screenshots/normal/1312450.png" alt="" loading="lazy" decoding="async"><span><b>Anara Chillwind</b><small class="hy-lay is-move">En mouvement</small></span></a>
+    <a href="#minderel"><img src="https://wow.zamimg.com/uploads/screenshots/normal/1312462.jpg" alt="" loading="lazy" decoding="async"><span><b>Elder Minderel</b><small class="hy-lay is-move">En mouvement</small></span></a>
+    <a href="#stillwind"><img src="https://wow.zamimg.com/uploads/screenshots/normal/1312467.png" alt="" loading="lazy" decoding="async"><span><b>Tracker Stillwind</b><small class="hy-lay is-spread">Écarté</small></span></a>
+    <a href="#council" class="is-bare"><span><b>Council of Thorns</b><small class="hy-lay is-stack">Groupé</small></span></a>
+    <a href="#nythus"><img src="https://wow.zamimg.com/uploads/screenshots/normal/1312460.png" alt="" loading="lazy" decoding="async"><span><b>Nythus</b><small class="hy-lay is-stack">Groupé</small></span></a>
+    <a href="#wildking"><img src="https://wow.zamimg.com/uploads/screenshots/normal/1312448.jpg" alt="" loading="lazy" decoding="async"><span><b>The Wild King</b><small class="hy-lay is-mixed">Groupé puis écarté</small></span></a>
+  </nav>
+</header>
+
+<nav class="gs-toc rr-toc" aria-label="Boss"><a href="#bandalar">Bandalar</a><a href="#gloomlurker">Old Gloomlurker</a><a href="#gharalis">Gharalis the Abyssal</a><a href="#kathris">Kathris the Haunted</a><a href="#decay">Ancient of Decay</a><a href="#battalion">Time-Lost Battalion</a><a href="#sylvestris">Sylvestris Dusksong</a><a href="#anara">Anara Chillwind</a><a href="#minderel">Elder Minderel</a><a href="#stillwind">Tracker Stillwind</a><a href="#council">Council of Thorns</a><a href="#nythus">Nythus</a><a href="#wildking">The Wild King</a><a href="#hy-faq">FAQ</a><a href="../../../../wow-forever/raids/hyjal-summit/">Butin et accès du raid</a></nav>
+
+<p class="ox-legend"><span class="ox-r ox-tank">Tanks</span><span class="ox-r ox-melee">Mêlée</span><span class="ox-r ox-ranged">Distants</span><span class="ox-r ox-heal">Soigneurs</span><span class="ox-r ox-add">Ennemis</span><small>Le schéma place 20 joueurs à des distances proches de celles relevées dans les combats. Le trait rouge montre où regarde le boss.</small></p>
+<p class="ox-legend hy-types"><span class="hy-t is-magic">Magie</span><span class="hy-t is-curse">Malédiction</span><span class="hy-t is-poison">Poison</span><span class="hy-t is-disease">Maladie</span><span class="hy-t is-none">Ne se dissipe pas</span><small>La couleur du cadre autour de l&#39;icône dit ce qu&#39;il faut pour retirer l&#39;effet. Le trait vert montre une dissipation.</small></p>
+
+
+<section class="rr-block hy-boss" id="bandalar">
+  <div class="hy-head"><h2 class="rr-h2">Bandalar</h2>
+    <dl><div><dt>placement</dt><dd class="hy-lay is-mixed">Groupé puis écarté</dd></div><div><dt>durée médiane</dt><dd class="nums">2 min 01</dd></div><div><dt>tanks</dt><dd class="nums">2</dd></div><div><dt>mort par victoire</dt><dd class="nums">0,9</dd></div></dl></div>
+  <p class="hy-plan">Un tank tient Bandalar de dos au raid, l&#39;autre ramasse les tréants. Le seul vrai danger arrive à 0:49 : les racines, puis l&#39;explosion. <b>Écartez-vous avant</b>, car une fois enraciné tu ne bouges plus.</p>
+  <div class="hy-play">
+    <div class="hy-see"><div class="hy-map" data-n="Bandalar" data-u="m" data-r="20" data-k="2" data-s="[{&#34;d&#34;: 6, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Le tank tourne Bandalar dos au raid.&#34;], [1.2, &#34;Le c\u00f4ne part devant lui : seul le tank est touch\u00e9.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 1.2, 1.4, &#34;Wild Slash&#34;], [&#34;cone&#34;, 1.2, 2.6, 15, 40], [&#34;cast&#34;, 4, 1.2, &#34;Wild Slash&#34;], [&#34;cone&#34;, 4, 5.2, 15, 40]]}, {&#34;d&#34;: 9, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Bandalar appelle les tr\u00e9ants.&#34;], [1.8, &#34;Le second tank va \u00e0 leur rencontre et les attire.&#34;], [5, &#34;Il les colle au boss : tout le monde tape en zone.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.2, 2.4, &#34;Force of Nature&#34;], [&#34;go&#34;, 0.8, &#34;tank1&#34;, [9, 8], 1.2], [&#34;add&#34;, 1.2, 5, [17, 13], [9, 8], 4.6, &#34;Tr\u00e9ants&#34;], [&#34;go&#34;, 4.4, &#34;tank1&#34;, [2.5, 4.5], 1.2], [&#34;add&#34;, 4.6, 5, [9, 8], [2, 3.5], 8.4]]}, {&#34;d&#34;: 9, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Avant 0:49, tout le monde s&#39;\u00e9carte \u00e0 plus de 10 m.&#34;], [2.6, &#34;Racines : plus personne ne peut bouger.&#34;], [5.4, &#34;Le paladin lib\u00e8re d&#39;abord le joueur vis\u00e9 par l&#39;explosion.&#34;]], &#34;fx&#34;: [[&#34;lay&#34;, 0.3, &#34;spread&#34;, 1.8], [&#34;cast&#34;, 2, 1.6, &#34;Entangling Roots&#34;], [&#34;deb&#34;, 3.6, 8.6, 13, &#34;spell_nature_stranglevines&#34;, &#34;Racines&#34;, &#34;magic&#34;], [&#34;deb&#34;, 3.6, 8.6, 15, &#34;spell_nature_stranglevines&#34;, &#34;&#34;, &#34;magic&#34;], [&#34;deb&#34;, 3.6, 8.6, 18, &#34;spell_nature_stranglevines&#34;, &#34;&#34;, &#34;magic&#34;], [&#34;deb&#34;, 3.6, 6.2, 12, &#34;spell_nature_stranglevines&#34;, &#34;&#34;, &#34;magic&#34;], [&#34;dispel&#34;, 6.2, 19, 12], [&#34;go&#34;, 6.4, 12, [27, 17], 1.6]], &#34;z&#34;: 1}, {&#34;d&#34;: 7, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Un joueur re\u00e7oit la Col\u00e8re : il explose dans 5 secondes.&#34;], [2.6, &#34;Personne \u00e0 moins de 10 m de lui.&#34;], [5.2, &#34;Explosion : lui seul est touch\u00e9.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.2, 1, &#34;Heaven&#39;s Wrath&#34;], [&#34;deb&#34;, 1.2, 5.2, 12, &#34;ability_vehicle_electrocharge&#34;, &#34;Va exploser&#34;, &#34;magic&#34;], [&#34;circ&#34;, 1.2, 5.2, 12, 10, &#34;10 m&#34;]]}]"><canvas role="img" aria-label="Schéma du combat contre Bandalar, vu de dessus"></canvas><button type="button" class="hy-pause" data-play="Lire" data-pause="Pause">Pause</button></div><ol class="hy-cap"><li>Le tank tourne Bandalar dos au raid.</li><li>Le cône part devant lui : seul le tank est touché.</li></ol></div>
+    <ol class="hy-list">
+      <li class="hy-m is-on">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1250494" rel="noopener nofollow" target="_blank" aria-label="Wild Slash (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_sword_1h_nature_d_01.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="0" aria-pressed="true"><span>Wild Slash</span></button></h3>
+        <p class="hy-when">à 0:14, puis toutes les 20 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 11.6%"></i><i style="left: 27.3%"></i><i style="left: 43.8%"></i><i style="left: 59.5%"></i><i style="left: 76.9%"></i><i style="left: 94.2%"></i></div>
+        <p>Un coup en cône d&#39;une seconde d&#39;incantation, autour de 3 900 points de dégâts. Le tank garde le boss <b>tourné vers l&#39;extérieur</b>, tout le monde reste derrière.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1250350" rel="noopener nofollow" target="_blank" aria-label="Force of Nature (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_naturesblessing.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="1" aria-pressed="false"><span>Force of Nature</span></button></h3>
+        <p class="hy-when">à 0:20 et 1:21</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 16.5%"></i><i style="left: 66.9%"></i></div>
+        <p>Une dizaine de tréants arrivent en flot continu pendant 10 secondes. Le second tank se place sur leur passage et les amène <b>sur le boss</b> : les dégâts de zone font le reste.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1250381" rel="noopener nofollow" target="_blank" aria-label="Entangling Roots (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_stranglevines.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="2" aria-pressed="false"><span>Entangling Roots</span></button></h3>
+        <p class="hy-when">à 0:49 et 1:50</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 40.5%"></i><i style="left: 90.9%"></i></div>
+        <p>Tout le raid est enraciné jusqu&#39;à 9 secondes. Paladins et prêtres libèrent en priorité le joueur visé par <a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1250387" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_vehicle_electrocharge.jpg" alt="" width="20" height="20" loading="lazy">Heaven&#39;s Wrath</a>.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1250387" rel="noopener nofollow" target="_blank" aria-label="Heaven&#39;s Wrath (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_vehicle_electrocharge.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="3" aria-pressed="false"><span>Heaven&#39;s Wrath</span></button></h3>
+        <p class="hy-when">à 0:51 et 1:52</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 42.1%"></i><i style="left: 92.6%"></i></div>
+        <p>Le joueur visé explose après 5 secondes et touche tous ceux qui sont à moins de <b>10 m</b>. Dans un raid resté groupé, l&#39;explosion a touché jusqu&#39;à 16 joueurs.</p>
+      </li>
+    </ol>
+  </div>
+  <div class="hy-foot"><p class="ox-fact"><b class="nums">16</b><span>joueurs touchés d&#39;un coup par l&#39;explosion, faute de s&#39;être écartés avant les racines.</span></p><p class="hy-tip"><b>Bon à savoir</b>Ses <a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1330887" rel="noopener nofollow" target="_blank">épines</a> renvoient environ 70 points de dégâts à chaque coup de mêlée : garde un soin de zone sur la mêlée.</p></div>
+</section>
+
+<section class="rr-block hy-boss" id="gloomlurker">
+  <div class="hy-head"><h2 class="rr-h2">Old Gloomlurker</h2>
+    <dl><div><dt>placement</dt><dd class="hy-lay is-stack">Groupé</dd></div><div><dt>durée médiane</dt><dd class="nums">1 min 56</dd></div><div><dt>tank</dt><dd class="nums">1</dd></div><div><dt>mort par victoire</dt><dd class="nums">0,5</dd></div></dl></div>
+  <p class="hy-plan">Combat statique : <b>tout le raid derrière lui, soigné en bloc</b>. Dans les victoires les plus rapides, le boss ne bouge pas et personne ne touche aux horreurs qu&#39;il invoque.</p>
+  <div class="hy-play">
+    <div class="hy-see"><div class="hy-map" data-n="Old Gloomlurker" data-u="m" data-r="20" data-k="1" data-s="[{&#34;d&#34;: 5.5, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Raid group\u00e9 derri\u00e8re lui, \u00e0 port\u00e9e des soins de zone.&#34;], [1.6, &#34;Le cri touche tout le monde : soin de groupe aussit\u00f4t.&#34;]], &#34;fx&#34;: [[&#34;wave&#34;, 1.6, 3, 30], [&#34;wave&#34;, 1.9, 3.3, 30]]}, {&#34;d&#34;: 9, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Il invoque une horreur \u00e0 un endroit au hasard.&#34;], [2.6, &#34;Sa brume soigne le boss s&#39;il reste \u00e0 c\u00f4t\u00e9.&#34;], [4.6, &#34;Le tank \u00e9loigne le boss, le raid suit. L&#39;horreur est ignor\u00e9e.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.2, 2, &#34;Implorer les brumes&#34;], [&#34;add&#34;, 2.2, 1, [4, -8], [4, -8]], [&#34;pool&#34;, 2.2, 9, [4, -8], 7, &#34;Brume qui soigne&#34;], [&#34;boss&#34;, 4.6, [-8, 9], 2.2], [&#34;go&#34;, 4.6, &#34;tank0&#34;, [-13, 9], 2.2], [&#34;go&#34;, 4.8, &#34;raid&#34;, [-1, 10], 2.2]], &#34;z&#34;: 1.15}, {&#34;d&#34;: 6.5, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Le tank joue dos \u00e0 un mur.&#34;], [1.4, &#34;Le coup le repousse et efface toute sa menace.&#34;], [3, &#34;Il revient et provoque. Les DPS attendent une seconde.&#34;]], &#34;fx&#34;: [[&#34;line&#34;, 0.9, 1.5, &#34;boss&#34;, &#34;tank0&#34;], [&#34;go&#34;, 1.4, &#34;tank0&#34;, [-12, 1], 0.5], [&#34;deb&#34;, 1.4, 3.4, 0, &#34;ability_kick&#34;, &#34;Menace \u00e0 z\u00e9ro&#34;, &#34;&#34;], [&#34;go&#34;, 2.8, &#34;tank0&#34;, [-5, 0], 1.2]]}]"><canvas role="img" aria-label="Schéma du combat contre Old Gloomlurker, vu de dessus"></canvas><button type="button" class="hy-pause" data-play="Lire" data-pause="Pause">Pause</button></div><ol class="hy-cap"><li>Raid groupé derrière lui, à portée des soins de zone.</li><li>Le cri touche tout le monde : soin de groupe aussitôt.</li></ol></div>
+    <ol class="hy-list">
+      <li class="hy-m is-on">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1271848" rel="noopener nofollow" target="_blank" aria-label="Complainte horrible (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shadow_deathscream.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="0" aria-pressed="true"><span>Complainte horrible</span></button></h3>
+        <p class="hy-when">à 0:19, puis toutes les 19 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 16.4%"></i><i style="left: 32.8%"></i><i style="left: 47.4%"></i><i style="left: 63.8%"></i><i style="left: 79.3%"></i><i style="left: 95.7%"></i></div>
+        <p>Un cri qui touche tout le monde à moins de 30 m, environ 950 points de dégâts. Impossible à éviter : prépare un soin de groupe juste après.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1315307" rel="noopener nofollow" target="_blank" aria-label="Implorer les brumes (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_vanish.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="1" aria-pressed="false"><span>Implorer les brumes</span></button></h3>
+        <p class="hy-when">à 0:33 et 1:17</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 28.4%"></i><i style="left: 66.4%"></i></div>
+        <p>Une horreur apparaît au hasard dans la salle et inflige environ 300 points de dégâts à tout le raid toutes les 2 à 3 secondes. Sa brume soigne le boss s&#39;il est à côté : <b>éloigne-le si elle apparaît près de lui</b>.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1306438" rel="noopener nofollow" target="_blank" aria-label="Coup mélancolique (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_kick.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="2" aria-pressed="false"><span>Coup mélancolique</span></button></h3>
+        <p class="hy-when">à 0:35, puis toutes les 36 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 30.2%"></i><i style="left: 60.3%"></i><i style="left: 91.4%"></i></div>
+        <p>Le tank est repoussé et <b>perd toute sa menace</b>. Il joue dos à un mur, reprend le boss aussitôt avec une provocation, et les DPS lèvent le pied une seconde.</p>
+      </li>
+    </ol>
+  </div>
+  <div class="hy-foot"><p class="ox-fact"><b class="nums">0</b><span>soin du boss relevé dans nos 12 victoires : ne pas le laisser près de la brume suffit.</span></p></div>
+</section>
+
+<section class="rr-block hy-boss" id="gharalis">
+  <div class="hy-head"><h2 class="rr-h2">Gharalis the Abyssal</h2>
+    <dl><div><dt>placement</dt><dd class="hy-lay is-spread">Écarté</dd></div><div><dt>durée médiane</dt><dd class="nums">1 min 31</dd></div><div><dt>tank</dt><dd class="nums">1</dd></div><div><dt>mort par victoire</dt><dd class="nums">0,4</dd></div></dl></div>
+  <p class="hy-plan">Un combat en deux temps. Gharalis tombe, puis <b>Kathris sort de son corps</b> avec toute sa vie : il faut la descendre à environ 40 %. Elle s&#39;enfuit alors dans sa salle, où tu la retrouveras à ce même niveau de vie.</p>
+  <div class="hy-play">
+    <div class="hy-see"><div class="hy-map" data-n="Gharalis the Abyssal" data-u="m" data-r="20" data-k="1" data-s="[{&#34;d&#34;: 8, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Il crache sur plusieurs joueurs.&#34;], [2.6, &#34;Une flaque d&#39;acide na\u00eet sous leurs pieds.&#34;], [3.4, &#34;Ils sortent de c\u00f4t\u00e9, sans courir vers les autres.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.3, 2, &#34;Crachat putride&#34;], [&#34;mark&#34;, 0.6, 2.4, 15], [&#34;mark&#34;, 0.6, 2.4, 18], [&#34;mark&#34;, 0.6, 2.4, 11], [&#34;pool&#34;, 2.4, 7.8, 15, 5, &#34;Acide&#34;], [&#34;pool&#34;, 2.4, 7.8, 18, 5], [&#34;pool&#34;, 2.4, 7.8, 11, 5], [&#34;go&#34;, 3.2, 15, [11, 9], 1.2], [&#34;go&#34;, 3.2, 18, [28, 3], 1.2], [&#34;go&#34;, 3.2, 11, [6, -10], 1.2]]}, {&#34;d&#34;: 8, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Un joueur est couvert de miasme : il blesse ses voisins.&#34;], [2.4, &#34;Il quitte le groupe et rejoint l&#39;eau au bord de la salle.&#34;], [5.4, &#34;L&#39;eau enl\u00e8ve l&#39;effet.&#34;]], &#34;fx&#34;: [[&#34;deb&#34;, 0.6, 5.6, 12, &#34;ability_creature_poison_01&#34;, &#34;Miasme&#34;, &#34;&#34;], [&#34;circ&#34;, 0.6, 5.6, 12, 6], [&#34;safe&#34;, 0.6, 7.8, [27, 16], 4.5, &#34;Eau&#34;], [&#34;go&#34;, 2.2, 12, [27, 16], 3]]}, {&#34;d&#34;: 5.5, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Morsure sur le tank.&#34;], [1.6, &#34;Il saigne 20 secondes : les soigneurs restent sur lui.&#34;]], &#34;fx&#34;: [[&#34;line&#34;, 0.6, 1.4, &#34;boss&#34;, &#34;tank0&#34;], [&#34;deb&#34;, 1.4, 5.3, 0, &#34;ability_racial_cannibalize&#34;, &#34;Saignement&#34;, &#34;&#34;], [&#34;line&#34;, 2.4, 5, 17, &#34;tank0&#34;]]}, {&#34;d&#34;: 5.5, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;D\u00e9g\u00e2ts sur tout le raid.&#34;], [2.4, &#34;Puis tout le monde saigne 30 secondes : soins sur la dur\u00e9e.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.3, 1.6, &#34;Cri bouillant&#34;], [&#34;wave&#34;, 1.9, 3.2, 34], [&#34;deb&#34;, 2.4, 5.3, 11, &#34;ability_ironmaidens_corruptedblood&#34;, &#34;Saignement&#34;, &#34;&#34;], [&#34;deb&#34;, 2.4, 5.3, 14, &#34;ability_ironmaidens_corruptedblood&#34;, &#34;&#34;, &#34;&#34;], [&#34;deb&#34;, 2.4, 5.3, 16, &#34;ability_ironmaidens_corruptedblood&#34;, &#34;&#34;, &#34;&#34;], [&#34;deb&#34;, 2.4, 5.3, 5, &#34;ability_ironmaidens_corruptedblood&#34;, &#34;&#34;, &#34;&#34;]]}]"><canvas role="img" aria-label="Schéma du combat contre Gharalis the Abyssal, vu de dessus"></canvas><button type="button" class="hy-pause" data-play="Lire" data-pause="Pause">Pause</button></div><ol class="hy-cap"><li>Il crache sur plusieurs joueurs.</li><li>Une flaque d&#39;acide naît sous leurs pieds.</li><li>Ils sortent de côté, sans courir vers les autres.</li></ol></div>
+    <ol class="hy-list">
+      <li class="hy-m is-on">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1263726" rel="noopener nofollow" target="_blank" aria-label="Crachat putride (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shadow_demonicempathy.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="0" aria-pressed="true"><span>Crachat putride</span></button></h3>
+        <p class="hy-when">à 0:11, puis toutes les 18 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 12.1%"></i><i style="left: 31.9%"></i><i style="left: 51.6%"></i></div>
+        <p>Il crache de l&#39;acide sur plusieurs joueurs. Le crachat est bref, mais la flaque continue de brûler : <b>sors-en tout de suite</b>, sans la poser au milieu des autres.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1298627" rel="noopener nofollow" target="_blank" aria-label="Miasme nauséabond (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_creature_poison_01.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="1" aria-pressed="false"><span>Miasme nauséabond</span></button></h3>
+        <p class="hy-when">à 0:15 et 0:33</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 16.5%"></i><i style="left: 36.3%"></i></div>
+        <p>Tu es ralenti de 30 % et tu empoisonnes tes voisins. L&#39;effet <b>se lave dans l&#39;eau, au bord de la salle</b> : vas-y sans traverser le groupe.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1263129" rel="noopener nofollow" target="_blank" aria-label="Morsure vicieuse (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_racial_cannibalize.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="2" aria-pressed="false"><span>Morsure vicieuse</span></button></h3>
+        <p class="hy-when">à 0:21 et 0:40</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 23.1%"></i><i style="left: 44.0%"></i></div>
+        <p>Une grosse morsure, puis un saignement de 20 secondes sur le tank. C&#39;est lui que les soigneurs surveillent.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1263086" rel="noopener nofollow" target="_blank" aria-label="Cri bouillant (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_ironmaidens_corruptedblood.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="3" aria-pressed="false"><span>Cri bouillant</span></button></h3>
+        <p class="hy-when">à 0:14 et 0:48</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 15.4%"></i><i style="left: 52.7%"></i></div>
+        <p>Dégâts sur tout le raid, puis un saignement d&#39;environ 30 secondes sur chacun. Les soins sur la durée sont faits pour ça.</p>
+      </li>
+    </ol>
+  </div>
+  <div class="hy-foot"><p class="ox-fact"><b class="nums">4 / 12</b><span>victoires où Kathris a repris le corps de Gharalis : il revient alors et subit <a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1287664" rel="noopener nofollow" target="_blank">20 % de dégâts en plus</a>.</span></p><p class="hy-tip"><b>Bon à savoir</b>Garde tes temps de recharge pour l&#39;arrivée de Kathris : à la fin, elle étourdit tout le raid pendant 8 secondes (<a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1287735" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shadow_psychicscream.jpg" alt="" width="20" height="20" loading="lazy">Geignement perçant</a>) et disparaît. Ce n&#39;est pas un échec, le combat est gagné.</p></div>
+</section>
+
+<section class="rr-block hy-boss" id="kathris">
+  <div class="hy-head"><h2 class="rr-h2">Kathris the Haunted</h2>
+    <dl><div><dt>placement</dt><dd class="hy-lay is-spread">Écarté</dd></div><div><dt>durée médiane</dt><dd class="nums">2 min 01</dd></div><div><dt>tank</dt><dd class="nums">1</dd></div><div><dt>morts par victoire</dt><dd class="nums">3,2</dd></div></dl></div>
+  <p class="hy-plan">Le combat le plus meurtrier de notre échantillon. Elle commence à <b>40 % de vie</b>. Tout se joue sur les âmes : <b>tue-les avant qu&#39;elles ne l&#39;atteignent</b>, et coupe son cri.</p>
+  <div class="hy-play">
+    <div class="hy-see"><div class="hy-map" data-n="Kathris the Haunted" data-u="m" data-r="20" data-k="1" data-s="[{&#34;d&#34;: 11, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Elle marque cinq \u00e0 huit joueurs.&#34;], [3, &#34;5 secondes plus tard, une \u00e2me sort de chacun d&#39;eux. Ils sont \u00e9tourdis 2 secondes.&#34;], [5.4, &#34;Les \u00e2mes marchent vers Kathris : ralentis-les et tue-les.&#34;], [8.6, &#34;Une seule passe : tout le raid prend 625 points de d\u00e9g\u00e2ts par seconde.&#34;]], &#34;fx&#34;: [[&#34;deb&#34;, 0.6, 3.4, 13, &#34;spell_shadow_haunting&#34;, &#34;\u00c2me fendue&#34;, &#34;&#34;], [&#34;deb&#34;, 0.6, 3.4, 12, &#34;spell_shadow_haunting&#34;, &#34;&#34;, &#34;&#34;], [&#34;deb&#34;, 0.6, 3.4, 18, &#34;spell_shadow_haunting&#34;, &#34;&#34;, &#34;&#34;], [&#34;deb&#34;, 0.6, 3.4, 17, &#34;spell_shadow_haunting&#34;, &#34;&#34;, &#34;&#34;], [&#34;deb&#34;, 0.6, 3.4, 10, &#34;spell_shadow_haunting&#34;, &#34;&#34;, &#34;&#34;], [&#34;add&#34;, 3.4, 1, [-5, 14], [-3, 8], 7], [&#34;add&#34;, 3.4, 1, [19, 17], [12, 11], 7.2, &#34;\u00c2me&#34;], [&#34;add&#34;, 3.4, 1, [23, -3], [14, -2], 6.8], [&#34;add&#34;, 3.4, 1, [0, -14], [0, -8], 7.4], [&#34;add&#34;, 3.4, 1, [-9, -13], &#34;boss&#34;, 8.6], [&#34;wave&#34;, 8.6, 10.2, 34], [&#34;wave&#34;, 9, 10.6, 34]]}, {&#34;d&#34;: 5.5, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Le cri commence.&#34;], [1.6, &#34;Un joueur en m\u00eal\u00e9e l&#39;interrompt.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.5, 1.6, &#34;Cri per\u00e7ant&#34;, &#34;Interrompu&#34;], [&#34;line&#34;, 1.7, 2.3, 4, &#34;boss&#34;], [&#34;mark&#34;, 1, 3, 4]]}, {&#34;d&#34;: 7, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Cinq joueurs re\u00e7oivent une mal\u00e9diction.&#34;], [2.4, &#34;Druide et mage la retirent, un joueur apr\u00e8s l&#39;autre.&#34;]], &#34;fx&#34;: [[&#34;deb&#34;, 0.6, 2.8, 12, &#34;spell_shadow_possession&#34;, &#34;Esprit tortur\u00e9&#34;, &#34;curse&#34;], [&#34;deb&#34;, 0.6, 3.6, 15, &#34;spell_shadow_possession&#34;, &#34;&#34;, &#34;curse&#34;], [&#34;deb&#34;, 0.6, 4.4, 14, &#34;spell_shadow_possession&#34;, &#34;&#34;, &#34;curse&#34;], [&#34;deb&#34;, 0.6, 5.2, 13, &#34;spell_shadow_possession&#34;, &#34;&#34;, &#34;curse&#34;], [&#34;dispel&#34;, 2.8, 19, 12], [&#34;dispel&#34;, 3.6, 11, 15], [&#34;dispel&#34;, 4.4, 11, 14], [&#34;dispel&#34;, 5.2, 19, 13]]}, {&#34;d&#34;: 5.5, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Le trait \u00e9clabousse autour du tank : personne \u00e0 c\u00f4t\u00e9 de lui.&#34;], [2.2, &#34;Le prochain fera le double pendant 15 secondes.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.3, 1.5, &#34;Trait de dissimulation&#34;], [&#34;line&#34;, 1.5, 2, &#34;boss&#34;, &#34;tank0&#34;], [&#34;circ&#34;, 0.6, 1.9, &#34;tank0&#34;, 6], [&#34;deb&#34;, 2, 5.3, 0, &#34;spell_shadow_shadowbolt&#34;, &#34;D\u00e9g\u00e2ts doubl\u00e9s&#34;, &#34;&#34;]]}]"><canvas role="img" aria-label="Schéma du combat contre Kathris the Haunted, vu de dessus"></canvas><button type="button" class="hy-pause" data-play="Lire" data-pause="Pause">Pause</button></div><ol class="hy-cap"><li>Elle marque cinq à huit joueurs.</li><li>5 secondes plus tard, une âme sort de chacun d&#39;eux. Ils sont étourdis 2 secondes.</li><li>Les âmes marchent vers Kathris : ralentis-les et tue-les.</li><li>Une seule passe : tout le raid prend 625 points de dégâts par seconde.</li></ol></div>
+    <ol class="hy-list">
+      <li class="hy-m is-on">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1270498" rel="noopener nofollow" target="_blank" aria-label="Longe de l’âme (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_shadowflame_orb.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="0" aria-pressed="true"><span>Longe de l’âme</span></button></h3>
+        <p class="hy-when">à 0:34, puis toutes les 43 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 28.1%"></i><i style="left: 59.5%"></i><i style="left: 95.0%"></i></div>
+        <p>Elle marque des joueurs : 5 secondes plus tard, <a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1269555" rel="noopener nofollow" target="_blank">une âme sort de chacun d&#39;eux</a> et marche vers elle. Chaque âme qui arrive inflige 625 points de dégâts par seconde <b>à tout le raid</b> pendant 5 secondes. Ralentis-les et tue-les loin du boss.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1269546" rel="noopener nofollow" target="_blank" aria-label="Cri perçant (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shadow_deathsembrace.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="1" aria-pressed="false"><span>Cri perçant</span></button></h3>
+        
+        
+        <p>Le premier part à 9 secondes. <b>À interrompre</b> : il a été coupé dans 10 victoires sur 12. Raté, il touche tout le raid pour environ 2 800 points de dégâts et bloque les sorts 6 secondes.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1289435" rel="noopener nofollow" target="_blank" aria-label="Esprit torturé (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shadow_possession.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="2" aria-pressed="false"><span>Esprit torturé</span></button></h3>
+        <p class="hy-when">à 0:16</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 13.2%"></i></div>
+        <p>Une malédiction sur plusieurs joueurs. Druides et mages la retirent <b>immédiatement</b>.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1269404" rel="noopener nofollow" target="_blank" aria-label="Trait de dissimulation (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shadow_shadowbolt.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="3" aria-pressed="false"><span>Trait de dissimulation</span></button></h3>
+        <p class="hy-when">à 0:06 et 0:47</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 5.0%"></i><i style="left: 38.8%"></i></div>
+        <p>Un trait qui éclabousse autour du tank et double les dégâts du suivant pendant 15 secondes. Le tank reste seul devant elle.</p>
+      </li>
+    </ol>
+  </div>
+  <div class="hy-foot"><p class="ox-fact"><b class="nums">22 / 38</b><span>morts causées par les âmes arrivées jusqu&#39;à elle.</span></p><p class="hy-tip"><b>Bon à savoir</b>Reste à distance de la mêlée si tu n&#39;as rien à y faire : son <a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1294620" rel="noopener nofollow" target="_blank">aura de peur</a> a effrayé presque uniquement des joueurs au corps à corps.</p></div>
+</section>
+
+<section class="rr-block hy-boss" id="decay">
+  <div class="hy-head"><h2 class="rr-h2">Ancient of Decay</h2>
+    <dl><div><dt>placement</dt><dd class="hy-lay is-mixed">Groupé puis écarté</dd></div><div><dt>durée médiane</dt><dd class="nums">1 min 17</dd></div><div><dt>tank</dt><dd class="nums">1</dd></div><div><dt>mort par victoire</dt><dd class="nums">0,1</dd></div></dl></div>
+  <p class="hy-plan">Le plus simple des treize : <b>une seule mort en 12 victoires</b>. Boss tourné vers l&#39;extérieur, raid derrière, et on sort des champignons quand ils poussent, vers 0:27 puis 1:19.</p>
+  <div class="hy-play">
+    <div class="hy-see"><div class="hy-map" data-n="Ancient of Decay" data-u="m" data-r="20" data-k="1" data-s="[{&#34;d&#34;: 5.5, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Boss tourn\u00e9 vers l&#39;ext\u00e9rieur, raid derri\u00e8re.&#34;], [1, &#34;Le souffle ne touche que le tank.&#34;], [2.6, &#34;Il re\u00e7oit 25 % de soins en moins pendant 30 secondes.&#34;]], &#34;fx&#34;: [[&#34;cone&#34;, 1, 2.4, 15, 35], [&#34;deb&#34;, 2.4, 5.3, 0, &#34;spell_deathknight_necroticplague&#34;, &#34;Soins -25 %&#34;, &#34;&#34;]]}, {&#34;d&#34;: 9.5, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Des champignons poussent sous les pieds de trois joueurs \u00e0 la fois.&#34;], [2.2, &#34;Tu as 5 secondes : tout le groupe se d\u00e9cale ensemble.&#34;], [5.4, &#34;Ils explosent dans le vide. Recommence pour la vague suivante.&#34;]], &#34;fx&#34;: [[&#34;circ&#34;, 0.6, 5.4, 11, 4, &#34;Champignon&#34;], [&#34;circ&#34;, 0.6, 5.4, 6, 4], [&#34;circ&#34;, 0.6, 5.4, 18, 4], [&#34;go&#34;, 2.2, &#34;raid&#34;, [11, 10], 1.8], [&#34;go&#34;, 2.2, &#34;tank1&#34;, [2, 6], 1.6]], &#34;z&#34;: 1.2, &#34;pin&#34;: 1}, {&#34;d&#34;: 11, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Trois joueurs sont infect\u00e9s : ils perdent 165 points de vie par seconde.&#34;], [2.6, &#34;Chacun s&#39;\u00e9loigne du groupe avant d&#39;\u00eatre dissip\u00e9.&#34;], [5, &#34;La dissipation retire la maladie, mais laisse une zone de spores \u00e0 cet endroit.&#34;], [7.2, &#34;Ils reviennent sans traverser la zone. Marque de spores : +20 % de d\u00e9g\u00e2ts de Nature.&#34;]], &#34;fx&#34;: [[&#34;deb&#34;, 0.6, 5, 12, &#34;inv_mushroom_09&#34;, &#34;Mycose&#34;, &#34;disease&#34;], [&#34;deb&#34;, 0.6, 5.6, 5, &#34;inv_mushroom_09&#34;, &#34;&#34;, &#34;disease&#34;], [&#34;deb&#34;, 0.6, 6.2, 17, &#34;inv_mushroom_09&#34;, &#34;&#34;, &#34;disease&#34;], [&#34;go&#34;, 2.4, 12, [17, 9], 1.8], [&#34;go&#34;, 2.4, 5, [15, -10], 2], [&#34;go&#34;, 2.4, 17, [2, 12], 1.8], [&#34;dispel&#34;, 5, 16, 12], [&#34;pool&#34;, 5, 10.8, 12, 3, &#34;Zone de spores&#34;], [&#34;dispel&#34;, 5.6, 19, 5], [&#34;pool&#34;, 5.6, 10.8, 5, 3], [&#34;dispel&#34;, 6.2, 16, 17], [&#34;pool&#34;, 6.2, 10.8, 17, 3], [&#34;deb&#34;, 7.2, 10.6, 12, &#34;ability_creature_disease_03&#34;, &#34;Nature +20 %&#34;, &#34;&#34;], [&#34;go&#34;, 7, 12, [9, 2], 1.6], [&#34;go&#34;, 7.2, 5, [5, -2], 1.8], [&#34;go&#34;, 7.6, 17, [7, 3], 1.6]], &#34;z&#34;: 1.25}]"><canvas role="img" aria-label="Schéma du combat contre Ancient of Decay, vu de dessus"></canvas><button type="button" class="hy-pause" data-play="Lire" data-pause="Pause">Pause</button></div><ol class="hy-cap"><li>Boss tourné vers l&#39;extérieur, raid derrière.</li><li>Le souffle ne touche que le tank.</li><li>Il reçoit 25 % de soins en moins pendant 30 secondes.</li></ol></div>
+    <ol class="hy-list">
+      <li class="hy-m is-on">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1258572" rel="noopener nofollow" target="_blank" aria-label="Rotting Breath (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_deathknight_necroticplague.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="0" aria-pressed="true"><span>Rotting Breath</span></button></h3>
+        <p class="hy-when">à 0:16, puis toutes les 18 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 20.8%"></i><i style="left: 45.5%"></i><i style="left: 67.5%"></i><i style="left: 90.9%"></i></div>
+        <p>Un souffle devant lui, environ 2 800 points de dégâts, et <b>25 % de soins reçus en moins</b> pendant 30 secondes. Seul le tank doit le prendre.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1315458" rel="noopener nofollow" target="_blank" aria-label="Explosion de spores (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_helm_armor_fungarian_d_01_red.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="1" aria-pressed="false"><span>Explosion de spores</span></button></h3>
+        <p class="hy-when">à 0:32, puis toutes les 3 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 41.6%"></i><i style="left: 45.5%"></i><i style="left: 49.4%"></i></div>
+        <p>Pendant 8 secondes, des champignons poussent <b>sous les pieds des joueurs</b>, trois à la fois, et explosent 5 secondes plus tard. Personne ne les tue : le groupe se décale ensemble.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1258747" rel="noopener nofollow" target="_blank" aria-label="Mycosis (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_mushroom_09.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="2" aria-pressed="false"><span>Mycosis</span></button></h3>
+        <p class="hy-when">à 0:13, 0:35, 0:46 et 0:57</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 16.9%"></i><i style="left: 45.5%"></i><i style="left: 59.7%"></i><i style="left: 74.0%"></i><i style="left: 89.6%"></i></div>
+        <p>Trois joueurs sont infectés : 165 points de dégâts par seconde, jusqu&#39;à 5 minutes. La dissipation laisse une zone de spores au sol et <a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1258753" rel="noopener nofollow" target="_blank">20 % de dégâts de Nature en plus</a> : <b>sors du groupe avant de te faire dissiper</b>. Paladins, prêtres et chamans peuvent le faire.</p>
+      </li>
+    </ol>
+  </div>
+  <div class="hy-foot"><p class="ox-fact"><b class="nums">20 / 138</b><span>infections dissipées dans nos 12 victoires. Les autres joueurs l&#39;ont gardée jusqu&#39;au bout, sur un combat court.</span></p></div>
+</section>
+
+<section class="rr-block hy-boss" id="battalion">
+  <div class="hy-head"><h2 class="rr-h2">Time-Lost Battalion</h2>
+    <dl><div><dt>placement</dt><dd class="hy-lay is-move">En mouvement</dd></div><div><dt>durée médiane</dt><dd class="nums">2 min 29</dd></div><div><dt>tanks</dt><dd class="nums">2</dd></div><div><dt>mort par victoire</dt><dd class="nums">1,3</dd></div></dl></div>
+  <p class="hy-plan">Trois champions entrent l&#39;un après l&#39;autre : <b>Vaelorian, Basaltus, puis Astraea</b>. Les 12 raids les ont tués dans cet ordre, à deux tanks, en ramassant les renforts vers 0:22, 1:23 et 2:22.</p>
+  <div class="hy-play">
+    <div class="hy-see"><div class="hy-map" data-n="Time-Lost Battalion" data-u="m" data-r="20" data-k="2" data-s="[{&#34;d&#34;: 8.5, &#34;lay&#34;: &#34;normal&#34;, &#34;say&#34;: [[0, &#34;Le tank br\u00fble pendant 8 secondes.&#34;], [1.4, &#34;Chaque pas laisse du feu derri\u00e8re lui.&#34;], [3.6, &#34;Il recule en ligne le long du bord, le raid garde le c\u00f4t\u00e9 propre.&#34;]], &#34;fx&#34;: [[&#34;deb&#34;, 0.5, 7.8, 0, &#34;ability_demonhunter_fierybrand&#34;, &#34;Br\u00fblure&#34;, &#34;&#34;], [&#34;go&#34;, 1, &#34;tank0&#34;, [-17, 10], 6], [&#34;boss&#34;, 1.2, [-12, 10], 6], [&#34;pool&#34;, 1.4, 8.4, [-5, 0], 2.6, &#34;Feu&#34;], [&#34;pool&#34;, 2.8, 8.4, [-8, 2.4], 2.6], [&#34;pool&#34;, 4.2, 8.4, [-12, 5.8], 2.6], [&#34;pool&#34;, 5.6, 8.4, [-16, 9.2], 2.6], [&#34;go&#34;, 1.6, &#34;melee&#34;, [-8, 15], 5.4]], &#34;n&#34;: &#34;Vaelorian&#34;}, {&#34;d&#34;: 7, &#34;lay&#34;: &#34;normal&#34;, &#34;say&#34;: [[0, &#34;Le feu se pose sur des joueurs et br\u00fble leurs voisins.&#34;], [2, &#34;Ils s&#39;\u00e9cartent des autres.&#34;], [3.8, &#34;Le pr\u00eatre ou le paladin dissipe.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.2, 1, &#34;Fel Kindling&#34;], [&#34;deb&#34;, 1.2, 4.2, 15, &#34;spell_fire_felimmolation&#34;, &#34;Feu gangren\u00e9&#34;, &#34;magic&#34;], [&#34;deb&#34;, 1.2, 5, 11, &#34;spell_fire_felimmolation&#34;, &#34;&#34;, &#34;magic&#34;], [&#34;circ&#34;, 1.2, 4.2, 15, 4], [&#34;circ&#34;, 1.2, 5, 11, 4], [&#34;go&#34;, 1.8, 15, [28, 4], 1.4], [&#34;go&#34;, 1.8, 11, [22, 17], 1.4], [&#34;dispel&#34;, 4.2, 18, 15], [&#34;dispel&#34;, 5, 17, 11]], &#34;n&#34;: &#34;Vaelorian&#34;}, {&#34;d&#34;: 6.5, &#34;lay&#34;: &#34;normal&#34;, &#34;say&#34;: [[0, &#34;4 secondes d&#39;incantation : remonte la vie de tout le monde.&#34;], [3.2, &#34;La vague soul\u00e8ve tout le raid.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.2, 3, &#34;Avalanche Wave&#34;], [&#34;wave&#34;, 3.2, 4.6, 34], [&#34;wave&#34;, 3.5, 4.9, 34]], &#34;n&#34;: &#34;Basaltus&#34;}, {&#34;d&#34;: 6.5, &#34;lay&#34;: &#34;normal&#34;, &#34;say&#34;: [[0, &#34;Basaltus vise une ligne droite.&#34;], [1.2, &#34;Sors de la ligne par le c\u00f4t\u00e9.&#34;], [2.6, &#34;Le rocher passe et repousse ceux qui sont rest\u00e9s.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.3, 2, &#34;Boulder Toss&#34;], [&#34;line&#34;, 0.5, 2.4, &#34;boss&#34;, [28, 1]], [&#34;circ&#34;, 2.2, 3, [9, 0.3], 3.4, &#34;Rocher&#34;], [&#34;circ&#34;, 2.6, 3.5, [17, 0.6], 3.4], [&#34;circ&#34;, 3, 4, [25, 0.9], 3.4], [&#34;go&#34;, 1.1, 12, [21, -10], 1.2], [&#34;go&#34;, 1.1, 15, [22, 9], 1.2], [&#34;go&#34;, 1.1, 18, [16, 10], 1], [&#34;go&#34;, 1.1, 19, [16, -10], 1], [&#34;go&#34;, 1.1, 5, [2, -5.6], 0.8], [&#34;go&#34;, 1.1, 6, [2, 5.6], 0.8]], &#34;n&#34;: &#34;Basaltus&#34;}, {&#34;d&#34;: 8, &#34;lay&#34;: &#34;normal&#34;, &#34;say&#34;: [[0, &#34;Chaque coup d&#39;Astraea ajoute une charge au tank.&#34;], [2.6, &#34;\u00c0 deux charges, le second tank prend le relais.&#34;], [5, &#34;Les charges \u00e9clatent : environ 600 points de d\u00e9g\u00e2ts chacune, sur tout le raid.&#34;]], &#34;fx&#34;: [[&#34;line&#34;, 0.5, 1, &#34;boss&#34;, &#34;tank0&#34;], [&#34;deb&#34;, 1, 5, 0, &#34;inv_jewelcrafting_90_reagent_purple&#34;, &#34;2 charges&#34;, &#34;&#34;], [&#34;line&#34;, 1.8, 2.3, &#34;boss&#34;, &#34;tank0&#34;], [&#34;go&#34;, 2.6, &#34;tank1&#34;, [-5, 1], 1], [&#34;go&#34;, 2.6, &#34;tank0&#34;, [-4, 9], 1.2], [&#34;wave&#34;, 5, 6.4, 30]], &#34;n&#34;: &#34;Astraea&#34;}]"><canvas role="img" aria-label="Schéma du combat contre Time-Lost Battalion, vu de dessus"></canvas><button type="button" class="hy-pause" data-play="Lire" data-pause="Pause">Pause</button></div><ol class="hy-cap"><li>Le tank brûle pendant 8 secondes.</li><li>Chaque pas laisse du feu derrière lui.</li><li>Il recule en ligne le long du bord, le raid garde le côté propre.</li></ol></div>
+    <ol class="hy-list">
+      <li class="hy-m is-on">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1290793" rel="noopener nofollow" target="_blank" aria-label="Chaos Brand (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_demonhunter_fierybrand.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="0" aria-pressed="true"><span>Chaos Brand</span></button></h3>
+        <p class="hy-when">à 0:07, 0:25 et 1:52</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 4.7%"></i><i style="left: 16.8%"></i><i style="left: 75.2%"></i></div>
+        <p>Vaelorian brûle le tank pendant 8 secondes, et <b>le tank laisse du feu derrière lui</b>. Il recule en ligne le long du bord, le raid reste du côté propre.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1290729" rel="noopener nofollow" target="_blank" aria-label="Fel Kindling (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_felimmolation.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="1" aria-pressed="false"><span>Fel Kindling</span></button></h3>
+        <p class="hy-when">à 0:15 et 1:57</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 10.1%"></i><i style="left: 78.5%"></i></div>
+        <p>Un feu magique saute sur des joueurs au hasard et brûle leurs voisins. <b>À dissiper</b> : prêtres et paladins en ont retiré une centaine dans nos 12 victoires.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1291107" rel="noopener nofollow" target="_blank" aria-label="Avalanche Wave (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shaman_earthquake.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="2" aria-pressed="false"><span>Avalanche Wave</span></button></h3>
+        <p class="hy-when">à 0:52</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 34.9%"></i></div>
+        <p>Basaltus soulève tout le raid, environ 650 points de dégâts. Pas d&#39;esquive possible : sois soigné avant les 4 secondes d&#39;incantation.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1291080" rel="noopener nofollow" target="_blank" aria-label="Boulder Toss (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_stone_14.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="3" aria-pressed="false"><span>Boulder Toss</span></button></h3>
+        <p class="hy-when">à 0:41 et 0:58</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 27.5%"></i><i style="left: 38.9%"></i></div>
+        <p>Un rocher part en ligne droite et repousse ceux qu&#39;il touche, environ 2 000 points de dégâts. <b>Décale-toi de côté</b>.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1291146" rel="noopener nofollow" target="_blank" aria-label="Phasic Rend (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelcrafting_90_reagent_purple.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="4" aria-pressed="false"><span>Phasic Rend</span></button></h3>
+        <p class="hy-when">à 1:07, puis toutes les 10 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 45.0%"></i><i style="left: 50.3%"></i><i style="left: 56.4%"></i><i style="left: 63.8%"></i><i style="left: 72.5%"></i><i style="left: 79.2%"></i></div>
+        <p>Chaque coup d&#39;Astraea ajoute une charge au tank. Quand elles éclatent, tout le raid prend <b>environ 600 points de dégâts par charge</b> : 2 800 relevés à quatre charges. À partir de deux, échangez les tanks ou préparez un gros soin de groupe.</p>
+      </li>
+    </ol>
+  </div>
+  <div class="hy-foot"><p class="ox-fact"><b class="nums">3</b><span>vagues de renforts. Le second tank les amène sur le champion du moment, là où tombent déjà les dégâts de zone.</span></p><p class="hy-tip"><b>Bon à savoir</b>La <a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1313152" rel="noopener nofollow" target="_blank">malédiction de Basaltus</a> enracine le tank : un druide la retire. L&#39;<a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1313330" rel="noopener nofollow" target="_blank">Arcane Bloom</a> d&#39;Astraea se dissipe aussi ; un petit ennemi peut naître à côté du joueur quand elle disparaît.</p></div>
+</section>
+
+<section class="rr-block hy-boss" id="sylvestris">
+  <div class="hy-head"><h2 class="rr-h2">Sylvestris Dusksong</h2>
+    <dl><div><dt>placement</dt><dd class="hy-lay is-spread">Écarté</dd></div><div><dt>durée médiane</dt><dd class="nums">2 min 32</dd></div><div><dt>tank</dt><dd class="nums">1</dd></div><div><dt>mort par victoire</dt><dd class="nums">1,2</dd></div></dl></div>
+  <p class="hy-plan">Sylvestris et sa monture Stormwraith <b>partagent la même vie</b>. Tape celle des deux qui n&#39;est pas protégée : elle jusqu&#39;à 78 %, la monture jusqu&#39;à 58 %, puis les deux ensemble.</p>
+  <div class="hy-play">
+    <div class="hy-see"><div class="hy-map" data-n="Sylvestris Dusksong" data-u="m" data-r="20" data-k="1" data-s="[{&#34;d&#34;: 7.5, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Les fl\u00e8ches visent la position d&#39;un joueur.&#34;], [1.6, &#34;Il sort de la zone d\u00e8s qu&#39;elle appara\u00eet.&#34;], [3, &#34;La zone reste : 1 200 \u00e0 1 700 points de d\u00e9g\u00e2ts par seconde.&#34;]], &#34;fx&#34;: [[&#34;circ&#34;, 0.6, 1.8, [17, 4], 5], [&#34;mark&#34;, 0.6, 1.8, 15], [&#34;pool&#34;, 1.8, 7.2, [17, 4], 5, &#34;Fl\u00e8ches&#34;], [&#34;go&#34;, 1.4, 15, [11, 10], 1.1], [&#34;circ&#34;, 3, 4.2, [13, -11], 5], [&#34;mark&#34;, 3, 4.2, 11], [&#34;pool&#34;, 4.2, 7.3, [13, -11], 5], [&#34;go&#34;, 3.8, 11, [6, -10], 1.1]]}, {&#34;d&#34;: 6.5, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;4 secondes d&#39;incantation sur le tank.&#34;], [2.4, &#34;Le tank garde sa technique d\u00e9fensive pour la fin de la barre.&#34;], [4, &#34;Gros coup : un soin part en m\u00eame temps.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.3, 3.6, &#34;Tir charg\u00e9&#34;], [&#34;line&#34;, 0.3, 4, &#34;boss&#34;, &#34;tank0&#34;], [&#34;mark&#34;, 0.3, 5, &#34;tank&#34;], [&#34;line&#34;, 3.8, 5, 17, &#34;tank0&#34;]]}, {&#34;d&#34;: 7, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Stormwraith choisit un joueur \u00e0 distance.&#34;], [1.8, &#34;Elle bondit : tout le monde est touch\u00e9 \u00e0 10 m autour.&#34;], [3.6, &#34;Dans un raid \u00e9cart\u00e9, un seul joueur prend le coup.&#34;]], &#34;fx&#34;: [[&#34;mark&#34;, 0.4, 2, 12], [&#34;circ&#34;, 0.5, 2.2, 12, 10, &#34;10 m&#34;], [&#34;boss&#34;, 1.6, [18, 13], 0.6], [&#34;boss&#34;, 4, [0, 0], 1.6]], &#34;n&#34;: &#34;Stormwraith&#34;}, {&#34;d&#34;: 7.5, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Trois joueurs sont maudits.&#34;], [2.2, &#34;Druide ou mage retire la mal\u00e9diction, tranquillement mais sans oublier personne.&#34;], [5.6, &#34;Au bout de 15 secondes, elle ferait pr\u00e8s de 9 000 points de d\u00e9g\u00e2ts.&#34;]], &#34;fx&#34;: [[&#34;deb&#34;, 0.6, 3, 15, &#34;ability_creature_cursed_03&#34;, &#34;D\u00e9vastation&#34;, &#34;curse&#34;], [&#34;deb&#34;, 0.6, 4, 12, &#34;ability_creature_cursed_03&#34;, &#34;&#34;, &#34;curse&#34;], [&#34;deb&#34;, 0.6, 5, 17, &#34;ability_creature_cursed_03&#34;, &#34;&#34;, &#34;curse&#34;], [&#34;dispel&#34;, 3, 18, 15], [&#34;dispel&#34;, 4, 19, 12], [&#34;dispel&#34;, 5, 10, 17]], &#34;n&#34;: &#34;Stormwraith&#34;}]"><canvas role="img" aria-label="Schéma du combat contre Sylvestris Dusksong, vu de dessus"></canvas><button type="button" class="hy-pause" data-play="Lire" data-pause="Pause">Pause</button></div><ol class="hy-cap"><li>Les flèches visent la position d&#39;un joueur.</li><li>Il sort de la zone dès qu&#39;elle apparaît.</li><li>La zone reste : 1 200 à 1 700 points de dégâts par seconde.</li></ol></div>
+    <ol class="hy-list">
+      <li class="hy-m is-on">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1272606" rel="noopener nofollow" target="_blank" aria-label="Pluie de flèches (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_ammo_arrow_01.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="0" aria-pressed="true"><span>Pluie de flèches</span></button></h3>
+        <p class="hy-when">à 0:25, 0:59, 1:38 et 1:56</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 16.4%"></i><i style="left: 38.8%"></i><i style="left: 64.5%"></i><i style="left: 76.3%"></i><i style="left: 78.9%"></i></div>
+        <p>Des flèches tombent sur la position d&#39;un joueur, 1 200 à 1 700 points de dégâts par seconde. C&#39;est la première cause de mort : <b>bouge dès que la zone apparaît</b>.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1272771" rel="noopener nofollow" target="_blank" aria-label="Tir chargé (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_zenarchery.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="1" aria-pressed="false"><span>Tir chargé</span></button></h3>
+        <p class="hy-when">à 0:17, 1:16, 1:35 et 1:51</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 11.2%"></i><i style="left: 50.0%"></i><i style="left: 62.5%"></i><i style="left: 73.0%"></i><i style="left: 84.9%"></i></div>
+        <p>Quatre secondes d&#39;incantation, puis un tir de 7 800 points de dégâts avant armure sur le tank. <b>Garde une technique défensive</b> et un gros soin pour la fin de la barre.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1272962" rel="noopener nofollow" target="_blank" aria-label="Bond tempétueux (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_thunderking_thunderstruck.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="2" aria-pressed="false"><span>Bond tempétueux</span></button></h3>
+        <p class="hy-when">à 0:45, puis toutes les 16 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 29.6%"></i><i style="left: 40.1%"></i><i style="left: 51.3%"></i><i style="left: 61.8%"></i><i style="left: 72.4%"></i><i style="left: 82.9%"></i><i style="left: 96.1%"></i></div>
+        <p>Stormwraith bondit sur un joueur : environ 2 000 points de dégâts et un ralentissement à <b>10 m autour</b>. Les distants gardent leurs distances entre eux.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1272973" rel="noopener nofollow" target="_blank" aria-label="Dévastation (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_creature_cursed_03.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="3" aria-pressed="false"><span>Dévastation</span></button></h3>
+        <p class="hy-when">à 0:48, puis toutes les 34 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 31.6%"></i><i style="left: 53.9%"></i><i style="left: 75.7%"></i><i style="left: 98.7%"></i></div>
+        <p>Une malédiction qui fait <b>près de 9 000 points de dégâts au bout de 15 secondes</b>. Druides et mages la retirent : une seule est allée au bout sur plus de 200 posées.</p>
+      </li>
+    </ol>
+  </div>
+  <div class="hy-foot"><p class="ox-fact"><b class="nums">99 %</b><span>de dégâts en moins sur la cible protégée par <a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1272794" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_elunesgrace.jpg" alt="" width="20" height="20" loading="lazy">Grâce d’Élune</a>. Change de cible dès que le bouclier apparaît.</span></p><p class="hy-tip"><b>Bon à savoir</b><a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1272758" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_ability_darkrangerhunter_blackarrow.jpg" alt="" width="20" height="20" loading="lazy">Ricochet</a> rebondit entre joueurs proches : écarte-toi, même en mêlée quand c&#39;est possible.</p></div>
+</section>
+
+<section class="rr-block hy-boss" id="anara">
+  <div class="hy-head"><h2 class="rr-h2">Anara Chillwind</h2>
+    <dl><div><dt>placement</dt><dd class="hy-lay is-move">En mouvement</dd></div><div><dt>durée médiane</dt><dd class="nums">1 min 35</dd></div><div><dt>tank</dt><dd class="nums">1</dd></div><div><dt>mort par victoire</dt><dd class="nums">0,8</dd></div></dl></div>
+  <p class="hy-plan">Tout suit l&#39;horloge. Jusqu&#39;à 1:03, des étoiles à poser au bord de la salle ; puis un bouclier de 12 secondes ; à partir de 1:15, la version ombre, <b>avec des vides qui tuent au contact</b>. Les raids rapides gagnent avant.</p>
+  <div class="hy-play">
+    <div class="hy-see"><div class="hy-map" data-n="Anara Chillwind" data-u="m" data-r="20" data-k="1" data-s="[{&#34;d&#34;: 11, &#34;lay&#34;: &#34;normal&#34;, &#34;say&#34;: [[0, &#34;Trois joueurs sont marqu\u00e9s et perdent beaucoup de vie.&#34;], [2.4, &#34;Ils courent au bord de la salle.&#34;], [4.8, &#34;On les dissipe l\u00e0-bas : la marque laisse une \u00e9toile au sol.&#34;], [7.2, &#34;Ils reviennent. Le centre reste propre.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.1, 0.8, &#34;Marque lunaire&#34;], [&#34;deb&#34;, 0.9, 5, 12, &#34;spell_nature_moonglow&#34;, &#34;Marque&#34;, &#34;magic&#34;], [&#34;deb&#34;, 0.9, 5.6, 13, &#34;spell_nature_moonglow&#34;, &#34;&#34;, &#34;magic&#34;], [&#34;deb&#34;, 0.9, 6.2, 5, &#34;spell_nature_moonglow&#34;, &#34;&#34;, &#34;magic&#34;], [&#34;go&#34;, 2, 12, [28, -9], 2.4], [&#34;go&#34;, 2, 13, [25, -18], 2.4], [&#34;go&#34;, 2, 5, [-24, 12], 2.8], [&#34;dispel&#34;, 5, 19, 12], [&#34;pool&#34;, 5, 10.8, 12, 4, &#34;\u00c9toile&#34;], [&#34;dispel&#34;, 5.6, 16, 13], [&#34;pool&#34;, 5.6, 10.8, 13, 4], [&#34;dispel&#34;, 6.2, 17, 5], [&#34;pool&#34;, 6.2, 10.8, 5, 4], [&#34;go&#34;, 6.8, 12, [20, -2], 1.8], [&#34;go&#34;, 7, 13, [15, -14], 1.8], [&#34;go&#34;, 7.4, 5, [4, 4], 2.2]]}, {&#34;d&#34;: 7.5, &#34;lay&#34;: &#34;normal&#34;, &#34;say&#34;: [[0, &#34;Le tank br\u00fble.&#34;], [1.8, &#34;Il s&#39;\u00e9loigne de la m\u00eal\u00e9e.&#34;], [4.2, &#34;Quand le feu dispara\u00eet, il explose \u00e0 10 m autour.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.1, 0.9, &#34;Feu de la lune&#34;], [&#34;deb&#34;, 1, 5, 0, &#34;spell_nature_starfall&#34;, &#34;Va exploser&#34;, &#34;magic&#34;], [&#34;go&#34;, 1.8, &#34;tank0&#34;, [-18, 0], 1.8], [&#34;circ&#34;, 3, 5, &#34;tank0&#34;, 10, &#34;10 m&#34;]]}, {&#34;d&#34;: 7, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Des \u00e9toiles visent des joueurs au hasard, 3 m de rayon.&#34;], [2, &#34;Deux pas de c\u00f4t\u00e9 suffisent.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.1, 1.4, &#34;M\u00e9t\u00e9ores&#34;], [&#34;circ&#34;, 1.6, 3, [23, -5.5], 3, &#34;\u00c9toile&#34;], [&#34;go&#34;, 2, 18, [27, -1], 0.8], [&#34;circ&#34;, 1.6, 3, [19, 15], 3], [&#34;go&#34;, 2, 12, [24, 12], 0.8], [&#34;circ&#34;, 3.4, 4.8, [17, 4], 3], [&#34;go&#34;, 3.8, 15, [13, 7], 0.8], [&#34;circ&#34;, 3.4, 4.8, [0, -16], 3], [&#34;go&#34;, 3.8, 17, [4, -18], 0.8]]}, {&#34;d&#34;: 9.5, &#34;lay&#34;: &#34;normal&#34;, &#34;say&#34;: [[0, &#34;\u00c0 partir de 1:22, la marque devient mortelle.&#34;], [2, &#34;Le joueur marqu\u00e9 court au bord, seul.&#34;], [4.6, &#34;On le dissipe : un vide s&#39;ouvre et attire \u00e0 20 m.&#34;], [6.4, &#34;Le toucher tue. Repars tout de suite.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.1, 0.8, &#34;Marque ombreuse&#34;], [&#34;deb&#34;, 0.9, 4.8, 13, &#34;artifactability_balancedruid_newmoon&#34;, &#34;Marque ombreuse&#34;, &#34;magic&#34;], [&#34;go&#34;, 1.8, 13, [25, -11], 2.4], [&#34;dispel&#34;, 4.8, 19, 13], [&#34;pool&#34;, 4.8, 9.3, [25, -11], 3, &#34;Vide mortel&#34;], [&#34;circ&#34;, 5, 9.2, [25, -11], 14], [&#34;go&#34;, 5.2, 13, [10, -12], 2.2]]}]"><canvas role="img" aria-label="Schéma du combat contre Anara Chillwind, vu de dessus"></canvas><button type="button" class="hy-pause" data-play="Lire" data-pause="Pause">Pause</button></div><ol class="hy-cap"><li>Trois joueurs sont marqués et perdent beaucoup de vie.</li><li>Ils courent au bord de la salle.</li><li>On les dissipe là-bas : la marque laisse une étoile au sol.</li><li>Ils reviennent. Le centre reste propre.</li></ol></div>
+    <ol class="hy-list">
+      <li class="hy-m is-on">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1271351" rel="noopener nofollow" target="_blank" aria-label="Marque lunaire (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_moonglow.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="0" aria-pressed="true"><span>Marque lunaire</span></button></h3>
+        <p class="hy-when">à 0:14, puis toutes les 24 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 14.7%"></i><i style="left: 37.9%"></i><i style="left: 63.2%"></i></div>
+        <p>Trois joueurs marqués. Quand la marque disparaît, elle laisse une étoile qui blesse et ralentit. <b>Cours au bord, puis fais-toi dissiper</b> par un paladin ou un prêtre.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1270650" rel="noopener nofollow" target="_blank" aria-label="Feu de la lune (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_starfall.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="1" aria-pressed="false"><span>Feu de la lune</span></button></h3>
+        <p class="hy-when">à 0:10 et 0:42</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 10.5%"></i><i style="left: 44.2%"></i></div>
+        <p>Un feu magique sur le tank, qui explose en disparaissant à <b>10 m autour</b>. La mêlée s&#39;écarte ou le tank sort avant la dissipation.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1286114" rel="noopener nofollow" target="_blank" aria-label="Météores (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_druid_starfall.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="2" aria-pressed="false"><span>Météores</span></button></h3>
+        <p class="hy-when">à 0:21, puis toutes les 18 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 22.1%"></i><i style="left: 41.1%"></i><i style="left: 60.0%"></i></div>
+        <p>Des étoiles tombent sur des positions au hasard, avec 3 m de rayon. Reste à plus de 3 m de ton voisin et ne t&#39;arrête pas longtemps.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1271352" rel="noopener nofollow" target="_blank" aria-label="Marque ombreuse (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/artifactability_balancedruid_newmoon.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="3" aria-pressed="false"><span>Marque ombreuse</span></button></h3>
+        <p class="hy-when">à 1:23</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 87.4%"></i></div>
+        <p>À partir de 1:22, la marque laisse un <b>vide</b> : il attire à 20 m, et le toucher tue. Pose-le loin de tout le monde et repars aussitôt.</p>
+      </li>
+    </ol>
+  </div>
+  <div class="hy-foot"><p class="ox-fact"><b class="nums">1:15</b><span>le début de la phase d&#39;ombre. Les raids qui gagnent avant ne voient jamais les vides.</span></p><p class="hy-tip"><b>Bon à savoir</b><a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1271632" rel="noopener nofollow" target="_blank">Son bouclier</a> consomme sa mana à la place de sa vie. Il tombe à 1:15 dans les victoires qui durent, quelle que soit sa vie.</p></div>
+</section>
+
+<section class="rr-block hy-boss" id="minderel">
+  <div class="hy-head"><h2 class="rr-h2">Elder Minderel</h2>
+    <dl><div><dt>placement</dt><dd class="hy-lay is-move">En mouvement</dd></div><div><dt>durée médiane</dt><dd class="nums">2 min 57</dd></div><div><dt>tanks</dt><dd class="nums">2</dd></div><div><dt>mort par victoire</dt><dd class="nums">1,2</dd></div></dl></div>
+  <p class="hy-plan">D&#39;abord ses gardes, ensuite lui. Tue <b>Huntress Sylandris, puis Huntress Aelandra</b> (11 raids sur 12), regroupe les petits ennemis avec deux tanks, et garde tes temps de recharge pour les 10 secondes où Minderel est gelé.</p>
+  <div class="hy-play">
+    <div class="hy-see"><div class="hy-map" data-n="Elder Minderel" data-u="m" data-r="20" data-k="2" data-s="[{&#34;d&#34;: 7.5, &#34;lay&#34;: &#34;normal&#34;, &#34;say&#34;: [[0, &#34;Longue incantation : 5 secondes.&#34;], [1, &#34;La m\u00eal\u00e9e sort des 12 m avant la fin de la barre.&#34;], [4.4, &#34;Elle revient apr\u00e8s l&#39;explosion.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.3, 3.8, &#34;Rage lunaire&#34;], [&#34;circ&#34;, 0.3, 4.1, &#34;boss&#34;, 12, &#34;12 m&#34;], [&#34;off&#34;, 1, &#34;melee&#34;, 14.5, 1.6], [&#34;lay&#34;, 4.8, &#34;normal&#34;, 1.6]], &#34;n&#34;: &#34;Huntress Sylandris&#34;}, {&#34;d&#34;: 9, &#34;lay&#34;: &#34;normal&#34;, &#34;say&#34;: [[0, &#34;Les renforts arrivent de plusieurs c\u00f4t\u00e9s.&#34;], [2, &#34;Le second tank les intercepte.&#34;], [5, &#34;Il les ram\u00e8ne sur la chasseresse : tout meurt en zone.&#34;]], &#34;fx&#34;: [[&#34;add&#34;, 0.4, 4, [24, 15], [10, 9], 5, &#34;Renforts&#34;], [&#34;add&#34;, 1.2, 4, [24, -14], [10, 7], 5], [&#34;go&#34;, 0.8, &#34;tank1&#34;, [10, 9], 1.6], [&#34;go&#34;, 4.8, &#34;tank1&#34;, [2.6, 5], 1.4], [&#34;add&#34;, 5, 7, [10, 9], [2, 4], 8.6]], &#34;n&#34;: &#34;Huntress Sylandris&#34;}, {&#34;d&#34;: 6.5, &#34;lay&#34;: &#34;normal&#34;, &#34;say&#34;: [[0, &#34;Minderel est gel\u00e9 10 secondes.&#34;], [1.8, &#34;+25 % de d\u00e9g\u00e2ts de Feu : tout le monde lance ses temps de recharge.&#34;]], &#34;fx&#34;: [[&#34;safe&#34;, 0.6, 6.2, &#34;boss&#34;, 3.4, &#34;Gel\u00e9 : tapez !&#34;], [&#34;line&#34;, 1.8, 6, 11, &#34;boss&#34;], [&#34;line&#34;, 2, 6, 15, &#34;boss&#34;], [&#34;line&#34;, 2.2, 6, 14, &#34;boss&#34;]]}, {&#34;d&#34;: 8, &#34;lay&#34;: &#34;normal&#34;, &#34;say&#34;: [[0, &#34;Un cyclone part vers le raid.&#34;], [1.6, &#34;Sors de sa trajectoire.&#34;], [4.4, &#34;Il revient par le m\u00eame chemin : reste sur le c\u00f4t\u00e9.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.1, 1.5, &#34;Cyclone&#34;], [&#34;circ&#34;, 1.6, 2.6, [8, 2], 3, &#34;Cyclone&#34;], [&#34;circ&#34;, 2.4, 3.4, [16, 4], 3], [&#34;circ&#34;, 3.2, 4.2, [25, 6], 3], [&#34;circ&#34;, 4.6, 5.6, [16, 4], 3], [&#34;circ&#34;, 5.4, 6.4, [8, 2], 3], [&#34;go&#34;, 1.2, 15, [23, -4], 1], [&#34;go&#34;, 1.2, 18, [13, 13], 1]]}]"><canvas role="img" aria-label="Schéma du combat contre Elder Minderel, vu de dessus"></canvas><button type="button" class="hy-pause" data-play="Lire" data-pause="Pause">Pause</button></div><ol class="hy-cap"><li>Longue incantation : 5 secondes.</li><li>La mêlée sort des 12 m avant la fin de la barre.</li><li>Elle revient après l&#39;explosion.</li></ol></div>
+    <ol class="hy-list">
+      <li class="hy-m is-on">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1306794" rel="noopener nofollow" target="_blank" aria-label="Rage lunaire (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_ability_eluneschosendruid_boundlessmoonlight.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="0" aria-pressed="true"><span>Rage lunaire</span></button></h3>
+        <p class="hy-when">à 0:29 et 0:47</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 16.4%"></i><i style="left: 26.6%"></i></div>
+        <p>Chaque chasseresse s&#39;enrage une fois : 5 secondes d&#39;incantation, puis environ 2 700 points de dégâts à <b>12 m autour d&#39;elle</b>. La mêlée recule avant la fin de la barre.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1307848" rel="noopener nofollow" target="_blank" aria-label="Force de la lune (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_staff_01.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="1" aria-pressed="false"><span>Force de la lune</span></button></h3>
+        
+        
+        <p>Les renforts gagnent 15 % de dégâts physiques et arcaniques quand un allié les renforce. Deux tanks les tiennent <b>groupés sur la cible principale</b>.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1293889" rel="noopener nofollow" target="_blank" aria-label="Cristalliser (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_ice-shards.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="2" aria-pressed="false"><span>Cristalliser</span></button></h3>
+        <p class="hy-when">à 1:09, puis toutes les 54 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 39.0%"></i><i style="left: 62.1%"></i><i style="left: 92.7%"></i></div>
+        <p>Minderel est <b>gelé 10 secondes et subit 25 % de dégâts de Feu en plus</b>, environ toutes les 41 secondes. C&#39;est ta fenêtre de dégâts.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1289916" rel="noopener nofollow" target="_blank" aria-label="Cyclone (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_druid_cyclone.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="3" aria-pressed="false"><span>Cyclone</span></button></h3>
+        <p class="hy-when">à 1:22 et 2:04</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 46.3%"></i><i style="left: 70.1%"></i></div>
+        <p>Un cyclone part puis revient. Touché, tu es <b>étourdi 6 secondes avec 75 % de soins en moins</b>. Décale-toi à l&#39;aller comme au retour.</p>
+      </li>
+    </ol>
+  </div>
+  <div class="hy-foot"><p class="ox-fact"><b class="nums">41 s</b><span>entre deux gels de Minderel. Une fenêtre à annoncer en vocal.</span></p><p class="hy-tip"><b>Bon à savoir</b><a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1286043" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_wispsplodegreen.jpg" alt="" width="20" height="20" loading="lazy">Affliction prismatique</a> pose un poison, une malédiction et une maladie : partagez-vous les dissipations avant de commencer.</p></div>
+</section>
+
+<section class="rr-block hy-boss" id="stillwind">
+  <div class="hy-head"><h2 class="rr-h2">Tracker Stillwind</h2>
+    <dl><div><dt>placement</dt><dd class="hy-lay is-spread">Écarté</dd></div><div><dt>durée médiane</dt><dd class="nums">2 min 13</dd></div><div><dt>tank</dt><dd class="nums">1</dd></div><div><dt>mort par victoire</dt><dd class="nums">1,3</dd></div></dl></div>
+  <p class="hy-plan">Il change d&#39;arme à heure fixe : <b>acier jusqu&#39;à 0:46, givre jusqu&#39;à 1:32, puis feu</b>. Il s&#39;enrage vers 13 % de vie. Dans les victoires rapides, le feu et l&#39;enrage arrivent ensemble : garde de quoi finir.</p>
+  <div class="hy-play">
+    <div class="hy-see"><div class="hy-map" data-n="Tracker Stillwind" data-u="m" data-r="20" data-k="1" data-s="[{&#34;d&#34;: 7.5, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Il se tourne vers un joueur.&#34;], [1, &#34;Quatre secondes de tirs dans le c\u00f4ne : sors par le c\u00f4t\u00e9.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.1, 0.8, &#34;Fl\u00e8ches multiples&#34;], [&#34;cone&#34;, 0.9, 5.4, 32, 17], [&#34;mark&#34;, 0.1, 1.6, 15], [&#34;go&#34;, 1.1, 15, [13, 10], 1.2], [&#34;go&#34;, 1.1, 18, [17, -12], 1.2], [&#34;go&#34;, 1.1, 5, [2, -5.6], 0.8], [&#34;go&#34;, 1.1, 6, [2, 5.6], 0.8]], &#34;face&#34;: 0}, {&#34;d&#34;: 6.5, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Cinq joueurs sont touch\u00e9s par une fl\u00e8che barbel\u00e9e.&#34;], [2, &#34;Ils saignent 15 secondes : rien ne le retire, on les soigne en priorit\u00e9.&#34;]], &#34;fx&#34;: [[&#34;line&#34;, 0.4, 1, &#34;boss&#34;, 11], [&#34;line&#34;, 0.4, 1, &#34;boss&#34;, 15], [&#34;line&#34;, 0.4, 1, &#34;boss&#34;, 13], [&#34;deb&#34;, 1, 6.2, 11, &#34;ability_hunter_barbedshot&#34;, &#34;Saignement&#34;, &#34;&#34;], [&#34;deb&#34;, 1, 6.2, 15, &#34;ability_hunter_barbedshot&#34;, &#34;&#34;, &#34;&#34;], [&#34;deb&#34;, 1, 6.2, 13, &#34;ability_hunter_barbedshot&#34;, &#34;&#34;, &#34;&#34;], [&#34;deb&#34;, 1, 6.2, 5, &#34;ability_hunter_barbedshot&#34;, &#34;&#34;, &#34;&#34;], [&#34;deb&#34;, 1, 6.2, 17, &#34;ability_hunter_barbedshot&#34;, &#34;&#34;, &#34;&#34;]]}, {&#34;d&#34;: 9, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Un pi\u00e8ge est pos\u00e9 sous les pieds de plusieurs joueurs.&#34;], [1.8, &#34;3 secondes pour en sortir.&#34;], [4.4, &#34;Les pi\u00e8ges sont arm\u00e9s : 6 secondes d&#39;\u00e9tourdissement si on marche dessus.&#34;], [6.6, &#34;Ils restent l\u00e0. Retiens leur place.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.1, 0.9, &#34;Fl\u00e8che givrante&#34;], [&#34;circ&#34;, 1.2, 4.2, [17, 4], 3, &#34;Pi\u00e8ge&#34;], [&#34;circ&#34;, 1.2, 4.2, [23, -5.5], 3], [&#34;circ&#34;, 1.2, 4.2, [7, 14], 3], [&#34;go&#34;, 1.8, 15, [11, 7], 1.2], [&#34;go&#34;, 1.8, 18, [17, -8], 1.2], [&#34;go&#34;, 1.8, 19, [1, 12], 1.2], [&#34;pool&#34;, 4.2, 8.8, [17, 4], 3, &#34;Arm\u00e9&#34;], [&#34;pool&#34;, 4.2, 8.8, [23, -5.5], 3], [&#34;pool&#34;, 4.2, 8.8, [7, 14], 3]]}, {&#34;d&#34;: 6.5, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Phase de feu : ses coups \u00e9claboussent autour du tank.&#34;], [2.4, &#34;La m\u00eal\u00e9e reste derri\u00e8re lui, jamais pr\u00e8s du tank.&#34;]], &#34;fx&#34;: [[&#34;circ&#34;, 0.8, 1.8, &#34;tank0&#34;, 4.5, &#34;5 m&#34;], [&#34;line&#34;, 1.4, 1.9, &#34;boss&#34;, &#34;tank0&#34;], [&#34;deb&#34;, 1.9, 6.2, 0, &#34;spell_fire_flametounge&#34;, &#34;Br\u00fblure&#34;, &#34;&#34;], [&#34;circ&#34;, 3.4, 4.4, &#34;tank0&#34;, 4.5], [&#34;line&#34;, 4, 4.5, &#34;boss&#34;, &#34;tank0&#34;]]}]"><canvas role="img" aria-label="Schéma du combat contre Tracker Stillwind, vu de dessus"></canvas><button type="button" class="hy-pause" data-play="Lire" data-pause="Pause">Pause</button></div><ol class="hy-cap"><li>Il se tourne vers un joueur.</li><li>Quatre secondes de tirs dans le cône : sors par le côté.</li></ol></div>
+    <ol class="hy-list">
+      <li class="hy-m is-on">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1293958" rel="noopener nofollow" target="_blank" aria-label="Flèches multiples (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_111_hunter_ability_doubleknock.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="0" aria-pressed="true"><span>Flèches multiples</span></button></h3>
+        <p class="hy-when">à 0:11, 0:32, 1:44 et 2:04</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 8.3%"></i><i style="left: 24.1%"></i><i style="left: 78.2%"></i><i style="left: 93.2%"></i></div>
+        <p>Une salve en cône pendant 4 secondes, vers un joueur. <b>Sors du cône par le côté</b>, ne recule pas dedans.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1287976" rel="noopener nofollow" target="_blank" aria-label="Morsure de serpent (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_barbedshot.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="1" aria-pressed="false"><span>Morsure de serpent</span></button></h3>
+        <p class="hy-when">à 0:16, 1:02, 1:23 et 1:48</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 12.0%"></i><i style="left: 46.6%"></i><i style="left: 62.4%"></i><i style="left: 81.2%"></i></div>
+        <p>Une flèche barbelée qui saigne pendant 15 secondes. Les joueurs touchés sont la priorité des soigneurs, surtout pendant la phase de feu.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1288850" rel="noopener nofollow" target="_blank" aria-label="Flèche givrante (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_hunter_exoticmunitions_frozen.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="2" aria-pressed="false"><span>Flèche givrante</span></button></h3>
+        <p class="hy-when">à 0:55, puis toutes les 19 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 41.4%"></i><i style="left: 54.1%"></i><i style="left: 68.4%"></i></div>
+        <p>Des pièges posés <b>sous les pieds des joueurs</b> s&#39;arment après 3 secondes, puis <b>étourdissent 6 secondes</b> à 3 m autour. Ils restent en place : retiens où ils sont, surtout quand le vent pousse.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1294269" rel="noopener nofollow" target="_blank" aria-label="Lame ardente (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_flametounge.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="3" aria-pressed="false"><span>Lame ardente</span></button></h3>
+        <p class="hy-when">à 1:32</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 69.2%"></i></div>
+        <p>Après 1:32, ses coups brûlent pour environ 2 900 points de dégâts et <b>éclaboussent à moins de 5 m du tank</b>, jusqu&#39;à 10 joueurs d&#39;un coup. C&#39;est la première cause de mort : la mêlée passe derrière, le tank garde une technique défensive.</p>
+      </li>
+    </ol>
+  </div>
+  <div class="hy-foot"><p class="ox-fact"><b class="nums">6 / 16</b><span>morts sous ses coups de feu, toutes après 1:32.</span></p><p class="hy-tip"><b>Bon à savoir</b><a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1288908" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_riposte.jpg" alt="" width="20" height="20" loading="lazy">Perce-armure</a> retire 75 % de l&#39;armure du tank pendant 15 secondes. S&#39;il y a deux tanks, c&#39;est le moment d&#39;échanger.</p></div>
+</section>
+
+<section class="rr-block hy-boss" id="council">
+  <div class="hy-head"><h2 class="rr-h2">Council of Thorns</h2>
+    <dl><div><dt>placement</dt><dd class="hy-lay is-stack">Groupé</dd></div><div><dt>durée médiane</dt><dd class="nums">3 min 04</dd></div><div><dt>tank</dt><dd class="nums">1</dd></div><div><dt>mort par victoire</dt><dd class="nums">1,8</dd></div></dl></div>
+  <p class="hy-plan">Quatre druides, <b>une seule barre de vie</b>. Pas d&#39;ordre de mort : rassemble-les au même endroit et tape en zone. La seule urgence est la Tranquillité de Mave, à interrompre.</p>
+  <div class="hy-play">
+    <div class="hy-see"><div class="hy-map" data-n="Council of Thorns" data-u="m" data-r="20" data-k="1" data-s="[{&#34;d&#34;: 5.5, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Mave commence \u00e0 soigner les quatre.&#34;], [1.6, &#34;Un joueur l&#39;interrompt aussit\u00f4t.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.5, 1.6, &#34;Tranquillit\u00e9&#34;, &#34;Interrompu&#34;], [&#34;line&#34;, 1.7, 2.3, 4, &#34;boss&#34;], [&#34;mark&#34;, 1, 3, 4]], &#34;n&#34;: &#34;Mave Whisperwind&#34;, &#34;more&#34;: [[-1, 3.4], [2.6, 2.4], [2.4, -2.2]]}, {&#34;d&#34;: 6.5, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Baelin passe en ours.&#34;], [1.4, &#34;Un gros coup toutes les 6 secondes : techniques d\u00e9fensives du tank ici.&#34;]], &#34;fx&#34;: [[&#34;line&#34;, 1.4, 1.9, &#34;boss&#34;, &#34;tank0&#34;], [&#34;deb&#34;, 1.4, 6.2, 0, &#34;ability_druid_maul&#34;, &#34;Gros coups&#34;, &#34;&#34;], [&#34;line&#34;, 3.2, 3.7, &#34;boss&#34;, &#34;tank0&#34;], [&#34;line&#34;, 5, 5.5, &#34;boss&#34;, &#34;tank0&#34;]], &#34;n&#34;: &#34;Baelin Ashleaf&#34;, &#34;more&#34;: [[-1, 3.4], [2.6, 2.4], [2.4, -2.2]]}, {&#34;d&#34;: 6, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Lady Starsong vise un joueur : 3 secondes.&#34;], [3, &#34;Environ 4 400 points de d\u00e9g\u00e2ts : le soin doit partir juste avant.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.3, 2.7, &#34;\u00c9ruption stellaire&#34;], [&#34;mark&#34;, 0.3, 4, 12], [&#34;line&#34;, 2.6, 3.2, &#34;boss&#34;, 12], [&#34;line&#34;, 2.8, 4.4, 17, 12]], &#34;n&#34;: &#34;Lady Starsong&#34;, &#34;more&#34;: [[-1, 3.4], [2.6, 2.4], [2.4, -2.2]]}, {&#34;d&#34;: 7, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Un essaim se pose sur plusieurs joueurs.&#34;], [2.4, &#34;Druide, paladin ou chaman le retire.&#34;]], &#34;fx&#34;: [[&#34;deb&#34;, 0.6, 3, 12, &#34;spell_nature_insectswarm&#34;, &#34;Essaim&#34;, &#34;&#34;], [&#34;deb&#34;, 0.6, 4, 5, &#34;spell_nature_insectswarm&#34;, &#34;&#34;, &#34;&#34;], [&#34;deb&#34;, 0.6, 5, 14, &#34;spell_nature_insectswarm&#34;, &#34;&#34;, &#34;&#34;], [&#34;dispel&#34;, 3, 16, 12], [&#34;dispel&#34;, 4, 19, 5], [&#34;dispel&#34;, 5, 17, 14]], &#34;n&#34;: &#34;Lady Starsong&#34;, &#34;more&#34;: [[-1, 3.4], [2.6, 2.4], [2.4, -2.2]]}]"><canvas role="img" aria-label="Schéma du combat contre Council of Thorns, vu de dessus"></canvas><button type="button" class="hy-pause" data-play="Lire" data-pause="Pause">Pause</button></div><ol class="hy-cap"><li>Mave commence à soigner les quatre.</li><li>Un joueur l&#39;interrompt aussitôt.</li></ol></div>
+    <ol class="hy-list">
+      <li class="hy-m is-on">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1280634" rel="noopener nofollow" target="_blank" aria-label="Tranquillité (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_tranquility.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="0" aria-pressed="true"><span>Tranquillité</span></button></h3>
+        
+        
+        <p>Elle rend 18 000 points de vie toutes les 2 secondes aux quatre. <b>Coupe-la à chaque fois</b> : 77 interruptions dans nos 12 victoires.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1289144" rel="noopener nofollow" target="_blank" aria-label="Mutiler (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_druid_maul.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="1" aria-pressed="false"><span>Mutiler</span></button></h3>
+        <p class="hy-when">à 0:36, puis toutes les 71 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 19.6%"></i><i style="left: 57.6%"></i><i style="left: 96.2%"></i></div>
+        <p>Baelin alterne : félin, saignements ; ours, <b>coups à plus de 3 500 points de dégâts</b> toutes les 6 secondes. Les techniques défensives du tank vont sur l&#39;ours.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1280472" rel="noopener nofollow" target="_blank" aria-label="Éruption stellaire (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_arcane_invocation.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="2" aria-pressed="false"><span>Éruption stellaire</span></button></h3>
+        <p class="hy-when">à 0:19, puis toutes les 24 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 10.3%"></i><i style="left: 23.4%"></i><i style="left: 36.4%"></i><i style="left: 49.5%"></i><i style="left: 62.0%"></i><i style="left: 75.0%"></i><i style="left: 87.5%"></i></div>
+        <p>Lady Starsong incante 3 secondes puis frappe sa cible pour environ 4 400 points de dégâts. Prépare un soin sur celui qu&#39;elle regarde.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1289133" rel="noopener nofollow" target="_blank" aria-label="Essaim d’insectes massif (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_insectswarm.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="3" aria-pressed="false"><span>Essaim d’insectes massif</span></button></h3>
+        <p class="hy-when">à 0:46, puis toutes les 48 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 25.0%"></i><i style="left: 50.0%"></i><i style="left: 76.1%"></i></div>
+        <p>Un essaim sur plusieurs joueurs, environ 6 700 points de dégâts en 21 secondes. Druides, paladins et chamans le retirent.</p>
+      </li>
+    </ol>
+  </div>
+  <div class="hy-foot"><p class="ox-fact"><b class="nums">8 / 12</b><span>victoires où Elder Sendariel n&#39;a pas attaqué une seule fois. Les journaux de combat ne disent pas pourquoi.</span></p><p class="hy-tip"><b>Bon à savoir</b>Quand Sendariel se bat, il ajoute des tréants et un <a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1289129" rel="noopener nofollow" target="_blank">ouragan</a> à 0:33, puis toutes les 48 secondes. Sors le groupe de la zone et confie les tréants à un second tank.</p></div>
+</section>
+
+<section class="rr-block hy-boss" id="nythus">
+  <div class="hy-head"><h2 class="rr-h2">Nythus</h2>
+    <dl><div><dt>placement</dt><dd class="hy-lay is-stack">Groupé</dd></div><div><dt>durée médiane</dt><dd class="nums">3 min 00</dd></div><div><dt>tanks</dt><dd class="nums">2</dd></div><div><dt>mort par victoire</dt><dd class="nums">1,0</dd></div></dl></div>
+  <p class="hy-plan">Nythus ne bouge pas. Le tank se place <b>seul</b> devant lui, tout le raid reste groupé un peu plus loin. Le moment clé arrive à 1:25 : il s&#39;effondre et <b>subit le double de dégâts pendant 10 secondes</b>. Garde tous tes temps de recharge pour ce moment.</p>
+  <div class="hy-play">
+    <div class="hy-see"><div class="hy-map" data-n="Nythus" data-u="m" data-r="20" data-k="2" data-s="[{&#34;d&#34;: 7.5, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Il s&#39;effondre, \u00e9tourdi pendant 10 secondes.&#34;], [1.6, &#34;Il subit le double de d\u00e9g\u00e2ts : tous les temps de recharge partent maintenant.&#34;]], &#34;fx&#34;: [[&#34;wave&#34;, 0.5, 1.6, 12], [&#34;safe&#34;, 0.8, 7.2, &#34;boss&#34;, 4, &#34;D\u00e9g\u00e2ts x2&#34;], [&#34;line&#34;, 1.8, 7, 11, &#34;boss&#34;], [&#34;line&#34;, 2, 7, 14, &#34;boss&#34;], [&#34;line&#34;, 2.2, 7, 15, &#34;boss&#34;]]}, {&#34;d&#34;: 9, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Une ronce pousse sous cinq joueurs et les emprisonne. Leurs voisins sont \u00e9tourdis 3 secondes.&#34;], [3, &#34;Tout le monde tape les ronces.&#34;], [6, &#34;Les captifs sont libres : retour sur le boss.&#34;]], &#34;fx&#34;: [[&#34;deb&#34;, 0.6, 5.4, 12, &#34;spell_nature_stranglevines&#34;, &#34;Prisonnier&#34;, &#34;&#34;], [&#34;deb&#34;, 0.6, 5.8, 17, &#34;spell_nature_stranglevines&#34;, &#34;&#34;, &#34;&#34;], [&#34;deb&#34;, 0.6, 6.2, 5, &#34;spell_nature_stranglevines&#34;, &#34;&#34;, &#34;&#34;], [&#34;add&#34;, 0.5, 1, [9.5, 5], [9.5, 5], 5.4], [&#34;line&#34;, 3, 5.4, 11, 12], [&#34;line&#34;, 3.2, 5.8, 14, 17], [&#34;line&#34;, 3.4, 6.2, 7, 5]], &#34;z&#34;: 1.6}, {&#34;d&#34;: 6.5, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Le tank est seul devant, tout le raid est ailleurs.&#34;], [1.4, &#34;3 secondes d&#39;incantation, puis le souffle.&#34;], [3.6, &#34;Le tank subit 60 % de d\u00e9g\u00e2ts de Nature en plus pendant 30 secondes.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.4, 2.8, &#34;Souffle de d\u00e9composition&#34;], [&#34;cone&#34;, 0.4, 3.2, 18, 30], [&#34;deb&#34;, 3.2, 6.3, 0, &#34;spell_deathknight_necroticplague&#34;, &#34;Nature +60 %&#34;, &#34;&#34;]]}, {&#34;d&#34;: 5.5, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;L&#39;\u00e9clair vise un soigneur ou un joueur \u00e0 distance.&#34;], [2, &#34;Il peut rebondir sur un voisin.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.3, 1.5, &#34;Foudre d\u2019\u00e9meraude&#34;], [&#34;mark&#34;, 0.8, 3, 13], [&#34;line&#34;, 1.8, 2.6, &#34;boss&#34;, 13], [&#34;line&#34;, 2.1, 2.9, 13, 18]]}]"><canvas role="img" aria-label="Schéma du combat contre Nythus, vu de dessus"></canvas><button type="button" class="hy-pause" data-play="Lire" data-pause="Pause">Pause</button></div><ol class="hy-cap"><li>Il s&#39;effondre, étourdi pendant 10 secondes.</li><li>Il subit le double de dégâts : tous les temps de recharge partent maintenant.</li></ol></div>
+    <ol class="hy-list">
+      <li class="hy-m is-on">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1270648" rel="noopener nofollow" target="_blank" aria-label="Réveil sans rêve (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_legion_faction_dreamweavers.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="0" aria-pressed="true"><span>Réveil sans rêve</span></button></h3>
+        <p class="hy-when">à 1:25</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 47.2%"></i></div>
+        <p>Trente secondes après <a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1270643" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_burnoutgreen.jpg" alt="" width="20" height="20" loading="lazy">Rêve instable</a>, il tombe, étourdi. Potions, temps de recharge et exécutions partent <b>à cet instant</b>, pas avant.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1271000" rel="noopener nofollow" target="_blank" aria-label="Ronces écrasantes (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_stranglevines.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="1" aria-pressed="false"><span>Ronces écrasantes</span></button></h3>
+        <p class="hy-when">à 0:30, puis toutes les 52 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 16.7%"></i><i style="left: 45.6%"></i><i style="left: 74.4%"></i></div>
+        <p>Une ronce pousse <b>sous cinq joueurs</b> et les emprisonne ; leurs voisins sont étourdis 3 secondes. Chaque captif perd environ 1 200 points de vie toutes les 2 à 3 secondes : <b>tue les ronces avant de revenir sur le boss</b>. C&#39;est ce qui tue le plus ici.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1315237" rel="noopener nofollow" target="_blank" aria-label="Souffle de décomposition (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_deathknight_necroticplague.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="2" aria-pressed="false"><span>Souffle de décomposition</span></button></h3>
+        <p class="hy-when">à 0:16, 0:35, 1:06 et 1:26</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 8.9%"></i><i style="left: 19.4%"></i><i style="left: 36.7%"></i><i style="left: 47.8%"></i><i style="left: 57.8%"></i><i style="left: 68.3%"></i><i style="left: 81.1%"></i><i style="left: 86.7%"></i><i style="left: 97.2%"></i></div>
+        <p>Trois secondes d&#39;incantation, environ 4 200 points de dégâts, puis <b>60 % de dégâts de Nature en plus</b> pendant 30 secondes. Comme il revient toutes les 18 secondes environ, deux tanks alternent. Les raids les plus rapides se contentent d&#39;un seul.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1270262" rel="noopener nofollow" target="_blank" aria-label="Foudre d’émeraude (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_deathwing_grasping_tendrilsgreen.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="3" aria-pressed="false"><span>Foudre d’émeraude</span></button></h3>
+        <p class="hy-when">à 0:12, puis toutes les 16 s</p>
+        <div class="hy-line" aria-hidden="true"><i style="left: 6.7%"></i><i style="left: 15.6%"></i><i style="left: 24.4%"></i><i style="left: 33.9%"></i><i style="left: 43.3%"></i><i style="left: 54.4%"></i><i style="left: 63.3%"></i><i style="left: 71.7%"></i><i style="left: 80.0%"></i><i style="left: 88.9%"></i></div>
+        <p>Un éclair sur un joueur à distance ou un soigneur, environ 1 700 points de dégâts, qui peut rebondir. Le raid prend en plus des dégâts <b>en continu</b> (<a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1270257" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_root_02.jpg" alt="" width="20" height="20" loading="lazy">Agonie ligeracine</a>) : les soins de zone ne s&#39;arrêtent jamais.</p>
+      </li>
+    </ol>
+  </div>
+  <div class="hy-foot"><p class="ox-fact"><b class="nums">x1,9</b><span>les dégâts habituels du raid pendant ces 10 secondes, dans les 4 combats les plus rapides. Dans les 8 autres : x1,4.</span></p><p class="hy-tip"><b>Bon à savoir</b>De 0:55 à 1:25, <a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1270643" rel="noopener nofollow" target="_blank">le Rêve instable</a> t&#39;aide : tout le raid gagne 15 % de hâte et récupère sa mana dix fois plus vite. Les soigneurs peuvent dépenser sans compter.</p></div>
+</section>
+
+<section class="rr-block hy-boss" id="wildking">
+  <div class="hy-head"><h2 class="rr-h2">The Wild King</h2>
+    <dl><div><dt>placement</dt><dd class="hy-lay is-mixed">Groupé puis écarté</dd></div><div><dt>durée médiane</dt><dd class="nums">3 min 36</dd></div><div><dt>tanks</dt><dd class="nums">2</dd></div><div><dt>morts par victoire</dt><dd class="nums">2,2</dd></div></dl></div>
+  <p class="hy-plan">Valdrus Blackthorne change de forme vers 0:24, 1:00 et 1:45, <b>dans un ordre différent à chaque combat</b> : apprends ce que fait chaque forme. Le reste dépend de sa vie : <a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1269045" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_druid_sunfall.jpg" alt="" width="20" height="20" loading="lazy">Chuterêve</a> vers 85 %, les esprits vers 65 %, et toutes les formes à la fois à partir de 43 %.</p>
+  <div class="hy-play">
+    <div class="hy-see"><div class="hy-map" data-n="The Wild King" data-u="m" data-r="20" data-k="2" data-s="[{&#34;d&#34;: 10, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Un esprit appara\u00eet et fixe un joueur.&#34;], [2, &#34;Le joueur fix\u00e9 s&#39;\u00e9loigne du raid.&#34;], [4, &#34;Les distants tuent l&#39;esprit en chemin.&#34;], [7, &#34;Si l&#39;esprit touche sa cible, il explose sur tout le groupe.&#34;]], &#34;fx&#34;: [[&#34;add&#34;, 0.5, 1, [-20, 15], [2, -8], 7, &#34;Esprit&#34;], [&#34;deb&#34;, 0.9, 7, 12, &#34;ability_fixated_state_blue&#34;, &#34;Fix\u00e9&#34;, &#34;&#34;], [&#34;go&#34;, 2, 12, [24, -14], 3], [&#34;line&#34;, 4, 4.6, 11, [-6, 5]], [&#34;line&#34;, 5, 5.6, 14, [-2, -2]], [&#34;line&#34;, 6.2, 6.8, 11, [2, -8]]], &#34;z&#34;: 1}, {&#34;d&#34;: 9.5, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Plusieurs joueurs sont empoisonn\u00e9s.&#34;], [2, &#34;Druide, paladin ou chaman retire le poison sans attendre.&#34;], [4.6, &#34;Cinq joueurs sont enferm\u00e9s dans un cocon.&#34;], [6, &#34;Les autres cassent les cocons.&#34;]], &#34;fx&#34;: [[&#34;deb&#34;, 0.5, 2.4, 12, &#34;ability_creature_poison_06&#34;, &#34;Poison&#34;, &#34;poison&#34;], [&#34;deb&#34;, 0.5, 3.1, 5, &#34;ability_creature_poison_06&#34;, &#34;&#34;, &#34;poison&#34;], [&#34;deb&#34;, 0.5, 3.8, 17, &#34;ability_creature_poison_06&#34;, &#34;&#34;, &#34;poison&#34;], [&#34;dispel&#34;, 2.4, 16, 12], [&#34;dispel&#34;, 3.1, 19, 5], [&#34;dispel&#34;, 3.8, 16, 17], [&#34;deb&#34;, 4.6, 7.8, 13, &#34;inv_minespider2_wetlands&#34;, &#34;Cocon&#34;, &#34;&#34;], [&#34;deb&#34;, 4.6, 8.4, 3, &#34;inv_minespider2_wetlands&#34;, &#34;&#34;, &#34;&#34;], [&#34;deb&#34;, 4.6, 9, 18, &#34;inv_minespider2_wetlands&#34;, &#34;&#34;, &#34;&#34;], [&#34;line&#34;, 6, 7.8, 11, 13], [&#34;line&#34;, 6.3, 8.4, 7, 3], [&#34;line&#34;, 6.6, 9, 14, 18]], &#34;z&#34;: 1.6}, {&#34;d&#34;: 7, &#34;lay&#34;: &#34;spread&#34;, &#34;say&#34;: [[0, &#34;Il vise un joueur : 3 secondes d&#39;incantation.&#34;], [2.6, &#34;Il charge et \u00e9tourdit tout ce qui est \u00e0 moins de 15 m.&#34;], [4.8, &#34;Le tank le ram\u00e8ne \u00e0 sa place.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.2, 2.3, &#34;Heurt sauvage&#34;], [&#34;mark&#34;, 0.3, 2.6, 12], [&#34;circ&#34;, 0.4, 2.8, [19, 15], 15, &#34;15 m&#34;], [&#34;boss&#34;, 2.4, [17, 13], 0.5], [&#34;deb&#34;, 2.9, 5.2, 12, &#34;spell_frost_stun&#34;, &#34;\u00c9tourdi&#34;, &#34;&#34;], [&#34;go&#34;, 3, &#34;tank0&#34;, [12, 11], 1.4], [&#34;boss&#34;, 4.8, [0, 0], 1.6], [&#34;go&#34;, 4.8, &#34;tank0&#34;, [-5, 0], 1.6]]}, {&#34;d&#34;: 9.5, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;Le tank saigne et re\u00e7oit moiti\u00e9 moins de soins.&#34;], [2, &#34;Le second tank provoque et prend sa place.&#34;], [4.6, &#34;Le hurlement fait fuir plusieurs joueurs.&#34;], [6.4, &#34;Paladin et pr\u00eatre dissipent la peur.&#34;]], &#34;fx&#34;: [[&#34;line&#34;, 0.5, 1.2, &#34;boss&#34;, &#34;tank0&#34;], [&#34;deb&#34;, 1.2, 9.3, 0, &#34;ability_ironmaidens_corruptedblood&#34;, &#34;Soins -50 %&#34;, &#34;&#34;], [&#34;go&#34;, 2, &#34;tank1&#34;, [-5, 0], 1.2], [&#34;go&#34;, 2, &#34;tank0&#34;, [-2, 8], 1.4], [&#34;wave&#34;, 4.5, 5.6, 14], [&#34;deb&#34;, 4.7, 6.8, 4, &#34;spell_nzinsanity_fearofdeath&#34;, &#34;Peur&#34;, &#34;magic&#34;], [&#34;deb&#34;, 4.7, 7.4, 13, &#34;spell_nzinsanity_fearofdeath&#34;, &#34;&#34;, &#34;magic&#34;], [&#34;go&#34;, 4.8, 4, [10, -8], 1.6], [&#34;go&#34;, 4.8, 13, [16, 5], 1.6], [&#34;dispel&#34;, 6.8, 16, 4], [&#34;dispel&#34;, 7.4, 17, 13], [&#34;go&#34;, 7, 4, [4.5, -2], 1.4], [&#34;go&#34;, 7.6, 13, [9, 3], 1.4]]}, {&#34;d&#34;: 9, &#34;lay&#34;: &#34;stack&#34;, &#34;say&#34;: [[0, &#34;15 secondes d&#39;incantation : pr\u00e9parez vos temps de recharge.&#34;], [3.2, &#34;Une flaque s&#39;ouvre sous un joueur.&#34;], [4.6, &#34;Il en sort aussit\u00f4t : chaque coup soigne le boss.&#34;], [6.8, &#34;Une autre arrive 10 secondes plus tard.&#34;]], &#34;fx&#34;: [[&#34;cast&#34;, 0.2, 2.8, &#34;Forme sauvage&#34;], [&#34;pool&#34;, 3.2, 8.8, 12, 3.4, &#34;Assimilation&#34;], [&#34;mark&#34;, 3.4, 5, 12], [&#34;line&#34;, 3.6, 5, 12, &#34;boss&#34;], [&#34;go&#34;, 4.2, 12, [6, 10], 1.2], [&#34;pool&#34;, 6.8, 8.8, 14, 3.4], [&#34;go&#34;, 7.4, 14, [11, 3], 1.2]], &#34;z&#34;: 1.3}]"><canvas role="img" aria-label="Schéma du combat contre The Wild King, vu de dessus"></canvas><button type="button" class="hy-pause" data-play="Lire" data-pause="Pause">Pause</button></div><ol class="hy-cap"><li>Un esprit apparaît et fixe un joueur.</li><li>Le joueur fixé s&#39;éloigne du raid.</li><li>Les distants tuent l&#39;esprit en chemin.</li><li>Si l&#39;esprit touche sa cible, il explose sur tout le groupe.</li></ol></div>
+    <ol class="hy-list">
+      <li class="hy-m is-on">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1327369" rel="noopener nofollow" target="_blank" aria-label="Fixation (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_fixated_state_blue.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="0" aria-pressed="true"><span>Fixation</span></button></h3>
+        <p class="hy-when">dès 65 % de sa vie, puis toutes les 8 s</p>
+        
+        <p>Chaque esprit choisit un joueur et marche vers lui. La cible <b>s&#39;éloigne du raid</b>, les DPS à distance tuent l&#39;esprit. S&#39;il touche sa cible, il explose pour environ 3 400 points de dégâts sur tous ceux qui l&#39;entourent.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1269624" rel="noopener nofollow" target="_blank" aria-label="Malveillance (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_creature_poison_06.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="1" aria-pressed="false"><span>Malveillance</span></button></h3>
+        <p class="hy-when">forme d&#39;araignée</p>
+        
+        <p><a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1268815" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_minespider2_wetlands.jpg" alt="" width="20" height="20" loading="lazy">Forme d’araignée</a> : dix secondes après la transformation, un poison d&#39;environ 900 points de dégâts à chaque coup. Druides, paladins et chamans le retirent <b>tout de suite</b>. Puis cinq joueurs sont enfermés dans un cocon : <b>casse les cocons</b> pour les libérer.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1269877" rel="noopener nofollow" target="_blank" aria-label="Heurt sauvage (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_stun.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="2" aria-pressed="false"><span>Heurt sauvage</span></button></h3>
+        <p class="hy-when">forme de lézard</p>
+        
+        <p><a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1268826" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_minespider2_wetlands.jpg" alt="" width="20" height="20" loading="lazy">Forme de lézard-tonnerre</a> : il charge un joueur, frappe à <b>15 m</b> autour et étourdit 4 secondes. Un raid écarté n&#39;y perd qu&#39;une ou deux personnes. <a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1269904" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_chainlightning.jpg" alt="" width="20" height="20" loading="lazy">Chaîne d’éclairs</a> tombe aussi sur le tank : personne à côté de lui.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1269603" rel="noopener nofollow" target="_blank" aria-label="Lacération redoutable (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_ironmaidens_corruptedblood.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="3" aria-pressed="false"><span>Lacération redoutable</span></button></h3>
+        <p class="hy-when">forme de corbeau</p>
+        
+        <p><a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1268774" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_ravenform.jpg" alt="" width="20" height="20" loading="lazy">Forme de corbeau de l’effroi</a> : il fait saigner le tank et <b>divise par deux les soins reçus</b> pendant 30 secondes, donc les tanks alternent. Quinze secondes après la transformation, <a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1269585" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nzinsanity_fearofdeath.jpg" alt="" width="20" height="20" loading="lazy">Hurlement effroyable</a> fait fuir plusieurs joueurs : paladins et prêtres dissipent la peur.</p>
+      </li>
+      <li class="hy-m">
+        <h3><a class="hy-ic" href="https://www.wowhead.com/forever/fr/spell=1269150" rel="noopener nofollow" target="_blank" aria-label="Forme sauvage (Wowhead)"><img src="https://wow.zamimg.com/images/wow/icons/large/achievement_dungeon_unboundabomination.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="4" aria-pressed="false"><span>Forme sauvage</span></button></h3>
+        <p class="hy-when">vers 43 % de sa vie</p>
+        
+        <p>Quinze secondes d&#39;incantation, puis <b>toutes ses formes à la fois</b>. En plus, une flaque d&#39;Assimilation apparaît toutes les 10 secondes : elle inflige environ 1 700 points de dégâts et <b>rend cette vie au boss</b>. Sors-en aussitôt.</p>
+      </li>
+    </ol>
+  </div>
+  <div class="hy-foot"><p class="ox-fact"><b class="nums">13</b><span>joueurs touchés par les pires explosions d&#39;esprit. Désigne ceux qui s&#39;en occupent avant de commencer.</span></p><p class="hy-tip"><b>Bon à savoir</b>Une fois lancé, <a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=1269045" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_druid_sunfall.jpg" alt="" width="20" height="20" loading="lazy">Chuterêve</a> inflige environ 120 points de dégâts toutes les 2 secondes à tout le raid, jusqu&#39;à la fin. C&#39;est l&#39;effet qui achève le plus de joueurs.</p></div>
+</section>
+
+
+<section class="rr-block" id="hy-rank"><h2 class="rr-h2">Quels boss tuent le plus ?</h2><p class="hy-rp">Morts par victoire dans nos combats, tous rôles confondus. Les raids qui échouent n&#39;y sont pas : la vraie difficulté est plus élevée.</p>
+  <ul class="ox-bars hy-bars"><li><span><a href="#kathris">Kathris the Haunted</a></span><i style="width: 100.0%" class="is-hot"></i><b class="nums">3,2</b></li><li><span><a href="#wildking">The Wild King</a></span><i style="width: 68.4%"></i><b class="nums">2,2</b></li><li><span><a href="#council">Council of Thorns</a></span><i style="width: 55.3%"></i><b class="nums">1,8</b></li><li><span><a href="#battalion">Time-Lost Battalion</a></span><i style="width: 42.1%"></i><b class="nums">1,3</b></li><li><span><a href="#stillwind">Tracker Stillwind</a></span><i style="width: 42.1%"></i><b class="nums">1,3</b></li><li><span><a href="#sylvestris">Sylvestris Dusksong</a></span><i style="width: 36.8%"></i><b class="nums">1,2</b></li><li><span><a href="#minderel">Elder Minderel</a></span><i style="width: 36.8%"></i><b class="nums">1,2</b></li><li><span><a href="#nythus">Nythus</a></span><i style="width: 31.6%"></i><b class="nums">1,0</b></li><li><span><a href="#bandalar">Bandalar</a></span><i style="width: 28.9%"></i><b class="nums">0,9</b></li><li><span><a href="#anara">Anara Chillwind</a></span><i style="width: 26.3%"></i><b class="nums">0,8</b></li><li><span><a href="#gloomlurker">Old Gloomlurker</a></span><i style="width: 15.8%"></i><b class="nums">0,5</b></li><li><span><a href="#gharalis">Gharalis the Abyssal</a></span><i style="width: 13.2%"></i><b class="nums">0,4</b></li><li><span><a href="#decay">Ancient of Decay</a></span><i style="width: 2.6%"></i><b class="nums">0,1</b></li></ul></section>
+
+<section class="rr-block" id="hy-faq"><h2 class="rr-h2">Questions fréquentes</h2>
+  <div class="rr-faq"><details class="gs-more" open><summary>Dans quel ordre faire les boss de Hyjal Summit ?</summary><p class="gs-lede">Bandalar d&#39;abord, puis trois ailes dans l&#39;ordre de ton choix : Old Gloomlurker, Gharalis et Kathris ; Ancient of Decay, Time-Lost Battalion et Sylvestris ; Anara, Elder Minderel et Tracker Stillwind. Le conseil, Nythus et The Wild King terminent le raid.</p></details><details class="gs-more"><summary>Quel est le boss le plus dur de Hyjal Summit ?</summary><p class="gs-lede">Dans nos victoires, Kathris the Haunted est celle qui tue le plus : 3,2 morts par victoire. La plupart viennent des âmes qui l&#39;atteignent.</p></details><details class="gs-more"><summary>Quel est le boss le plus facile ?</summary><p class="gs-lede">Ancient of Decay : une seule mort en 12 victoires, pour un combat d&#39;environ 1 min 17.</p></details><details class="gs-more"><summary>Combien de tanks faut-il ?</summary><p class="gs-lede">Deux suffisent pour tout le raid. Bandalar, Time-Lost Battalion, Elder Minderel, Nythus et The Wild King en demandent deux, les autres se jouent le plus souvent avec un seul.</p></details><details class="gs-more"><summary>Quelles dissipations prévoir ?</summary><p class="gs-lede">Au moins un druide ou un mage pour les malédictions de Kathris et de Stormwraith, un paladin ou un prêtre pour la magie d&#39;Anara et de Vaelorian, et un paladin, un prêtre ou un chaman pour les maladies d&#39;Ancient of Decay. Contre le poison du Wild King, c&#39;est un druide, un paladin ou un chaman.</p></details></div></section>
+
+<section class="rr-block" id="hy-method"><h2 class="rr-h2">Méthode et limites</h2>
+  <ul class="gd-list"><li>12 victoires publiques par boss, lues le 28 décembre 2026 avec l&#39;interface officielle de Warcraft Logs : les 4 plus rapides et 8 réparties dans le classement. Aucun nom de joueur ni de guilde n&#39;est conservé.</li><li>Les horaires sont des médianes. Ils se décalent quand un combat change de phase selon la vie du boss.</li><li>Les schémas sont simplifiés : la forme de la salle n&#39;est pas représentée, et la taille d&#39;une zone sans rayon connu est indicative.</li><li>Les noms de sorts restent en anglais quand le jeu n&#39;a pas encore de traduction.</li>
+    <li><a href="https://www.warcraftlogs.com/" rel="noopener nofollow" target="_blank">Données de combat : Warcraft Logs</a></li><li><a href="https://www.wowhead.com/forever/guide/raids/hyjal-summit-overview" rel="noopener nofollow" target="_blank">Textes des sorts et captures : Wowhead</a></li><li>World of Warcraft est une marque de Blizzard Entertainment. Site non affilié.</li></ul></section>
+<script src="../../../../assets/js/bm-boss.js?v=47e9625bc5" defer></script>
+
+<section class="gs-tile wrel"><div class="gs-th"><h2 class="gs-h2">Pour aller plus loin</h2></div>
+<div class="gh-chips">
+
+<a class="gh-chip" href="../../../../wow-forever/tier-list/">Tier list niveau 60</a>
+
+
+<a class="gh-chip" href="../../../../wow-forever/races/">Quelle race choisir</a>
+
+
+</div>
+</section>
+
+
+</div>
+<footer>
+  <div class="footer-top">
+    <nav class="footer-nav">
+      <a href="../../../../wow-forever/">WoW: Forever</a>
+      <a href="../../../../league/">League of Legends</a>
+      <a href="../../../../tft/">Compo List</a>
+      <a href="../../../../champions/">Champion List</a>
+      <a href="../../../../glossaire/">Glossaire</a>
+      <a href="../../../../patch-notes/">Patch Notes</a>
+
+
+      <a href="../../../../team-builder/">Team Builder</a>
+      <a href="../../../../discord/">Alertes Discord</a>
+      <a href="../../../../methodologie/">Méthodologie</a>
+      <a href="../../../../confidentialite/">Confidentialité</a>
+      <a href="../../../../cgu/">CGU</a>
+      <a href="../../../../a-propos/">À propos</a>
+      <a href="../../../../contact/">Contact</a>
+      <a href="../../../../mentions-legales/">Mentions légales</a>
+      <a href="../../../../confidentialite/#cookies" data-bm-consent>Gérer les cookies</a>
+      <a href="../../../../sitemap.xml">sitemap</a>
+    </nav>
+    <span class="footer-generated">Généré le 2026-12-07 · Set TFTSet19</span>
+  </div>
+  <p class="footer-disclaimer"></p>
+</footer>
+<div id="tooltip" data-visible="false"></div>
+
+<script src="../../../../assets/js/bm-bnet.js?v=087b02143f" defer></script>
+
+<script src="../../../../assets/js/bm-arcane.js?v=14b02df57d" defer></script>
+<script src="../../../../assets/js/bm-tft.js?v=ce89648e8e" defer></script>
+<script>
+/* Menus déroulants (<details class="nav-dropdown">) : un seul ouvert à la fois, fermeture au clic ailleurs et à Échap. */
+(function () {
+  var menus = document.querySelectorAll('.nav-dropdown');
+  if (!menus.length) return;
+  function closeAll(except) { menus.forEach(function (m) { if (m !== except) m.removeAttribute('open'); }); }
+  menus.forEach(function (m) {
+    m.addEventListener('toggle', function () { if (m.open) closeAll(m); });
+  });
+  document.addEventListener('click', function (e) {
+    var inside = e.target.closest && e.target.closest('.nav-dropdown');
+    closeAll(inside);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var open = document.querySelector('.nav-dropdown[open] summary');
+      closeAll(null);
+      if (open) open.focus();
+    }
+  });
+})();
+</script>
+<script>window.BM_ROOT = "../../../../";</script>
+<script src="../../../../assets/js/copy-comp.js?v=80165bfa66" defer></script>
+<script src="../../../../assets/js/champ-icons.js?v=80165bfa66" defer></script>
+<script src="../../../../assets/js/site-search.js?v=80165bfa66" defer></script>
+<script src="../../../../assets/js/favorites.js?v=80165bfa66" defer></script>
+<script src="../../../../assets/js/consent.js?v=bd19999519" defer></script>
+
+<script>
+  // sw.js sits at the site root (see build_site.py) regardless of the
+  // current page's own depth, so it's registered with an absolute path
+  // rather than the relative "root" prefix every other asset link uses.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+</script>
+</body>
+</html>
