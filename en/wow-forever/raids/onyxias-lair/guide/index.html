@@ -1,0 +1,812 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6W1LN5BM4N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Google Consent Mode v2: everything denied until the visitor chooses (js/consent.js), the stored choice (6 months) is applied right away
+  gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
+  try {
+    var bmc = JSON.parse(localStorage.getItem('bm_consent'));
+    if (bmc && bmc.v === 1 && bmc.s && Date.now() - bmc.t < 15552000000) {
+      var bma = bmc.s.analytics ? 'granted' : 'denied', bmd = bmc.s.ads ? 'granted' : 'denied';
+      gtag('consent', 'update', {analytics_storage: bma, ad_storage: bmd, ad_user_data: bmd, ad_personalization: bmd});
+      window.bmConsent = {analytics: !!bmc.s.analytics, ads: !!bmc.s.ads};
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6W1LN5BM4N');
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TKTX2HNH');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- AdSense site connection (ownership only, no cookie, no ad script; the ads load later, behind the consent banner). Only on the pages site_policy.ads_allowed() accepts. -->
+<meta name="google-adsense-account" content="ca-pub-4788078780190427">
+<!-- Warm the connection to Google Fonts as early as possible -- the
+     stylesheet below is render-blocking and lives on a third-party origin,
+     so the DNS+TLS handshake it needs is pure dead time if it only starts
+     once the browser reaches that <link> (SEO/perf audit, 2026-09-16).
+     fonts.gstatic.com (the actual font FILES, fetched with CORS once the
+     CSS resolves them) needs crossorigin on its preconnect or the browser
+     opens a second, separate connection for the real font request. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<title>Onyxia WoW Forever: Strategy and Raid Positioning</title>
+<meta name="description" content="How to kill Onyxia in WoW Forever: where tanks and raid stand, how to dodge Deep Breath and survive the fear. Clips and 49 analyzed kills.">
+<link rel="canonical" href="https://brokenmeta.gg/en/wow-forever/raids/onyxias-lair/guide/">
+<link rel="alternate" hreflang="en" href="https://brokenmeta.gg/en/wow-forever/raids/onyxias-lair/guide/">
+<link rel="alternate" hreflang="fr" href="https://brokenmeta.gg/wow-forever/raids/onyxias-lair/guide/">
+<link rel="alternate" hreflang="x-default" href="https://brokenmeta.gg/wow-forever/raids/onyxias-lair/guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BrokenMeta.gg">
+<meta property="og:title" content="Onyxia WoW Forever: Strategy and Raid Positioning">
+<meta property="og:description" content="How to kill Onyxia in WoW Forever: where tanks and raid stand, how to dodge Deep Breath and survive the fear. Clips and 49 analyzed kills.">
+<meta property="og:url" content="https://brokenmeta.gg/en/wow-forever/raids/onyxias-lair/guide/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://brokenmeta.gg/assets/img/og-image-en.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Onyxia WoW Forever: Strategy and Raid Positioning">
+<meta name="twitter:description" content="How to kill Onyxia in WoW Forever: where tanks and raid stand, how to dodge Deep Breath and survive the fear. Clips and 49 analyzed kills.">
+<meta name="twitter:image" content="https://brokenmeta.gg/assets/img/og-image-en.png?v=2">
+<link rel="icon" type="image/svg+xml" href="../../../../../favicon.svg?v=724718fc54">
+<link rel="icon" type="image/png" sizes="512x512" href="../../../../../favicon-google.png?v=724718fc54">
+<!-- PWA: installable "Add to Home Screen" -- manifest.webmanifest + sw.js
+     live at the site root (see build_site.py) so one registration covers
+     both FR and /en/ pages. -->
+<link rel="manifest" href="../../../../../manifest.webmanifest">
+<meta name="theme-color" content="#100b26">
+<link rel="apple-touch-icon" href="../../../../../assets/img/icon-192.png?v=724718fc54">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Afacad+Flux:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../../../../assets/css/style.css?v=724718fc54">
+
+<!-- Wowhead's own tooltip widget (https://www.wowhead.com/tooltips): hovering any wowhead.com/forever/... link
+     on this page shows Wowhead's live tooltip (icon, real stats, quality colour) fetched straight from Wowhead
+     by the visitor's browser. Our own <img> icons stay as-is, so icons are not duplicated. -->
+<script>const whTooltips = {colorLinks: true, iconizeLinks: false};</script>
+<script src="https://wow.zamimg.com/js/tooltips.js"></script>
+
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "World of Warcraft: Forever", "item": "https://brokenmeta.gg/en/"}, {"@type": "ListItem", "position": 2, "name": "Raids", "item": "https://brokenmeta.gg/en/wow-forever/raids/"}, {"@type": "ListItem", "position": 3, "name": "Onyxia's Lair", "item": "https://brokenmeta.gg/en/wow-forever/raids/onyxias-lair/"}, {"@type": "ListItem", "position": 4, "name": "Strategy", "item": "https://brokenmeta.gg/en/wow-forever/raids/onyxias-lair/guide/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to kill Onyxia in WoW Forever", "description": "How to kill Onyxia in WoW Forever: where tanks and raid stand, how to dodge Deep Breath and survive the fear. Clips and 49 analyzed kills.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://brokenmeta.gg/en/wow-forever/raids/onyxias-lair/guide/"}, "author": {"@type": "Organization", "name": "BrokenMeta.gg"}, "publisher": {"@type": "Organization", "name": "BrokenMeta.gg"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do you tank Onyxia in WoW Forever?", "acceptedAnswer": {"@type": "Answer", "text": "Against the far wall, with the tank's back to it. Onyxia then faces the wall and her Flame Breath only hits the tank. 48 of the 49 raids we analyzed do this."}}, {"@type": "Question", "name": "How do you dodge Onyxia's Deep Breath?", "acceptedAnswer": {"@type": "Answer", "text": "Spot the point where she stops in the air. She casts Deep Breath for 5 seconds, then crosses the room to the opposite point: leave that line sideways."}}, {"@type": "Question", "name": "Does Onyxia always cast Deep Breath?", "acceptedAnswer": {"@type": "Answer", "text": "No. We saw at least one in 21 of 49 fights. Raids with a short air phase see far fewer: 1 raid in 10 among the fastest, 14 in 20 among the slow ones."}}, {"@type": "Question", "name": "How do you counter Onyxia's fear?", "acceptedAnswer": {"@type": "Answer", "text": "Keep Fear Ward on the main tank. Warriors use Berserker Rage, Shamans drop Tremor Totem and Undead players use Will of the Forsaken."}}, {"@type": "Question", "name": "When does Onyxia take off?", "acceptedAnswer": {"@type": "Answer", "text": "At 65% health. She lands again at 40%."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Onyxia: On the ground: bring her to the far wall", "description": "The tank runs past her and settles against the wall. The raid only moves in once Onyxia is in place. Red is Flame Breath, orange is Tail Sweep.", "uploadDate": "2026-12-28T12:00:00+01:00", "thumbnailUrl": "https://brokenmeta.gg/assets/video/onyxia/placement.jpg", "contentUrl": "https://brokenmeta.gg/assets/video/onyxia/placement.mp4"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Onyxia: In the air: dodge Deep Breath", "description": "Onyxia always stops at one of these 8 points. Here she leaves point 2 and flies to point 6.", "uploadDate": "2026-12-28T12:00:00+01:00", "thumbnailUrl": "https://brokenmeta.gg/assets/video/onyxia/souffle_profond.jpg", "contentUrl": "https://brokenmeta.gg/assets/video/onyxia/souffle_profond.mp4"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Onyxia: Tank both guards near the entrance", "description": "The guards come from the entrance. Melee deal with them while ranged stay on Onyxia.", "uploadDate": "2026-12-28T12:00:00+01:00", "thumbnailUrl": "https://brokenmeta.gg/assets/video/onyxia/gardes.jpg", "contentUrl": "https://brokenmeta.gg/assets/video/onyxia/gardes.mp4"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Onyxia: Wrong", "description": "The fear pushed players in front of Onyxia. Flame Breath kills them.", "uploadDate": "2026-12-28T12:00:00+01:00", "thumbnailUrl": "https://brokenmeta.gg/assets/video/onyxia/peur_ratee.jpg", "contentUrl": "https://brokenmeta.gg/assets/video/onyxia/peur_ratee.mp4"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Onyxia: Right", "description": "The tank is warded and does not move. The raid is back on her side before Flame Breath.", "uploadDate": "2026-12-28T12:00:00+01:00", "thumbnailUrl": "https://brokenmeta.gg/assets/video/onyxia/peur_reussie.jpg", "contentUrl": "https://brokenmeta.gg/assets/video/onyxia/peur_reussie.mp4"}</script>
+
+</head>
+<body class="g-wow">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKTX2HNH"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="topbar">
+  <a class="wordmark" href="../../../../" style="text-decoration:none"><img class="wordmark-logo" src="../../../../../assets/img/logo-mark.svg?v=724718fc54" alt="BrokenMeta.gg" width="30" height="30" loading="eager"><span class="broken">Broken</span><span class="meta">Meta</span><span class="gg">.gg</span></a>
+  <div class="game-toggle" role="group" aria-label="Games">
+    <a class="game-toggle-btn" href="../../../../" data-active="true" title="WoW: Forever"><img class="game-toggle-icon game-toggle-icon--wow" src="../../../../../assets/img/game-wow-forever.png" alt="WoW: Forever" width="37" height="30" loading="eager"><span class="game-toggle-label">WoW: Forever</span></a>
+    <a class="game-toggle-btn" href="../../../../tft/" title="Teamfight Tactics"><img class="game-toggle-icon" src="../../../../../assets/img/game-tft.png" alt="Teamfight Tactics" width="24" height="24" loading="eager"><span class="game-toggle-label">TFT</span></a>
+    <a class="game-toggle-btn" href="../../../../league/" title="League of Legends"><img class="game-toggle-icon" src="../../../../../assets/img/game-lol.png" alt="League of Legends" width="24" height="24" loading="eager"><span class="game-toggle-label">LoL</span></a>
+  </div>
+  <div class="topbar-right">
+    <a class="favorites-topbar-link" href="../../../../favoris/" aria-label="My Favorites" title="My Favorites">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M12 2.5l2.97 6.28 6.93.7-5.13 4.75 1.4 6.87L12 17.9l-6.17 3.2 1.4-6.87-5.13-4.75 6.93-.7z"/></svg>
+    </a>
+    <div class="site-search-wrap">
+      <button type="button" class="site-search-toggle" id="siteSearchToggle" aria-label="Search a champion, item, comp…" aria-expanded="false" title="Search a champion, item, comp…">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+      </button>
+      <div id="siteSearchPanel" class="site-search-panel" hidden>
+        <div class="search-row">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+          <input type="search" id="siteSearchInput" class="search-input" placeholder="Search a champion, item, comp…" autocomplete="off">
+        </div>
+        <div id="siteSearchResults" class="site-search-results"></div>
+      </div>
+    </div>
+    <div class="social-links">
+      <a class="social-icon" href="https://x.com/BrokenMetagg" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a class="social-icon" href="https://www.instagram.com/brokenmeta.gg/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"></rect><circle cx="12" cy="12" r="4.4"></circle><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"></circle></svg>
+      </a>
+    </div>
+    <div class="lang-toggle">
+      <a class="lang-btn" href="https://brokenmeta.gg/wow-forever/raids/onyxias-lair/guide/" data-active="false">FR</a>
+      <a class="lang-btn" href="https://brokenmeta.gg/en/wow-forever/raids/onyxias-lair/guide/" data-active="true">EN</a>
+    </div>
+    <!-- Lives here (not inside .navbar below) so the pink nav bar can
+         collapse away entirely on mobile instead of showing empty --
+         see .navbar's max-width:780px rule and the site-audit note there. -->
+    <details class="mobile-nav">
+      <summary class="mobile-nav-toggle" aria-label="Menu"><span></span><span></span><span></span></summary>
+      <div class="mobile-nav-panel">
+        <nav class="mobile-nav-links">
+
+
+<div class="mobile-nav-group-title">Games</div>
+<a class="nav-link mobile-nav-sublink" href="../../../../" data-active="true">World of Warcraft: Forever</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../tft/" >Teamfight Tactics</a>
+<a class="nav-link mobile-nav-sublink" href="../../../../league/" >League of Legends</a>
+
+<div class="mobile-nav-group-title" data-ico="forever">Forever</div>
+<a class="nav-link mobile-nav-sublink" href="../../../../" >Overview</a>
+<a class="nav-link mobile-nav-sublink" href="../../../actualites/" >News</a>
+<a class="nav-link mobile-nav-sublink" href="../../../classes/" >Classes &amp; races</a>
+<a class="nav-link mobile-nav-sublink" href="../../../glossaire/" >Glossary</a>
+<a class="nav-link mobile-nav-sublink" href="../../../faq/" >FAQ</a>
+
+
+<div class="mobile-nav-group-title" data-ico="professions">Professions</div>
+<a class="nav-link mobile-nav-sublink" href="../../../professions/alchemy/" >Alchemy</a>
+<a class="nav-link mobile-nav-sublink" href="../../../professions/blacksmithing/" >Blacksmithing</a>
+<a class="nav-link mobile-nav-sublink" href="../../../professions/enchanting/" >Enchanting</a>
+<a class="nav-link mobile-nav-sublink" href="../../../professions/engineering/" >Engineering</a>
+<a class="nav-link mobile-nav-sublink" href="../../../professions/leatherworking/" >Leatherworking</a>
+<a class="nav-link mobile-nav-sublink" href="../../../professions/tailoring/" >Tailoring</a>
+<a class="nav-link mobile-nav-sublink" href="../../../professions/cooking/" >Cooking</a>
+<a class="nav-link mobile-nav-sublink" href="../../../professions/first-aid/" >First Aid</a>
+
+<div class="mobile-nav-group-title" data-ico="dungeons">Dungeons</div>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/" >All dungeons</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/ragefire-chasm/">Ragefire Chasm</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/deadmines/">Deadmines</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/wailing-caverns/">Wailing Caverns</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/shadowfang-keep/">Shadowfang Keep</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/blackfathom-deeps/">Blackfathom Deeps</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/stockade/">Stormwind Stockade</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/gnomeregan/">Gnomeregan</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/scarlet-monastery/">Scarlet Monastery</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/razorfen-kraul/">Razorfen Kraul</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/razorfen-downs/">Razorfen Downs</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/uldaman/">Uldaman</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/zulfarrak/">Zul&#39;Farrak</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/maraudon/">Maraudon</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/sunken-temple/">Sunken Temple</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/blackrock-depths/">Blackrock Depths</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/dire-maul/">Dire Maul</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/stratholme/">Stratholme</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/scholomance/">Scholomance</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/ruins-of-lordaeron/">Ruins of Lordaeron</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/hall-of-thanes/">The Hall of Thanes</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/alcaz-prison/">Alcaz Prison</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/blackmaw-hold/">Blackmaw Hold</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/excavation-site-wetlands/">Excavation Site: Wetlands</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/city-of-dalaran/">City of Dalaran</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/drowned-city/">The Drowned City</a>
+<a class="nav-link mobile-nav-sublink" href="../../../dungeons/kroldok-stronghold/">Krol&#39;dok Stronghold</a>
+
+<div class="mobile-nav-group-title" data-ico="raids">Raids</div>
+<a class="nav-link mobile-nav-sublink" href="../../" data-active="true">All raids</a>
+<a class="nav-link mobile-nav-sublink" href="../../barrow-deeps/">The Barrow Deeps</a>
+<a class="nav-link mobile-nav-sublink" href="../../hyjal-summit/">Hyjal Summit</a>
+<a class="nav-link mobile-nav-sublink" href="../">Onyxia&#39;s Lair</a>
+<a class="nav-link mobile-nav-sublink" href="../../molten-core/">Molten Core</a>
+
+<div class="mobile-nav-group-title" data-ico="theorycraft">Theorycraft</div>
+<a class="nav-link mobile-nav-sublink" href="../../../mon-personnage/" >My character</a>
+<a class="nav-link mobile-nav-sublink" href="../../../talents/" >Talent calculator</a>
+<a class="nav-link mobile-nav-sublink" href="../../../optimisation/" >Builder Craft</a>
+<a class="nav-link mobile-nav-sublink" href="../../../simulateur-dps/" >DPS simulator</a>
+
+<a class="nav-link" data-ico="tier-list" href="../../../tier-list/" >Tier list</a>
+<a class="nav-link" data-ico="sets" href="../../../sets/" >Class sets</a>
+<a class="nav-link" data-ico="transmogrification" href="../../../transmogrification/" >Transmog</a>
+
+
+
+</nav>
+        <div class="mobile-nav-actions">
+
+
+<a class="nav-cta-button" href="../../../mon-personnage/" data-bnet data-page="/en/wow-forever/mon-personnage/" data-in="My character" >
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
+  <span>Battle.net login</span>
+</a>
+
+</div>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="navbar navbar--center">
+  <a class="title" href="../../../">World of Warcraft: Forever</a>
+  <div class="navbar-right">
+    <nav class="nav-menu">
+      
+
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="forever">Forever</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../../">Overview</a>
+    <a href="../../../actualites/">News</a>
+    <a href="../../../classes/">Classes &amp; races</a>
+    <a href="../../../glossaire/">Glossary</a>
+    <a href="../../../faq/">FAQ</a>
+    
+  </div>
+</details>
+
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="professions">Professions</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../professions/">All professions</a>
+    <a href="../../../professions/alchemy/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_alchemy.jpg" alt="Alchemy" width="20" height="20" loading="lazy"><span>Alchemy</span></a><a href="../../../professions/blacksmithing/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_blacksmithing.jpg" alt="Blacksmithing" width="20" height="20" loading="lazy"><span>Blacksmithing</span></a><a href="../../../professions/enchanting/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engraving.jpg" alt="Enchanting" width="20" height="20" loading="lazy"><span>Enchanting</span></a><a href="../../../professions/engineering/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engineering.jpg" alt="Engineering" width="20" height="20" loading="lazy"><span>Engineering</span></a><a href="../../../professions/leatherworking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_leatherworking.jpg" alt="Leatherworking" width="20" height="20" loading="lazy"><span>Leatherworking</span></a><a href="../../../professions/tailoring/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_tailoring.jpg" alt="Tailoring" width="20" height="20" loading="lazy"><span>Tailoring</span></a><a href="../../../professions/cooking/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_food_15.jpg" alt="Cooking" width="20" height="20" loading="lazy"><span>Cooking</span></a><a href="../../../professions/first-aid/"><img class="nav-sub-icon" src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_sealofsacrifice.jpg" alt="First Aid" width="20" height="20" loading="lazy"><span>First Aid</span></a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="dungeons">Dungeons</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../dungeons/">All dungeons</a>
+    <a href="../../../dungeons/ragefire-chasm/"><span>Ragefire Chasm</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../../../dungeons/deadmines/"><span>Deadmines</span><span class="nav-sub-lvl nums">15-25</span></a><a href="../../../dungeons/wailing-caverns/"><span>Wailing Caverns</span><span class="nav-sub-lvl nums">17-27</span></a><a href="../../../dungeons/shadowfang-keep/"><span>Shadowfang Keep</span><span class="nav-sub-lvl nums">22-30</span></a><a href="../../../dungeons/blackfathom-deeps/"><span>Blackfathom Deeps</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../../../dungeons/stockade/"><span>Stormwind Stockade</span><span class="nav-sub-lvl nums">22-32</span></a><a href="../../../dungeons/gnomeregan/"><span>Gnomeregan</span><span class="nav-sub-lvl nums">26-36</span></a><a href="../../../dungeons/scarlet-monastery/"><span>Scarlet Monastery</span><span class="nav-sub-lvl nums">26-45</span></a><a href="../../../dungeons/razorfen-kraul/"><span>Razorfen Kraul</span><span class="nav-sub-lvl nums">32-42</span></a><a href="../../../dungeons/razorfen-downs/"><span>Razorfen Downs</span><span class="nav-sub-lvl nums">37-47</span></a><a href="../../../dungeons/uldaman/"><span>Uldaman</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../../../dungeons/zulfarrak/"><span>Zul&#39;Farrak</span><span class="nav-sub-lvl nums">46-56</span></a><a href="../../../dungeons/maraudon/"><span>Maraudon</span><span class="nav-sub-lvl nums">42-52</span></a><a href="../../../dungeons/sunken-temple/"><span>Sunken Temple</span><span class="nav-sub-lvl nums">50-60</span></a><a href="../../../dungeons/blackrock-depths/"><span>Blackrock Depths</span><span class="nav-sub-lvl nums">52-60</span></a><a href="../../../dungeons/dire-maul/"><span>Dire Maul</span><span class="nav-sub-lvl nums">44-54</span></a><a href="../../../dungeons/stratholme/"><span>Stratholme</span><span class="nav-sub-lvl nums">48-58</span></a><a href="../../../dungeons/scholomance/"><span>Scholomance</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../../../dungeons/ruins-of-lordaeron/"><span>Ruins of Lordaeron</span></a><a href="../../../dungeons/hall-of-thanes/"><span>The Hall of Thanes</span></a><a href="../../../dungeons/alcaz-prison/"><span>Alcaz Prison</span><span class="nav-sub-lvl nums">48-53</span></a><a href="../../../dungeons/blackmaw-hold/"><span>Blackmaw Hold</span><span class="nav-sub-lvl nums">55-60</span></a><a href="../../../dungeons/excavation-site-wetlands/"><span>Excavation Site: Wetlands</span><span class="nav-sub-lvl nums">26-32</span></a><a href="../../../dungeons/city-of-dalaran/"><span>City of Dalaran</span><span class="nav-sub-lvl nums">28-34</span></a><a href="../../../dungeons/drowned-city/"><span>The Drowned City</span><span class="nav-sub-lvl nums">35-42</span></a><a href="../../../dungeons/kroldok-stronghold/"><span>Krol&#39;dok Stronghold</span><span class="nav-sub-lvl nums">40-45</span></a>
+  </div>
+</details>
+<details class="nav-dropdown" data-active="true">
+  <summary class="nav-link" data-ico="raids">Raids</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../">All raids</a>
+    <a href="../../barrow-deeps/">The Barrow Deeps</a><a href="../../hyjal-summit/">Hyjal Summit</a><a href="../">Onyxia&#39;s Lair</a><a href="../../molten-core/">Molten Core</a>
+  </div>
+</details>
+<details class="nav-dropdown" >
+  <summary class="nav-link" data-ico="theorycraft">Theorycraft</summary>
+  <div class="nav-dropdown-menu">
+    <a href="../../../mon-personnage/">My character</a>
+    <a href="../../../talents/">Talent calculator</a>
+    <a href="../../../optimisation/">Builder Craft</a>
+    <a href="../../../simulateur-dps/">DPS simulator</a>
+    
+  </div>
+</details>
+<a class="nav-link" data-ico="tier-list" href="../../../tier-list/" >Tier list</a>
+<a class="nav-link" data-ico="sets" href="../../../sets/" >Class sets</a>
+<a class="nav-link" data-ico="transmogrification" href="../../../transmogrification/" >Transmog</a>
+
+
+
+    </nav>
+    
+
+
+<a class="nav-cta-button" href="../../../mon-personnage/" data-bnet data-page="/en/wow-forever/mon-personnage/" data-in="My character" >
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
+  <span>Battle.net login</span>
+</a>
+
+
+  </div>
+</div>
+
+
+<nav class="axc" id="axc" aria-label="Class guides">
+  <div class="axc-in">
+    <ul class="axc-list">
+    
+      
+      <li class="axc-cls" style="--cc: #ff7c0a">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-druid"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_druid.jpg" alt="" width="30" height="30" loading="lazy"><span>Druid</span></button>
+        <div class="axc-panel" id="axc-druid">
+          <p class="axc-head"><span class="ax-mono">Druid · specialization guides</span><a href="../../../talents/druid/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../guides/druid/balance/">
+              <img src="../../../../../assets/img/spec/druid-balance.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Balance</b><small>Ranged DPS</small></span>
+              <em>#19<small>1,014 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/druid/feral-combat/">
+              <img src="../../../../../assets/img/spec/druid-feral-combat.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Feral Combat</b><small>Melee DPS and tank</small></span>
+              <em>#7<small>1,165 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/druid/restoration/">
+              <img src="../../../../../assets/img/spec/druid-restoration.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Restoration</b><small>Healer</small></span>
+              
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../consommables/druid/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consumables</b><small>The DPS each one adds</small></span></a>
+            <a class="axc-xl" href="../../../trinkets/druid/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>The best ones for each spec</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #aad372">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-hunter"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_hunter.jpg" alt="" width="30" height="30" loading="lazy"><span>Hunter</span></button>
+        <div class="axc-panel" id="axc-hunter">
+          <p class="axc-head"><span class="ax-mono">Hunter · specialization guides</span><a href="../../../talents/hunter/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../guides/hunter/beast-mastery/">
+              <img src="../../../../../assets/img/spec/hunter-beast-mastery.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Beast Mastery</b><small>Ranged DPS</small></span>
+              <em>#11<small>1,130 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/hunter/marksmanship/">
+              <img src="../../../../../assets/img/spec/hunter-marksmanship.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Marksmanship</b><small>Ranged DPS</small></span>
+              <em>#13<small>1,120 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/hunter/survival/">
+              <img src="../../../../../assets/img/spec/hunter-survival.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Survival</b><small>Melee DPS</small></span>
+              <em>#3<small>1,217 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../consommables/hunter/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consumables</b><small>The DPS each one adds</small></span></a>
+            <a class="axc-xl" href="../../../trinkets/hunter/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>The best ones for each spec</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #3fc7eb">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-mage"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_mage.jpg" alt="" width="30" height="30" loading="lazy"><span>Mage</span></button>
+        <div class="axc-panel" id="axc-mage">
+          <p class="axc-head"><span class="ax-mono">Mage · specialization guides</span><a href="../../../talents/mage/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../guides/mage/arcane/">
+              <img src="../../../../../assets/img/spec/mage-arcane.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Arcane</b><small>Ranged DPS</small></span>
+              <em>#8<small>1,155 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/mage/fire/">
+              <img src="../../../../../assets/img/spec/mage-fire.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Fire</b><small>Ranged DPS</small></span>
+              <em>#4<small>1,196 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/mage/frost/">
+              <img src="../../../../../assets/img/spec/mage-frost.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Frost</b><small>Ranged DPS</small></span>
+              <em>#20<small>998 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../consommables/mage/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consumables</b><small>The DPS each one adds</small></span></a>
+            <a class="axc-xl" href="../../../trinkets/mage/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>The best ones for each spec</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #f48cba">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-paladin"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_paladin.jpg" alt="" width="30" height="30" loading="lazy"><span>Paladin</span></button>
+        <div class="axc-panel" id="axc-paladin">
+          <p class="axc-head"><span class="ax-mono">Paladin · specialization guides</span><a href="../../../talents/paladin/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../guides/paladin/holy/">
+              <img src="../../../../../assets/img/spec/paladin-holy.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Holy</b><small>Healer</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/paladin/protection/">
+              <img src="../../../../../assets/img/spec/paladin-protection.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Protection</b><small>Tank</small></span>
+              <em>#3<small>927 TPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/paladin/retribution/">
+              <img src="../../../../../assets/img/spec/paladin-retribution.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Retribution</b><small>Melee DPS</small></span>
+              <em>#15<small>1,073 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../consommables/paladin/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consumables</b><small>The DPS each one adds</small></span></a>
+            <a class="axc-xl" href="../../../trinkets/paladin/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>The best ones for each spec</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #ffffff">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-priest"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_priest.jpg" alt="" width="30" height="30" loading="lazy"><span>Priest</span></button>
+        <div class="axc-panel" id="axc-priest">
+          <p class="axc-head"><span class="ax-mono">Priest · specialization guides</span><a href="../../../talents/priest/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../guides/priest/discipline/">
+              <img src="../../../../../assets/img/spec/priest-discipline.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Discipline</b><small>Healer</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/priest/holy/">
+              <img src="../../../../../assets/img/spec/priest-holy.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Holy</b><small>Healer</small></span>
+              
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/priest/shadow/">
+              <img src="../../../../../assets/img/spec/priest-shadow.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Shadow</b><small>Ranged DPS</small></span>
+              <em>#18<small>1,025 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../consommables/priest/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consumables</b><small>The DPS each one adds</small></span></a>
+            <a class="axc-xl" href="../../../trinkets/priest/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>The best ones for each spec</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #fff468">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-rogue"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_rogue.jpg" alt="" width="30" height="30" loading="lazy"><span>Rogue</span></button>
+        <div class="axc-panel" id="axc-rogue">
+          <p class="axc-head"><span class="ax-mono">Rogue · specialization guides</span><a href="../../../talents/rogue/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../guides/rogue/assassination/">
+              <img src="../../../../../assets/img/spec/rogue-assassination.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Assassination</b><small>Melee DPS</small></span>
+              <em>#2<small>1,231 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/rogue/combat/">
+              <img src="../../../../../assets/img/spec/rogue-combat.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Combat</b><small>Melee DPS</small></span>
+              <em>#5<small>1,186 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/rogue/subtlety/">
+              <img src="../../../../../assets/img/spec/rogue-subtlety.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Subtlety</b><small>Melee DPS</small></span>
+              <em class="is-top">#1<small>1,280 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../consommables/rogue/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consumables</b><small>The DPS each one adds</small></span></a>
+            <a class="axc-xl" href="../../../trinkets/rogue/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>The best ones for each spec</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #0070dd">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-shaman"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_shaman.jpg" alt="" width="30" height="30" loading="lazy"><span>Shaman</span></button>
+        <div class="axc-panel" id="axc-shaman">
+          <p class="axc-head"><span class="ax-mono">Shaman · specialization guides</span><a href="../../../talents/shaman/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../guides/shaman/elemental/">
+              <img src="../../../../../assets/img/spec/shaman-elemental.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Elemental</b><small>Ranged DPS</small></span>
+              <em>#17<small>1,030 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/shaman/enhancement/">
+              <img src="../../../../../assets/img/spec/shaman-enhancement.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Enhancement</b><small>Melee DPS</small></span>
+              <em>#6<small>1,171 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/shaman/restoration/">
+              <img src="../../../../../assets/img/spec/shaman-restoration.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Restoration</b><small>Healer</small></span>
+              
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../consommables/shaman/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consumables</b><small>The DPS each one adds</small></span></a>
+            <a class="axc-xl" href="../../../trinkets/shaman/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>The best ones for each spec</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #8788ee">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-warlock"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_warlock.jpg" alt="" width="30" height="30" loading="lazy"><span>Warlock</span></button>
+        <div class="axc-panel" id="axc-warlock">
+          <p class="axc-head"><span class="ax-mono">Warlock · specialization guides</span><a href="../../../talents/warlock/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../guides/warlock/affliction/">
+              <img src="../../../../../assets/img/spec/warlock-affliction.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Affliction</b><small>Ranged DPS</small></span>
+              <em>#12<small>1,124 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/warlock/demonology/">
+              <img src="../../../../../assets/img/spec/warlock-demonology.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Demonology</b><small>Ranged DPS</small></span>
+              <em>#10<small>1,148 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/warlock/destruction/">
+              <img src="../../../../../assets/img/spec/warlock-destruction.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Destruction</b><small>Ranged DPS</small></span>
+              <em>#14<small>1,096 DPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../consommables/warlock/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consumables</b><small>The DPS each one adds</small></span></a>
+            <a class="axc-xl" href="../../../trinkets/warlock/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>The best ones for each spec</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+      
+      <li class="axc-cls" style="--cc: #c69b6d">
+        <button type="button" class="axc-btn" aria-expanded="false" aria-controls="axc-warrior"><img src="https://wow.zamimg.com/images/wow/icons/medium/classicon_warrior.jpg" alt="" width="30" height="30" loading="lazy"><span>Warrior</span></button>
+        <div class="axc-panel" id="axc-warrior">
+          <p class="axc-head"><span class="ax-mono">Warrior · specialization guides</span><a href="../../../talents/warrior/">Talent calculator →</a></p>
+          <div class="axc-specs">
+          
+            <a class="axc-spec" href="../../../guides/warrior/arms/">
+              <img src="../../../../../assets/img/spec/warrior-arms.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Arms</b><small>Melee DPS</small></span>
+              <em>#16<small>1,049 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/warrior/fury/">
+              <img src="../../../../../assets/img/spec/warrior-fury.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Fury</b><small>Melee DPS</small></span>
+              <em>#9<small>1,149 DPS</small></em>
+            </a>
+          
+            <a class="axc-spec" href="../../../guides/warrior/protection/">
+              <img src="../../../../../assets/img/spec/warrior-protection.png" alt="" width="52" height="52" loading="lazy">
+              <span><b>Protection</b><small>Tank</small></span>
+              <em class="is-top">#1<small>2,375 TPS</small></em>
+            </a>
+          
+          </div>
+          <div class="axc-more">
+            <a class="axc-xl" href="../../../consommables/warrior/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_potion_41.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Consumables</b><small>The DPS each one adds</small></span></a>
+            <a class="axc-xl" href="../../../trinkets/warrior/"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_misc_stonetablet_11.jpg" alt="" width="32" height="32" loading="lazy"><span><b>Trinkets</b><small>The best ones for each spec</small></span></a>
+          </div>
+        </div>
+      </li>
+    
+    </ul>
+  </div>
+</nav>
+<div class="page">
+
+<nav class="crumbs" aria-label="Breadcrumb"><ol>
+<li><a href="../../../../../en/">World of Warcraft: Forever</a></li><li><a href="../../../../../en/wow-forever/raids/">Raids</a></li><li><a href="../../../../../en/wow-forever/raids/onyxias-lair/">Onyxia&#39;s Lair</a></li><li><span aria-current="page">Strategy</span></li>
+</ol></nav>
+
+
+
+<header class="ox-hero">
+  <div class="ox-top"><p class="ax-mono">Boss guide // 40 players // 49 kills analyzed</p>
+    <h1>How to kill Onyxia in WoW Forever</h1>
+    <p class="ox-lede">Three phases, a single setup, and two breaths that cause the deaths. We replayed 49 kills, from 4 to more than 14 minutes long, to show where everyone should stand and what kills players.</p></div>
+  <div class="ox-table" data-mode="air" role="group" aria-label="Tactical table of Onyxia&#39;s Lair" data-t="{&#34;dec&#34;: &#34;.&#34;, &#34;you&#34;: &#34;YOU&#34;, &#34;start&#34;: {&#34;air&#34;: &#34;Click in the room to place yourself.&#34;, &#34;ground&#34;: &#34;Click in the room to test a spot.&#34;}, &#34;cast&#34;: &#34;Deep Breath in {s} s&#34;, &#34;go&#34;: &#34;Onyxia goes to point {a}. She will aim at point {b}.&#34;, &#34;line&#34;: &#34;From point {a}, she aims at point {b}.&#34;, &#34;ok&#34;: &#34;Dodged, {d} yards from the line. Dodges: {n} of {t}.&#34;, &#34;ko&#34;: &#34;Hit, {d} yards from the line. Dodges: {n} of {t}.&#34;, &#34;okStill&#34;: &#34;Good spot: you are {d} yards from the line.&#34;, &#34;koStill&#34;: &#34;Bad spot: you are {d} yards from the line.&#34;, &#34;zone&#34;: {&#34;front&#34;: &#34;In front of her: Flame Breath hits you.&#34;, &#34;tail&#34;: &#34;Behind her: Tail Sweep knocks you back.&#34;, &#34;side&#34;: &#34;Good spot: you are on her side.&#34;, &#34;far&#34;: &#34;Too far: move closer to her side.&#34;}}" data-vol="../../../../../assets/video/onyxia/onyxia-vol.webp?v=c756655a" data-sol="../../../../../assets/video/onyxia/onyxia-sol.webp?v=c756655a">
+    <div class="ox-stage"><div class="ox-zoom"><img src="../../../../../assets/video/onyxia/salle.webp?v=c756655a" width="2000" height="1400" alt="Onyxia&#39;s Lair seen from above, with her 8 stopping points in the air" fetchpriority="high"><canvas tabindex="0" aria-label="Click in the room to place yourself, then leave the red strip before the cast ends. Click a number to send Onyxia there."></canvas></div></div>
+    <div class="ox-ctl">
+      <p class="ox-say" aria-live="off">Click in the room to place yourself.</p>
+      <div class="ox-btns"><div class="ox-seg"><button type="button" data-mode-set="air" aria-pressed="true">In the air</button><button type="button" data-mode-set="ground" aria-pressed="false">On the ground</button></div>
+        <div class="ox-rolesel" role="group" aria-label="Your role"><button type="button" class="ox-r ox-tank" data-role="tank" aria-pressed="false">Tanks</button><button type="button" class="ox-r ox-melee" data-role="melee" aria-pressed="false">Melee</button><button type="button" class="ox-r ox-ranged" data-role="ranged" aria-pressed="false">Ranged</button><button type="button" class="ox-r ox-heal" data-role="heal" aria-pressed="false">Healers</button></div></div>
+      <div class="ox-advs"><p class="ox-adv" data-k="air-all">Click in the room to place yourself, then leave the red strip before the cast ends. Click a number to send Onyxia there.</p><p class="ox-adv" data-k="air-tank" hidden>Two tanks stop the <a class="art-wh" href="https://www.wowhead.com/forever/npc=267197" rel="noopener nofollow" target="_blank">guards</a> near the entrance. The main tank waits for Onyxia to land.</p><p class="ox-adv" data-k="air-melee" hidden>Onyxia is out of reach: kill the <a class="art-wh" href="https://www.wowhead.com/forever/npc=267197" rel="noopener nofollow" target="_blank">guards</a>, then the <a class="art-wh" href="https://www.wowhead.com/forever/npc=11262" rel="noopener nofollow" target="_blank">whelps</a>, and keep an eye on the <a class="art-wh" href="https://www.wowhead.com/forever/spell=1297517" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_fire.jpg" alt="" width="20" height="20" loading="lazy">Deep Breath</a> line.</p><p class="ox-adv" data-k="air-ranged" hidden>Stay spread out and keep hitting Onyxia. When she casts <a class="art-wh" href="https://www.wowhead.com/forever/spell=1297517" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_fire.jpg" alt="" width="20" height="20" loading="lazy">Deep Breath</a>, step out of the line sideways.</p><p class="ox-adv" data-k="air-heal" hidden>Spread out like the ranged. <a class="art-wh" href="https://www.wowhead.com/forever/spell=18392" rel="noopener nofollow" target="_blank">Fireballs</a> hit throughout the phase.</p><p class="ox-adv" data-k="ground-all" hidden>Click in the room to see if your spot is good. In front is <a class="art-wh" href="https://www.wowhead.com/forever/spell=18435" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_fire.jpg" alt="" width="20" height="20" loading="lazy">Flame Breath</a>, behind is <a class="art-wh" href="https://www.wowhead.com/forever/spell=15847" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_monsterscales_05.jpg" alt="" width="20" height="20" loading="lazy">Tail Sweep</a>.</p><p class="ox-adv" data-k="ground-tank" hidden>Back to the far wall, alone in front of Onyxia. Ask for <a class="art-wh" href="https://www.wowhead.com/forever/spell=6346" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_excorcism.jpg" alt="" width="20" height="20" loading="lazy">Fear Ward</a> before each <a class="art-wh" href="https://www.wowhead.com/forever/spell=22686" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shadow_charm.jpg" alt="" width="20" height="20" loading="lazy">Bellowing Roar</a>.</p><p class="ox-adv" data-k="ground-melee" hidden>On her side, at the middle of her body. Never in front of her head or behind her tail.</p><p class="ox-adv" data-k="ground-ranged" hidden>On the same side as melee, further away from Onyxia.</p><p class="ox-adv" data-k="ground-heal" hidden>On her side, with the tank in range. Have heals ready for the run after <a class="art-wh" href="https://www.wowhead.com/forever/spell=22686" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shadow_charm.jpg" alt="" width="20" height="20" loading="lazy">Bellowing Roar</a>.</p></div>
+      <p class="ox-tnote">Demonstration: Onyxia chains Deep Breaths here. In a real fight she casts far fewer, and the width of the strip is indicative.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="gs-toc rr-toc" aria-label="Contents"><a href="#phase-1">Phase 1</a><a href="#phase-2">Phase 2</a><a href="#gardes">The guards</a><a href="#phase-3">Phase 3</a><a href="#ox-data">What the fights say</a><a href="#ox-faq">FAQ</a><a href="../">Raid loot and access</a><span class="ox-hp" data-u="%" aria-hidden="true">Onyxia<span><i></i></span><b class="nums">100%</b></span></nav>
+
+<section class="ox-start">
+  <div class="ox-rules"><h2>The fight in four rules</h2><ol><li><span><b>The tank stands with their back to the far wall.</b> Onyxia faces the wall, never the raid.</span></li><li><span><b>The raid stays on her sides.</b> In front is <a class="art-wh" href="https://www.wowhead.com/forever/spell=18435" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_fire.jpg" alt="" width="20" height="20" loading="lazy">Flame Breath</a>. Behind is <a class="art-wh" href="https://www.wowhead.com/forever/spell=15847" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_monsterscales_05.jpg" alt="" width="20" height="20" loading="lazy">Tail Sweep</a>.</span></li><li><span><b>In the air phase, leave the line between Onyxia and the opposite point.</b> You have 5 seconds.</span></li><li><span><b>After a fear, go straight back to your side.</b> The next <a class="art-wh" href="https://www.wowhead.com/forever/spell=18435" rel="noopener nofollow" target="_blank">Flame Breath</a> is what kills.</span></li></ol></div>
+  <div class="ox-prep"><h2>Before you go in</h2><ul><li><b><a class="art-wh" href="https://www.wowhead.com/forever/item=16309" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_talisman_11.jpg" alt="" width="20" height="20" loading="lazy">Drakefire Amulet</a>:</b> every player needs it in their bags, not in the bank.</li><li><b>Fire resistance:</b> Blizzard advises stacking it. <a class="art-wh" href="https://www.wowhead.com/forever/spell=18435" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_fire.jpg" alt="" width="20" height="20" loading="lazy">Flame Breath</a> and the <a class="art-wh" href="https://www.wowhead.com/forever/spell=18392" rel="noopener nofollow" target="_blank">fireballs</a> deal fire damage.</li><li><b><a class="art-wh" href="https://www.wowhead.com/forever/spell=6346" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_excorcism.jpg" alt="" width="20" height="20" loading="lazy">Fear Ward</a>:</b> it was on the main tank in 46 of 49 raids. Decide before the pull which Priest handles it, and who backs them up (<a href="#ox-fear">every tool against the fear</a>).</li><li><b>Three assigned tanks:</b> one for Onyxia, two for the <a class="art-wh" href="https://www.wowhead.com/forever/npc=267197" rel="noopener nofollow" target="_blank">guards</a> of the air phase.</li></ul></div>
+</section>
+
+<p class="ox-legend"><span class="ox-r ox-tank">Tanks</span><span class="ox-r ox-melee">Melee</span><span class="ox-r ox-ranged">Ranged</span><span class="ox-r ox-heal">Healers</span><small>The colored rings show each player&#39;s role. The back of the room is at the top, the entrance at the bottom.</small></p>
+
+
+<section class="rr-block ox-phase" id="phase-1">
+  <div class="ox-ph"><div><p class="ax-mono">Phase 1 // 100% to 65%</p><h2 class="rr-h2">On the ground: bring her to the far wall</h2></div>
+    <p class="ox-life" aria-hidden="true"><b class="nums">100<small> → </small>65%</b><span><i style="left: 65%; right: 0%"></i></span></p></div>
+  
+<figure class="ox-clip"><span class="ox-rec">3D reconstruction</span>
+  <div class="ox-v"><video muted loop playsinline preload="none" width="1280" height="720" poster="../../../../../assets/video/onyxia/placement.jpg?v=c756655a" src="../../../../../assets/video/onyxia/placement.mp4?v=c756655a" aria-label="Top view: the tank takes Onyxia to the back of the room, then the raid sets up on her left side"></video>
+  <button type="button" class="ox-play" data-play="Play" data-pause="Pause">Play</button></div>
+  <figcaption>The tank runs past her and settles against the wall. The raid only moves in once Onyxia is in place. Red is <a class="art-wh" href="https://www.wowhead.com/forever/spell=18435" rel="noopener nofollow" target="_blank">Flame Breath</a>, orange is <a class="art-wh" href="https://www.wowhead.com/forever/spell=15847" rel="noopener nofollow" target="_blank">Tail Sweep</a>.</figcaption>
+</figure>
+  <div class="ox-txt">
+    <dl><div><dt>The tank</dt><dd>Runs straight to the far wall and stands against it. They hold Onyxia alone until the end of the fight.</dd></div><div><dt>Melee</dt><dd>Attack from the side, at the middle of her body. Never in front of her head or behind her tail.</dd></div><div><dt>Ranged and healers</dt><dd>Stand on the same side. In most raids that is the left side as you come from the entrance.</dd></div><div><dt>Threat</dt><dd>Give the tank time to build threat: if Onyxia turns to you, she breathes on the whole raid.</dd></div></dl>
+    <p class="ox-fact"><b class="nums">48 / 49</b><span>raids hold Onyxia at the back of the room, facing the wall.</span></p>
+  </div>
+  
+</section>
+
+<section class="rr-block ox-phase" id="phase-2">
+  <div class="ox-ph"><div><p class="ax-mono">Phase 2 // 65% to 40%</p><h2 class="rr-h2">In the air: dodge Deep Breath</h2></div>
+    <p class="ox-life" aria-hidden="true"><b class="nums">65<small> → </small>40%</b><span><i style="left: 40%; right: 35%"></i></span></p></div>
+  
+<figure class="ox-clip"><span class="ox-rec">3D reconstruction</span>
+  <div class="ox-v"><video muted loop playsinline preload="none" width="1280" height="720" poster="../../../../../assets/video/onyxia/souffle_profond.jpg?v=c756655a" src="../../../../../assets/video/onyxia/souffle_profond.mp4?v=c756655a" aria-label="Top view: Onyxia hovers at point 2, casts, then crosses the room in flames to point 6"></video>
+  <button type="button" class="ox-play" data-play="Play" data-pause="Pause">Play</button></div>
+  <figcaption>Onyxia always stops at one of these 8 points. Here she leaves point 2 and flies to point 6.</figcaption>
+</figure>
+  <div class="ox-txt">
+    <dl><div><dt>Spot where she stops</dt><dd>She nearly always starts at point 1, at the back. Three times out of four, she then moves to the next point.</dd></div><div><dt>Watch the cast</dt><dd><a class="art-wh" href="https://www.wowhead.com/forever/spell=1297517" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_fire.jpg" alt="" width="20" height="20" loading="lazy">Deep Breath</a> takes 5 seconds to cast. She then crosses the room in a straight line to the opposite point.</dd></div><div><dt>Step out sideways</dt><dd>Do not back up along the line. Within 9 yards of it, 59% of players get hit; beyond 30 yards, 4%.</dd></div><div><dt>Stay spread out</dt><dd><a class="art-wh" href="https://www.wowhead.com/forever/spell=18392" rel="noopener nofollow" target="_blank">Fireballs</a> kill a lot in this phase too: 75 deaths in our 49 fights.</dd></div></dl>
+    <p class="ox-fact"><b class="nums">28 / 28</b><span><a class="art-wh" href="https://www.wowhead.com/forever/spell=1297517" rel="noopener nofollow" target="_blank">Deep Breaths</a> go to the opposite point, after a 5-second cast.</span></p>
+  </div>
+  
+</section>
+
+<section class="rr-block ox-phase" id="gardes">
+  <div class="ox-ph"><div><p class="ax-mono">Phase 2 // the guards</p><h2 class="rr-h2">Tank both guards near the entrance</h2></div>
+    <p class="ox-life" aria-hidden="true"><b class="nums">65<small> → </small>40%</b><span><i style="left: 40%; right: 35%"></i></span></p></div>
+  
+<figure class="ox-clip"><span class="ox-rec">3D reconstruction</span>
+  <div class="ox-v"><video muted loop playsinline preload="none" width="1280" height="720" poster="../../../../../assets/video/onyxia/gardes.jpg?v=c756655a" src="../../../../../assets/video/onyxia/gardes.mp4?v=c756655a" aria-label="Top view: two dragonkin guards come in, two tanks stop them near the entrance and melee join"></video>
+  <button type="button" class="ox-play" data-play="Play" data-pause="Pause">Play</button></div>
+  <figcaption>The guards come from the entrance. Melee deal with them while ranged stay on Onyxia.</figcaption>
+</figure>
+  <div class="ox-txt">
+    <dl><div><dt>When</dt><dd>The first <a class="art-wh" href="https://www.wowhead.com/forever/npc=267197" rel="noopener nofollow" target="_blank">guards</a> arrive about 35 seconds after take-off.</dd></div><div><dt>The tanks</dt><dd>Each takes one and stops it near the entrance, away from ranged and healers.</dd></div><div><dt>Melee</dt><dd>Onyxia is out of reach: kill the <a class="art-wh" href="https://www.wowhead.com/forever/npc=267197" rel="noopener nofollow" target="_blank">guards</a>, then help with the <a class="art-wh" href="https://www.wowhead.com/forever/npc=11262" rel="noopener nofollow" target="_blank">whelps</a>.</dd></div><div><dt>Ranged</dt><dd>Stay on Onyxia. The shorter the phase, the fewer <a class="art-wh" href="https://www.wowhead.com/forever/spell=1297517" rel="noopener nofollow" target="_blank">Deep Breaths</a> and <a class="art-wh" href="https://www.wowhead.com/forever/npc=11262" rel="noopener nofollow" target="_blank">whelps</a> you face.</dd></div></dl>
+    <p class="ox-fact"><b class="nums">47 / 49</b><span>raids tank the guards in the half of the room near the entrance.</span></p>
+  </div>
+  
+</section>
+
+<section class="rr-block ox-phase is-vs" id="phase-3">
+  <div class="ox-ph"><div><p class="ax-mono">Phase 3 // 40% to 0%</p><h2 class="rr-h2">On the ground: survive the fear, then the breath</h2></div>
+    <p class="ox-life" aria-hidden="true"><b class="nums">40<small> → </small>0%</b><span><i style="left: 0%; right: 60%"></i></span></p></div>
+  <div class="ox-vs"><div class="is-bad"><h3>Wrong</h3>
+<figure class="ox-clip"><span class="ox-rec">3D reconstruction</span>
+  <div class="ox-v"><video muted loop playsinline preload="none" width="1280" height="720" poster="../../../../../assets/video/onyxia/peur_ratee.jpg?v=c756655a" src="../../../../../assets/video/onyxia/peur_ratee.mp4?v=c756655a" aria-label="Feared players end up in front of Onyxia and die in the breath"></video>
+  <button type="button" class="ox-play" data-play="Play" data-pause="Pause">Play</button></div>
+  <figcaption>The fear pushed players in front of Onyxia. <a class="art-wh" href="https://www.wowhead.com/forever/spell=18435" rel="noopener nofollow" target="_blank">Flame Breath</a> kills them.</figcaption>
+</figure></div><div class="is-good"><h3>Right</h3>
+<figure class="ox-clip"><span class="ox-rec">3D reconstruction</span>
+  <div class="ox-v"><video muted loop playsinline preload="none" width="1280" height="720" poster="../../../../../assets/video/onyxia/peur_reussie.jpg?v=c756655a" src="../../../../../assets/video/onyxia/peur_reussie.mp4?v=c756655a" aria-label="The warded tank holds still, the raid returns to her side before the breath"></video>
+  <button type="button" class="ox-play" data-play="Play" data-pause="Pause">Play</button></div>
+  <figcaption>The tank is warded and does not move. The raid is back on her side before <a class="art-wh" href="https://www.wowhead.com/forever/spell=18435" rel="noopener nofollow" target="_blank">Flame Breath</a>.</figcaption>
+</figure></div></div>
+  <div class="ox-txt">
+    <dl><div><dt>Same setup</dt><dd>The tank brings her back to the far wall and everyone returns to their side.</dd></div><div><dt>The fear</dt><dd><a class="art-wh" href="https://www.wowhead.com/forever/spell=22686" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shadow_charm.jpg" alt="" width="20" height="20" loading="lazy">Bellowing Roar</a> sends the raid running. <a class="art-wh" href="https://www.wowhead.com/forever/spell=1297431" rel="noopener nofollow" target="_blank">Lava eruptions</a> always follow within two seconds.</dd></div><div><dt>As soon as you regain control</dt><dd>Look at where her head is, then go back to your side before you cast again.</dd></div><div><dt>Priests and healers</dt><dd>Put <a class="art-wh" href="https://www.wowhead.com/forever/spell=6346" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_excorcism.jpg" alt="" width="20" height="20" loading="lazy">Fear Ward</a> back on the tank before the next fear, and heal the raid while it runs.</dd></div></dl>
+    <p class="ox-fact"><b class="nums">73 / 115</b><span><a class="art-wh" href="https://www.wowhead.com/forever/spell=18435" rel="noopener nofollow" target="_blank">Flame Breath</a> deaths happen less than 6 seconds after a fear.</span></p>
+  </div>
+  <div class="ox-fear" id="ox-fear"><h3>Every tool against the fear</h3><p><a class="art-wh" href="https://www.wowhead.com/forever/spell=22686" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shadow_charm.jpg" alt="" width="20" height="20" loading="lazy">Bellowing Roar</a> has a 1.5-second cast and usually comes back every 15 to 37 seconds. Without help, the fear lasts 4 seconds. Assign these tools before the pull: the tank first, then whoever is most at risk.</p>
+    <table class="ox-ft"><caption><b>Prevent the fear</b> Use before the roar.</caption><thead><tr><th scope="col">Tool</th><th scope="col">Who</th><th scope="col">What it does</th><th scope="col">In our 49 fights</th></tr></thead>
+      <tbody><tr><th scope="row"><a class="art-wh" href="https://www.wowhead.com/forever/spell=6346" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_excorcism.jpg" alt="" width="20" height="20" loading="lazy">Fear Ward</a></th><td>Priest</td><td>Blocks the next fear on an ally. Lasts 3 minutes, 3-minute cooldown: you need several Priests to chain it.</td><td class="ox-m">0 warded players hit out of 167</td></tr><tr><th scope="row"><a class="art-wh" href="https://www.wowhead.com/forever/spell=18499" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_ancestralguardian.jpg" alt="" width="20" height="20" loading="lazy">Berserker Rage</a></th><td>Warrior, Berserker Stance</td><td>Immune for 10 seconds, 30-second cooldown: too long to cover every roar, so Warriors should take turns.</td><td class="ox-m">0 hit out of 149</td></tr><tr><th scope="row"><a class="art-wh" href="https://www.wowhead.com/forever/spell=12328" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shadow_deathpact.jpg" alt="" width="20" height="20" loading="lazy">Death Wish</a></th><td>Warrior, talent</td><td>Immune for 30 seconds, but you take 5% more damage.</td><td class="ox-m">0 hit out of 59</td></tr><tr><th scope="row"><a class="art-wh" href="https://www.wowhead.com/forever/spell=1719" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_criticalstrike.jpg" alt="" width="20" height="20" loading="lazy">Recklessness</a></th><td>Warrior, Berserker Stance</td><td>Immune for 15 seconds, but you take 20% more damage. 30-minute cooldown.</td><td class="ox-m">0 hit out of 62</td></tr><tr><th scope="row"><a class="art-wh" href="https://www.wowhead.com/forever/spell=1020" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_divineintervention.jpg" alt="" width="20" height="20" loading="lazy">Divine Shield</a></th><td>Paladin</td><td>Protects from all damage and spells for 12 seconds, but halves your damage.</td><td class="ox-m">1 hit out of 7</td></tr></tbody></table><table class="ox-ft"><caption><b>Shorten the fear</b> Place before, or use while you run.</caption><thead><tr><th scope="col">Tool</th><th scope="col">Who</th><th scope="col">What it does</th><th scope="col">In our 49 fights</th></tr></thead>
+      <tbody><tr><th scope="row"><a class="art-wh" href="https://www.wowhead.com/forever/spell=8143" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_tremortotem.jpg" alt="" width="20" height="20" loading="lazy">Tremor Totem</a></th><td>Shaman, for their party</td><td>Removes fear from party members within 30 yards. Lasts 5 minutes: drop it as soon as phase 3 starts.</td><td class="ox-m">2.1 s fear for the Shaman who placed it<i style="width: 52.5%"></i></td></tr><tr><th scope="row"><a class="art-wh" href="https://www.wowhead.com/forever/spell=7744" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shadow_raisedead.jpg" alt="" width="20" height="20" loading="lazy">Will of the Forsaken</a></th><td>Undead</td><td>Removes the fear at once. 2-minute cooldown.</td><td class="ox-m">1.2 s fear over 333 uses<i style="width: 30.0%"></i></td></tr><tr><th scope="row"><a class="art-wh" href="https://www.wowhead.com/forever/spell=438273" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_dispelmagic.jpg" alt="" width="20" height="20" loading="lazy">PvP Trinket</a></th><td>Anyone wearing the trinket</td><td>Removes any loss of control. 5-minute cooldown.</td><td class="ox-m">1.5 s fear, over only 4 uses<i style="width: 37.5%"></i></td></tr></tbody></table>
+    <p>Durations are medians; a full bar is 4 seconds, the length without help. No dispel of this fear shows up in our fights, so do not rely on one. A Warrior tank keeps <a class="art-wh" href="https://www.wowhead.com/forever/spell=18499" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_ancestralguardian.jpg" alt="" width="20" height="20" loading="lazy">Berserker Rage</a> as a backup when <a class="art-wh" href="https://www.wowhead.com/forever/spell=6346" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_excorcism.jpg" alt="" width="20" height="20" loading="lazy">Fear Ward</a> is not ready.</p></div>
+</section>
+
+
+<section class="rr-block" id="ox-data">
+  <h2 class="rr-h2">What the fights say</h2>
+  <div class="ox-data">
+    <div><h3>Deaths per Flame Breath</h3><p>A <a class="art-wh" href="https://www.wowhead.com/forever/spell=18435" rel="noopener nofollow" target="_blank">Flame Breath</a> that follows a fear kills about 12 times more than the other breaths of the last phase.</p>
+      <ul class="ox-bars"><li><span>Phase 1</span><i style="width: 3.7%"></i><b class="nums">0.05</b><small>13 deaths for 238 breaths</small></li><li><span>Phase 3, away from a fear</span><i style="width: 8.5%"></i><b class="nums">0.13</b><small>29 deaths for 228 breaths</small></li><li><span>Phase 3, right after a fear</span><i style="width: 100.0%" class="is-hot"></i><b class="nums">1.49</b><small>73 deaths for 49 breaths</small></li></ul></div>
+    <div><h3>Fast raids and slow raids</h3><p>The setup is the same. The air phase is what gets longer, and deaths grow with it.</p>
+      <table class="pf-table ox-pace"><thead><tr><th>Median value</th><th>10 fastest</th><th>20 slow</th></tr></thead><tbody><tr><td data-first>Fight length</td><td class="nums">242 s</td><td class="nums">540 s</td></tr><tr><td data-first>Air phase</td><td class="nums">106 s</td><td class="nums">237 s</td></tr><tr><td data-first>Time to kill a guard</td><td class="nums">48 s</td><td class="nums">84 s</td></tr><tr><td data-first>Whelps killed</td><td class="nums">30</td><td class="nums">69</td></tr><tr><td data-first>Deaths in the raid</td><td class="nums">5.5</td><td class="nums">11</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="rr-block" id="ox-faq"><h2 class="rr-h2">Frequently asked questions</h2>
+  <div class="rr-faq"><details class="gs-more" open><summary>Where do you tank Onyxia in WoW Forever?</summary><p class="gs-lede">Against the far wall, with the tank&#39;s back to it. Onyxia then faces the wall and her <a class="art-wh" href="https://www.wowhead.com/forever/spell=18435" rel="noopener nofollow" target="_blank">Flame Breath</a> only hits the tank. 48 of the 49 raids we analyzed do this.</p></details><details class="gs-more"><summary>How do you dodge Onyxia&#39;s Deep Breath?</summary><p class="gs-lede">Spot the point where she stops in the air. She casts <a class="art-wh" href="https://www.wowhead.com/forever/spell=1297517" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_fire.jpg" alt="" width="20" height="20" loading="lazy">Deep Breath</a> for 5 seconds, then crosses the room to the opposite point: leave that line sideways.</p></details><details class="gs-more"><summary>Does Onyxia always cast Deep Breath?</summary><p class="gs-lede">No. We saw at least one in 21 of 49 fights. Raids with a short air phase see far fewer: 1 raid in 10 among the fastest, 14 in 20 among the slow ones.</p></details><details class="gs-more"><summary>How do you counter Onyxia&#39;s fear?</summary><p class="gs-lede">Keep <a class="art-wh" href="https://www.wowhead.com/forever/spell=6346" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_excorcism.jpg" alt="" width="20" height="20" loading="lazy">Fear Ward</a> on the main tank. Warriors use <a class="art-wh" href="https://www.wowhead.com/forever/spell=18499" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_ancestralguardian.jpg" alt="" width="20" height="20" loading="lazy">Berserker Rage</a>, Shamans drop <a class="art-wh" href="https://www.wowhead.com/forever/spell=8143" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_tremortotem.jpg" alt="" width="20" height="20" loading="lazy">Tremor Totem</a> and Undead players use <a class="art-wh" href="https://www.wowhead.com/forever/spell=7744" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shadow_raisedead.jpg" alt="" width="20" height="20" loading="lazy">Will of the Forsaken</a>.</p></details><details class="gs-more"><summary>When does Onyxia take off?</summary><p class="gs-lede">At 65% health. She lands again at 40%.</p></details></div></section>
+
+<section class="rr-block" id="ox-method"><h2 class="rr-h2">Where this data comes from</h2>
+  <ul class="gd-list"><li>49 kills read through the official Warcraft Logs API on December 28, 2026: the 10 fastest, 19 spread over the top 1,000 and 20 slow ones (over 400 seconds).</li><li>These are kills only. They show what kills players, not what wipes a whole raid.</li><li>Warcraft Logs only gives a player&#39;s position when they act, so distances are approximate.</li><li>The clips are 3D reconstructions using the game&#39;s room and models. Starting positions come from a real fight; movement between two positions is simplified, and the width of the fire strip is indicative.</li>
+    <li><a href="https://www.warcraftlogs.com/" rel="noopener nofollow" target="_blank">Fight data: Warcraft Logs</a></li><li>World of Warcraft is a trademark of Blizzard Entertainment. BrokenMeta is not affiliated with Blizzard.</li></ul></section>
+<script src="../../../../../assets/js/bm-onyxia.js?v=097d666273" defer></script>
+<script src="../../../../../assets/js/bm-clips.js?v=4820c99bf2" defer></script>
+
+<section class="gs-tile wrel"><div class="gs-th"><h2 class="gs-h2">Go further</h2></div>
+<div class="gh-chips">
+
+<a class="gh-chip" href="../../../tier-list/">Level 60 tier list</a>
+
+
+<a class="gh-chip" href="../../../races/">Which race to pick</a>
+
+
+</div>
+</section>
+
+
+</div>
+<footer>
+  <div class="footer-top">
+    <nav class="footer-nav">
+      <a href="../../../">WoW: Forever</a>
+      <a href="../../../../league/">League of Legends</a>
+      <a href="../../../../tft/">Comp List</a>
+      <a href="../../../../champions/">Champion List</a>
+      <a href="../../../../glossaire/">Glossary</a>
+      <a href="../../../../patch-notes/">Patch Notes</a>
+
+
+      <a href="../../../../team-builder/">Team Builder</a>
+      <a href="../../../../discord/">Discord Alerts</a>
+      <a href="../../../../methodologie/">Methodology</a>
+      <a href="../../../../confidentialite/">Privacy</a>
+      <a href="../../../../cgu/">Terms</a>
+      <a href="../../../../a-propos/">About</a>
+      <a href="../../../../contact/">Contact</a>
+      <a href="../../../../mentions-legales/">Legal notice</a>
+      <a href="../../../../confidentialite/#cookies" data-bm-consent>Manage cookies</a>
+      <a href="../../../../../sitemap.xml">sitemap</a>
+    </nav>
+    <span class="footer-generated">Generated on 2026-12-07 · Set TFTSet19</span>
+  </div>
+  <p class="footer-disclaimer"></p>
+</footer>
+<div id="tooltip" data-visible="false"></div>
+
+<script src="../../../../../assets/js/bm-bnet.js?v=087b02143f" defer></script>
+
+<script src="../../../../../assets/js/bm-arcane.js?v=14b02df57d" defer></script>
+<script src="../../../../../assets/js/bm-tft.js?v=ce89648e8e" defer></script>
+<script>
+/* Menus déroulants (<details class="nav-dropdown">) : un seul ouvert à la fois, fermeture au clic ailleurs et à Échap. */
+(function () {
+  var menus = document.querySelectorAll('.nav-dropdown');
+  if (!menus.length) return;
+  function closeAll(except) { menus.forEach(function (m) { if (m !== except) m.removeAttribute('open'); }); }
+  menus.forEach(function (m) {
+    m.addEventListener('toggle', function () { if (m.open) closeAll(m); });
+  });
+  document.addEventListener('click', function (e) {
+    var inside = e.target.closest && e.target.closest('.nav-dropdown');
+    closeAll(inside);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var open = document.querySelector('.nav-dropdown[open] summary');
+      closeAll(null);
+      if (open) open.focus();
+    }
+  });
+})();
+</script>
+<script>window.BM_ROOT = "../../../../../";</script>
+<script src="../../../../../assets/js/copy-comp.js?v=724718fc54" defer></script>
+<script src="../../../../../assets/js/champ-icons.js?v=724718fc54" defer></script>
+<script src="../../../../../assets/js/site-search.js?v=724718fc54" defer></script>
+<script src="../../../../../assets/js/favorites.js?v=724718fc54" defer></script>
+<script src="../../../../../assets/js/consent.js?v=bd19999519" defer></script>
+
+<script>
+  // sw.js sits at the site root (see build_site.py) regardless of the
+  // current page's own depth, so it's registered with an absolute path
+  // rather than the relative "root" prefix every other asset link uses.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+</script>
+</body>
+</html>
