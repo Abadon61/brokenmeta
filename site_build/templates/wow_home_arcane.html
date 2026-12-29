@@ -37,6 +37,9 @@
   {% endif %}
 </section>
 
+{# full-page background, official WoW: Forever art (Blizzard, painted by Alex Horley); after the hero so the .crumbs:has(+ .ax-hero) rule still matches #}
+<picture class="ox-fond is-home" aria-hidden="true"><source media="(max-width: 720px)" srcset="{{ root }}assets/video/home/fond-m.webp?v={{ home_fond_v }}"><img src="{{ root }}assets/video/home/fond.webp?v={{ home_fond_v }}" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+
 {% if wow_featured %}
 <section class="ax-block" aria-labelledby="hn-h">
   <div class="ax-head"><h2 class="ax-h2" id="hn-h">{{ 'À la une' if fr else 'Featured' }}</h2><a class="ax-more" href="{{ root }}wow-forever/actualites/">{{ 'Toutes les actualités' if fr else 'All news' }} →</a></div>

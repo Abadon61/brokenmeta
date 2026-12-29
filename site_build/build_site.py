@@ -7559,7 +7559,7 @@ def main() -> None:
     env.globals["wow_launched"] = wow_content.launched()
     # (profession pages: the level-30 asterisks and their notes only describe the beta's cap, wow_launched drops them)      # after the launch the menu group is just "Forever" (BM_FORCE_LAUNCHED=1 previews it)
     # "Theorycraft" menu (2026-09-26, user request): talent calculator, Builder Craft (the Item builder until 2026-12-18), simulate my character.
-    env.globals["wow_theorycraft_group"] = ["mon-personnage", "talents", "optimisation", "simulateur-dps"]
+    env.globals["wow_theorycraft_group"] = ["tier-list", "mon-personnage", "talents", "optimisation", "simulateur-dps"]
     env.globals["trait_label"] = trait_label
     env.globals["gameplan_tab_label"] = gameplan_tab_label
     env.globals["short_date"] = short_date
@@ -8520,6 +8520,7 @@ def main() -> None:
                     description=("Guides WoW: Forever par classe, calculateur de talents, butin des donjons et simulateur DPS, plus tier list TFT et guides LoL. Données réelles."
                                  if lang == "fr" else
                                  "WoW: Forever class guides, talent calculator, dungeon loot and DPS simulator, plus a TFT tier list and LoL guides. Real data."))
+                _wow_kw["home_fond_v"] = hashlib.sha256((ROOT / "video" / "home" / "fond.webp").read_bytes()).hexdigest()[:8]
                 assert len(_home_page["title"]) <= 60 and len(_home_page["description"]) <= 155
                 # The home no longer shows the long "everything before launch" text nor its FAQ (2026-10-10, user): no FAQPage
                 # markup either, structured data must match what the page displays. Its H1 is the ranking title (wow_page.html).
