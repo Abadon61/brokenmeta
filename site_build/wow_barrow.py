@@ -2,6 +2,7 @@
 
 Figures: data/wow_raids/barrow_strats.json, medians of 12 kills per boss read through the official Warcraft Logs API on 2026-12-28
 (4 fastest, 8 spread over the ranking). No player data in it. Spell texts: Wowhead (Forever), same day. Same markup as wow_hyjal.py.
+Deaths: a log death without a killing spell is not one (hunters' Feign Death; a priest's Spirit of Redemption ending 15 s after the real death). Recounted 2026-12-29.
 """
 import json
 from pathlib import Path
@@ -80,8 +81,8 @@ BOSSES = [
   "mechs": [
    (1298801, 1298801, "Il pose deux totems à environ 8 m de lui, tirés parmi quatre : feu, terre, vent, eau. Dans nos victoires, ceux de feu et de terre tombent les premiers, en 10 secondes environ.",
     "He places two totems about 8 yards away, out of four kinds: fire, earth, wind, water. In our kills fire and earth die first, in about 10 seconds."),
-   (1298920, ("totem de feu", "fire totem"), "Le totem frappe *tout le raid* pour environ 550 points de dégâts, encore et encore. Le premier à détruire : deux des quatre morts de nos combats viennent de lui.",
-    "The totem hits *the whole raid* for about 550 damage, again and again. Break it first: two of the four deaths in our fights come from it."),
+   (1298920, ("totem de feu", "fire totem"), "Le totem frappe *tout le raid* pour environ 550 points de dégâts, encore et encore. C'est le premier à détruire.",
+    "The totem hits *the whole raid* for about 550 damage, again and again. Break this one first."),
    (1299020, ("totem de terre", "earth totem"), "Quatre élémentaires sortent d'un coup, puis un de plus toutes les 5 secondes. Casse le totem, puis finis les élémentaires avec tes dégâts de zone.",
     "Four rumblers come out at once, then one more every 5 seconds. Break the totem, then finish the rumblers with area damage."),
    (1301177, ("totem d'eau", "water totem"), "Un joueur est enfermé dans une bulle et perd environ 500 points de vie toutes les 1,5 seconde. *Casse la bulle* : elle tient 4 secondes en général.",
@@ -114,8 +115,8 @@ BOSSES = [
   "plan": ("Les deux amants partagent la même barre de vie. *Tenez-les loin l'un de l'autre*, un tank chacun : trop proches, ils frappent 50 % plus vite jusqu'à la fin.",
            "The two lovers share one health bar. *Keep them far apart*, with one tank each: too close, they attack 50% faster until the end."),
   "mechs": [
-   (1309016, ("s'ils sont côte à côte", "if they stand side by side"), "Ravus et Darlissa s'enragent d'amour dès qu'ils se touchent. Sept raids sur douze l'acceptent pour frapper les deux à la fois : plus rapide, mais *14 morts en 7 victoires, contre 1 en 5* pour les raids qui les séparent.",
-    "Ravus and Darlissa go love crazed as soon as they touch. Seven raids out of twelve accept it to hit both at once: faster, but *14 deaths in 7 kills, against 1 in 5* for the raids that keep them apart."),
+   (1309016, ("s'ils sont côte à côte", "if they stand side by side"), "Ravus et Darlissa s'enragent d'amour dès qu'ils se touchent. Sept raids sur douze l'acceptent pour frapper les deux à la fois : plus rapide, mais *12 morts en 7 victoires, contre aucune en 5* pour les raids qui les séparent.",
+    "Ravus and Darlissa go love crazed as soon as they touch. Seven raids out of twelve accept it to hit both at once: faster, but *12 deaths in 7 kills, against none in 5* for the raids that keep them apart."),
    (1292376, 1292376, "Deux joueurs sont attirés malgré eux, l'un vers Ravus, l'autre vers Darlissa, pendant 9 secondes environ. Tu marches sans pouvoir choisir ta direction : *reste loin des flaques avant qu'il arrive*, et les soigneurs te suivent.",
     "Two players are drawn against their will, one towards Ravus, one towards Darlissa, for about 9 seconds. You walk without choosing where: *stay away from pools before it comes*, and healers watch you."),
    (1292397, 1292397, "Deux joueurs explosent au bout de 6 secondes : environ 1 800 points de dégâts à *15 m*. Cours au bord de la salle. La flaque laissée derrière toi inflige environ 650 points de dégâts par seconde.",
@@ -124,7 +125,7 @@ BOSSES = [
     "About 950 damage within 30 yards of each of them. It is the biggest source of damage in the fight. Beyond 30 yards, a ranged player takes none."),
    (1292465, 1292465, "Environ 2 500 points de dégâts sur le tank, après 2 secondes d'incantation. Avec un seul tank pour les deux, les coups s'additionnent.",
     "About 2,500 damage on the tank after a 2-second cast. With one tank on both, the hits add up.")],
-  "fact": ("1 / 14", "mort quand ils sont séparés (5 victoires), quand ils sont ensemble (7 victoires).", "deaths with the lovers apart (5 kills), and with the lovers together (7 kills)."),
+  "fact": ("0 / 12", "morts quand ils sont séparés (5 victoires), quand ils sont ensemble (7 victoires).", "deaths with the lovers apart (5 kills), and with the lovers together (7 kills)."),
   "tip": ("Séparés, les raids les gardent à une distance de 35 à 60 m, et le combat dure environ 2 min 14 au lieu de 1 min 26.", "Raids that split them keep 35 to 60 yards between them, and the fight lasts about 2 min 14 instead of 1 min 26.")},
 
  {"id": "dellynar", "name": "Del'lynar Songwood", "shot": "1313503.jpg", "lay": "move",
@@ -164,7 +165,7 @@ BOSSES = [
     "Sonya loses no more health while the avatar stands: *everyone on the avatar*. Spirits arrive every 10 seconds and shoot the closest player, about 420 damage each time."),
    (1292832, ("à la mort de l'avatar", "when the avatar dies"), "Sonya est étourdie 10 secondes et subit 15 % de dégâts en plus. C'est le moment de tout lancer pour finir le combat.",
     "Sonya is stunned for 10 seconds and takes 15% more damage. Use everything you have to end the fight.")],
-  "fact": ("46 s", "pour tuer l'avatar en médiane. Trois des onze morts viennent des tirs de ses esprits.", "median time to kill the avatar. Three of the eleven deaths come from the shots of its spirits."),
+  "fact": ("46 s", "pour tuer l'avatar en médiane. Deux des huit morts viennent des tirs de ses esprits.", "median time to kill the avatar. Two of the eight deaths come from the shots of its spirits."),
   "tip": ("Garde ton plus gros temps de recharge pour l'avatar plutôt que pour le début : c'est la seule vraie course du combat.", "Keep your biggest cooldown for the avatar rather than the opener: it is the only real race in the fight.")},
 
  {"id": "umbrinoth", "name": "Umbrinoth", "shot": "1313319.png", "lay": "mixed",
@@ -185,9 +186,9 @@ BOSSES = [
     "One enraged felguard at 60%, then four felhunters at 40%. The tank picks them up, and the raid kills them *before* going back to the boss."),
    (1301741, ("à 20 % de sa vie", "at 20% health"), "Diablotins, gangregarde et chasseurs corrompus reviennent tous à la fois, et le boss attaque 15 % plus vite. À 15 %, {1295983} étourdit le raid 2 secondes. *Garde tes techniques d'attaque et ta potion pour cette fin.*",
     "Imps, felguard and felhunters all return at once, and the boss attacks 15% faster. At 15%, {1295983} stuns the raid for 2 seconds. *Keep damage cooldowns and potions for this ending.*"),
-   (1289125, ("vers 8:30", "at about 8:30"), "Passé ce délai, il frappe deux fois et demie plus vite. Deux de nos raids sont allés jusque-là : ils ont gagné une dizaine de secondes plus tard, avec 24 morts à eux deux.",
-    "Past that point he attacks two and a half times as fast. Two of our raids got that far: they won about ten seconds later, with 24 deaths between them.")],
-  "fact": ("34", "morts en 12 victoires, dont 24 dans les deux combats les plus lents.", "deaths in 12 kills, 24 of them in the two slowest fights."),
+   (1289125, ("vers 8:30", "at about 8:30"), "Passé ce délai, il frappe deux fois et demie plus vite. Deux de nos raids sont allés jusque-là : ils ont gagné une dizaine de secondes plus tard, avec 19 morts à eux deux.",
+    "Past that point he attacks two and a half times as fast. Two of our raids got that far: they won about ten seconds later, with 19 deaths between them.")],
+  "fact": ("26", "morts en 12 victoires, dont 19 dans les deux combats les plus lents.", "deaths in 12 kills, 19 of them in the two slowest fights."),
   "tip": ("À sa mort, {1308537} explose à 15 m autour de lui. Recule dès qu'il tombe.", "When he dies, {1308537} explodes within 15 yards of him. Step back as he falls.")},
 ]
 
@@ -202,7 +203,7 @@ TX = {
  "faq": [
   ("Dans quel ordre faire les boss de Barrow Deeps ?", "Cinq boss sont accessibles tout de suite : Chillhowl, Khalith, Amethrax, Elder Tangleclaw et Well of Sorrow. Chacun donne un fragment de la broche qui ouvre la porte du fond. Derrière attendent Ravus et Darlissa, Del'lynar Songwood, Sonya Darkhallow, puis Umbrinoth."),
   ("Quel est le boss le plus dur de Barrow Deeps ?", "Umbrinoth, le dernier : {kd} morts par victoire dans nos combats, et environ 8 minutes à tenir."),
-  ("Quel est le boss le plus facile ?", "Khalith the Dreadspinner et Del'lynar Songwood n'ont fait qu'une mort chacun en 12 victoires. Chillhowl est le plus rapide, environ 1 min 26."),
+  ("Quel est le boss le plus facile ?", "Khalith the Dreadspinner n'a tué personne en 12 victoires. Amethrax, Elder Tangleclaw et Del'lynar Songwood n'ont fait qu'une mort chacun. Chillhowl est le plus rapide, environ 1 min 26."),
   ("Combien de tanks faut-il ?", "Un seul tank suffit dans la plupart de nos victoires. Un second est utile contre Ravus et Darlissa, pour les tenir séparés, et confortable contre Del'lynar et Sonya."),
   ("Quelles dissipations prévoir ?", "Un druide, un paladin ou un chaman pour le poison de Khalith. Contre Umbrinoth, un druide ou un mage pour la malédiction, et un prêtre ou un paladin pour la magie. Un druide et un paladin couvrent donc tout le raid.")],
 },
@@ -216,7 +217,7 @@ TX = {
  "faq": [
   ("What is the boss order in Barrow Deeps?", "Five bosses are open right away: Chillhowl, Khalith, Amethrax, Elder Tangleclaw and Well of Sorrow. Each gives a fragment of the brooch that opens the door at the back. Behind it wait Ravus and Darlissa, Del'lynar Songwood, Sonya Darkhallow, then Umbrinoth."),
   ("What is the hardest boss in Barrow Deeps?", "Umbrinoth, the last one: {kd} deaths per kill in our fights, and about 8 minutes to survive."),
-  ("What is the easiest boss?", "Khalith the Dreadspinner and Del'lynar Songwood only caused one death each in 12 kills. Chillhowl is the fastest, about 1 min 26."),
+  ("What is the easiest boss?", "Khalith the Dreadspinner killed nobody in 12 kills. Amethrax, Elder Tangleclaw and Del'lynar Songwood only caused one death each. Chillhowl is the fastest, about 1 min 26."),
   ("How many tanks do you need?", "One tank is enough in most of our kills. A second one helps against Ravus and Darlissa, to keep them apart, and makes Del'lynar and Sonya more comfortable."),
   ("Which dispels should you bring?", "A druid, paladin or shaman for Khalith's poison. Against Umbrinoth, a druid or mage for the curse, and a priest or paladin for the magic. One druid and one paladin therefore cover the whole raid.")],
 },

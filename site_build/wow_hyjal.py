@@ -4,6 +4,7 @@ Figures: data/wow_raids/hyjal_strats.json, medians of 12 kills per boss read thr
 (4 fastest, 8 spread over the ranking). No player data in it. Spell texts: Wowhead (Forever), same day.
 Markup in texts: *bold*, {1250494} = spell name with the Wowhead tooltip, {1250494~text} = same link with our own words.
 A mechanic: (spell id, spell id whose casts are shown, or None, or a (FR, EN) label, FR, EN). Its animated diagram is in wow_hyjal_scenes.py.
+Deaths: a log death without a killing spell is not one (hunters' Feign Death; a priest's Spirit of Redemption ending 15 s after the real death). Recounted 2026-12-29.
 """
 import json
 import re
@@ -83,13 +84,13 @@ BOSSES = [
     "A curse on several players. Druids and mages remove it *immediately*."),
    (1269404, 1269404, "Un trait qui éclabousse autour du tank et double les dégâts du suivant pendant 15 secondes. Le tank reste seul devant elle.",
     "A bolt that splashes around the tank and doubles the next one for 15 seconds. The tank stands alone in front of her.")],
-  "fact": ("22 / 38", "morts causées par les âmes arrivées jusqu'à elle.", "deaths caused by souls that reached her."),
+  "fact": ("22 / 37", "morts causées par les âmes arrivées jusqu'à elle.", "deaths caused by souls that reached her."),
   "tip": ("Reste à distance de la mêlée si tu n'as rien à y faire : son {1294620~aura de peur} a effrayé presque uniquement des joueurs au corps à corps.",
           "Stay out of melee range if you have no business there: her {1294620~aura of fear} caught almost only melee players.")},
 
  {"id": "decay", "name": "Ancient of Decay", "shot": "1312463.jpg", "lay": "mixed",
-  "plan": ("Le plus simple des treize : *une seule mort en 12 victoires*. Boss tourné vers l'extérieur, raid derrière, et on sort des champignons quand ils poussent, vers 0:27 puis 1:19.",
-           "The easiest of the thirteen: *one death in 12 kills*. Boss facing outwards, raid behind, and step out of the mushrooms when they grow, around 0:27 and 1:19."),
+  "plan": ("Le plus simple des treize : *aucune mort en 12 victoires*. Boss tourné vers l'extérieur, raid derrière, et on sort des champignons quand ils poussent, vers 0:27 puis 1:19.",
+           "The easiest of the thirteen: *no deaths in 12 kills*. Boss facing outwards, raid behind, and step out of the mushrooms when they grow, around 0:27 and 1:19."),
   "mechs": [
    (1258572, 1258572, "Un souffle devant lui, environ 2 800 points de dégâts, et *25 % de soins reçus en moins* pendant 30 secondes. Seul le tank doit le prendre.",
     "A breath in front of him for about 2,800 damage, and *25% less healing taken* for 30 seconds. Only the tank should take it."),
@@ -178,7 +179,7 @@ BOSSES = [
     "Traps laid *under players' feet* arm after 3 seconds, then *stun for 6 seconds* within 3 yards. They stay there: remember where they are, above all when the wind pushes."),
    (1294269, 1294270, "Après 1:32, ses coups brûlent pour environ 2 900 points de dégâts et *éclaboussent à moins de 5 m du tank*, jusqu'à 10 joueurs d'un coup. C'est la première cause de mort : la mêlée passe derrière, le tank garde une technique défensive.",
     "After 1:32 his hits burn for about 2,900 damage and *splash within 5 yards of the tank*, up to 10 players at once. It is the top killer: melee stand behind him and the tank keeps a defensive ability.")],
-  "fact": ("6 / 16", "morts sous ses coups de feu, toutes après 1:32.", "deaths to his fire hits, all after 1:32."),
+  "fact": ("6 / 15", "morts sous ses coups de feu, toutes après 1:32.", "deaths to his fire hits, all after 1:32."),
   "tip": ("{1288908} retire 75 % de l'armure du tank pendant 15 secondes. S'il y a deux tanks, c'est le moment d'échanger.",
           "{1288908} strips 75% of the tank's armor for 15 seconds. With two tanks, this is when you swap.")},
 
@@ -251,7 +252,7 @@ TX = {
  "faq": [
   ("Dans quel ordre faire les boss de Hyjal Summit ?", "Bandalar d'abord, puis trois ailes dans l'ordre de ton choix : Old Gloomlurker, Gharalis et Kathris ; Ancient of Decay, Time-Lost Battalion et Sylvestris ; Anara, Elder Minderel et Tracker Stillwind. Le conseil, Nythus et The Wild King terminent le raid."),
   ("Quel est le boss le plus dur de Hyjal Summit ?", "Dans nos victoires, Kathris the Haunted est celle qui tue le plus : {kd} morts par victoire. La plupart viennent des âmes qui l'atteignent."),
-  ("Quel est le boss le plus facile ?", "Ancient of Decay : une seule mort en 12 victoires, pour un combat d'environ 1 min 17."),
+  ("Quel est le boss le plus facile ?", "Ancient of Decay : aucune mort en 12 victoires, pour un combat d'environ 1 min 17."),
   ("Combien de tanks faut-il ?", "Deux suffisent pour tout le raid. Bandalar, Time-Lost Battalion, Elder Minderel, Nythus et The Wild King en demandent deux, les autres se jouent le plus souvent avec un seul."),
   ("Quelles dissipations prévoir ?", "Au moins un druide ou un mage pour les malédictions de Kathris et de Stormwraith, un paladin ou un prêtre pour la magie d'Anara et de Vaelorian, et un paladin, un prêtre ou un chaman pour les maladies d'Ancient of Decay. Contre le poison du Wild King, c'est un druide, un paladin ou un chaman.")],
  "method_h": "Méthode et limites",
@@ -277,7 +278,7 @@ TX = {
  "faq": [
   ("What is the boss order in Hyjal Summit?", "Bandalar first, then three wings in the order you like: Old Gloomlurker, Gharalis and Kathris; Ancient of Decay, Time-Lost Battalion and Sylvestris; Anara, Elder Minderel and Tracker Stillwind. The council, Nythus and The Wild King end the raid."),
   ("What is the hardest boss in Hyjal Summit?", "In our kills, Kathris the Haunted is the deadliest: {kd} deaths per kill. Most of them come from the souls that reach her."),
-  ("What is the easiest boss?", "Ancient of Decay: a single death in 12 kills, for a fight of about 1 min 17."),
+  ("What is the easiest boss?", "Ancient of Decay: no deaths in 12 kills, for a fight of about 1 min 17."),
   ("How many tanks do you need?", "Two are enough for the whole raid. Bandalar, Time-Lost Battalion, Elder Minderel, Nythus and The Wild King need both, the others are mostly done with one."),
   ("Which dispels should you bring?", "At least one druid or mage for the curses of Kathris and Stormwraith, a paladin or priest for the magic of Anara and Vaelorian, and a paladin, priest or shaman for Ancient of Decay's diseases. The Wild King's poison takes a druid, a paladin or a shaman.")],
  "method_h": "Method and limits",

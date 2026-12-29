@@ -4,6 +4,7 @@ Every figure comes from 49 kills read through the official Warcraft Logs API on 
 the 10 fastest, 19 spread over the top 1000, 20 slow ones). Raw logs stay out of git: no player or guild name here.
 Clips: site_build/video/onyxia/*.mp4 (3D scenes made by social_content/reels/onyxia/, no text inside: both languages share them).
 Markup in texts: *bold*, {key} = icon + name with the Wowhead tooltip, {key~text} = same link with our own words (no icon).
+Deaths: a log death without a killing spell is not one (hunters' Feign Death; a priest's Spirit of Redemption ending 15 s after the real death). Recounted 2026-12-29.
 """
 import re
 from markupsafe import Markup, escape
@@ -11,7 +12,7 @@ from markupsafe import Markup, escape
 PATH = "/wow-forever/raids/onyxias-lair/guide/"
 DATE = "2026-12-28"
 BREATHS = [(13, 238), (29, 228), (73, 49)]      # (deaths, Flame Breaths): phase 1, phase 3, phase 3 within 6 s of a fear
-PACE = [("242", "540"), ("106", "237"), ("48", "84"), ("30", "69"), ("5,5", "11")]      # medians of the 10 fastest and the 20 slow kills
+PACE = [("242", "540"), ("106", "237"), ("48", "84"), ("30", "69"), ("3", "7")]      # medians of the 10 fastest and the 20 slow kills
 
 # key: (Wowhead type, id, icon, FR name, EN name); names read on Wowhead (Forever) on 2026-12-28
 WH = {
@@ -86,7 +87,7 @@ TX = {
    "steps": [("Repère son point d'arrêt", "Elle commence presque toujours au point 1, au fond. Trois fois sur quatre, elle passe ensuite au point suivant."),
              ("Surveille l'incantation", "Le {deep} met 5 secondes à partir. Elle traverse ensuite la salle tout droit, vers le point opposé."),
              ("Écarte-toi sur le côté", "Ne recule pas le long de la ligne. À moins de 9 mètres de l'axe, 59 % des joueurs sont touchés ; à plus de 30 mètres, 4 %."),
-             ("Reste écarté des autres", "Les {fireball~boules de feu} tuent aussi beaucoup dans cette phase : 75 morts dans nos 49 combats.")],
+             ("Reste écarté des autres", "Les {fireball~boules de feu} tuent aussi beaucoup dans cette phase : 73 morts dans nos 49 combats.")],
    "fact": ("28 / 28", "{deep~Souffles profonds} partent vers le point opposé, après 5 secondes d'incantation.")},
   {"id": "gardes", "tag": "Phase 2 // les gardes", "h": "Tanke les deux gardes près de l'entrée", "clip": "gardes",
    "alt": "Vue de dessus : deux gardes draconiques entrent, deux tanks les arrêtent près de l'entrée et la mêlée les rejoint",
@@ -187,7 +188,7 @@ TX = {
    "steps": [("Spot where she stops", "She nearly always starts at point 1, at the back. Three times out of four, she then moves to the next point."),
              ("Watch the cast", "{deep} takes 5 seconds to cast. She then crosses the room in a straight line to the opposite point."),
              ("Step out sideways", "Do not back up along the line. Within 9 yards of it, 59% of players get hit; beyond 30 yards, 4%."),
-             ("Stay spread out", "{fireball~Fireballs} kill a lot in this phase too: 75 deaths in our 49 fights.")],
+             ("Stay spread out", "{fireball~Fireballs} kill a lot in this phase too: 73 deaths in our 49 fights.")],
    "fact": ("28 / 28", "{deep~Deep Breaths} go to the opposite point, after a 5-second cast.")},
   {"id": "gardes", "tag": "Phase 2 // the guards", "h": "Tank both guards near the entrance", "clip": "gardes",
    "alt": "Top view: two dragonkin guards come in, two tanks stop them near the entrance and melee join",
