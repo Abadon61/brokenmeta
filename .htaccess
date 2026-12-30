@@ -1,5 +1,12 @@
 ErrorDocument 404 /404.html
 
+# One address only: www goes to brokenmeta.gg (the workers answer to that origin alone, so the login failed on www).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.brokenmeta\.gg$ [NC]
+  RewriteRule ^ https://brokenmeta.gg%{REQUEST_URI} [R=301,L]
+</IfModule>
+
 # Old manual-input DPS calculator and the level-20 "simulate my character" page (removed 2026-10-20) follow the level-60 simulator.
 Redirect 301 /wow-forever/simulateur/ /wow-forever/simulateur-dps/
 Redirect 301 /wow-forever/simuler-mon-personnage/ /wow-forever/simulateur-dps/
@@ -53,6 +60,15 @@ RedirectMatch 301 ^/en/wow-forever/(addon|logs|artisans)(/.*)?$ /en/wow-forever/
   ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/html "access plus 5 minutes"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Content-Security-Policy "upgrade-insecure-requests; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 </IfModule>
 
 <IfModule mod_headers.c>
