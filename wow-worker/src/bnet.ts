@@ -171,6 +171,7 @@ async function me(request: Request, env: BnetEnv, j: J, limited: (max: number) =
   }
   if (request.method === "PUT") {
     if (await limited(300)) return j({ error: "rate_limited" }, 429);
+    if (Number(request.headers.get("Content-Length") || 0) > STATE_MAX * 4) return j({ error: "too_large" }, 400);   // refused before it is read (4 bytes per character at most)
     const text = await request.text();
     if (text.length > STATE_MAX) return j({ error: "too_large" }, 400);
     let b: any; try { b = JSON.parse(text); } catch { return j({ error: "bad_json" }, 400); }
@@ -188,7 +189,7 @@ export async function handleBnet(request: Request, url: URL, env: BnetEnv, j: J,
   if (p === "/v1/bnet/char" && m === "GET") return getChar(request, url, env, j, limited);
   if (p === "/v1/bnet/login" && m === "GET") return (await limited(60)) ? j({ error: "rate_limited" }, 429) : login(url, env, j);
   if (p === "/v1/bnet/callback" && m === "GET") return callback(url, env);
-  if (p === "/v1/bnet/session" && m === "POST") return session(request, env, j);
+  if (p === "/v1/bnet/session" && m === "POST") return (await limited(60)) ? j({ error: "rate_limited" }, 429) : session(request, env, j);
   if (p === "/v1/bnet/me" && ["GET", "PUT", "DELETE"].includes(m)) return me(request, env, j, limited);
   if (p === "/v1/bnet/logout" && m === "POST") {
     const u = await userOf(request, env);

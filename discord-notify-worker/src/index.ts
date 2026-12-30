@@ -60,7 +60,7 @@ function corsHeaders(origin: string): Record<string, string> {
 function json(data: unknown, status: number, origin: string): Response {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8", ...corsHeaders(origin) },
+    headers: { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff", ...corsHeaders(origin) },
   });
 }
 
@@ -206,7 +206,8 @@ export default {
       if (url.pathname === "/broadcast") return await handleBroadcast(request, env, origin);
       return json({ error: "Route inconnue." }, 404, origin);
     } catch (e: any) {
-      return json({ error: "Erreur interne. Réessaie dans un instant.", detail: String(e?.message || e) }, 500, origin);
+      console.error(e);                                                        // the reason stays in the logs, not in the answer
+      return json({ error: "Erreur interne. Réessaie dans un instant." }, 500, origin);
     }
   },
 };

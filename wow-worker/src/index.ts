@@ -82,7 +82,7 @@ function cors(origin: string): Record<string, string> {
 function json(data: unknown, status: number, origin: string, extra: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8", ...cors(origin), ...extra },
+    headers: { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff", ...cors(origin), ...extra },
   });
 }
 
