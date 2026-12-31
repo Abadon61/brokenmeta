@@ -15,7 +15,8 @@
 <script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
 <script type="application/ld+json">{{ article_schema|tojson }}</script>
 {% if faq_schema %}<script type="application/ld+json">{{ faq_schema|tojson }}</script>{% endif %}
-{% endblock %}
+{% for kind_, x in art.body if kind_ == 'clip' %}<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "VideoObject", "name": x.name, "description": x.cap, "uploadDate": updated, "thumbnailUrl": BASE_URL ~ "assets/video/articles/" ~ x.src ~ ".jpg", "contentUrl": BASE_URL ~ "assets/video/articles/" ~ x.src ~ ".mp4"}|tojson }}</script>
+{% endfor %}{% endblock %}
 {% block content %}
 {% if draft %}<p class="art-draft">{{ "Brouillon : non publié, non indexé. Relisez puis passez draft à False dans wow_articles.py." if fr else "Draft: not published, not indexed. Proof-read, then set draft to False in wow_articles.py." }}</p>{% endif %}
 {# Article page (maquette validée 2026-10-10): short banner, compact header, readable column + sticky "on this page" side column. #}
@@ -57,17 +58,31 @@
       </div>
       {% endfor %}
     </div>
+    {% elif kind_ == 'clip' %}{% set cv = art_clip_v(x.src) %}
+    <figure class="ox-clip art-clip">
+      <div class="ox-v"><video muted loop playsinline preload="none" width="1280" height="720" poster="{{ root }}assets/video/articles/{{ x.src }}.jpg?v={{ cv }}" src="{{ root }}assets/video/articles/{{ x.src }}.mp4?v={{ cv }}" aria-label="{{ x.name }}"></video>
+      <button type="button" class="ox-play" data-play="{{ 'Lire' if fr else 'Play' }}" data-pause="Pause">{{ 'Lire' if fr else 'Play' }}</button></div>
+      <figcaption>{{ x.cap }}</figcaption>
+    </figure>
+    {% elif kind_ == 'boss' %}{% set ab = art_boss(x.raid, x.boss, x.only, lang) %}{% set b = ab.b %}{% set tx = ab.tx %}
+    <div class="hy-boss art-boss"><div class="hy-play">
+      <div class="hy-see"><div class="hy-map" data-n="{{ b.name }}" data-u="{{ tx.u }}" data-r="{{ ab.size }}" data-k="{{ b.tanks }}" data-s="{{ b.scenes|tojson|forceescape }}"><canvas role="img" aria-label="{{ tx.map.replace('{b}', b.name) }}"></canvas><button type="button" class="hy-pause" data-play="{{ tx.play }}" data-pause="{{ tx.pause }}">{{ tx.pause }}</button></div><ol class="hy-cap">{% for s in b.scenes[0].say %}<li>{{ s[1] }}</li>{% endfor %}</ol></div>
+      <ol class="hy-list">{% for m_ in b.mechs %}
+        <li class="hy-m{{ ' is-on' if loop.first }}"><h3><a class="hy-ic" href="https://www.wowhead.com/forever/{{ 'fr/' if fr }}spell={{ m_.id }}" rel="noopener nofollow" target="_blank" aria-label="{{ m_.name }} (Wowhead)"><img src="{{ I ~ m_.icon }}.jpg" alt="" width="40" height="40" loading="lazy"></a><button type="button" data-i="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><span>{{ m_.name }}</span></button></h3>
+          {% if m_.when %}<p class="hy-when">{{ m_.when }}</p>{% endif %}<p>{{ ab.rich(m_.text) }}</p></li>{% endfor %}
+      </ol>
+    </div></div>
     {% elif kind_ == 'bislab_hero' and bislab %}{{ bl.hero(bislab, lang, root) }}
     {% elif kind_ == 'bislab_board' and bislab %}{{ bl.board(bislab, lang, root) }}
     {% elif kind_ == 'bislab_sources' and bislab %}{{ bl.sources(bislab, lang, root) }}
     {% elif kind_ == 'bislab_specs' and bislab %}{{ bl.specs(bislab, lang, root) }}
-    {% elif kind_ == 'bars' %}{% set mx = x.rows|map(attribute=2)|max %}
+    {% elif kind_ == 'bars' %}{% set mx = [x.rows|map(attribute=1)|max, x.rows|map(attribute=2)|max]|max %}
     <div class="art-bars" role="img" aria-label="{{ x.unit }}">
       {% for label, b, a in x.rows %}
       <div class="art-bar-row">
         <div class="art-bar-label">{{ label }} <span class="t-{{ 'up' if a > b else ('nerf' if a < b else 'eq') }}">{{ ('%+.1f'|format((a / b - 1) * 100))|replace('.', ',' if fr else '.') }}{{ ' %' if fr else '%' }}</span></div>
         <div class="art-bar"><span class="art-bar-before" style="width: {{ (b / mx * 100)|round(1) }}%"></span><em>{{ x.before }} {{ (b|string)|replace('.', ',' if fr else '.') }}</em></div>
-        <div class="art-bar"><span class="art-bar-after art-bar-{{ 'up' if a > b else 'nerf' }}" style="width: {{ (a / mx * 100)|round(1) }}%"></span><em>{{ x.after }} {{ (a|string)|replace('.', ',' if fr else '.') }}</em></div>
+        <div class="art-bar"><span class="art-bar-after art-bar-{{ 'up' if a > b else ('nerf' if a < b else 'before') }}" style="width: {{ (a / mx * 100)|round(1) }}%"></span><em>{{ x.after }} {{ (a|string)|replace('.', ',' if fr else '.') }}</em></div>
       </div>
       {% endfor %}
     </div>
@@ -94,4 +109,7 @@
   </div>
 </article>
 {% if bislab %}{{ bl.script() }}{% endif %}
+{% set kinds = art.body|map(attribute=0)|list %}
+{% if 'clip' in kinds %}<script src="{{ root }}assets/js/bm-clips.js?v={{ js_v('bm-clips.js') }}" defer></script>{% endif %}
+{% if 'boss' in kinds %}<script src="{{ root }}assets/js/bm-boss.js?v={{ js_v('bm-boss.js') }}" defer></script>{% endif %}
 {% endblock %}

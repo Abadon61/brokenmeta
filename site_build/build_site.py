@@ -7654,6 +7654,17 @@ def main() -> None:
         return Markup(h)
     env.filters["artfmt"] = artfmt
 
+    def art_boss(raid, boss, only, lang):
+        """Article block ("boss", ...): the animated diagrams of the raid guide, a few mechanics only."""
+        d = wow_hyjal.page(lang, BASE_URL, {"hyjal-summit": wow_hyjal, "barrow-deeps": wow_barrow}[raid])
+        b = dict(next(x for x in d["bosses"] if x["id"] == boss))
+        keep = [i for i, m in enumerate(b["mechs"]) if m["id"] in only]
+        assert len(keep) == len(only), (raid, boss, only)
+        b["mechs"], b["scenes"] = [b["mechs"][i] for i in keep], [b["scenes"][i] for i in keep]
+        return {"b": b, "tx": d["tx"], "size": d["size"], "rich": d["rich"]}
+    env.globals["art_boss"] = art_boss
+    env.globals["art_clip_v"] = lambda k: hashlib.sha256((ROOT / "video" / "articles" / f"{k}.mp4").read_bytes()).hexdigest()[:8]
+
     LANGS = ["fr", "en"]
 
     def lang_url(url_path: str, lang: str) -> str:

@@ -85,6 +85,7 @@ NOINDEX_PATHS = (
     "/glossaire/objets/*",          # the item sheets (the list /glossaire/objets/ itself stays indexable)
     "/contres/", "/favoris/", "/team-builder/",
     "/league/actualites/", "/tft/actualites/",
+    "/league/glossaire/champions/*",   # 507 sheets, 39 clicks in 3 months (2026-12-31, AdSense "low value content"); the guides and combos stay
 )
 _RANK_LOW_TIER = re.compile(r"^/rank/[^/]+/tier/[abc]/$")
 
@@ -93,7 +94,7 @@ def noindex(url_path: str, lang: str) -> bool:
     if url_path.startswith("/compo/"):
         slug = url_path.split("/")[2]
         return not comp_indexable(slug, lang)
-    if url_path == "/glossaire/objets/":
+    if url_path in ("/glossaire/objets/", "/league/glossaire/champions/"):
         return False
     if _RANK_LOW_TIER.match(url_path):
         return True
