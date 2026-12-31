@@ -3354,7 +3354,7 @@ footer { border-top: 1px solid var(--border); background: transparent; }
   .art2-toc a { padding: 7px 10px; border-radius: 8px; color: var(--text-dim); font-size: 13.5px; line-height: 1.35; text-decoration: none; border-left: 2px solid transparent; }
   .art2-toc a:hover { background: var(--row-hover); color: var(--cream); border-left-color: var(--cyan); }
   .art2-side .lh-cards { grid-template-columns: 1fr; gap: 8px; margin-top: 6px; }
-  @media (max-width: 1000px) { .art2-layout { grid-template-columns: 1fr; } .art2-side { position: static; order: -1; } .art2 .art-banner, .art2 .art-banner img { max-height: 180px; height: 180px; } }
+  @media (max-width: 1000px) { .art2-layout { grid-template-columns: 1fr; } .art2-side { position: static; } .art2 .art-banner, .art2 .art-banner img { max-height: 180px; height: 180px; } }
 
   /* ---------- Partager mes données (2026-10-10) ---------- */
   .sd-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 16px; align-items: start; margin-top: 14px; }
@@ -5293,6 +5293,9 @@ small.hy-lay { font-size: 14px; color: var(--lc); }
 .ax-hero:has(~ .ox-fond.is-home) .ax-tele { background: rgba(10, 7, 25, .72); } .ax-hero:has(~ .ox-fond.is-home) :is(.ax-tele, .ax-credit, .ax-lead) { color: var(--text-2); }
 @media (max-width: 1100px) { .ax-hero:has(~ .ox-fond.is-home) .ax-core::before { inset: 0; } }
 @media (max-width: 720px) { .ox-fond.is-home img { filter: brightness(.6); object-position: 50% 0; } }
+/* boss diagrams and 3D clips inside a news article (2026-12-31) */
+.art-clip { max-width: none; margin: 22px 0; } .art-boss { margin: 22px 0; } .art-boss .hy-play { grid-template-columns: minmax(0, 1fr); gap: 14px; } .art-boss .hy-see { position: static; } .art-boss .hy-map canvas { max-height: 460px; }
+.art2-body h2.fiche-section-title { font-size: 23px !important; line-height: 1.25; letter-spacing: 0 !important; margin: 36px 0 12px; text-wrap: balance; }
 
 /* =====================================================================================================
    Thème TFT "table de guerre" (2026-12-09), posé APRÈS theme_arcane.css.
