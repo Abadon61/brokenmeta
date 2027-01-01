@@ -866,63 +866,7 @@ ARTICLES = [
             ],
         },
     },
-    {
-        "slug": "downranking-sorts-nerf-wow-forever",
-        "format": "brief",
-        "date": "2026-10-09",
-        "updated": "2026-10-09",
-        "draft": False,
-        "tag": "tuning",
-        "kind": "nerf",
-        "class": None,
-        "image": "https://wow.zamimg.com/images/wow/icons/large/spell_holy_flashheal.jpg",
-        "sources": [
-            ("Wowhead : Downranking Spells Significantly Nerfed In WoW: Forever (9 Oct. 2026)",
-             "https://www.wowhead.com/news=383285/downranking-spells-significantly-nerfed-in-wow-forever"),
-        ],
-        "fr": {
-            "title": "WoW Forever : le downranking fortement nerfé",
-            "description": "WoW Forever : lancer un sort de rang très inférieur à ton niveau réduit les dégâts et soins bonus et les chances de proc (Frostbite, Omen of Clarity).",
-            "h1": "WoW Forever : le downranking des sorts est fortement nerfé",
-            "lede": "Dans une récente build de la bêta de **WoW Forever**, Blizzard a nettement affaibli le **downranking**, cette habitude des lanceurs de sorts et des soigneurs qui consiste à utiliser un rang bas d'un sort. Un sort de rang très inférieur à ton niveau profite moins de tes dégâts et soins bonus, et a moins de chances de déclencher tes talents et capacités de classe. Exemple donné par les développeurs : un **Éclair de givre rang 1** au niveau 60 n'a plus **aucune chance** de déclencher Frostbite.",
-            "body": [
-                ("h2", "Ce que ça change pour toi"),
-                ("list", [
-                    "**Soigneurs** : descendre d'un rang pour éviter le surplus de soins et économiser du mana devient moins intéressant, car le soin bonus est réduit.",
-                    "**Mages** : il faut choisir entre un ralentissement rapide et un sort capable de déclencher **Frostbite**, plus les deux à la fois.",
-                    "**Procs** : les effets comme **Omen of Clarity** sont aussi moins fréquents avec un rang très bas.",
-                    "Le texte de la feuille de personnage explique désormais cette réduction.",
-                ]),
-            ],
-            "faq": [],
-            "links": [
-                ("Guide Mage Givre", "wow-forever/guides/mage/frost/"),
-                ("Guide Prêtre Sacré", "wow-forever/guides/priest/holy/"),
-                ("Calculateur de talents Mage", "wow-forever/talents/mage/"),
-            ],
-        },
-        "en": {
-            "title": "WoW Forever: Downranking Spells Heavily Nerfed",
-            "description": "WoW Forever: casting a spell rank far below your level now gets less spell damage and healing and a lower proc chance (Frostbite, Omen of Clarity).",
-            "h1": "WoW Forever: spell downranking has been heavily nerfed",
-            "lede": "In a recent **WoW Forever** beta build, Blizzard has sharply weakened **downranking**, the habit casters and healers have of using a low rank of a spell. A spell rank far below your level now benefits less from your spell damage and healing, and is less likely to trigger your class abilities and talents. The developers' example: a **rank 1 Frostbolt** at level 60 now has **no chance** to trigger Frostbite.",
-            "body": [
-                ("h2", "What it means for you"),
-                ("list", [
-                    "**Healers**: dropping a rank to avoid overhealing and save mana is less attractive, since bonus healing is reduced.",
-                    "**Mages**: you must choose between a quick slow and a spell that can trigger **Frostbite**, no longer both at once.",
-                    "**Procs**: effects like **Omen of Clarity** also fire less often on a very low rank.",
-                    "The character sheet tooltip now explains this reduction.",
-                ]),
-            ],
-            "faq": [],
-            "links": [
-                ("Frost Mage guide", "wow-forever/guides/mage/frost/"),
-                ("Holy Priest guide", "wow-forever/guides/priest/holy/"),
-                ("Mage talent calculator", "wow-forever/talents/mage/"),
-            ],
-        },
-    },
+    {"slug": "downranking-sorts-nerf-wow-forever"},   # text in wow_articles_jan01b.py
     {
         "slug": "dalaran-horde-acces-donjon-wow-forever",
         "format": "brief",
@@ -1821,61 +1765,7 @@ ARTICLES = [
             ],
         },
     },
-    {
-        "slug": "pelle-fossoyeur-mousse-des-tombes-wow-forever",
-        "format": "brief",
-        "date": "2026-10-13",
-        "updated": "2026-10-13",
-        "draft": False,
-        "tag": "news",
-        "kind": None,
-        "class": None,
-        "image": "https://wow.zamimg.com/images/wow/icons/large/trade_herbalism.jpg",
-        "sources": [
-            ("Wowhead : New Item Makes Gravemoss Farming Easier in WoW: Forever (12 Oct. 2026)",
-             "https://www.wowhead.com/news=383371/new-item-makes-gravemoss-farming-easier-in-wow-forever"),
-        ],
-        "fr": {
-            "title": "WoW Forever : farmer la Mousse des tombes",
-            "description": "Dans la bêta de WoW Forever, la Graverobber's Shovel permet de déterrer de la Mousse des tombes dans les cimetières.",
-            "h1": "WoW Forever : la Graverobber's Shovel pour farmer la Mousse des tombes",
-            "lede": "La bêta de **WoW Forever** ajoute des armes aux effets uniques, dont la **Graverobber's Shovel**. Un joueur l'a utilisée dans les cimetières de Raven Hill (Bois de la Pénombre) et du Monastère écarlate : en dépensant ses **20 charges**, il a fait apparaître plusieurs goules de niveau 30 qui donnent de l'expérience sans rien lâcher, et il a obtenu **9 Mousses des tombes**. C'est un seul essai rapporté par un joueur, donc le rendement moyen reste à confirmer. Cette herbe sert en alchimie, par exemple pour les potions de protection contre l'Ombre, utiles contre certains boss de raid.",
-            "body": [
-                ("h2", "Ce que ça change pour toi"),
-                ("list", [
-                    "**Nouveau moyen de farmer** : creuser les tombes d'un cimetière plutôt que chercher l'herbe sur la carte.",
-                    "**Attention** : chaque utilisation fait apparaître des goules de **niveau 30**, prévois de quoi les affronter.",
-                    "**Alchimie** : la Mousse des tombes sert aux potions de protection contre l'Ombre, utiles en raid.",
-                    "**Résultat à confirmer** : 9 herbes pour 20 charges, d'après un seul retour de joueur.",
-                ]),
-            ],
-            "faq": [],
-            "links": [
-                ("Guide de l'alchimie", "wow-forever/professions/alchemy/"),
-                ("Toutes les professions", "wow-forever/professions/"),
-            ],
-        },
-        "en": {
-            "title": "WoW Forever: Farming Grave Moss Faster",
-            "description": "In the WoW Forever beta, the Graverobber's Shovel lets you dig up Grave Moss in graveyards. One player got 9 from 20 charges.",
-            "h1": "WoW Forever: the Graverobber's Shovel for farming Grave Moss",
-            "lede": "The **WoW Forever** beta adds weapons with unique effects, including the **Graverobber's Shovel**. One player used it in the Raven Hill Cemetery (Duskwood) and Scarlet Monastery graveyards: spending all **20 charges** spawned several level 30 ghouls that give experience but drop nothing, and yielded **9 Grave Moss**. That is a single run reported by one player, so the average yield is still to be confirmed. The herb is used in Alchemy, for example for Shadow Protection Potions, which help against some raid bosses.",
-            "body": [
-                ("h2", "What it means for you"),
-                ("list", [
-                    "**A new way to farm**: dig up graves in a cemetery instead of searching the map for the herb.",
-                    "**Careful**: each use spawns **level 30** ghouls, so be ready to fight them.",
-                    "**Alchemy**: Grave Moss goes into Shadow Protection Potions, useful in raids.",
-                    "**To be confirmed**: 9 herbs for 20 charges, from one player report.",
-                ]),
-            ],
-            "faq": [],
-            "links": [
-                ("Alchemy guide", "wow-forever/professions/alchemy/"),
-                ("All professions", "wow-forever/professions/"),
-            ],
-        },
-    },
+    {"slug": "pelle-fossoyeur-mousse-des-tombes-wow-forever"},   # text in wow_articles_jan01b.py
     {
         "slug": "test-de-charge-reporte-21-octobre-wow-forever",
         "format": "brief",
@@ -2330,61 +2220,7 @@ ARTICLES = [
             ],
         },
     },
-    {
-        "slug": "feux-de-camp-metiers-bonus-wow-forever",
-        "format": "brief",
-        "date": "2026-10-23",
-        "updated": "2026-10-23",
-        "draft": False,
-        "tag": "news",
-        "kind": None,
-        "class": None,
-        "image": "https://wow.zamimg.com/images/wow/icons/large/spell_fire_fire.jpg",
-        "sources": [
-            ("Wowhead : Camping System Breakdown in World of Warcraft: Forever (21 Oct. 2026)",
-             "https://www.wowhead.com/news=383522/camping-system-breakdown-in-world-of-warcraft-forever"),
-        ],
-        "fr": {
-            "title": "WoW Forever : feux de camp et bonus de métiers expliqués",
-            "description": "WoW Forever : le système de camping donne des bonus de stats selon les métiers autour d'un feu de camp. Fonctionnement, niveaux requis et exclusivités.",
-            "h1": "WoW Forever : le système de camping et les bonus de chaque métier",
-            "lede": "Blizzard a détaillé le **système de camping** de **WoW Forever**. Le feu de cuisine devient un **feu de camp de base** qui accepte jusqu'à **trois objets** posés par des joueurs proches, un par joueur. Chaque métier apporte un bonus, par exemple de la Force avec la Forge ou de l'Intelligence avec l'Herboristerie. Ces effets sont des variantes de buffs de classe et ne se cumulent pas avec eux. Il faut rester assis ou crafter au moins **1 minute** près du feu pour en profiter.",
-            "body": [
-                ("h2", "Ce que ça change pour toi"),
-                ("list", [
-                    "**Niveau requis** : les premiers objets de camp arrivent au niveau **20** du métier, les suivants à partir de 140 via donjons et raids.",
-                    "**Exclusivité** : le bonus remplace celui de la classe équivalente, par exemple l'Intelligence de l'Herboristerie et Arcane Intellect.",
-                    "**Délai** : toutes les fonctions de camp partagent un **délai de 1 heure**.",
-                    "**Cuisine** : les cuisiniers débloqueront des feux plus grands, de 5 à 10 objets.",
-                ]),
-            ],
-            "faq": [],
-            "links": [
-                ("Cuisine dans WoW Forever", "wow-forever/professions/cooking/"),
-                ("Tous les métiers", "wow-forever/professions/"),
-            ],
-        },
-        "en": {
-            "title": "WoW Forever: Campfires and Profession Buffs Explained",
-            "description": "WoW Forever: the camping system gives stat buffs from professions around a campfire. How it works, required skill levels and exclusivity.",
-            "h1": "WoW Forever: the camping system and each profession's buff",
-            "lede": "Blizzard has detailed the **camping system** in **WoW Forever**. The cooking fire becomes a **Basic Campfire** that holds up to **three objects** placed by nearby players, one each. Each profession adds a buff, such as Strength from Blacksmithing or Intellect from Herbalism. These effects are variants of class buffs and do not stack with them. You need to sit or craft for at least **1 minute** near the fire to benefit.",
-            "body": [
-                ("h2", "What it means for you"),
-                ("list", [
-                    "**Skill needed**: the first camp items arrive at profession skill **20**, later ones from 140 via dungeons and raids.",
-                    "**Exclusivity**: the buff replaces the matching class buff, for example Herbalism's Intellect and Arcane Intellect.",
-                    "**Cooldown**: all camp features share a **1-hour cooldown**.",
-                    "**Cooking**: cooks will unlock bigger fires holding 5 to 10 objects.",
-                ]),
-            ],
-            "faq": [],
-            "links": [
-                ("Cooking in WoW Forever", "wow-forever/professions/cooking/"),
-                ("All professions", "wow-forever/professions/"),
-            ],
-        },
-    },
+    {"slug": "feux-de-camp-metiers-bonus-wow-forever"},   # text in wow_articles_jan01b.py
     {
         "slug": "limite-donjons-par-heure-5-wow-forever",
         "format": "brief",
@@ -3122,6 +2958,8 @@ from wow_articles_dec15 import DEC15_BRIEFS  # noqa: E402  (briefs of 15 Dec 202
 ARTICLES[1:1] = DEC15_BRIEFS
 from wow_articles_jan01 import REWRITES  # noqa: E402  (four October news rewritten as full articles, 1 Jan 2027: same slugs, the old text is replaced)
 ARTICLES[:] = [REWRITES.get(_a["slug"], _a) for _a in ARTICLES]
+from wow_articles_jan01b import REWRITES_B  # noqa: E402  (second lot of 1 Jan 2027: downranking, Tier 1 bonuses, campfires, Grave Moss)
+ARTICLES[:] = [REWRITES_B.get(_a["slug"], _a) for _a in ARTICLES]
 from wow_articles_summaries import SUMMARIES  # noqa: E402  ('L'essentiel' boxes of the analysis articles, 2026-12-05)
 for _a in ARTICLES:
     for _l in ("fr", "en"):
@@ -3156,9 +2994,7 @@ check()
 # Short news that visitors reach from Google (2 clicks or more in 3 months, Search Console 2026-12-31). Every other brief is
 # noindex until it is rewritten as a full article ("format" removed): AdSense refused the site for "low value content".
 BRIEFS_INDEXED = {
-    "downranking-sorts-nerf-wow-forever",
     "interview-jackediq-chaman-tank-collections-wow-forever",
-    "pelle-fossoyeur-mousse-des-tombes-wow-forever",
     "skyborne-modeles-sd-formes-druide-2027-wow-forever",
 }
 
