@@ -30,7 +30,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
+<!-- AdSense site connection (ownership only, no cookie, no ad script; the ads load later, behind the consent banner). Only on the pages site_policy.ads_allowed() accepts. -->
+<meta name="google-adsense-account" content="ca-pub-4788078780190427">
 <!-- Warm the connection to Google Fonts as early as possible -- the
      stylesheet below is render-blocking and lives on a third-party origin,
      so the DNS+TLS handshake it needs is pure dead time if it only starts
@@ -41,37 +42,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<title>WoW Forever: first raid tier set bonuses updated</title>
-<meta name="description" content="The 3- and 5-piece bonuses of WoW Forever&#39;s first raid tier sets changed: Warrior, Mage, Shaman, Druid and Hunter. The full list and what it means.">
+<title>WoW Forever Tier 1 sets: bonuses and DPS by spec</title>
+<meta name="description" content="The Tier 1 set bonuses of WoW Forever after their update, with simulated DPS for 20 specs: how much each set brings, and to whom.">
 <link rel="canonical" href="https://brokenmeta.gg/en/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/">
 <link rel="alternate" hreflang="en" href="https://brokenmeta.gg/en/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/">
 <link rel="alternate" hreflang="fr" href="https://brokenmeta.gg/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/">
 <link rel="alternate" hreflang="x-default" href="https://brokenmeta.gg/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BrokenMeta.gg">
-<meta property="og:title" content="WoW Forever: first raid tier set bonuses updated">
-<meta property="og:description" content="The 3- and 5-piece bonuses of WoW Forever&#39;s first raid tier sets changed: Warrior, Mage, Shaman, Druid and Hunter. The full list and what it means.">
+<meta property="og:title" content="WoW Forever Tier 1 sets: bonuses and DPS by spec">
+<meta property="og:description" content="The Tier 1 set bonuses of WoW Forever after their update, with simulated DPS for 20 specs: how much each set brings, and to whom.">
 <meta property="og:url" content="https://brokenmeta.gg/en/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://brokenmeta.gg/assets/img/wow-class/forever.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WoW Forever: first raid tier set bonuses updated">
-<meta name="twitter:description" content="The 3- and 5-piece bonuses of WoW Forever&#39;s first raid tier sets changed: Warrior, Mage, Shaman, Druid and Hunter. The full list and what it means.">
+<meta name="twitter:title" content="WoW Forever Tier 1 sets: bonuses and DPS by spec">
+<meta name="twitter:description" content="The Tier 1 set bonuses of WoW Forever after their update, with simulated DPS for 20 specs: how much each set brings, and to whom.">
 <meta name="twitter:image" content="https://brokenmeta.gg/assets/img/wow-class/forever.jpg">
-<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg?v=4a930b7b96">
-<link rel="icon" type="image/png" sizes="512x512" href="../../../../favicon-google.png?v=4a930b7b96">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg?v=da44a4f697">
+<link rel="icon" type="image/png" sizes="512x512" href="../../../../favicon-google.png?v=da44a4f697">
 <!-- PWA: installable "Add to Home Screen" -- manifest.webmanifest + sw.js
      live at the site root (see build_site.py) so one registration covers
      both FR and /en/ pages. -->
 <link rel="manifest" href="../../../../manifest.webmanifest">
 <meta name="theme-color" content="#100b26">
-<link rel="apple-touch-icon" href="../../../../assets/img/icon-192.png?v=4a930b7b96">
+<link rel="apple-touch-icon" href="../../../../assets/img/icon-192.png?v=da44a4f697">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Afacad+Flux:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="../../../../assets/css/style.css?v=4a930b7b96">
+<link rel="stylesheet" href="../../../../assets/css/style.css?v=da44a4f697">
 
 <!-- Wowhead's own tooltip widget (https://www.wowhead.com/tooltips): hovering any wowhead.com/forever/... link
      on this page shows Wowhead's live tooltip (icon, real stats, quality colour) fetched straight from Wowhead
@@ -81,12 +82,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
 
-<meta name="robots" content="noindex,follow">
-<meta property="article:published_time" content="2026-12-05">
-<meta property="article:modified_time" content="2026-12-05">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "World of Warcraft: Forever", "item": "https://brokenmeta.gg/en/"}, {"@type": "ListItem", "position": 2, "name": "WoW: Forever News", "item": "https://brokenmeta.gg/en/wow-forever/actualites/"}, {"@type": "ListItem", "position": 3, "name": "First raid tier sets: the 3- and 5-piece bonuses change", "item": "https://brokenmeta.gg/en/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "WoW Forever: first raid tier set bonuses updated", "description": "The 3- and 5-piece bonuses of WoW Forever's first raid tier sets changed: Warrior, Mage, Shaman, Druid and Hunter. The full list and what it means.", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "inLanguage": "en", "image": ["https://brokenmeta.gg/assets/img/wow-class/forever.jpg"], "mainEntityOfPage": {"@type": "WebPage", "@id": "https://brokenmeta.gg/en/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/"}, "keywords": "", "author": {"@type": "Organization", "name": "BrokenMeta.gg", "url": "https://brokenmeta.gg/"}, "publisher": {"@type": "Organization", "name": "BrokenMeta.gg", "logo": {"@type": "ImageObject", "url": "https://brokenmeta.gg/assets/img/icon-512.png"}}}</script>
 
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:modified_time" content="2027-01-01">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "World of Warcraft: Forever", "item": "https://brokenmeta.gg/en/"}, {"@type": "ListItem", "position": 2, "name": "WoW: Forever News", "item": "https://brokenmeta.gg/en/wow-forever/actualites/"}, {"@type": "ListItem", "position": 3, "name": "WoW Forever Tier 1 sets: today's bonuses, and what they are worth for 20 specs", "item": "https://brokenmeta.gg/en/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "WoW Forever Tier 1 sets: bonuses and DPS by spec", "description": "The Tier 1 set bonuses of WoW Forever after their update, with simulated DPS for 20 specs: how much each set brings, and to whom.", "datePublished": "2026-12-05", "dateModified": "2027-01-01", "inLanguage": "en", "image": ["https://brokenmeta.gg/assets/img/wow-class/forever.jpg"], "mainEntityOfPage": {"@type": "WebPage", "@id": "https://brokenmeta.gg/en/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/"}, "keywords": "", "author": {"@type": "Organization", "name": "BrokenMeta.gg", "url": "https://brokenmeta.gg/"}, "publisher": {"@type": "Organization", "name": "BrokenMeta.gg", "logo": {"@type": "ImageObject", "url": "https://brokenmeta.gg/assets/img/icon-512.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many Tier 1 pieces should you wear?", "acceptedAnswer": {"@type": "Answer", "text": "Five. Bonuses come at 2, 3, 4 and 5 pieces; the sixth only brings its own stats."}}, {"@type": "Question", "name": "Is Tier 1 the best gear in WoW Forever?", "acceptedAnswer": {"@type": "Answer", "text": "No. In our simulations a mix of pieces does better for all 20 specs, sometimes by only 3 DPS, sometimes by 60."}}, {"@type": "Question", "name": "Which class gains the most from Tier 1?", "acceptedAnswer": {"@type": "Answer", "text": "The Destruction Warlock, with about 109 DPS more than in the upgraded dungeon set."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "The Priest Tier 1 set", "description": "3D render made with the game's models.", "uploadDate": "2027-01-01", "thumbnailUrl": "https://brokenmeta.gg/assets/video/articles/pretre-t1-3d.jpg", "contentUrl": "https://brokenmeta.gg/assets/video/articles/pretre-t1-3d.mp4"}</script>
 
 </head>
 <body class="g-wow">
@@ -95,7 +97,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <div class="topbar">
-  <a class="wordmark" href="../../../" style="text-decoration:none"><img class="wordmark-logo" src="../../../../assets/img/logo-mark.svg?v=4a930b7b96" alt="BrokenMeta.gg" width="30" height="30" loading="eager"><span class="broken">Broken</span><span class="meta">Meta</span><span class="gg">.gg</span></a>
+  <a class="wordmark" href="../../../" style="text-decoration:none"><img class="wordmark-logo" src="../../../../assets/img/logo-mark.svg?v=da44a4f697" alt="BrokenMeta.gg" width="30" height="30" loading="eager"><span class="broken">Broken</span><span class="meta">Meta</span><span class="gg">.gg</span></a>
   <div class="game-toggle" role="group" aria-label="Games">
     <a class="game-toggle-btn" href="../../../" data-active="true" title="WoW: Forever"><img class="game-toggle-icon game-toggle-icon--wow" src="../../../../assets/img/game-wow-forever.png" alt="WoW: Forever" width="37" height="30" loading="eager"><span class="game-toggle-label">WoW: Forever</span></a>
     <a class="game-toggle-btn" href="../../../tft/" title="Teamfight Tactics"><img class="game-toggle-icon" src="../../../../assets/img/game-tft.png" alt="Teamfight Tactics" width="24" height="24" loading="eager"><span class="game-toggle-label">TFT</span></a>
@@ -602,7 +604,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="page">
 
 <nav class="crumbs" aria-label="Breadcrumb"><ol>
-<li><a href="../../../../en/">World of Warcraft: Forever</a></li><li><a href="../../../../en/wow-forever/actualites/">WoW: Forever News</a></li><li><span aria-current="page">First raid tier sets: the 3- and 5-piece bonuses change</span></li>
+<li><a href="../../../../en/">World of Warcraft: Forever</a></li><li><a href="../../../../en/wow-forever/actualites/">WoW: Forever News</a></li><li><span aria-current="page">WoW Forever Tier 1 sets: today&#39;s bonuses, and what they are worth for 20 specs</span></li>
 </ol></nav>
 
 
@@ -610,56 +612,106 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <article class="art art2">
-  <figure class="art-banner"><img src="../../../../assets/img/wow-class/forever.jpg" alt="First raid tier sets: the 3- and 5-piece bonuses change" width="1200" height="630" fetchpriority="high"><figcaption>Illustration : © Blizzard Entertainment</figcaption></figure>
+  <figure class="art-banner"><img src="../../../../assets/img/wow-class/forever.jpg" alt="WoW Forever Tier 1 sets: today&#39;s bonuses, and what they are worth for 20 specs" width="1200" height="630" fetchpriority="high"><figcaption>Illustration : © Blizzard Entertainment</figcaption></figure>
   <section class="gh-hero is-flat" style="--cc: #8a6cff">
     <div class="gh-in">
       <img class="pf-hero-ico gl-ico" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_plate16.jpg" alt="" width="84" height="84">
       <div class="gh-main">
-        <div class="fiche-kicker"><span class="fmt-tag fmt-brief">Brief</span> <span class="chg chg-eq">BALANCE</span> <span class="news-tag" data-tag="tuning">Patch changes</span> · World of Warcraft: Forever</div>
-        <h1 class="gh-title">First raid tier sets: the 3- and 5-piece bonuses change</h1>
-        <p class="art2-meta">By BrokenMeta.gg · <time datetime="2026-12-05">December 5, 2026</time></p>
+        <div class="fiche-kicker"><span class="fmt-tag fmt-article">Analysis</span> <span class="chg chg-eq">BALANCE</span> <span class="news-tag" data-tag="tuning">Patch changes</span> · World of Warcraft: Forever</div>
+        <h1 class="gh-title">WoW Forever Tier 1 sets: today&#39;s bonuses, and what they are worth for 20 specs</h1>
+        <p class="art2-meta">By BrokenMeta.gg · <time datetime="2026-12-05">December 5, 2026</time> · updated <time datetime="2027-01-01">January 1, 2027</time></p>
       </div>
     </div>
   </section>
   <div class="art2-layout">
   <div class="art2-main">
-  <p class="art2-lede">Blizzard replaced some of the <strong>placeholder bonuses</strong> on the <strong>first raid tier</strong> sets of <strong>WoW Forever</strong>, the crafted pieces whose stats were already known. The changes are live and mostly touch <strong>cooldowns</strong>: Warrior, Mage, Elemental Shaman, Druid and Hunter.</p>
-  <section class="art2-sum" aria-label="Key takeaways"><h2>Key takeaways</h2><ul><li><span class="chg chg-eq">BALANCE</span> <strong>DPS Warrior</strong> (5-piece): the 30 s reduction moves from Recklessness to <strong>Bloodrage</strong>.</li><li><span class="chg chg-up">UP</span> <strong>Mage</strong> (5-piece): <strong>Arcane Power</strong> -60 s, <strong>Combustion</strong> lasts for 4 crits, <strong>Fingers of Frost</strong> +5%.</li><li><span class="chg chg-eq">BALANCE</span> <strong>Elemental Shaman</strong> (5-piece): <strong>Lightning Mastery</strong> -30 s instead of Lava Burst -1 s.</li><li><span class="chg chg-eq">BALANCE</span> <strong>Guardian Druid / Protection Warrior</strong>: defensive bonuses (bear-form Rebirth, Barkskin, Last Stand, Challenging Shout).</li></ul></section>
+  <p class="art2-lede">In early December Blizzard reworked some of the <strong>Tier 1 set</strong> bonuses in <strong>WoW Forever</strong>. We simulated the full set for 20 specs: it brings <span class="t-up">32 to 109 DPS</span> more than the upgraded dungeon set. But for nearly everyone, <strong>the best possible gear still mixes in other pieces</strong>.</p>
+  <section class="art2-sum" aria-label="Key takeaways"><h2>Key takeaways</h2><ul><li><span class="chg chg-up">UP</span> <strong>Destruction and Demonology Warlock</strong>: the biggest gains, <span class="t-up">+109 and +108 DPS</span> over the upgraded dungeon set.</li><li><span class="chg chg-eq">BALANCE</span> <strong>Elemental Shaman and Balance Druid</strong>: the smallest, <span class="t-eq">+32 and +34 DPS</span>.</li><li><strong>Up to 5 pieces</strong>: every bonus comes at 2, 3, 4 and 5 pieces. The sixth only adds its stats.</li><li><strong>Not the end goal</strong>: the full set stays behind our best gear for all 20 specs.</li></ul></section>
   <div class="art2-body">
   
   
-    <h2 class="fiche-section-title" id="s1">Every bonus that changed</h2>
+    
+    <figure class="ox-clip art-clip">
+      <div class="ox-v"><video muted loop playsinline preload="none" width="1280" height="720" poster="../../../../assets/video/articles/pretre-t1-3d.jpg?v=3508e519" src="../../../../assets/video/articles/pretre-t1-3d.mp4?v=3508e519" aria-label="The Priest Tier 1 set"></video>
+      <button type="button" class="ox-play" data-play="Play" data-pause="Pause">Play</button></div>
+      <figcaption>3D render made with the game&#39;s models.</figcaption>
+    </figure>
     
   
-    <ul class="gd-list art-list"><li><strong>Guardian Druid</strong>: 3-piece, Rebirth castable in bear form with 2 s less cast time, and Challenging Roar -300 s. 5-piece: Barkskin -20 s instead of Berserk -15 s.</li><li><strong>Restoration Druid</strong>: 3-piece, Rebirth +15 yards range and -50% mana instead of Barkskin -10 s.</li><li><strong>DPS Hunter</strong>: 3-piece, Frost Trap and Freezing Trap -3 s.</li><li><strong>DPS Mage</strong>: 5-piece, Arcane Power -60 s, Combustion lasts until 4 crits, +5% Fingers of Frost chance (the old Frostfire Bolt bonus is gone).</li><li><strong>Elemental Shaman</strong>: 5-piece, Lightning Mastery -30 s.</li><li><strong>DPS Warrior</strong>: 5-piece, Bloodrage -30 s.</li><li><strong>Protection Warrior</strong>: 3-piece, Challenging Shout -300 s; 5-piece, Last Stand -60 s instead of Shield Wall -30 s.</li></ul>
+    <h2 class="fiche-section-title" id="s1">How you get a Tier 1 set</h2>
     
   
-    <h2 class="fiche-section-title" id="s2">What it means for you</h2>
+    <p class="art-p">Raid bosses drop a token shared by three classes. You trade it with Loren Ravenlock in Hyjal, after one dungeon quest per piece. Each class has one set per role: do not take another spec&#39;s.</p>
     
   
-    <p class="art-p">These are raid pieces: the bonuses are <strong>not in our simulations yet</strong>, which use pre-raid gear. The Mage bonus is the only big damage gain; the rest is mostly comfort or survival.</p>
+    <h2 class="fiche-section-title" id="s2">The 5-piece bonuses of the damage sets</h2>
+    
+  
+    <p class="art-p">This is the bonus that defines each set. In bold, the ones changed by the December update.</p>
+    
+  
+    <div class="wow-table-wrap"><table class="wow-table"><thead><tr><th>Class</th><th>5-piece bonus</th></tr></thead><tbody><tr><td><strong>Mage</strong></td><td><a class="art-wh" href="https://www.wowhead.com/forever/spell=12042" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_lightning.jpg" alt="" width="20" height="20" loading="lazy">Arcane Power</a> cooldown −60 sec, <a class="art-wh" href="https://www.wowhead.com/forever/spell=11129" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_sealoffire.jpg" alt="" width="20" height="20" loading="lazy">Combustion</a> lasts for up to 4 crits, +5% chance of Fingers of Frost</td></tr><tr><td><strong>Warrior</strong></td><td><a class="art-wh" href="https://www.wowhead.com/forever/spell=2687" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_racial_bloodrage.jpg" alt="" width="20" height="20" loading="lazy">Bloodrage</a> cooldown −30 sec</td></tr><tr><td><strong>Elemental Shaman</strong></td><td>Lightning Mastery cooldown −30 sec</td></tr><tr><td>Enhancement Shaman</td><td>Stormstrike cooldown −0.5 sec</td></tr><tr><td>Hunter</td><td>Aimed Shot, Multi-Shot and Strider Kick cooldowns −1 sec</td></tr><tr><td>Retribution Paladin</td><td>Judgement cooldown −0.5 sec</td></tr><tr><td>Rogue</td><td>Eviscerate and Death Mark cost 5 less Energy</td></tr><tr><td>Warlock</td><td>Life Tap gives 20% more mana at no extra health cost</td></tr><tr><td>Shadow Priest</td><td>Shadow Word: Death cooldown −3 sec</td></tr><tr><td>Balance Druid</td><td>Insect Swarm lasts 4 sec longer</td></tr><tr><td>Feral Druid</td><td>Shifting Power cooldown −1 sec</td></tr></tbody></table></div>
+    
+  
+    <p class="art-p">On top of that, these damage sets all give hit or speed at 2 pieces and a bit of power at 4. The 3-piece bonus is mostly utility: Counterspell 5 sec sooner for the Mage, Intimidating Shout 30 sec sooner for the Warrior.</p>
+    
+  
+    <h2 class="fiche-section-title" id="s3">How much DPS does the Tier 1 set bring?</h2>
+    
+  
+    <p class="art-p">Three gear sets per spec: the upgraded dungeon set (T0.5), the Tier 1 set, and our best gear with no constraint. In the first two, the other slots get the best pieces available.</p>
+    
+  
+    <div class="wow-table-wrap"><table class="wow-table"><thead><tr><th>Spec</th><th>T0.5</th><th>T1</th><th>Gain</th><th>Best gear</th><th>T1 against best</th></tr></thead><tbody><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/warlock-destruction.png" alt="" width="24" height="24" loading="lazy">Destruction Warlock</span></td><td>982</td><td>1,091</td><td><span class="t-up">+109</span></td><td>1,096</td><td>−5</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/warlock-demonology.png" alt="" width="24" height="24" loading="lazy">Demonology Warlock</span></td><td>1,033</td><td>1,141</td><td><span class="t-up">+108</span></td><td>1,148</td><td>−7</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/hunter-beast-mastery.png" alt="" width="24" height="24" loading="lazy">Beast Mastery Hunter</span></td><td>1,013</td><td>1,118</td><td><span class="t-up">+105</span></td><td>1,130</td><td>−12</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/mage-frost.png" alt="" width="24" height="24" loading="lazy">Frost Mage</span></td><td>889</td><td>988</td><td><span class="t-up">+99</span></td><td>997</td><td>−9</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/warrior-fury.png" alt="" width="24" height="24" loading="lazy">Fury Warrior</span></td><td>1,021</td><td>1,118</td><td><span class="t-up">+97</span></td><td>1,150</td><td>−32</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/mage-fire.png" alt="" width="24" height="24" loading="lazy">Fire Mage</span></td><td>1,096</td><td>1,185</td><td><span class="t-up">+90</span></td><td>1,196</td><td>−11</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/hunter-marksmanship.png" alt="" width="24" height="24" loading="lazy">Marksmanship Hunter</span></td><td>1,001</td><td>1,086</td><td><span class="t-up">+85</span></td><td>1,119</td><td>−33</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/warlock-affliction.png" alt="" width="24" height="24" loading="lazy">Affliction Warlock</span></td><td>986</td><td>1,070</td><td><span class="t-up">+85</span></td><td>1,123</td><td>−53</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/hunter-survival.png" alt="" width="24" height="24" loading="lazy">Melee Hunter</span></td><td>1,101</td><td>1,185</td><td><span class="t-up">+84</span></td><td>1,217</td><td>−32</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/paladin-retribution.png" alt="" width="24" height="24" loading="lazy">Retribution Paladin</span></td><td>975</td><td>1,055</td><td><span class="t-up">+80</span></td><td>1,073</td><td>−18</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/warrior-arms.png" alt="" width="24" height="24" loading="lazy">Arms Warrior</span></td><td>955</td><td>1,030</td><td><span class="t-up">+75</span></td><td>1,048</td><td>−18</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/shaman-enhancement.png" alt="" width="24" height="24" loading="lazy">Enhancement Shaman</span></td><td>1,082</td><td>1,156</td><td><span class="t-up">+73</span></td><td>1,171</td><td>−15</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/mage-arcane.png" alt="" width="24" height="24" loading="lazy">Arcane Mage</span></td><td>1,078</td><td>1,148</td><td><span class="t-up">+70</span></td><td>1,154</td><td>−6</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/priest-shadow.png" alt="" width="24" height="24" loading="lazy">Shadow Priest</span></td><td>940</td><td>998</td><td><span class="t-up">+58</span></td><td>1,025</td><td>−27</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/rogue-subtlety.png" alt="" width="24" height="24" loading="lazy">Subtlety Rogue</span></td><td>1,219</td><td>1,277</td><td><span class="t-up">+58</span></td><td>1,279</td><td>−3</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/rogue-combat.png" alt="" width="24" height="24" loading="lazy">Combat Rogue</span></td><td>1,117</td><td>1,172</td><td><span class="t-up">+55</span></td><td>1,185</td><td>−14</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/rogue-assassination.png" alt="" width="24" height="24" loading="lazy">Assassination Rogue</span></td><td>1,169</td><td>1,220</td><td><span class="t-up">+52</span></td><td>1,231</td><td>−10</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/druid-feral-combat.png" alt="" width="24" height="24" loading="lazy">Feral Druid</span></td><td>1,070</td><td>1,117</td><td><span class="t-up">+48</span></td><td>1,165</td><td>−47</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/druid-balance.png" alt="" width="24" height="24" loading="lazy">Balance Druid</span></td><td>920</td><td>954</td><td><span class="t-up">+34</span></td><td>1,014</td><td>−60</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/shaman-elemental.png" alt="" width="24" height="24" loading="lazy">Elemental Shaman</span></td><td>940</td><td>972</td><td><span class="t-up">+32</span></td><td>1,030</td><td>−58</td></tr></tbody></table></div>
+    
+  
+    <h2 class="fiche-section-title" id="s4">How to read this table</h2>
+    
+  
+    <ul class="gd-list art-list"><li><span class="chg chg-up">UP</span> <strong>Take the set without a second thought</strong>: Subtlety Rogue, Destruction and Demonology Warlock, Arcane and Frost Mage. It sits within 10 DPS of the best gear.</li><li><span class="chg chg-eq">BALANCE</span> <strong>A good step, not a destination</strong>: Fire Mage, Warrior, Hunter, Enhancement Shaman, Combat and Assassination Rogue. Wear it, then replace it piece by piece.</li><li><span class="chg chg-nerf">NERF</span> <strong>Be careful</strong>: Balance and Feral Druid, Elemental Shaman and Affliction Warlock leave <span class="t-nerf">47 to 60 DPS</span> behind by keeping the full set.</li><li><strong>Retribution Paladin</strong>: stop at 5 pieces. It is the only case where the sixth lowers the result (1,047 against 1,055 DPS).</li></ul>
+    
+  
+    <h2 class="fiche-section-title" id="s5">Tanks and healers: what moved</h2>
+    
+  
+    <ul class="gd-list art-list"><li><strong>Protection Warrior</strong>: Last Stand cooldown −60 sec (5 pieces), Challenging Shout −5 minutes (3 pieces).</li><li><strong>Guardian Druid</strong>: Barkskin cooldown −20 sec (5 pieces), Challenging Roar −5 minutes (3 pieces).</li><li><strong>Restoration Druid</strong>: Rebirth reaches 15 yards further and costs half the mana (3 pieces).</li></ul>
+    
+  
+    <p class="art-p">Those bonuses help you survive or recover from a mistake. We put no number on them: no DPS figure measures that.</p>
+    
+  
+    <h2 class="fiche-section-title" id="s6">Should you spend your tokens right away?</h2>
+    
+  
+    <p class="art-p"><strong>Yes, if you still wear dungeon gear</strong>: every spec gains. Aim for 5 pieces, then check each new item against our lists before you break the bonus. If your spec is in the &#34;be careful&#34; list, let your tokens go first to those who gain the most.</p>
+    
+  
+    <p class="wow-note art-note">Method: WoWSims Forever engine, data of December 24, 2026, 10,000 fights per gear set, single target, level 60. The table measures the whole set, stats included, not the bonus alone. Bonus texts read on the Wowhead page of each set.</p>
     
   
   </div>
   
+  
+  <section class="gs-tile art2-faq" id="faq"><div class="gs-th"><h2 class="gs-h2">Frequently asked questions</h2></div>
+  <details class="fq-item"><summary>How many Tier 1 pieces should you wear?</summary><p>Five. Bonuses come at 2, 3, 4 and 5 pieces; the sixth only brings its own stats.</p></details><details class="fq-item"><summary>Is Tier 1 the best gear in WoW Forever?</summary><p>No. In our simulations a mix of pieces does better for all 20 specs, sometimes by only 3 DPS, sometimes by 60.</p></details><details class="fq-item"><summary>Which class gains the most from Tier 1?</summary><p>The Destruction Warlock, with about 109 DPS more than in the upgraded dungeon set.</p></details></section>
   
   </div>
   <aside class="art2-side">
     <section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">On this page</h2></div>
-    <nav class="art2-toc"><a href="#s1">Every bonus that changed</a><a href="#s2">What it means for you</a></nav></section>
+    <nav class="art2-toc"><a href="#s1">How you get a Tier 1 set</a><a href="#s2">The 5-piece bonuses of the damage sets</a><a href="#s3">How much DPS does the Tier 1 set bring?</a><a href="#s4">How to read this table</a><a href="#s5">Tanks and healers: what moved</a><a href="#s6">Should you spend your tokens right away?</a><a href="#faq">Frequently asked questions</a></nav></section>
     
     <section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">Go further</h2></div>
-    <div class="lh-cards"><a class="lh-card" href="../../guides/mage/fire/"><span class="lh-card-k">BrokenMeta.gg</span><b>Fire Mage guide</b></a><a class="lh-card" href="../../guides/warrior/fury/"><span class="lh-card-k">BrokenMeta.gg</span><b>Fury Warrior guide</b></a><a class="lh-card" href="../../sets/"><span class="lh-card-k">BrokenMeta.gg</span><b>WoW Forever sets</b></a><a class="lh-card" href="../../tier-list/"><span class="lh-card-k">BrokenMeta.gg</span><b>WoW Forever tier list: best classes</b></a></div></section>
+    <div class="lh-cards"><a class="lh-card" href="../../sets/"><span class="lh-card-k">BrokenMeta.gg</span><b>All sets by class</b></a><a class="lh-card" href="../../tier-list/"><span class="lh-card-k">BrokenMeta.gg</span><b>DPS tier list</b></a><a class="lh-card" href="../../simulateur-dps/"><span class="lh-card-k">BrokenMeta.gg</span><b>DPS simulator</b></a><a class="lh-card" href="../../guides/warlock/destruction/"><span class="lh-card-k">BrokenMeta.gg</span><b>Destruction Warlock guide</b></a><a class="lh-card" href="../../guides/mage/arcane/"><span class="lh-card-k">BrokenMeta.gg</span><b>Arcane Mage guide</b></a></div></section>
     
     <details class="gs-more gs-sources"><summary>Sources</summary>
-    <ul class="gd-list wow-sources"><li><a href="https://www.wowhead.com/forever/news/tier-set-bonuses-updated-for-wow-forevers-first-raid-tier-384092" rel="noopener nofollow" target="_blank">Wowhead : Tier Set Bonuses Updated for WoW: Forever&#39;s First Raid Tier (4 déc. 2026)</a></li></ul></details>
+    <ul class="gd-list wow-sources"><li><a href="https://www.wowhead.com/forever/news/tier-set-bonuses-updated-for-wow-forevers-first-raid-tier-384092" rel="noopener nofollow" target="_blank">Wowhead : Tier Set Bonuses Updated for WoW: Forever&#39;s First Raid Tier (4 déc. 2026)</a></li><li><a href="https://github.com/wowsims/forever" rel="noopener nofollow" target="_blank">WoWSims Forever (moteur de simulation)</a></li></ul></details>
     <a class="wh-btn wh-btn-ghost" href="../">All news <span aria-hidden="true">→</span></a>
   </aside>
   </div>
 </article>
 
 
-
+<script src="../../../../assets/js/bm-clips.js?v=4820c99bf2" defer></script>
 
 
 </div>
@@ -718,10 +770,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script>window.BM_ROOT = "../../../../";</script>
-<script src="../../../../assets/js/copy-comp.js?v=4a930b7b96" defer></script>
-<script src="../../../../assets/js/champ-icons.js?v=4a930b7b96" defer></script>
-<script src="../../../../assets/js/site-search.js?v=4a930b7b96" defer></script>
-<script src="../../../../assets/js/favorites.js?v=4a930b7b96" defer></script>
+<script src="../../../../assets/js/copy-comp.js?v=da44a4f697" defer></script>
+<script src="../../../../assets/js/champ-icons.js?v=da44a4f697" defer></script>
+<script src="../../../../assets/js/site-search.js?v=da44a4f697" defer></script>
+<script src="../../../../assets/js/favorites.js?v=da44a4f697" defer></script>
 <script src="../../../../assets/js/consent.js?v=bd19999519" defer></script>
 
 <script>

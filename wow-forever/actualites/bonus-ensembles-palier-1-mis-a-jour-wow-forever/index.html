@@ -30,7 +30,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
+<!-- AdSense site connection (ownership only, no cookie, no ad script; the ads load later, behind the consent banner). Only on the pages site_policy.ads_allowed() accepts. -->
+<meta name="google-adsense-account" content="ca-pub-4788078780190427">
 <!-- Warm the connection to Google Fonts as early as possible -- the
      stylesheet below is render-blocking and lives on a third-party origin,
      so the DNS+TLS handshake it needs is pure dead time if it only starts
@@ -41,37 +42,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<title>WoW Forever : bonus des ensembles du palier 1 modifiés</title>
-<meta name="description" content="Les bonus 3 et 5 pièces des ensembles du premier palier de raid de WoW Forever ont changé : Guerrier, Mage, Chaman, Druide et Chasseur. La liste.">
+<title>Ensembles T1 WoW Forever : bonus et DPS de chaque spé</title>
+<meta name="description" content="Bonus des ensembles T1 de WoW Forever après leur mise à jour, et DPS simulé pour 20 spécialisations : combien ils apportent, et à qui.">
 <link rel="canonical" href="https://brokenmeta.gg/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/">
 <link rel="alternate" hreflang="fr" href="https://brokenmeta.gg/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/">
 <link rel="alternate" hreflang="en" href="https://brokenmeta.gg/en/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/">
 <link rel="alternate" hreflang="x-default" href="https://brokenmeta.gg/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BrokenMeta.gg">
-<meta property="og:title" content="WoW Forever : bonus des ensembles du palier 1 modifiés">
-<meta property="og:description" content="Les bonus 3 et 5 pièces des ensembles du premier palier de raid de WoW Forever ont changé : Guerrier, Mage, Chaman, Druide et Chasseur. La liste.">
+<meta property="og:title" content="Ensembles T1 WoW Forever : bonus et DPS de chaque spé">
+<meta property="og:description" content="Bonus des ensembles T1 de WoW Forever après leur mise à jour, et DPS simulé pour 20 spécialisations : combien ils apportent, et à qui.">
 <meta property="og:url" content="https://brokenmeta.gg/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:image" content="https://brokenmeta.gg/assets/img/wow-class/forever.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WoW Forever : bonus des ensembles du palier 1 modifiés">
-<meta name="twitter:description" content="Les bonus 3 et 5 pièces des ensembles du premier palier de raid de WoW Forever ont changé : Guerrier, Mage, Chaman, Druide et Chasseur. La liste.">
+<meta name="twitter:title" content="Ensembles T1 WoW Forever : bonus et DPS de chaque spé">
+<meta name="twitter:description" content="Bonus des ensembles T1 de WoW Forever après leur mise à jour, et DPS simulé pour 20 spécialisations : combien ils apportent, et à qui.">
 <meta name="twitter:image" content="https://brokenmeta.gg/assets/img/wow-class/forever.jpg">
-<link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=4a930b7b96">
-<link rel="icon" type="image/png" sizes="512x512" href="../../../favicon-google.png?v=4a930b7b96">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=da44a4f697">
+<link rel="icon" type="image/png" sizes="512x512" href="../../../favicon-google.png?v=da44a4f697">
 <!-- PWA: installable "Add to Home Screen" -- manifest.webmanifest + sw.js
      live at the site root (see build_site.py) so one registration covers
      both FR and /en/ pages. -->
 <link rel="manifest" href="../../../manifest.webmanifest">
 <meta name="theme-color" content="#100b26">
-<link rel="apple-touch-icon" href="../../../assets/img/icon-192.png?v=4a930b7b96">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-192.png?v=da44a4f697">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Afacad+Flux:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="../../../assets/css/style.css?v=4a930b7b96">
+<link rel="stylesheet" href="../../../assets/css/style.css?v=da44a4f697">
 
 <!-- Wowhead's own tooltip widget (https://www.wowhead.com/tooltips): hovering any wowhead.com/forever/... link
      on this page shows Wowhead's live tooltip (icon, real stats, quality colour) fetched straight from Wowhead
@@ -81,12 +82,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
 
-<meta name="robots" content="noindex,follow">
-<meta property="article:published_time" content="2026-12-05">
-<meta property="article:modified_time" content="2026-12-05">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "World of Warcraft: Forever", "item": "https://brokenmeta.gg/"}, {"@type": "ListItem", "position": 2, "name": "Actualit\u00e9s WoW: Forever", "item": "https://brokenmeta.gg/wow-forever/actualites/"}, {"@type": "ListItem", "position": 3, "name": "Ensembles du premier palier de raid : les bonus 3 et 5 pi\u00e8ces changent", "item": "https://brokenmeta.gg/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "WoW Forever : bonus des ensembles du palier 1 modifi\u00e9s", "description": "Les bonus 3 et 5 pi\u00e8ces des ensembles du premier palier de raid de WoW Forever ont chang\u00e9 : Guerrier, Mage, Chaman, Druide et Chasseur. La liste.", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "inLanguage": "fr", "image": ["https://brokenmeta.gg/assets/img/wow-class/forever.jpg"], "mainEntityOfPage": {"@type": "WebPage", "@id": "https://brokenmeta.gg/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/"}, "keywords": "", "author": {"@type": "Organization", "name": "BrokenMeta.gg", "url": "https://brokenmeta.gg/"}, "publisher": {"@type": "Organization", "name": "BrokenMeta.gg", "logo": {"@type": "ImageObject", "url": "https://brokenmeta.gg/assets/img/icon-512.png"}}}</script>
 
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:modified_time" content="2027-01-01">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "World of Warcraft: Forever", "item": "https://brokenmeta.gg/"}, {"@type": "ListItem", "position": 2, "name": "Actualit\u00e9s WoW: Forever", "item": "https://brokenmeta.gg/wow-forever/actualites/"}, {"@type": "ListItem", "position": 3, "name": "Ensembles T1 de WoW Forever : les bonus actuels, et ce qu'ils valent pour 20 sp\u00e9cialisations", "item": "https://brokenmeta.gg/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Ensembles T1 WoW Forever : bonus et DPS de chaque sp\u00e9", "description": "Bonus des ensembles T1 de WoW Forever apr\u00e8s leur mise \u00e0 jour, et DPS simul\u00e9 pour 20 sp\u00e9cialisations : combien ils apportent, et \u00e0 qui.", "datePublished": "2026-12-05", "dateModified": "2027-01-01", "inLanguage": "fr", "image": ["https://brokenmeta.gg/assets/img/wow-class/forever.jpg"], "mainEntityOfPage": {"@type": "WebPage", "@id": "https://brokenmeta.gg/wow-forever/actualites/bonus-ensembles-palier-1-mis-a-jour-wow-forever/"}, "keywords": "", "author": {"@type": "Organization", "name": "BrokenMeta.gg", "url": "https://brokenmeta.gg/"}, "publisher": {"@type": "Organization", "name": "BrokenMeta.gg", "logo": {"@type": "ImageObject", "url": "https://brokenmeta.gg/assets/img/icon-512.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de pi\u00e8ces faut-il porter pour le T1 ?", "acceptedAnswer": {"@type": "Answer", "text": "Cinq. Les bonus arrivent \u00e0 2, 3, 4 et 5 pi\u00e8ces, la sixi\u00e8me n'apporte que ses propres statistiques."}}, {"@type": "Question", "name": "L'ensemble T1 est-il le meilleur \u00e9quipement de WoW Forever ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Dans nos simulations, un m\u00e9lange de pi\u00e8ces fait mieux pour les 20 sp\u00e9cialisations, parfois de 3 DPS seulement, parfois de 60."}}, {"@type": "Question", "name": "Quelle classe profite le plus du T1 ?", "acceptedAnswer": {"@type": "Answer", "text": "Le D\u00e9moniste Destruction, avec environ 109 DPS de plus qu'avec l'ensemble de donjon am\u00e9lior\u00e9."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "L'ensemble T1 du Pr\u00eatre", "description": "Rendu 3D r\u00e9alis\u00e9 avec les mod\u00e8les du jeu.", "uploadDate": "2027-01-01", "thumbnailUrl": "https://brokenmeta.gg/assets/video/articles/pretre-t1-3d.jpg", "contentUrl": "https://brokenmeta.gg/assets/video/articles/pretre-t1-3d.mp4"}</script>
 
 </head>
 <body class="g-wow">
@@ -95,7 +97,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <div class="topbar">
-  <a class="wordmark" href="../../../" style="text-decoration:none"><img class="wordmark-logo" src="../../../assets/img/logo-mark.svg?v=4a930b7b96" alt="BrokenMeta.gg" width="30" height="30" loading="eager"><span class="broken">Broken</span><span class="meta">Meta</span><span class="gg">.gg</span></a>
+  <a class="wordmark" href="../../../" style="text-decoration:none"><img class="wordmark-logo" src="../../../assets/img/logo-mark.svg?v=da44a4f697" alt="BrokenMeta.gg" width="30" height="30" loading="eager"><span class="broken">Broken</span><span class="meta">Meta</span><span class="gg">.gg</span></a>
   <div class="game-toggle" role="group" aria-label="Jeux">
     <a class="game-toggle-btn" href="../../../" data-active="true" title="WoW: Forever"><img class="game-toggle-icon game-toggle-icon--wow" src="../../../assets/img/game-wow-forever.png" alt="WoW: Forever" width="37" height="30" loading="eager"><span class="game-toggle-label">WoW: Forever</span></a>
     <a class="game-toggle-btn" href="../../../tft/" title="Teamfight Tactics"><img class="game-toggle-icon" src="../../../assets/img/game-tft.png" alt="Teamfight Tactics" width="24" height="24" loading="eager"><span class="game-toggle-label">TFT</span></a>
@@ -602,7 +604,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="page">
 
 <nav class="crumbs" aria-label="Fil d&#39;Ariane"><ol>
-<li><a href="../../../">World of Warcraft: Forever</a></li><li><a href="../../../wow-forever/actualites/">Actualités WoW: Forever</a></li><li><span aria-current="page">Ensembles du premier palier de raid : les bonus 3 et 5 pièces changent</span></li>
+<li><a href="../../../">World of Warcraft: Forever</a></li><li><a href="../../../wow-forever/actualites/">Actualités WoW: Forever</a></li><li><span aria-current="page">Ensembles T1 de WoW Forever : les bonus actuels, et ce qu&#39;ils valent pour 20 spécialisations</span></li>
 </ol></nav>
 
 
@@ -610,56 +612,106 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <article class="art art2">
-  <figure class="art-banner"><img src="../../../assets/img/wow-class/forever.jpg" alt="Ensembles du premier palier de raid : les bonus 3 et 5 pièces changent" width="1200" height="630" fetchpriority="high"><figcaption>Illustration : © Blizzard Entertainment</figcaption></figure>
+  <figure class="art-banner"><img src="../../../assets/img/wow-class/forever.jpg" alt="Ensembles T1 de WoW Forever : les bonus actuels, et ce qu&#39;ils valent pour 20 spécialisations" width="1200" height="630" fetchpriority="high"><figcaption>Illustration : © Blizzard Entertainment</figcaption></figure>
   <section class="gh-hero is-flat" style="--cc: #8a6cff">
     <div class="gh-in">
       <img class="pf-hero-ico gl-ico" src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_plate16.jpg" alt="" width="84" height="84">
       <div class="gh-main">
-        <div class="fiche-kicker"><span class="fmt-tag fmt-brief">Brève</span> <span class="chg chg-eq">ÉQUILIBRAGE</span> <span class="news-tag" data-tag="tuning">Changements de patch</span> · World of Warcraft: Forever</div>
-        <h1 class="gh-title">Ensembles du premier palier de raid : les bonus 3 et 5 pièces changent</h1>
-        <p class="art2-meta">Par BrokenMeta.gg · <time datetime="2026-12-05">5 décembre 2026</time></p>
+        <div class="fiche-kicker"><span class="fmt-tag fmt-article">Analyse</span> <span class="chg chg-eq">ÉQUILIBRAGE</span> <span class="news-tag" data-tag="tuning">Changements de patch</span> · World of Warcraft: Forever</div>
+        <h1 class="gh-title">Ensembles T1 de WoW Forever : les bonus actuels, et ce qu&#39;ils valent pour 20 spécialisations</h1>
+        <p class="art2-meta">Par BrokenMeta.gg · <time datetime="2026-12-05">5 décembre 2026</time> · mis à jour le <time datetime="2027-01-01">1 janvier 2027</time></p>
       </div>
     </div>
   </section>
   <div class="art2-layout">
   <div class="art2-main">
-  <p class="art2-lede">Blizzard a remplacé une partie des <strong>bonus provisoires</strong> des ensembles du <strong>premier palier de raid</strong> de <strong>WoW Forever</strong>, ces pièces fabriquées dont les statistiques étaient déjà connues. Les changements sont en ligne et touchent surtout des <strong>temps de recharge</strong> : Guerrier, Mage, Chaman Élémentaire, Druide et Chasseur.</p>
-  <section class="art2-sum" aria-label="L&#39;essentiel"><h2>L&#39;essentiel</h2><ul><li><span class="chg chg-eq">ÉQUILIBRAGE</span> <strong>Guerrier DPS</strong> (5 pièces) : la réduction de 30 s passe de Témérité (Recklessness) à <strong>Rage sanguinaire</strong> (Bloodrage).</li><li><span class="chg chg-up">UP</span> <strong>Mage</strong> (5 pièces) : <strong>Pouvoir des arcanes</strong> -60 s, <strong>Combustion</strong> dure jusqu&#39;à 4 critiques, <strong>Fingers of Frost</strong> +5 %.</li><li><span class="chg chg-eq">ÉQUILIBRAGE</span> <strong>Chaman Élémentaire</strong> (5 pièces) : <strong>Lightning Mastery</strong> -30 s au lieu de Lava Burst -1 s.</li><li><span class="chg chg-eq">ÉQUILIBRAGE</span> <strong>Druide gardien / Guerrier protection</strong> : bonus défensifs (Rebirth en forme d&#39;ours, Barkskin, Last Stand, Challenging Shout).</li></ul></section>
+  <p class="art2-lede">Blizzard a revu début décembre une partie des bonus des <strong>ensembles T1</strong> de <strong>WoW Forever</strong>. Nous avons simulé l&#39;ensemble complet pour 20 spécialisations : il rapporte <span class="t-up">de 32 à 109 DPS</span> de plus que l&#39;ensemble de donjon amélioré. Mais pour presque tout le monde, <strong>le meilleur équipement possible mélange encore d&#39;autres pièces</strong>.</p>
+  <section class="art2-sum" aria-label="L&#39;essentiel"><h2>L&#39;essentiel</h2><ul><li><span class="chg chg-up">UP</span> <strong>Démoniste Destruction et Démonologie</strong> : les plus gros gains, <span class="t-up">+109 et +108 DPS</span> face à l&#39;ensemble de donjon amélioré.</li><li><span class="chg chg-eq">ÉQUILIBRAGE</span> <strong>Chaman Élémentaire et Druide Équilibre</strong> : les plus petits, <span class="t-eq">+32 et +34 DPS</span>.</li><li><strong>Jusqu&#39;à 5 pièces</strong> : tous les bonus arrivent à 2, 3, 4 et 5 pièces. La sixième n&#39;apporte que ses statistiques.</li><li><strong>Ce n&#39;est pas une fin</strong> : l&#39;ensemble complet reste derrière notre meilleur équipement pour les 20 spécialisations.</li></ul></section>
   <div class="art2-body">
   
   
-    <h2 class="fiche-section-title" id="s1">Tous les bonus modifiés</h2>
+    
+    <figure class="ox-clip art-clip">
+      <div class="ox-v"><video muted loop playsinline preload="none" width="1280" height="720" poster="../../../assets/video/articles/pretre-t1-3d.jpg?v=3508e519" src="../../../assets/video/articles/pretre-t1-3d.mp4?v=3508e519" aria-label="L&#39;ensemble T1 du Prêtre"></video>
+      <button type="button" class="ox-play" data-play="Lire" data-pause="Pause">Lire</button></div>
+      <figcaption>Rendu 3D réalisé avec les modèles du jeu.</figcaption>
+    </figure>
     
   
-    <ul class="gd-list art-list"><li><strong>Druide gardien</strong> : 3 pièces, Renaissance (Rebirth) utilisable en forme d&#39;ours, 2 s d&#39;incantation en moins, et Rugissement provocateur -300 s. 5 pièces : Écorce (Barkskin) -20 s au lieu de Berserk -15 s.</li><li><strong>Druide restauration</strong> : 3 pièces, Renaissance +15 m de portée et -50 % de mana au lieu d&#39;Écorce -10 s.</li><li><strong>Chasseur DPS</strong> : 3 pièces, Piège de givre et Piège givrant -3 s.</li><li><strong>Mage DPS</strong> : 5 pièces, Pouvoir des arcanes -60 s, Combustion jusqu&#39;à 4 critiques, +5 % de chances de Fingers of Frost (l&#39;ancien bonus Frostfire Bolt disparaît).</li><li><strong>Chaman Élémentaire</strong> : 5 pièces, Lightning Mastery -30 s.</li><li><strong>Guerrier DPS</strong> : 5 pièces, Rage sanguinaire -30 s.</li><li><strong>Guerrier protection</strong> : 3 pièces, Cri provocateur (Challenging Shout) -300 s ; 5 pièces, Dernier rempart (Last Stand) -60 s au lieu de Mur protecteur -30 s.</li></ul>
+    <h2 class="fiche-section-title" id="s1">Comment on obtient un ensemble T1</h2>
     
   
-    <h2 class="fiche-section-title" id="s2">Ce que ça change pour toi</h2>
+    <p class="art-p">Les boss de raid laissent un jeton partagé entre trois classes. Tu l&#39;échanges auprès de Loren Ravenlock, à Hyjal, après une quête de donjon par pièce. Chaque classe a un ensemble par rôle : ne prends pas celui d&#39;une autre spécialisation.</p>
     
   
-    <p class="art-p">Ce sont des pièces de raid : ces bonus ne sont <strong>pas encore dans nos simulations</strong>, qui utilisent l&#39;équipement d&#39;avant-raid. Le bonus Mage est le seul gros gain de dégâts ; les autres sont surtout du confort ou de la survie.</p>
+    <h2 class="fiche-section-title" id="s2">Les bonus 5 pièces des ensembles de dégâts</h2>
+    
+  
+    <p class="art-p">C&#39;est le bonus qui définit chaque ensemble. En gras, ceux que la mise à jour de décembre a changés.</p>
+    
+  
+    <div class="wow-table-wrap"><table class="wow-table"><thead><tr><th>Classe</th><th>Bonus 5 pièces</th></tr></thead><tbody><tr><td><strong>Mage</strong></td><td><a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=12042" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_lightning.jpg" alt="" width="20" height="20" loading="lazy">Pouvoir des arcanes</a> revient 60 s plus tôt, <a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=11129" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_sealoffire.jpg" alt="" width="20" height="20" loading="lazy">Combustion</a> dure jusqu&#39;à 4 coups critiques, +5 % de chances de Doigts de givre</td></tr><tr><td><strong>Guerrier</strong></td><td><a class="art-wh" href="https://www.wowhead.com/forever/fr/spell=2687" rel="noopener nofollow" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_racial_bloodrage.jpg" alt="" width="20" height="20" loading="lazy">Rage sanguinaire</a> revient 30 s plus tôt</td></tr><tr><td><strong>Chaman Élémentaire</strong></td><td>Maîtrise de la foudre revient 30 s plus tôt</td></tr><tr><td>Chaman Amélioration</td><td>Frappe-tempête revient 0,5 s plus tôt</td></tr><tr><td>Chasseur</td><td>Visée, Flèches multiples et Strider Kick reviennent 1 s plus tôt</td></tr><tr><td>Paladin Vindicte</td><td>Jugement revient 0,5 s plus tôt</td></tr><tr><td>Voleur</td><td>Éviscération et Marque de mort coûtent 5 points d&#39;énergie de moins</td></tr><tr><td>Démoniste</td><td>Connexion donne 20 % de mana en plus, sans coûter plus de vie</td></tr><tr><td>Prêtre Ombre</td><td>Mot de l&#39;ombre : Mort revient 3 s plus tôt</td></tr><tr><td>Druide Équilibre</td><td>Essaim d&#39;insectes dure 4 s de plus</td></tr><tr><td>Druide Farouche</td><td>Shifting Power revient 1 s plus tôt</td></tr></tbody></table></div>
+    
+  
+    <p class="art-p">À cela s&#39;ajoutent, pour ces ensembles de dégâts, un bonus de toucher ou de vitesse à 2 pièces et un peu de puissance à 4 pièces. Le bonus à 3 pièces est surtout utilitaire : Contresort 5 s plus tôt pour le Mage, Cri d&#39;intimidation 30 s plus tôt pour le Guerrier.</p>
+    
+  
+    <h2 class="fiche-section-title" id="s3">Combien de DPS rapporte l&#39;ensemble T1 ?</h2>
+    
+  
+    <p class="art-p">Trois équipements par spécialisation : l&#39;ensemble de donjon amélioré (T0.5), l&#39;ensemble T1, et notre meilleur équipement sans contrainte. Dans les deux premiers cas, les autres emplacements reçoivent les meilleures pièces disponibles.</p>
+    
+  
+    <div class="wow-table-wrap"><table class="wow-table"><thead><tr><th>Spécialisation</th><th>T0.5</th><th>T1</th><th>Gain</th><th>Meilleur équipement</th><th>T1 face au meilleur</th></tr></thead><tbody><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/warlock-destruction.png" alt="" width="24" height="24" loading="lazy">Démoniste Destruction</span></td><td>982</td><td>1 091</td><td><span class="t-up">+109</span></td><td>1 096</td><td>−5</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/warlock-demonology.png" alt="" width="24" height="24" loading="lazy">Démoniste Démonologie</span></td><td>1 033</td><td>1 141</td><td><span class="t-up">+108</span></td><td>1 148</td><td>−7</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/hunter-beast-mastery.png" alt="" width="24" height="24" loading="lazy">Chasseur Maîtrise des bêtes</span></td><td>1 013</td><td>1 118</td><td><span class="t-up">+105</span></td><td>1 130</td><td>−12</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/mage-frost.png" alt="" width="24" height="24" loading="lazy">Mage Givre</span></td><td>889</td><td>988</td><td><span class="t-up">+99</span></td><td>997</td><td>−9</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/warrior-fury.png" alt="" width="24" height="24" loading="lazy">Guerrier Fureur</span></td><td>1 021</td><td>1 118</td><td><span class="t-up">+97</span></td><td>1 150</td><td>−32</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/mage-fire.png" alt="" width="24" height="24" loading="lazy">Mage Feu</span></td><td>1 096</td><td>1 185</td><td><span class="t-up">+90</span></td><td>1 196</td><td>−11</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/hunter-marksmanship.png" alt="" width="24" height="24" loading="lazy">Chasseur Précision</span></td><td>1 001</td><td>1 086</td><td><span class="t-up">+85</span></td><td>1 119</td><td>−33</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/warlock-affliction.png" alt="" width="24" height="24" loading="lazy">Démoniste Affliction</span></td><td>986</td><td>1 070</td><td><span class="t-up">+85</span></td><td>1 123</td><td>−53</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/hunter-survival.png" alt="" width="24" height="24" loading="lazy">Chasseur de mêlée</span></td><td>1 101</td><td>1 185</td><td><span class="t-up">+84</span></td><td>1 217</td><td>−32</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/paladin-retribution.png" alt="" width="24" height="24" loading="lazy">Paladin Vindicte</span></td><td>975</td><td>1 055</td><td><span class="t-up">+80</span></td><td>1 073</td><td>−18</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/warrior-arms.png" alt="" width="24" height="24" loading="lazy">Guerrier Armes</span></td><td>955</td><td>1 030</td><td><span class="t-up">+75</span></td><td>1 048</td><td>−18</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/shaman-enhancement.png" alt="" width="24" height="24" loading="lazy">Chaman Amélioration</span></td><td>1 082</td><td>1 156</td><td><span class="t-up">+73</span></td><td>1 171</td><td>−15</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/mage-arcane.png" alt="" width="24" height="24" loading="lazy">Mage Arcanes</span></td><td>1 078</td><td>1 148</td><td><span class="t-up">+70</span></td><td>1 154</td><td>−6</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/priest-shadow.png" alt="" width="24" height="24" loading="lazy">Prêtre Ombre</span></td><td>940</td><td>998</td><td><span class="t-up">+58</span></td><td>1 025</td><td>−27</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/rogue-subtlety.png" alt="" width="24" height="24" loading="lazy">Voleur Finesse</span></td><td>1 219</td><td>1 277</td><td><span class="t-up">+58</span></td><td>1 279</td><td>−3</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/rogue-combat.png" alt="" width="24" height="24" loading="lazy">Voleur Combat</span></td><td>1 117</td><td>1 172</td><td><span class="t-up">+55</span></td><td>1 185</td><td>−14</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/rogue-assassination.png" alt="" width="24" height="24" loading="lazy">Voleur Assassinat</span></td><td>1 169</td><td>1 220</td><td><span class="t-up">+52</span></td><td>1 231</td><td>−10</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/druid-feral-combat.png" alt="" width="24" height="24" loading="lazy">Druide Farouche</span></td><td>1 070</td><td>1 117</td><td><span class="t-up">+48</span></td><td>1 165</td><td>−47</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/druid-balance.png" alt="" width="24" height="24" loading="lazy">Druide Équilibre</span></td><td>920</td><td>954</td><td><span class="t-up">+34</span></td><td>1 014</td><td>−60</td></tr><tr><td><span class="art-nw"><img class="art-ico art-ico-spec" src="/assets/img/spec/shaman-elemental.png" alt="" width="24" height="24" loading="lazy">Chaman Élémentaire</span></td><td>940</td><td>972</td><td><span class="t-up">+32</span></td><td>1 030</td><td>−58</td></tr></tbody></table></div>
+    
+  
+    <h2 class="fiche-section-title" id="s4">Comment lire ce tableau</h2>
+    
+  
+    <ul class="gd-list art-list"><li><span class="chg chg-up">UP</span> <strong>Prends l&#39;ensemble sans hésiter</strong> : Voleur Finesse, Démoniste Destruction et Démonologie, Mage Arcanes et Givre. Il est à moins de 10 DPS du meilleur équipement.</li><li><span class="chg chg-eq">ÉQUILIBRAGE</span> <strong>Bon palier, pas une destination</strong> : Mage Feu, Guerrier, Chasseur, Chaman Amélioration, Voleur Combat et Assassinat. Porte-le, puis remplace pièce par pièce.</li><li><span class="chg chg-nerf">NERF</span> <strong>Méfiance</strong> : Druide Équilibre et Farouche, Chaman Élémentaire et Démoniste Affliction laissent <span class="t-nerf">47 à 60 DPS</span> en gardant l&#39;ensemble complet.</li><li><strong>Paladin Vindicte</strong> : arrête-toi à 5 pièces. C&#39;est le seul cas où la sixième fait baisser le résultat (1 047 contre 1 055 DPS).</li></ul>
+    
+  
+    <h2 class="fiche-section-title" id="s5">Tanks et soigneurs : ce qui a bougé</h2>
+    
+  
+    <ul class="gd-list art-list"><li><strong>Guerrier Protection</strong> : Dernier rempart revient 60 s plus tôt (5 pièces), Cri de défi 5 minutes plus tôt (3 pièces).</li><li><strong>Druide Gardien</strong> : Écorce revient 20 s plus tôt (5 pièces), Rugissement provocateur 5 minutes plus tôt (3 pièces).</li><li><strong>Druide Restauration</strong> : Renaissance porte 15 m plus loin et coûte moitié moins de mana (3 pièces).</li></ul>
+    
+  
+    <p class="art-p">Ces bonus aident à survivre ou à rattraper une erreur. Nous ne les chiffrons pas : aucun DPS ne les mesure.</p>
+    
+  
+    <h2 class="fiche-section-title" id="s6">Faut-il dépenser tes jetons tout de suite ?</h2>
+    
+  
+    <p class="art-p"><strong>Oui, si tu portes encore ton équipement de donjon</strong> : chaque spécialisation y gagne. Vise 5 pièces, puis compare chaque nouvel objet avec nos listes avant de casser le bonus. Si ta spécialisation est dans la liste « Méfiance », laisse passer tes jetons après ceux qui en profitent le plus.</p>
+    
+  
+    <p class="wow-note art-note">Méthode : moteur WoWSims Forever, données du 24 décembre 2026, 10 000 combats par équipement, cible unique, niveau 60. Le tableau mesure l&#39;ensemble entier, statistiques comprises, pas le bonus seul. Textes des bonus lus sur les pages Wowhead de chaque ensemble.</p>
     
   
   </div>
   
+  
+  <section class="gs-tile art2-faq" id="faq"><div class="gs-th"><h2 class="gs-h2">Questions fréquentes</h2></div>
+  <details class="fq-item"><summary>Combien de pièces faut-il porter pour le T1 ?</summary><p>Cinq. Les bonus arrivent à 2, 3, 4 et 5 pièces, la sixième n&#39;apporte que ses propres statistiques.</p></details><details class="fq-item"><summary>L&#39;ensemble T1 est-il le meilleur équipement de WoW Forever ?</summary><p>Non. Dans nos simulations, un mélange de pièces fait mieux pour les 20 spécialisations, parfois de 3 DPS seulement, parfois de 60.</p></details><details class="fq-item"><summary>Quelle classe profite le plus du T1 ?</summary><p>Le Démoniste Destruction, avec environ 109 DPS de plus qu&#39;avec l&#39;ensemble de donjon amélioré.</p></details></section>
   
   </div>
   <aside class="art2-side">
     <section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">Sur cette page</h2></div>
-    <nav class="art2-toc"><a href="#s1">Tous les bonus modifiés</a><a href="#s2">Ce que ça change pour toi</a></nav></section>
+    <nav class="art2-toc"><a href="#s1">Comment on obtient un ensemble T1</a><a href="#s2">Les bonus 5 pièces des ensembles de dégâts</a><a href="#s3">Combien de DPS rapporte l&#39;ensemble T1 ?</a><a href="#s4">Comment lire ce tableau</a><a href="#s5">Tanks et soigneurs : ce qui a bougé</a><a href="#s6">Faut-il dépenser tes jetons tout de suite ?</a><a href="#faq">Questions fréquentes</a></nav></section>
     
     <section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">Pour aller plus loin</h2></div>
-    <div class="lh-cards"><a class="lh-card" href="../../../wow-forever/guides/mage/fire/"><span class="lh-card-k">BrokenMeta.gg</span><b>Guide Mage Feu</b></a><a class="lh-card" href="../../../wow-forever/guides/warrior/fury/"><span class="lh-card-k">BrokenMeta.gg</span><b>Guide Guerrier Fureur</b></a><a class="lh-card" href="../../../wow-forever/sets/"><span class="lh-card-k">BrokenMeta.gg</span><b>Ensembles de WoW Forever</b></a><a class="lh-card" href="../../../wow-forever/tier-list/"><span class="lh-card-k">BrokenMeta.gg</span><b>Tier list WoW Forever : meilleures classes</b></a></div></section>
+    <div class="lh-cards"><a class="lh-card" href="../../../wow-forever/sets/"><span class="lh-card-k">BrokenMeta.gg</span><b>Tous les ensembles par classe</b></a><a class="lh-card" href="../../../wow-forever/tier-list/"><span class="lh-card-k">BrokenMeta.gg</span><b>Tier list DPS</b></a><a class="lh-card" href="../../../wow-forever/simulateur-dps/"><span class="lh-card-k">BrokenMeta.gg</span><b>Simulateur de DPS</b></a><a class="lh-card" href="../../../wow-forever/guides/warlock/destruction/"><span class="lh-card-k">BrokenMeta.gg</span><b>Guide Démoniste Destruction</b></a><a class="lh-card" href="../../../wow-forever/guides/mage/arcane/"><span class="lh-card-k">BrokenMeta.gg</span><b>Guide Mage Arcanes</b></a></div></section>
     
     <details class="gs-more gs-sources"><summary>Sources</summary>
-    <ul class="gd-list wow-sources"><li><a href="https://www.wowhead.com/forever/news/tier-set-bonuses-updated-for-wow-forevers-first-raid-tier-384092" rel="noopener nofollow" target="_blank">Wowhead : Tier Set Bonuses Updated for WoW: Forever&#39;s First Raid Tier (4 déc. 2026)</a></li></ul></details>
+    <ul class="gd-list wow-sources"><li><a href="https://www.wowhead.com/forever/news/tier-set-bonuses-updated-for-wow-forevers-first-raid-tier-384092" rel="noopener nofollow" target="_blank">Wowhead : Tier Set Bonuses Updated for WoW: Forever&#39;s First Raid Tier (4 déc. 2026)</a></li><li><a href="https://github.com/wowsims/forever" rel="noopener nofollow" target="_blank">WoWSims Forever (moteur de simulation)</a></li></ul></details>
     <a class="wh-btn wh-btn-ghost" href="../../../wow-forever/actualites/">Toutes les actualités <span aria-hidden="true">→</span></a>
   </aside>
   </div>
 </article>
 
 
-
+<script src="../../../assets/js/bm-clips.js?v=4820c99bf2" defer></script>
 
 
 </div>
@@ -718,10 +770,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script>window.BM_ROOT = "../../../";</script>
-<script src="../../../assets/js/copy-comp.js?v=4a930b7b96" defer></script>
-<script src="../../../assets/js/champ-icons.js?v=4a930b7b96" defer></script>
-<script src="../../../assets/js/site-search.js?v=4a930b7b96" defer></script>
-<script src="../../../assets/js/favorites.js?v=4a930b7b96" defer></script>
+<script src="../../../assets/js/copy-comp.js?v=da44a4f697" defer></script>
+<script src="../../../assets/js/champ-icons.js?v=da44a4f697" defer></script>
+<script src="../../../assets/js/site-search.js?v=da44a4f697" defer></script>
+<script src="../../../assets/js/favorites.js?v=da44a4f697" defer></script>
 <script src="../../../assets/js/consent.js?v=bd19999519" defer></script>
 
 <script>
