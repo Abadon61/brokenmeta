@@ -1434,45 +1434,7 @@ ARTICLES = [
             "links": [('WoW Forever dungeons', 'wow-forever/dungeons/'), ('WoW Forever beta', 'wow-forever/sortie/')],
         },
     },
-    {
-        "slug": 'nouveaux-sets-donjon-defias-violet-kroldok-wow-forever',
-        "format": "brief",
-        "date": "2026-10-10",
-        "updated": "2026-10-10",
-        "draft": False,
-        "tag": 'news',
-        "kind": 'eq',
-        "class": None,
-        "image": 'https://wow.zamimg.com/images/wow/icons/large/inv_chest_cloth_17.jpg',
-        "sources": [
-            ('Wowhead : Three New Gear Sets Revealed in Latest WoW: Forever Beta Build (9 Oct. 2026)',
-             'https://www.wowhead.com/news=383336/three-new-gear-sets-revealed-in-latest-wow-forever-beta-build'),
-        ],
-        "fr": {
-            "title": 'WoW Forever : 3 nouveaux sets de donjon (Deadmines, Dalaran)',
-            "description": "WoW Forever : trois sets découverts, Defias Enforcer's Garb, Violet Sorcerer's Vestments et Krol'dok Battlegear, liés à des donjons.",
-            "h1": "WoW Forever : trois nouveaux sets d'équipement liés à des donjons",
-            "lede": "Le dernier build de la bêta de **WoW Forever** contient trois **nouveaux sets** : **Defias Enforcer's Garb**, **Violet Sorcerer's Vestments** et **Krol'dok Battlegear**. Leurs noms laissent penser qu'ils viennent des Deadmines, du donjon City of Dalaran et de Krol'dok Stronghold, un donjon de niveau 40 pas encore jouable en bêta. Les bonus de set sont déjà visibles dans les données du jeu.",
-            "body": [
-                ("h2", 'Ce que ça change pour toi'),
-                ("list", ["**Defias Enforcer's Garb** : +10 résistance au feu, +15 endurance, +1 épées, puis une chance d'augmenter les critiques de 2 % (doublé dans les marais).", "**Violet Sorcerer's Vestments** : +5 résistance aux arcanes, +10 esprit, régénération de mana en incantant, et une chance d'invoquer un élémentaire des arcanes.", "**Krol'dok Battlegear** : +100 armure, +5 défense, soin sur blocage et gain d'endurance cumulable quand tu subis des dégâts.", "**À vérifier** : l'origine exacte des pièces reste à confirmer en jouant les donjons."]),
-            ],
-            "faq": [],
-            "links": [('Donjons de WoW Forever', 'wow-forever/dungeons/'), ('Donjon Deadmines', 'wow-forever/dungeons/deadmines/'), ('Bêta de WoW Forever', 'wow-forever/sortie/')],
-        },
-        "en": {
-            "title": 'WoW Forever: 3 New Dungeon Gear Sets Found',
-            "description": "WoW Forever: three new sets found in the beta, Defias Enforcer's Garb, Violet Sorcerer's Vestments and Krol'dok Battlegear, tied to dungeons.",
-            "h1": 'WoW Forever: three new dungeon-themed gear sets',
-            "lede": "The latest **WoW Forever** beta build contains three **new gear sets**: **Defias Enforcer's Garb**, **Violet Sorcerer's Vestments** and **Krol'dok Battlegear**. Their names point to the Deadmines, the City of Dalaran dungeon and Krol'dok Stronghold, a level 40 dungeon not yet playable on the beta. The set bonuses are already visible in the game data.",
-            "body": [
-                ("h2", 'What it means for you'),
-                ("list", ["**Defias Enforcer's Garb**: +10 fire resistance, +15 stamina, +1 swords, then a chance to raise crit by 2% (doubled in swamps).", "**Violet Sorcerer's Vestments**: +5 arcane resistance, +10 spirit, mana regeneration while casting, and a chance to summon an Arcane Elemental.", "**Krol'dok Battlegear**: +100 armor, +5 defense, healing on block and a stacking stamina gain when you take damage.", '**To confirm**: the exact source of each piece still has to be checked in the dungeons.']),
-            ],
-            "faq": [],
-            "links": [('WoW Forever dungeons', 'wow-forever/dungeons/'), ('Deadmines dungeon', 'wow-forever/dungeons/deadmines/'), ('WoW Forever beta', 'wow-forever/sortie/')],
-        },
-    },
+    {"slug": "nouveaux-sets-donjon-defias-violet-kroldok-wow-forever"},   # text in wow_articles_jan01c.py
     {
         "slug": 'gdkp-interdit-na-europe-wow-forever',
         "format": "brief",
@@ -2960,6 +2922,8 @@ from wow_articles_jan01 import REWRITES  # noqa: E402  (four October news rewrit
 ARTICLES[:] = [REWRITES.get(_a["slug"], _a) for _a in ARTICLES]
 from wow_articles_jan01b import REWRITES_B  # noqa: E402  (second lot of 1 Jan 2027: downranking, Tier 1 bonuses, campfires, Grave Moss)
 ARTICLES[:] = [REWRITES_B.get(_a["slug"], _a) for _a in ARTICLES]
+from wow_articles_jan01c import REWRITES_C  # noqa: E402  (third lot of 1 Jan 2027: crafting costs, dungeon sets, raid reset, upgraded raid items)
+ARTICLES[:] = [REWRITES_C.get(_a["slug"], _a) for _a in ARTICLES]
 from wow_articles_summaries import SUMMARIES  # noqa: E402  ('L'essentiel' boxes of the analysis articles, 2026-12-05)
 for _a in ARTICLES:
     for _l in ("fr", "en"):
