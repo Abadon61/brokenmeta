@@ -1,0 +1,640 @@
+"""Four short news of October 2026 rewritten as full articles on 2027-01-01 (library books, economy holds, Gnome racial, cost of dying).
+Same slugs as the briefs they replace. Format: top of wow_articles.py.
+
+Gnome figures: data/wow_races_wowsims.json (recompute of 23 Dec 2026, 20,000 fights of 180 s, the best build of each spec kept, only the race changes).
+Ranged weapons compared with the library bow: data/wow_dungeons/dungeons.json."""
+
+BOW = "{item:277254|inv_weapon_bow_01|Truthseeker's Bow}"
+CREST = "{item:277258|spell_holy_powerwordshield|Crest of Elucidation}"
+LIGHT = "{item:277260|inv_torch_lit|Researcher's Night Light}"
+LOOP = "{item:281634|inv_jewelry_ring_02|Field Researcher's Loop}"
+PRING = "{item:281635|inv_jewelry_ring_14|Philanthropist's Ring}"
+AMULET = "{item:277204|inv_jewelry_necklace_01|Erudite's Amulet}"
+PENDANT = "{item:277203|inv_jewelry_necklace_11|Scholarly Pendant}"
+SICK = "{spell:15007|spell_shadow_deathscream|%s}"
+ICON = "https://wow.zamimg.com/images/wow/icons/large/"
+
+_BOWS = [("{item:9426|inv_weapon_bow_01|Monolithic Bow}", "Uldaman", 36, "21.85"),
+         ("{item:9400|inv_weapon_bow_11|Baelog's Shortbow}", "Uldaman", 38, "22.61"),
+         (BOW, None, 40, "23.75"),
+         ("{item:9412|inv_weapon_rifle_07|Galgann's Fireblaster}", "Uldaman", 42, "24.62"),
+         ("{item:17753|inv_weapon_bow_03|Verdant Keeper's Aim}", "Maraudon", 45, "27.32")]
+
+
+def _bows(lang):
+    fr = lang == "fr"
+    return [["**" + n + "**" if src is None else n, src or ("25 livres" if fr else "25 books"), str(lvl), d.replace(".", ",") if fr else d]
+            for n, src, lvl, d in _BOWS]
+
+
+BOOKS = {
+    "slug": "livres-bibliotheque-arc-niveau-30-wow-forever",
+    "date": "2026-10-06", "updated": "2027-01-01", "draft": False, "tag": "news", "kind": None, "class": "hunter",
+    "image": ICON + "inv_misc_book_09.jpg",
+    "sources": [
+        ("Wowhead : New Library Book Return Quest Unlocked at Level 30 in WoW: Forever (6 Oct. 2026)", "https://www.wowhead.com/news=383251/new-reward-for-handing-in-library-books-at-level-30"),
+        ("Method : All Library Books Locations and Rewards", "https://www.method.gg/wow-forever/wow-forever-all-library-books-locations-and-rewards"),
+        ("Warcraft Tavern : Library Books Guide", "https://www.warcrafttavern.com/forever/guides/library-books/"),
+    ],
+    "fr": {
+        "title": "Livres de bibliothèque WoW Forever : où, et quel choix",
+        "description": "Où trouver les livres de bibliothèque de WoW Forever, zone par zone, ce que donnent 10, 20, 25 et 35 livres, et quelle récompense prendre.",
+        "h1": "Livres de bibliothèque dans WoW Forever : où les trouver et quelle récompense choisir",
+        "lede": "Des livres égarés traînent un peu partout dans **WoW Forever**, et les rapporter à la bibliothèque de ta capitale paie : un collier à **10 livres**, un anneau à **20**, un arc ou un bouclier à **25**. Voici les emplacements par niveau, un ordre de ramassage qui évite les détours, et notre avis sur chaque récompense.",
+        "summary": [
+            "**Quatre paliers** : 10, 20, 25 et 35 livres. Les livres déjà rendus comptent pour le palier suivant.",
+            "**20 livres avant le niveau 40** : c'est possible, en passant par les zones de niveau 1 à 40.",
+            "**L'anneau des 20 livres** est la meilleure affaire : il se porte dès la quête terminée.",
+            "**L'arc des 25 livres** n'est utilisable qu'au [nerf]niveau 40[/nerf], comme les deux autres choix.",
+        ],
+        "body": [
+            ("h2", "Comment marche la quête des livres"),
+            ("p", "Un livre de bibliothèque est un objet qui brille, posé sur une table, une étagère ou au fond d'une grotte. Tu le ramasses, puis tu le rends au bibliothécaire de ta faction, **un par un ou en paquet**. Chaque livre rendu donne aussi un peu d'expérience et d'argent."),
+            ("list", [
+                "**Alliance** : Garion Wendell, en haut de la tour des mages de Hurlevent (49, 86).",
+                "**Horde** : Owen Thadd, dans le quartier de la Magie de Fossoyeuse (74, 33).",
+                "**Livres de haut niveau** : certains se rendent à un autre personnage tout proche, Jennea Cannon à Hurlevent ou Oran Snakewrithe à Fossoyeuse.",
+            ]),
+            ("p", "**Ne jette jamais un livre de ton sac.** D'après Method, un livre supprimé ne peut plus être ramassé. Si tu manques de place, passe à la bibliothèque."),
+            ("h2", "Ce que donnent 10, 20, 25 et 35 livres"),
+            ("table", {"head": ["Livres", "Niveau", "Récompense au choix"], "rows": [
+                ["10", "1", AMULET + " (+2 Agilité, +3 Endurance) ou " + PENDANT + " (+3 Endurance, +2 Esprit)"],
+                ["20", "20", LOOP + " (+7 Agilité, +7 Endurance) ou " + PRING + " (+5 Intelligence, +10 dégâts et soins des sorts)"],
+                ["25", "30", BOW + ", " + CREST + " ou " + LIGHT + " : **niveau 40 pour s'en équiper**"],
+                ["35", "50", "Antique Bulwark, Artifact Seeker's Pendant ou Museum Keeper's Chain"],
+            ]}),
+            ("p", "Un doute subsiste sur le palier des 25 livres : Wowhead et Method le donnent au **niveau 30**, Warcraft Tavern au niveau 35. Cela change peu de choses, puisque les trois objets demandent de toute façon le niveau 40."),
+            ("h2", "Où trouver les livres, du niveau 1 au niveau 40"),
+            ("p", "Les coordonnées ci-dessous viennent des relevés de Method et de Warcraft Tavern. En gros : **16 livres** sont accessibles avant le niveau 30, et quatre autres entre 30 et 40. Cela fait tout juste 20."),
+            ("table", {"head": ["Zone", "Lieu", "Coordonnées"], "rows": [
+                ["Forêt d'Elwynn", "Tour d'Azora, troisième étage", "65,4 / 70,1"],
+                ["Forgefer (Ironforge)", "Hall des explorateurs, grande table", "75,7 / 10,5"],
+                ["Clairières de Tirisfal", "Brill, boutique d'alchimie", "59,4 / 52,3"],
+                ["Orgrimmar", "Vallée des esprits", "38,5 / 78,2"],
+                ["Forêt des Pins argentés", "Le Sépulcre", "43,4 / 41,2"],
+                ["Forêt des Pins argentés", "Moulin-de-l'Ambre, bâtiment principal", "63,5 / 63,1"],
+                ["Loch Modan", "Bastion des Mo'grosh, couloir de gauche", "77,5 / 14,1"],
+                ["Loch Modan **ou** Marche de l'Ouest", "Auberge de Thelsamar, ou auberge de la Colline des sentinelles : c'est le même livre", "35,6 / 48,9 ou 52,7 / 53,8"],
+                ["Marche de l'Ouest", "Ruisselune, première maison à l'est", "45,4 / 70,5"],
+                ["Sombrivage", "Ruines de Mathystra", "59,6 / 22,2"],
+                ["Les Tarides", "La Videfange, tout au nord", "56,3 / 8,8"],
+                ["Les Tarides", "Ratchet (Cabestan)", "62,7 / 36,3"],
+                ["Les Tarides", "Caverne des Brumes", "46,0 / 36,4"],
+                ["Les Serres-Rocheuses", "Poste Totem sinistre", "74,4 / 85,7"],
+                ["Bois de la Pénombre", "Cimetière de Colline-aux-Corbeaux, sous la crypte", "16,7 / 28,5"],
+                ["Les Paluns", "Excavations de Whelgar, niveau inférieur", "33,6 / 47,9"],
+                ["Mille pointes", "Cime de Noir-nuage", "31,0 / 37,0"],
+                ["Désolace", "Forteresse de Hache-Tonnerre", "55,0 / 28,0"],
+                ["Montagnes d'Alterac", "Fourche du gibet", "48,5 / 57,6"],
+                ["Hautes-terres d'Arathi", "Village Witherbark", "73,0 / 65,0"],
+            ]}),
+            ("note", "Les villes de la faction adverse sont les livres les plus risqués. Tu peux les remplacer plus tard : les relevés comptent 36 à 38 livres au total, donc aucun n'est obligatoire pour les 25."),
+            ("h2", "L'ordre que nous conseillons"),
+            ("list", [
+                "**Niveau 10 à 20** : ramasse les livres des zones où tu fais déjà tes quêtes. Les trois des Tarides se font en une boucle.",
+                "**Niveau 20 à 30** : Bois de la Pénombre, Paluns et Serres-Rocheuses. Rends tout à ce moment-là : les 10 premiers livres donnent le collier.",
+                "**Niveau 30 à 40** : Mille pointes, Désolace, Alterac et Arathi. Avec les 16 précédents, tu as l'anneau.",
+                "**Après 40** : Strangleronce, Terres ingrates, Marais des Chagrins, Marécage d'Âprefange, puis Tanaris ou Hinterlands pour atteindre 25.",
+            ]),
+            ("h2", "Quelle récompense choisir ?"),
+            ("p", "**Le collier** dépanne, rien de plus. Il a été réduit pendant la bêta, et les donjons en donnent vite de meilleurs."),
+            ("p", "**L'anneau** est le vrai cadeau. +7 Agilité et +7 Endurance sans niveau requis affiché sur l'objet : dans notre relevé des donjons, le meilleur équivalent avant le niveau 30 est {item:1076|inv_jewelry_ring_02|Defias Renegade Ring} à la Prison de Stormwind, avec +4 et +6. Les lanceurs de sorts prendront l'autre, avec ses +10 dégâts et soins."),
+            ("p", "**L'arc** mérite une comparaison honnête. Voici ce que nos données de donjon proposent autour du même niveau :"),
+            ("table", {"head": ["Arme à distance", "Source", "Niveau requis", "Dégâts par seconde"], "rows": _bows("fr")}),
+            ("p", "Au **niveau 40**, l'arc des livres devance donc les deux arcs d'Uldaman, et il s'obtient sans dépendre du hasard. Son avance est courte : Uldaman donne un meilleur fusil au niveau 42, Maraudon un bien meilleur arc au niveau 45."),
+            ("p", "**Le bouclier** (+12 Esprit, +11 soins) vise les soigneurs à bouclier. **La lanterne** (+12 Endurance, +7 dégâts de Feu) n'intéresse guère que les Mages Feu et les Démonistes."),
+            ("h2", "Mage : rends ton premier livre tout de suite"),
+            ("p", "Le premier livre rendu débloque chez le **Mage** la compétence Recherche et son sort Étude, qui produit des parchemins que lui seul peut utiliser. Étude coûte une Plume légère et se lance une fois par heure : autant l'avoir le plus tôt possible."),
+            ("h2", "Faut-il partir à la chasse aux livres ?"),
+            ("p", "Oui pour les 20 premiers, si tu les ramasses en passant : l'anneau vaut le détour. Pour les 25, pose-toi la question au niveau 38. Un **Chasseur** qui ne fait pas de donjon y gagne une arme sûre ; un joueur qui enchaîne Uldaman et Maraudon peut s'en passer."),
+            ("note", "Méthode : emplacements et paliers relevés par Method et Warcraft Tavern, statistiques lues sur les fiches Wowhead le 1er janvier 2027, comparaison faite avec nos données de donjon. Nous n'avons pas simulé ces objets : ils servent pendant la montée en niveau, et notre simulateur travaille au niveau 60. Le contenu de la récompense des 35 livres n'a pas été vérifié sur une fiche."),
+        ],
+        "faq": [
+            ("Combien y a-t-il de livres de bibliothèque dans WoW Forever ?", "Entre 36 et 38 selon les relevés. Il en faut 10, 20, 25 puis 35 pour les quatre récompenses."),
+            ("Où rendre les livres de bibliothèque ?", "À Garion Wendell dans la tour des mages de Hurlevent pour l'Alliance, à Owen Thadd dans le quartier de la Magie de Fossoyeuse pour la Horde."),
+            ("À quel niveau peut-on utiliser le Truthseeker's Bow ?", "Au niveau 40. La quête des 25 livres s'ouvre plus tôt, mais ses trois récompenses demandent toutes le niveau 40."),
+            ("Peut-on rendre les livres un par un ?", "Oui. Chaque livre rendu compte, y compris pour les paliers suivants."),
+        ],
+        "links": [
+            ("Donjons et butin de WoW Forever", "wow-forever/dungeons/"),
+            ("Guide Chasseur Précision", "wow-forever/guides/hunter/marksmanship/"),
+            ("Le nerf des colliers des livres", "wow-forever/actualites/colliers-des-livres-nerf-alternatives/"),
+            ("L'arc passé au niveau 40", "wow-forever/actualites/truthseekers-bow-niveau-40-nerf-wow-forever/"),
+        ],
+    },
+    "en": {
+        "title": "WoW Forever library books: locations and best reward",
+        "description": "Where to find the library books of WoW Forever, zone by zone, what 10, 20, 25 and 35 books give you, and which reward is worth picking.",
+        "h1": "Library books in WoW Forever: where to find them and which reward to pick",
+        "lede": "Lost books are scattered all over **WoW Forever**, and returning them to your capital's library pays: a necklace at **10 books**, a ring at **20**, a bow or a shield at **25**. Here are the locations by level, a collection order that avoids detours, and our take on every reward.",
+        "summary": [
+            "**Four steps**: 10, 20, 25 and 35 books. Books already handed in count toward the next step.",
+            "**20 books before level 40** is doable with the level 1 to 40 zones alone.",
+            "**The 20-book ring** is the best deal: you can wear it as soon as the quest is done.",
+            "**The 25-book bow** needs [nerf]level 40[/nerf], like the two other choices.",
+        ],
+        "body": [
+            ("h2", "How the book quest works"),
+            ("p", "A library book is a sparkling object on a table, on a shelf or at the back of a cave. Pick it up, then hand it to your faction's librarian, **one at a time or in bulk**. Each book also gives a little experience and silver."),
+            ("list", [
+                "**Alliance**: Garion Wendell, at the top of the Stormwind mage tower (49, 86).",
+                "**Horde**: Owen Thadd, in the Magic Quarter of the Undercity (74, 33).",
+                "**High-level books**: some go to someone standing nearby, Jennea Cannon in Stormwind or Oran Snakewrithe in the Undercity.",
+            ]),
+            ("p", "**Never delete a book from your bags.** According to Method, a deleted book cannot be picked up again. Short on space? Stop by the library."),
+            ("h2", "What 10, 20, 25 and 35 books give you"),
+            ("table", {"head": ["Books", "Level", "Choice of reward"], "rows": [
+                ["10", "1", AMULET + " (+2 Agility, +3 Stamina) or " + PENDANT + " (+3 Stamina, +2 Spirit)"],
+                ["20", "20", LOOP + " (+7 Agility, +7 Stamina) or " + PRING + " (+5 Intellect, +10 spell damage and healing)"],
+                ["25", "30", BOW + ", " + CREST + " or " + LIGHT + ": **level 40 to equip**"],
+                ["35", "50", "Antique Bulwark, Artifact Seeker's Pendant or Museum Keeper's Chain"],
+            ]}),
+            ("p", "One point is unclear for the 25-book step: Wowhead and Method say **level 30**, Warcraft Tavern says level 35. It matters little, since all three items need level 40 anyway."),
+            ("h2", "Where to find the books, level 1 to 40"),
+            ("p", "The coordinates below come from Method and Warcraft Tavern. In short: **16 books** are within reach before level 30, and four more between 30 and 40. That makes exactly 20."),
+            ("table", {"head": ["Zone", "Place", "Coordinates"], "rows": [
+                ["Elwynn Forest", "Tower of Azora, third floor", "65.4 / 70.1"],
+                ["Ironforge", "Hall of Explorers, large table", "75.7 / 10.5"],
+                ["Tirisfal Glades", "Brill, alchemy shop", "59.4 / 52.3"],
+                ["Orgrimmar", "Valley of Spirits", "38.5 / 78.2"],
+                ["Silverpine Forest", "The Sepulcher", "43.4 / 41.2"],
+                ["Silverpine Forest", "Ambermill, main building", "63.5 / 63.1"],
+                ["Loch Modan", "Mo'grosh Stronghold, left path", "77.5 / 14.1"],
+                ["Loch Modan **or** Westfall", "Thelsamar inn, or Sentinel Hill inn: it is the same book", "35.6 / 48.9 or 52.7 / 53.8"],
+                ["Westfall", "Moonbrook, first house from the east", "45.4 / 70.5"],
+                ["Darkshore", "Ruins of Mathystra", "59.6 / 22.2"],
+                ["The Barrens", "The Sludge Fen, far north", "56.3 / 8.8"],
+                ["The Barrens", "Ratchet", "62.7 / 36.3"],
+                ["The Barrens", "Cavern of Mists", "46.0 / 36.4"],
+                ["Stonetalon Mountains", "Grimtotem Post", "74.4 / 85.7"],
+                ["Duskwood", "Raven Hill Cemetery, under the crypt", "16.7 / 28.5"],
+                ["Wetlands", "Whelgar's Excavation Site, lower level", "33.6 / 47.9"],
+                ["Thousand Needles", "Darkcloud Pinnacle", "31.0 / 37.0"],
+                ["Desolace", "Thunder Axe Fortress", "55.0 / 28.0"],
+                ["Alterac Mountains", "Gallows' Corner", "48.5 / 57.6"],
+                ["Arathi Highlands", "Witherbark Village", "73.0 / 65.0"],
+            ]}),
+            ("note", "Books inside the enemy faction's cities are the riskiest. You can replace them later: the lists count 36 to 38 books in total, so none is mandatory for the 25."),
+            ("h2", "The order we suggest"),
+            ("list", [
+                "**Level 10 to 20**: take the books in the zones where you already quest. The three in the Barrens make one loop.",
+                "**Level 20 to 30**: Duskwood, Wetlands and Stonetalon. Hand everything in then: the first 10 give the necklace.",
+                "**Level 30 to 40**: Thousand Needles, Desolace, Alterac and Arathi. With the 16 before, the ring is yours.",
+                "**After 40**: Stranglethorn, Badlands, Swamp of Sorrows, Dustwallow, then Tanaris or the Hinterlands to reach 25.",
+            ]),
+            ("h2", "Which reward should you pick?"),
+            ("p", "**The necklace** is a stopgap. It was cut during the beta, and dungeons soon drop better ones."),
+            ("p", "**The ring** is the real gift. +7 Agility and +7 Stamina with no level requirement on the item: in our dungeon data, the best match before level 30 is {item:1076|inv_jewelry_ring_02|Defias Renegade Ring} from the Stockade, with +4 and +6. Casters take the other one for its +10 damage and healing."),
+            ("p", "**The bow** deserves a fair comparison. Here is what our dungeon data offers around the same level:"),
+            ("table", {"head": ["Ranged weapon", "Source", "Level needed", "Damage per second"], "rows": _bows("en")}),
+            ("p", "At **level 40** the library bow beats both Uldaman bows, and luck plays no part in getting it. The lead is short: Uldaman has a better gun at level 42, Maraudon a much better bow at level 45."),
+            ("p", "**The shield** (+12 Spirit, +11 healing) is for shield healers. **The lantern** (+12 Stamina, +7 Fire damage) mostly suits Fire Mages and Warlocks."),
+            ("h2", "Mages: hand in your first book right away"),
+            ("p", "For a **Mage**, the first book unlocks the Research skill and its Study spell, which makes scrolls only Mages can use. Study costs one Light Feather and works once an hour, so the sooner the better."),
+            ("h2", "Should you go book hunting?"),
+            ("p", "Yes for the first 20 if you pick them up along the way: the ring is worth it. For the 25, decide at level 38. A **Hunter** who skips dungeons gets a guaranteed weapon; a player who runs Uldaman and Maraudon can do without."),
+            ("note", "Method: locations and steps listed by Method and Warcraft Tavern, stats read on Wowhead on January 1, 2027, comparison made with our own dungeon data. We did not simulate these items: they are for leveling, and our simulator works at level 60. The 35-book rewards were not checked against an item page."),
+        ],
+        "faq": [
+            ("How many library books are there in WoW Forever?", "36 to 38 depending on the list. You need 10, 20, 25 and then 35 for the four rewards."),
+            ("Where do you turn in library books?", "To Garion Wendell in the Stormwind mage tower for the Alliance, to Owen Thadd in the Undercity's Magic Quarter for the Horde."),
+            ("What level do you need for the Truthseeker's Bow?", "Level 40. The 25-book quest opens earlier, but all three of its rewards need level 40."),
+            ("Can you hand in books one at a time?", "Yes. Every book counts, including toward the later steps."),
+        ],
+        "links": [
+            ("WoW Forever dungeons and loot", "wow-forever/dungeons/"),
+            ("Marksmanship Hunter guide", "wow-forever/guides/hunter/marksmanship/"),
+            ("The book necklaces nerf", "wow-forever/actualites/colliers-des-livres-nerf-alternatives/"),
+            ("The bow moved to level 40", "wow-forever/actualites/truthseekers-bow-niveau-40-nerf-wow-forever/"),
+        ],
+    },
+}
+
+RMT = {
+    "slug": "blocages-economiques-temporaires-rmt-wow-forever",
+    "date": "2026-10-16", "updated": "2027-01-01", "draft": False, "tag": "dev", "kind": None, "class": None,
+    "image": ICON + "inv_misc_coin_01.jpg",
+    "sources": [
+        ("Blizzard : Temporary Economy Holds For RMT (13 Oct. 2026)", "https://us.forums.blizzard.com/en/wow/t/temporary-economy-holds-for-rmt/2381433"),
+        ("Blizzard, assistance : Temporary Economy Hold", "https://us.support.blizzard.com/en/help/article/386826"),
+        ("Blizzard : Gold Transactions Must Be Direct (27 Oct. 2026)", "https://us.forums.blizzard.com/en/wow/t/2394005"),
+        ("Blizzard, forum : 7 Day Economy Hold (27-29 Nov. 2026)", "https://us.forums.blizzard.com/en/wow/t/7-day-economy-hold/2431124"),
+        ("Blizzard : Actions Taken Against Botting and RMT (1 Oct. 2026)", "https://us.forums.blizzard.com/en/wow/t/actions-taken-against-botting-and-rmt/2368705"),
+    ],
+    "fr": {
+        "title": "Blocage économique WoW Forever : durée, causes, que faire",
+        "description": "Échanges, courrier et hôtel des ventes bloqués dans WoW Forever ? Ce que dit Blizzard du blocage économique, combien de temps il dure, et que faire.",
+        "h1": "Blocage économique temporaire dans WoW Forever : combien de temps, pourquoi, et que faire",
+        "lede": "Tu ne peux plus échanger, ni poster, ni vendre à l'hôtel des ventes dans **WoW Forever** ? Ton compte est sans doute sous **blocage économique temporaire**. Ce n'est pas un bannissement : c'est une enquête contre l'achat d'or, **souvent de 72 heures, parfois d'une semaine**. Voici ce que Blizzard en dit, et les gestes qui t'évitent d'y passer.",
+        "summary": [
+            "**Bloqué** : échanges, courrier, banque de guilde et hôtel des ventes. Le reste du jeu fonctionne.",
+            "**Durée** : « en général 72 heures » selon l'assistance, mais des blocages de 7 jours existent.",
+            "**Pas de trace** : un blocage seul ne laisse aucune sanction sur ton compte.",
+            "**L'assistance ne peut pas le lever** : ouvrir un ticket ne le raccourcit pas.",
+        ],
+        "body": [
+            ("h2", "D'où vient ce blocage ?"),
+            ("p", "Le **RMT** (Real Money Trade), c'est l'or vendu contre de l'argent réel. Il nourrit les robots, fait monter les prix et vide les métiers de leur intérêt. Blizzard l'annonçait dès le 1er octobre 2026 : vendre, acheter **ou recevoir** de l'or illicite expose au retrait de l'or, à la suspension ou à la fermeture du compte."),
+            ("p", "Restait un problème de vitesse. Le temps d'une enquête, l'or suspect avait le temps de changer de mains. D'où l'outil présenté le **13 octobre** : geler d'abord, enquêter ensuite."),
+            ("h2", "Ce qui est bloqué, et ce qui ne l'est pas"),
+            ("cards", [
+                ("inv_misc_coin_02", "Échanges entre joueurs", "Bloqués", None),
+                ("inv_letter_15", "Courrier", "Bloqué", None),
+                ("inv_misc_bag_10", "Banque de guilde", "Bloquée", None),
+                ("inv_hammer_15", "Hôtel des ventes", "Bloqué", None),
+            ]),
+            ("p", "La page d'assistance de Blizzard ne cite que ces quatre éléments. Quêtes, donjons, raids et marchands n'y figurent pas : tu peux continuer à jouer. Pense quand même à **prévenir ton groupe** si tu es Mage ou artisan, car l'eau invoquée et les objets fabriqués passent par la fenêtre d'échange."),
+            ("h2", "Combien de temps dure un blocage ?"),
+            ("p", "Aucune durée officielle n'est affichée sur la page d'assistance. Le seul repère vient d'une réponse de l'assistance sur le forum, le 27 novembre : c'est « en général » 72 heures, avec des prolongations possibles. Le même fil a été ouvert par un joueur bloqué **7 jours**, et l'assistance a répondu qu'elle ne pouvait pas expliquer pourquoi."),
+            ("p", "**La date qui compte est celle de ton e-mail.** Deux fins sont possibles :"),
+            ("list", [
+                "**La transaction est jugée légitime** : le blocage est [up]levé automatiquement[/up], sans trace.",
+                "**Le RMT est confirmé** : des [nerf]sanctions[/nerf] suivent, du retrait de l'or à la fermeture du compte.",
+            ]),
+            ("h2", "Pourquoi moi, si je n'ai rien acheté ?"),
+            ("p", "Blizzard ne publie pas ses critères, et prévenait dès le départ que de **fausses alertes** étaient possibles. Sa page d'assistance donne un seul exemple : avoir récemment reçu de l'or dont l'origine est douteuse. Tu peux donc être touché pour l'or **d'un autre**."),
+            ("p", "Le rappel du 27 octobre explique le cas le plus courant. Un acheteur d'or fait livrer la somme directement au joueur qui lui a rendu service, par exemple un groupe de raid payé pour l'emmener. Celui qui encaisse n'a rien acheté, mais l'or est illicite, et Blizzard peut le reprendre."),
+            ("h2", "Cinq réflexes pour ne pas te faire bloquer"),
+            ("list", [
+                "**Fais-toi payer par la personne que tu sers**, jamais par un intermédiaire. C'est la consigne écrite de Blizzard.",
+                "**Refuse l'or d'un inconnu**, même « offert ». Blizzard annonce un avertissement en jeu lors des échanges avec des inconnus : lis-le.",
+                "**Méfie-toi du paiement très au-dessus du prix** pour un enchantement, un portail ou un objet banal.",
+                "**Ne prête pas ton compte**, et ne t'en sers pas comme relais d'or pour un ami.",
+                "**N'achète jamais d'or.** C'est le seul cas où le blocage finit forcément mal.",
+            ]),
+            ("h2", "Tu es bloqué : que faire ?"),
+            ("list", [
+                "Lis l'**e-mail** de Blizzard et note la date de fin.",
+                "**Attends cette date** avant de t'inquiéter : aucun recours n'est prévu pendant l'enquête, puisqu'aucune sanction n'est encore tombée.",
+                "**N'ouvre pas de ticket** pour accélérer : l'assistance dit n'avoir aucun rôle dans ces blocages.",
+                "Profite de l'attente pour ce qui ne demande pas d'échange : donjons, quêtes, réputation.",
+                "Si le blocage devient une **suspension** que tu estimes injuste, tu pourras alors la contester auprès de Blizzard.",
+            ]),
+            ("h2", "Notre avis"),
+            ("p", "L'idée est bonne : geler un compte trois jours fait moins de dégâts qu'un bannissement à tort. Le point faible est le **silence**. Sans durée affichée ni explication, un joueur honnête attend sans savoir. Blizzard compte étendre le système aux autres versions de World of Warcraft s'il fait ses preuves : une règle claire sur la durée serait un bon début."),
+            ("note", "Méthode : tout vient des messages officiels de Blizzard et de sa page d'assistance, relus le 1er janvier 2027. La page d'assistance peut changer sans annonce. Nous n'avons aucune information sur les critères de détection."),
+        ],
+        "faq": [
+            ("Combien de temps dure un blocage économique dans WoW Forever ?", "En général 72 heures d'après l'assistance de Blizzard, parfois 7 jours. La date de fin est indiquée dans l'e-mail reçu."),
+            ("Un blocage économique est-il un bannissement ?", "Non. Tu peux te connecter et jouer. Seuls les échanges, le courrier, la banque de guilde et l'hôtel des ventes sont coupés, et il ne laisse aucune trace si rien n'est prouvé."),
+            ("L'assistance peut-elle lever le blocage ?", "Non. Elle a répondu sur le forum officiel qu'elle n'intervenait pas dans ces blocages."),
+            ("Peut-on être bloqué sans avoir acheté d'or ?", "Oui. Recevoir de l'or d'origine douteuse suffit, et Blizzard reconnaît que de fausses alertes sont possibles."),
+        ],
+        "links": [
+            ("Métiers de WoW Forever", "wow-forever/professions/"),
+            ("Donjons de WoW Forever", "wow-forever/dungeons/"),
+            ("L'interdiction du GDKP", "wow-forever/actualites/gdkp-interdit-na-europe-wow-forever/"),
+            ("FAQ WoW Forever", "wow-forever/faq/"),
+        ],
+    },
+    "en": {
+        "title": "WoW Forever economy hold: how long, why, what to do",
+        "description": "Trade, mail and Auction House locked in WoW Forever? What Blizzard says about the Temporary Economy Hold, how long it lasts and what to do.",
+        "h1": "Temporary Economy Hold in WoW Forever: how long, why, and what to do",
+        "lede": "No more trading, mail or Auction House in **WoW Forever**? Your account is probably under a **Temporary Economy Hold**. It is not a ban: it is an investigation into gold buying, **often 72 hours, sometimes a week**. Here is what Blizzard says about it, and the habits that keep you clear of it.",
+        "summary": [
+            "**Locked**: trade, mail, guild bank and Auction House. The rest of the game works.",
+            "**Length**: \"usually\" 72 hours according to support, but 7-day holds exist.",
+            "**No record**: a hold on its own leaves no strike on your account.",
+            "**Support cannot lift it**: a ticket will not make it shorter.",
+        ],
+        "body": [
+            ("h2", "Where does this hold come from?"),
+            ("p", "**RMT** (Real Money Trade) is gold sold for real money. It feeds bots, pushes prices up and makes professions pointless. Blizzard said so on October 1, 2026: selling, buying **or receiving** illicit gold can cost you the gold, a suspension or the account."),
+            ("p", "Speed was the missing piece. By the time a case was reviewed, suspicious gold had time to change hands. Hence the tool presented on **October 13**: freeze first, investigate next."),
+            ("h2", "What is locked, and what is not"),
+            ("cards", [
+                ("inv_misc_coin_02", "Player trades", "Locked", None),
+                ("inv_letter_15", "Mail", "Locked", None),
+                ("inv_misc_bag_10", "Guild bank", "Locked", None),
+                ("inv_hammer_15", "Auction House", "Locked", None),
+            ]),
+            ("p", "Blizzard's support page names only these four. Quests, dungeons, raids and vendors are not on the list: you can keep playing. Do **warn your group** if you are a Mage or a crafter, since conjured water and crafted items go through the trade window."),
+            ("h2", "How long does a hold last?"),
+            ("p", "The support page gives no official length. The only hint comes from a support reply on the forum on November 27: it is \"usually\" 72 hours, and can be extended. That thread was opened by a player held for **7 days**, and support answered that it could not say why."),
+            ("p", "**The date that counts is the one in your email.** There are two possible endings:"),
+            ("list", [
+                "**The transaction is found legitimate**: the hold is [up]removed automatically[/up], with no record.",
+                "**RMT is confirmed**: [nerf]penalties[/nerf] follow, from gold removal to account closure.",
+            ]),
+            ("h2", "Why me, if I never bought gold?"),
+            ("p", "Blizzard does not publish its triggers, and warned from day one that **false positives** could happen. Its support page gives a single example: having recently received gold of doubtful origin. So you can be caught because of **someone else's** gold."),
+            ("p", "The October 27 reminder explains the most common case. A gold buyer has the sum delivered straight to the player who did them a service, such as a raid group paid for a carry. The one who gets paid bought nothing, but the gold is illicit, and Blizzard can take it back."),
+            ("h2", "Five habits that keep you clear"),
+            ("list", [
+                "**Get paid by the person you serve**, never by a middleman. That is Blizzard's written instruction.",
+                "**Turn down gold from strangers**, even as a \"gift\". Blizzard announced an in-game warning when you trade with strangers: read it.",
+                "**Be wary of pay far above the going rate** for an enchant, a portal or a plain item.",
+                "**Do not lend your account**, and do not relay gold for a friend.",
+                "**Never buy gold.** It is the one case where a hold is bound to end badly.",
+            ]),
+            ("h2", "You are on hold: what now?"),
+            ("list", [
+                "Read Blizzard's **email** and note the end date.",
+                "**Wait for that date** before you worry: there is no appeal during the investigation, since no penalty has been given yet.",
+                "**Do not open a ticket** to speed things up: support says it has no part in these holds.",
+                "Use the time for what needs no trade: dungeons, quests, reputation.",
+                "If the hold turns into a **suspension** you find unfair, you can then appeal it with Blizzard.",
+            ]),
+            ("h2", "Our take"),
+            ("p", "The idea is sound: freezing an account for three days does less harm than a wrongful ban. The weak spot is the **silence**. With no stated length and no explanation, an honest player waits in the dark. Blizzard plans to bring the system to the other versions of World of Warcraft if it works: a clear rule on length would be a good start."),
+            ("note", "Method: everything comes from Blizzard's official posts and support page, read again on January 1, 2027. The support page can change without notice. We have no information on how detection works."),
+        ],
+        "faq": [
+            ("How long does an economy hold last in WoW Forever?", "Usually 72 hours according to Blizzard support, sometimes 7 days. The end date is in the email you receive."),
+            ("Is an economy hold a ban?", "No. You can log in and play. Only trade, mail, the guild bank and the Auction House are cut, and it leaves no record if nothing is proven."),
+            ("Can support lift the hold?", "No. It answered on the official forum that it has no involvement in those holds."),
+            ("Can you be held without buying gold?", "Yes. Receiving gold of doubtful origin is enough, and Blizzard admits false positives are possible."),
+        ],
+        "links": [
+            ("WoW Forever professions", "wow-forever/professions/"),
+            ("WoW Forever dungeons", "wow-forever/dungeons/"),
+            ("The GDKP ban", "wow-forever/actualites/gdkp-interdit-na-europe-wow-forever/"),
+            ("WoW Forever FAQ", "wow-forever/faq/"),
+        ],
+    },
+}
+
+# (spec image, French label, English label, colour, human DPS, gnome DPS, rank of the gnome, races compared)
+_GNOME = [
+    ("mage-arcane", "Mage Arcanes", "Arcane Mage", "#69ccf0", 1150.6, 1154.7, 1, 6),
+    ("mage-frost", "Mage Givre", "Frost Mage", "#69ccf0", 985.4, 988.4, 3, 6),
+    ("mage-fire", "Mage Feu", "Fire Mage", "#69ccf0", 1195.0, 1196.7, 1, 6),
+    ("warlock-demonology", "Démoniste Démonologie", "Demonology Warlock", "#9482c9", 1135.4, 1135.3, 4, 5),
+    ("rogue-assassination", "Voleur Assassinat", "Assassination Rogue", "#fff569", 1224.3, 1223.8, 7, 9),
+    ("priest-shadow", "Prêtre Ombre", "Shadow Priest", "#ffffff", 1021.8, 1020.9, 3, 6),
+    ("warrior-arms", "Guerrier Armes", "Arms Warrior", "#c79c6e", 1046.8, 1045.6, 7, 10),
+    ("rogue-combat", "Voleur Combat", "Combat Rogue", "#fff569", 1179.2, 1177.0, 7, 9),
+    ("warrior-fury", "Guerrier Fureur", "Fury Warrior", "#c79c6e", 1144.6, 1141.8, 8, 10),
+    ("warlock-destruction", "Démoniste Destruction", "Destruction Warlock", "#9482c9", 1091.1, 1086.4, 4, 5),
+    ("warlock-affliction", "Démoniste Affliction", "Affliction Warlock", "#9482c9", 1117.6, 1110.9, 4, 5),
+    ("rogue-subtlety", "Voleur Finesse", "Subtlety Rogue", "#fff569", 1273.1, 1262.2, 9, 9),
+]
+
+
+def _gnome(lang):
+    fr, out = lang == "fr", []
+    for img, f, e, _c, hu, gn, rk, n in _GNOME:
+        d = gn - hu
+        s = ("+" if d > 0 else "−" if round(d, 1) else "") + ("%.1f" % abs(d))
+        s = s.replace(".", ",") if fr else s
+        num = lambda v: (("%.0f" % v) if v < 1000 else "%d%s%03d" % (v // 1000, " " if fr else ",", round(v % 1000)))
+        tag = "up" if d > 1.5 else "nerf" if d < -1.5 else "eq"
+        out.append(["{spec:%s|%s}" % (img, f if fr else e), num(hu), num(gn), "[%s]%s[/%s]" % (tag, s, tag), ("%d sur %d" if fr else "%d of %d") % (rk, n)])
+    return out
+
+
+EUR = "{spell:1259812|inv_gnometoy|Eureka!}"
+
+GNOME = {
+    "slug": "gnome-eureka-nerf-wow-forever",
+    "date": "2026-10-05", "updated": "2027-01-01", "draft": False, "tag": "tuning", "kind": "nerf", "class": None,
+    "image": ICON + "inv_gnometoy.jpg",
+    "sources": [
+        ("Wowhead : Gnome Racial Nerfed Again In Latest WoW: Forever Build (2 Oct. 2026)", "https://www.wowhead.com/news=383222/gnome-racial-nerfed-again-in-latest-wow-forever-build"),
+        ("Wowhead : Eureka!", "https://www.wowhead.com/forever/spell=1259812/eureka"),
+        ("Warcraft Tavern : Gnome Racial Abilities", "https://www.warcrafttavern.com/forever/guides/gnome-racials/"),
+    ],
+    "fr": {
+        "title": "Gnome WoW Forever : Eureka! nerfé, pour quelles classes ?",
+        "description": "Eureka! ne touche plus les dégâts périodiques. Gnome contre Humain, simulé sur 12 spécialisations : premier chez le Mage, dernier en Voleur Finesse.",
+        "h1": "Gnome dans WoW Forever : que vaut Eureka! après ses nerfs ? 12 spécialisations simulées",
+        "lede": "**Eureka!**, le racial actif du **Gnome** dans **WoW Forever**, a perdu pendant la bêta tout effet sur les [nerf]dégâts périodiques[/nerf]. Faut-il encore jouer Gnome ? Nous avons simulé les 12 spécialisations DPS qui y ont droit. Réponse courte : [up]oui pour le Mage[/up], sans importance pour presque tous les autres, et [nerf]non pour le Voleur Finesse[/nerf].",
+        "summary": [
+            "{eq} **Aujourd'hui** : −10 % de coût et +10 % de dégâts directs pendant 8 secondes, toutes les 2 minutes.",
+            "{up} **Mage Arcanes et Feu** : le Gnome est la [up]meilleure race[/up] de notre simulation.",
+            "{nerf} **Voleur Finesse** : dernier sur 9 races, [nerf]−10,9 DPS[/nerf] face à l'Humain.",
+            "**Ailleurs** : moins de 1 % d'écart avec l'Humain. Choisis selon tes goûts.",
+        ],
+        "body": [
+            ("clip", {"src": "mage-t1-3d", "name": "Le Mage, seule classe où le Gnome arrive premier", "cap": "Tenue T1 du Mage en 3D, portée ici par une autre race : elle est identique pour un Gnome."}),
+            ("h2", "Rappel : Eureka!, un racial neuf pour le Gnome"),
+            ("p", "WoW Forever a refait les raciaux de chaque race. Le Gnome y gagne " + EUR + ", un bouton qui rend tes attaques moins chères et plus fortes pendant un court moment. Il garde à côté **Maître de l'évasion** contre les entraves, et **Esprit expansif** : +5 % de mana, de rage ou d'énergie."),
+            ("h2", "Ce qui a changé pendant la bêta"),
+            ("list", [
+                "{nerf} **Premier nerf** : la réduction de coût passe à un pourcentage fixe, aujourd'hui [nerf]10 %[/nerf].",
+                "{nerf} **Build du 2 octobre 2026** : plus aucun effet sur les [nerf]dégâts périodiques[/nerf]. {spell:1943|ability_rogue_rupture|Rupture}, {spell:703|ability_rogue_garrote|Garrot} et {spell:772|ability_gouge|Pourfendre} perdent leurs 10 %.",
+                "{eq} **Mi-octobre** : les trois charges disparaissent. Le bonus dure maintenant [eq]8 secondes[/eq], sans limite d'attaques.",
+            ]),
+            ("p", "Ce dernier point change la façon de s'en servir. Avec des charges, il fallait choisir trois gros coups. Avec une durée, il faut **enchaîner le plus d'attaques directes possible** en 8 secondes."),
+            ("h2", "Gnome contre Humain : nos chiffres, spé par spé"),
+            ("p", "Pour chaque spécialisation, le même personnage, avec le même équipement et les mêmes talents, joue 20 000 combats de 3 minutes. Seule la race change."),
+            ("table", {"head": ["Spécialisation", "Humain", "Gnome", "Écart (DPS)", "Rang du Gnome"], "rows": _gnome("fr")}),
+            ("p", "Le plus grand écart du tableau, celui du Voleur Finesse, vaut **0,9 %** de ses dégâts. Une race ne fait pas un bon joueur : un enchantement oublié coûte souvent plus cher."),
+            ("h2", "Pourquoi le Mage y gagne, et pas le Voleur"),
+            ("p", "**Le Mage** lance des sorts directs, donc Eureka! touche l'essentiel de ce qu'il fait. Esprit expansif lui donne en plus 5 % de mana. C'est la seule classe où les deux raciaux tombent juste."),
+            ("p", "**Le Voleur et le Guerrier** comptent sur leurs attaques automatiques, et sur des saignements que le bonus ignore depuis le 2 octobre. Il ne reste que quelques coups spéciaux à renforcer, une fois toutes les 2 minutes."),
+            ("p", "**Le Démoniste Affliction** confirme la règle : presque tous ses dégâts sont périodiques, et le Gnome y perd 6,7 DPS face à l'Humain."),
+            ("h2", "Comment utiliser Eureka! en combat"),
+            ("list", [
+                "**Mage** : lance-le avec tes autres améliorations, juste avant ta série de gros sorts.",
+                "**Voleur** : arrive avec ton énergie pleine, puis dépense tout en attaques directes. Pose Rupture avant ou après, jamais pendant.",
+                "**Guerrier** : garde de la rage pour les 8 secondes. Une jauge vide gâche le bonus.",
+                "**Combat de 3 minutes** : il part deux fois dans nos simulations, au début puis dès son retour.",
+            ]),
+            ("h2", "Alors, Gnome ou pas ?"),
+            ("p", "**Mage** : oui, c'est le meilleur choix en DPS, avec une avance courte. **Autres classes** : prends le Gnome s'il te plaît, ou pour Maître de l'évasion en JcJ. **Voleur Finesse** : si chaque DPS compte, regarde ailleurs, le Mort-vivant est premier dans notre simulation."),
+            ("note", "Méthode : moteur WoWSims Forever, données du 23 décembre 2026, 20 000 combats de 180 secondes par race, erreur statistique de 0,2 à 0,5 DPS selon la spécialisation. Cible unique, niveau 60, meilleur build connu de chaque spécialisation. Ce build a été optimisé une seule fois, sans le refaire pour chaque race. Les soigneurs ne sont pas simulés."),
+        ],
+        "faq": [
+            ("Eureka! du Gnome a-t-il été nerfé dans WoW Forever ?", "Oui, deux fois pendant la bêta. La réduction de coût a baissé, puis le build du 2 octobre 2026 a retiré tout effet sur les dégâts périodiques."),
+            ("Que fait Eureka! aujourd'hui ?", "Pendant 8 secondes, tes attaques non périodiques coûtent 10 % de moins et font 10 % de dégâts en plus. Le temps de recharge est de 2 minutes."),
+            ("Le Gnome est-il la meilleure race pour le Mage ?", "En Arcanes et en Feu, oui dans notre simulation, avec 4,1 et 1,7 DPS de plus que l'Humain. En Givre, il est troisième."),
+            ("Le Gnome est-il bon pour le Voleur ?", "Il est proche des autres en Combat et en Assassinat, mais dernier sur 9 races en Finesse."),
+        ],
+        "links": [
+            ("Quelle race choisir ?", "wow-forever/races/"),
+            ("Guide Mage Arcanes", "wow-forever/guides/mage/arcane/"),
+            ("Guide Voleur Finesse", "wow-forever/guides/rogue/subtlety/"),
+            ("Tier list DPS", "wow-forever/tier-list/"),
+            ("Simulateur de DPS", "wow-forever/simulateur-dps/"),
+        ],
+    },
+    "en": {
+        "title": "Gnome in WoW Forever: who still wants Eureka!?",
+        "description": "Eureka! no longer affects periodic damage. Gnome against Human, simulated on 12 specs: first for the Mage, last for the Subtlety Rogue.",
+        "h1": "Gnome in WoW Forever: what is Eureka! worth after its nerfs? 12 specs simulated",
+        "lede": "**Eureka!**, the **Gnome**'s active racial in **WoW Forever**, lost all effect on [nerf]periodic damage[/nerf] during the beta. Is Gnome still worth it? We simulated the 12 DPS specs that can play it. Short answer: [up]yes for the Mage[/up], it hardly matters for nearly everyone else, and [nerf]no for the Subtlety Rogue[/nerf].",
+        "summary": [
+            "{eq} **Today**: −10% cost and +10% direct damage for 8 seconds, every 2 minutes.",
+            "{up} **Arcane and Fire Mage**: Gnome is the [up]best race[/up] in our simulation.",
+            "{nerf} **Subtlety Rogue**: last of 9 races, [nerf]−10.9 DPS[/nerf] against Human.",
+            "**Elsewhere**: under 1% from Human. Pick what you like.",
+        ],
+        "body": [
+            ("clip", {"src": "mage-t1-3d", "name": "The Mage, the only class where Gnome comes first", "cap": "Mage Tier 1 outfit in 3D, worn here by another race: it is the same set on a Gnome."}),
+            ("h2", "Reminder: Eureka!, a new racial for the Gnome"),
+            ("p", "WoW Forever redid the racials of every race. The Gnome gets " + EUR + ", a button that makes your attacks cheaper and stronger for a short while. It sits next to **Escape Artist** against snares, and **Expansive Mind**: +5% mana, rage or energy."),
+            ("h2", "What changed during the beta"),
+            ("list", [
+                "{nerf} **First nerf**: the cost reduction becomes a fixed percentage, [nerf]10%[/nerf] today.",
+                "{nerf} **October 2, 2026 build**: no more effect on [nerf]periodic damage[/nerf]. {spell:1943|ability_rogue_rupture|Rupture}, {spell:703|ability_rogue_garrote|Garrote} and {spell:772|ability_gouge|Rend} lose their 10%.",
+                "{eq} **Mid-October**: the three charges are gone. The bonus now lasts [eq]8 seconds[/eq], with no limit on attacks.",
+            ]),
+            ("p", "That last point changes how you use it. With charges, you picked three big hits. With a duration, you want to **fit in as many direct attacks as possible** within 8 seconds."),
+            ("h2", "Gnome against Human: our numbers, spec by spec"),
+            ("p", "For each spec, the same character with the same gear and talents plays 20,000 fights of 3 minutes. Only the race changes."),
+            ("table", {"head": ["Spec", "Human", "Gnome", "Gap (DPS)", "Gnome's rank"], "rows": _gnome("en")}),
+            ("p", "The widest gap in the table, the Subtlety Rogue's, is **0.9%** of its damage. Race does not make the player: a forgotten enchant often costs more."),
+            ("h2", "Why the Mage gains, and the Rogue does not"),
+            ("p", "**The Mage** casts direct spells, so Eureka! covers most of what it does. Expansive Mind adds 5% mana on top. It is the only class where both racials land right."),
+            ("p", "**Rogues and Warriors** lean on auto attacks, and on bleeds that the bonus has ignored since October 2. All that is left is a few special attacks to boost, once every 2 minutes."),
+            ("p", "**The Affliction Warlock** proves the rule: nearly all of its damage is periodic, and Gnome loses 6.7 DPS to Human."),
+            ("h2", "How to use Eureka! in a fight"),
+            ("list", [
+                "**Mage**: use it with your other buffs, right before your run of big spells.",
+                "**Rogue**: start with full energy, then spend it all on direct attacks. Apply Rupture before or after, never during.",
+                "**Warrior**: keep rage for the 8 seconds. An empty bar wastes the bonus.",
+                "**3-minute fight**: it goes off twice in our simulations, at the start and as soon as it is back.",
+            ]),
+            ("h2", "So, Gnome or not?"),
+            ("p", "**Mage**: yes, it is the best DPS pick, by a small margin. **Other classes**: take Gnome if you like it, or for Escape Artist in PvP. **Subtlety Rogue**: if every DPS counts, look elsewhere, Undead comes first in our simulation."),
+            ("note", "Method: WoWSims Forever engine, data of December 23, 2026, 20,000 fights of 180 seconds per race, statistical error of 0.2 to 0.5 DPS depending on the spec. Single target, level 60, best known build of each spec. That build was optimized once, not redone for each race. Healers are not simulated."),
+        ],
+        "faq": [
+            ("Was the Gnome racial Eureka! nerfed in WoW Forever?", "Yes, twice during the beta. The cost reduction went down, then the October 2, 2026 build removed all effect on periodic damage."),
+            ("What does Eureka! do today?", "For 8 seconds your non-periodic attacks cost 10% less and deal 10% more damage. The cooldown is 2 minutes."),
+            ("Is Gnome the best race for a Mage?", "For Arcane and Fire, yes in our simulation, with 4.1 and 1.7 DPS more than Human. For Frost it is third."),
+            ("Is Gnome good for a Rogue?", "It is close to the others for Combat and Assassination, but last of 9 races for Subtlety."),
+        ],
+        "links": [
+            ("Which race to pick?", "wow-forever/races/"),
+            ("Arcane Mage guide", "wow-forever/guides/mage/arcane/"),
+            ("Subtlety Rogue guide", "wow-forever/guides/rogue/subtlety/"),
+            ("DPS tier list", "wow-forever/tier-list/"),
+            ("DPS simulator", "wow-forever/simulateur-dps/"),
+        ],
+    },
+}
+
+DEATH = {
+    "slug": "penalite-resurrection-durabilite-wow-forever",
+    "date": "2026-10-10", "updated": "2027-01-01", "draft": False, "tag": "tuning", "kind": "up", "class": None,
+    "image": ICON + "spell_holy_resurrection.jpg",
+    "sources": [
+        ("Wowhead : Durability Loss from Resurrection Penalty Reduced in WoW: Forever Beta Build 4 (8 Oct. 2026)", "https://www.wowhead.com/news=383325/durability-loss-from-resurrection-penalty-reduced-in-wow-forever-beta-build-4"),
+        ("Wowhead : Resurrection Sickness", "https://www.wowhead.com/forever/spell=15007/resurrection-sickness"),
+        ("Lore Forever : Dying in WoW Forever", "https://loreforeverwow.com/guides/wow-forever-death-and-corpse-runs"),
+        ("WoW Forever Classes : What Happens When You Die", "https://wowforeverclasses.com/articles/what-happens-when-you-die-wow-forever"),
+    ],
+    "fr": {
+        "title": "Mourir dans WoW Forever : durabilité, mal de résurrection",
+        "description": "Courir à ton corps ou parler au guérisseur des esprits ? Ce que coûte une mort dans WoW Forever : durabilité, mal de résurrection et bons réflexes.",
+        "h1": "Mourir dans WoW Forever : ce que ça coûte, et quand prendre le guérisseur des esprits",
+        "lede": "Le **guérisseur des esprits** coûte deux fois moins cher que prévu dans **WoW Forever** : depuis le quatrième build de la bêta, il use ton équipement de [up]25 % au lieu de 50 %[/up]. Mais l'usure n'est pas le vrai prix. Le **mal de résurrection** te retire 75 % de tes caractéristiques et de tes dégâts. Voici quand l'accepter, et quand courir.",
+        "summary": [
+            "{up} **Guérisseur des esprits** : [up]25 %[/up] de durabilité perdue au lieu de 50 %.",
+            "**Mal de résurrection** : [nerf]−75 %[/nerf] de caractéristiques, de dégâts, d'armure et de résistances.",
+            "**Courir à ton corps** : aucun supplément. C'est le bon choix par défaut.",
+            "**Ni objet ni expérience** ne se perdent en mourant.",
+        ],
+        "body": [
+            ("h2", "Que se passe-t-il quand tu meurs ?"),
+            ("p", "Tu libères ton esprit et tu te réveilles en fantôme au cimetière le plus proche. Tu ne perds **ni objet ni expérience** : tu perds du temps, et un peu d'usure sur ton équipement. Trois sorties s'offrent à toi."),
+            ("table", {"head": ["Solution", "Usure en plus", "Mal de résurrection", "Quand la choisir"], "rows": [
+                ["**Courir à ton corps**", "[up]Aucune[/up]", "[up]Non[/up]", "Presque toujours"],
+                ["**Être ressuscité par un joueur**", "[up]Aucune[/up]", "[up]Non[/up]", "Dès qu'un soigneur est là : ne libère pas ton esprit"],
+                ["**Guérisseur des esprits**", "[nerf]25 %[/nerf]", "[nerf]Oui[/nerf]", "Corps hors d'atteinte, ou pause juste après"],
+            ]}),
+            ("h2", "Le changement : 25 % au lieu de 50 %"),
+            ("p", "La bêta avait d'abord repris la règle la plus dure : la moitié de la durabilité partait à chaque passage chez le guérisseur. Le **quatrième build**, début octobre 2026, a ramené la perte à un quart."),
+            ("cards", [("spell_holy_resurrection", "Début de la bêta", "50 % de durabilité perdue", "nerf"), ("spell_holy_resurrection", "Depuis le quatrième build", "25 % de durabilité perdue", "up")]),
+            ("p", "Concrètement, sur un équipement neuf, **deux passages** suffisaient à tout casser. Il en faut maintenant **quatre**, sans compter l'usure des morts elles-mêmes. Un objet cassé ne donne plus aucune caractéristique : c'est là que la facture fait mal."),
+            ("p", "Attention, Blizzard n'a pas annoncé ce chiffre : il a été lu dans les fichiers du jeu. Nous ne l'avons pas mesuré depuis le lancement."),
+            ("h2", "Le vrai prix : le mal de résurrection"),
+            ("p", "La fiche de " + SICK % "Mal de résurrection" + " est claire : **−75 %** de toutes les caractéristiques, des dégâts, de l'armure et des résistances. Dans cet état, un monstre de ton niveau te tue, et tu recommences."),
+            ("p", "**Sa durée dépend de ton niveau.** D'après un relevé des fichiers du jeu, elle augmente d'une minute par niveau, jusqu'à **10 minutes**. C'était la règle de WoW Classic, où les personnages jusqu'au niveau 10 y échappaient. À haut niveau, compte donc une dizaine de minutes perdues."),
+            ("h2", "Courir ou payer ? Notre règle simple"),
+            ("list", [
+                "**Ton corps est à moins de 10 minutes** : cours. Tu reviens plus tôt, et en pleine forme.",
+                "**Ton corps est au fond d'une grotte pleine de monstres** : tente une fois. Tu peux réapparaître à distance de ton corps, choisis un coin sûr.",
+                "**Tu meurs deux fois au même endroit** : arrête, prends le guérisseur et change de quête.",
+                "**Tu allais te déconnecter ou rentrer en ville** : le guérisseur est parfait, la pause absorbe le malus.",
+                "**En donjon** : reviens avec le groupe. Arriver avec le malus pénalise tout le monde.",
+            ]),
+            ("h2", "Cinq habitudes qui réduisent la facture"),
+            ("list", [
+                "**Répare avant de partir**, pas après. Un marchand avec une enclume suffit.",
+                "**Surveille la petite silhouette** : une pièce en rouge ne donne plus rien.",
+                "**N'attends pas le guérisseur pour tester un monstre élite** : chaque essai s'ajoute.",
+                "**Garde un bandage et une potion** pour le combat qui tourne mal.",
+                "**Ne libère pas trop vite** : Prêtre, Paladin et Chaman relèvent les morts, et le Druide peut le faire en plein combat.",
+            ]),
+            ("h2", "Ce qu'il faut retenir"),
+            ("p", "La baisse à 25 % rend le guérisseur **supportable**, pas intéressant. Le temps perdu compte plus que l'or : tant que tu peux rejoindre ton corps, cours. Garde le guérisseur pour les endroits impossibles et les fins de soirée."),
+            ("note", "Méthode : la baisse vient des fichiers du quatrième build de la bêta, relevée par Wowhead. L'effet du malus est lu sur sa fiche Wowhead le 1er janvier 2027. La durée par niveau vient d'un site tiers qui cite les fichiers du jeu, et l'absence de malus jusqu'au niveau 10 est une règle de WoW Classic, à confirmer dans Forever. Correction : une première version de cet article disait qu'une mort suivie d'une course au corps ne coûtait rien. Dans WoW Classic, chaque mort contre un monstre use l'équipement porté de 10 % ; le guérisseur s'ajoute à cela."),
+        ],
+        "faq": [
+            ("Combien de durabilité coûte le guérisseur des esprits dans WoW Forever ?", "25 %, contre 50 % au début de la bêta. Le chiffre vient des fichiers du jeu, Blizzard ne l'a pas annoncé."),
+            ("Combien de temps dure le mal de résurrection ?", "Jusqu'à 10 minutes à haut niveau. Il retire 75 % des caractéristiques, des dégâts, de l'armure et des résistances."),
+            ("Perd-on de l'expérience en mourant ?", "Non. Tu ne perds ni expérience ni objet, seulement de la durabilité et du temps."),
+            ("Vaut-il mieux courir à son corps ?", "Oui, presque toujours : pas d'usure supplémentaire et pas de malus."),
+        ],
+        "links": [
+            ("Donjons de WoW Forever", "wow-forever/dungeons/"),
+            ("Guides des classes", "wow-forever/guides/"),
+            ("FAQ WoW Forever", "wow-forever/faq/"),
+        ],
+    },
+    "en": {
+        "title": "Dying in WoW Forever: durability and res sickness",
+        "description": "Run to your corpse or talk to the Spirit Healer? What a death costs in WoW Forever: durability, Resurrection Sickness and good habits.",
+        "h1": "Dying in WoW Forever: what it costs, and when to take the Spirit Healer",
+        "lede": "The **Spirit Healer** costs half of what was planned in **WoW Forever**: since the fourth beta build it wears your gear by [up]25% instead of 50%[/up]. But wear is not the real price. **Resurrection Sickness** takes away 75% of your attributes and damage. Here is when to accept it, and when to run.",
+        "summary": [
+            "{up} **Spirit Healer**: [up]25%[/up] durability lost instead of 50%.",
+            "**Resurrection Sickness**: [nerf]−75%[/nerf] attributes, damage, armor and resistances.",
+            "**Running to your corpse**: no extra cost. It is the right default.",
+            "**No item and no experience** is lost when you die.",
+        ],
+        "body": [
+            ("h2", "What happens when you die?"),
+            ("p", "You release your spirit and wake up as a ghost at the nearest graveyard. You lose **no item and no experience**: you lose time, and a bit of wear on your gear. There are three ways back."),
+            ("table", {"head": ["Way back", "Extra wear", "Resurrection Sickness", "When to pick it"], "rows": [
+                ["**Run to your corpse**", "[up]None[/up]", "[up]No[/up]", "Almost always"],
+                ["**Be resurrected by a player**", "[up]None[/up]", "[up]No[/up]", "Whenever a healer is around: do not release"],
+                ["**Spirit Healer**", "[nerf]25%[/nerf]", "[nerf]Yes[/nerf]", "Corpse out of reach, or a break right after"],
+            ]}),
+            ("h2", "The change: 25% instead of 50%"),
+            ("p", "The beta first used the harsher rule: half of your durability went with each visit to the Spirit Healer. The **fourth build**, in early October 2026, brought the loss down to a quarter."),
+            ("cards", [("spell_holy_resurrection", "Start of the beta", "50% durability lost", "nerf"), ("spell_holy_resurrection", "Since the fourth build", "25% durability lost", "up")]),
+            ("p", "In practice, **two visits** were enough to break a fully repaired set. It now takes **four**, not counting the wear of the deaths themselves. A broken item gives no stats at all: that is where the bill hurts."),
+            ("p", "Note that Blizzard did not announce this figure: it was read in the game files. We have not measured it since launch."),
+            ("h2", "The real price: Resurrection Sickness"),
+            ("p", "The " + SICK % "Resurrection Sickness" + " tooltip is clear: **−75%** to all attributes, damage, armor and resistances. In that state a monster of your level kills you, and you start over."),
+            ("p", "**Its length depends on your level.** According to a reading of the game files, it grows by one minute per level, up to **10 minutes**. That was the WoW Classic rule, where characters up to level 10 were spared. At high level, expect to lose about ten minutes."),
+            ("h2", "Run or pay? Our simple rule"),
+            ("list", [
+                "**Your corpse is less than 10 minutes away**: run. You are back sooner, and in full shape.",
+                "**Your corpse is deep in a cave full of monsters**: try once. You can come back at some distance from your body, so pick a safe corner.",
+                "**You die twice in the same spot**: stop, take the Spirit Healer and change quests.",
+                "**You were about to log off or go to town**: the Spirit Healer is perfect, the break absorbs the penalty.",
+                "**In a dungeon**: come back with the group. Showing up weakened hurts everyone.",
+            ]),
+            ("h2", "Five habits that cut the bill"),
+            ("list", [
+                "**Repair before you leave**, not after. Any vendor with an anvil will do.",
+                "**Watch the small armor figure**: a piece in red gives you nothing.",
+                "**Do not lean on the Spirit Healer to test an elite**: every try adds up.",
+                "**Keep a bandage and a potion** for the fight that goes wrong.",
+                "**Do not release too fast**: Priests, Paladins and Shamans raise the dead, and Druids can do it in combat.",
+            ]),
+            ("h2", "The bottom line"),
+            ("p", "The cut to 25% makes the Spirit Healer **bearable**, not attractive. Lost time matters more than gold: as long as you can reach your corpse, run. Save the Spirit Healer for impossible spots and the end of the evening."),
+            ("note", "Method: the cut comes from the files of the fourth beta build, reported by Wowhead. The effect of the penalty was read on its Wowhead page on January 1, 2027. The length per level comes from a third-party site quoting the game files, and sparing characters up to level 10 is a WoW Classic rule, still to be confirmed in Forever. Correction: an earlier version of this article said that dying and running back cost nothing. In WoW Classic, each death to a monster wears equipped gear by 10%; the Spirit Healer comes on top."),
+        ],
+        "faq": [
+            ("How much durability does the Spirit Healer cost in WoW Forever?", "25%, down from 50% early in the beta. The figure comes from the game files, Blizzard did not announce it."),
+            ("How long does Resurrection Sickness last?", "Up to 10 minutes at high level. It removes 75% of attributes, damage, armor and resistances."),
+            ("Do you lose experience when you die?", "No. You lose neither experience nor items, only durability and time."),
+            ("Is it better to run to your corpse?", "Yes, almost always: no extra wear and no penalty."),
+        ],
+        "links": [
+            ("WoW Forever dungeons", "wow-forever/dungeons/"),
+            ("Class guides", "wow-forever/guides/"),
+            ("WoW Forever FAQ", "wow-forever/faq/"),
+        ],
+    },
+}
+
+REWRITES = {a["slug"]: a for a in (BOOKS, RMT, GNOME, DEATH)}

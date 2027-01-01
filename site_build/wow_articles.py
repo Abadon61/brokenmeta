@@ -354,90 +354,7 @@ ARTICLES = [
             ],
         },
     },
-    {
-        "slug": "gnome-eureka-nerf-wow-forever",
-        "date": "2026-10-05",
-        "updated": "2026-10-05",
-        "draft": False,
-        "tag": "tuning",
-        "kind": "nerf",
-        "class": None,
-        "image": "https://wow.zamimg.com/images/wow/icons/large/race_gnome_male.jpg",
-        "sources": [
-            ("Wowhead : Gnome Racial Nerfed Again In Latest WoW: Forever Build (2 Oct. 2026)",
-             "https://www.wowhead.com/news=383222/gnome-racial-nerfed-again-in-latest-wow-forever-build"),
-        ],
-        "fr": {
-            "title": "Nerf du Gnome dans WoW Forever : Eureka! sans les DoT",
-            "description": "Eureka!, le racial du Gnome de WoW Forever, ne profite plus du tout aux effets périodiques. Rupture, Garrot et Pourfendre perdent leur bonus.",
-            "h1": "Gnome dans WoW Forever : Eureka! nerfé une deuxième fois",
-            "lede": "Deuxième **nerf** pour le racial du **Gnome** dans la bêta de **WoW Forever** : dans le build du 2 octobre 2026, **Eureka!** ne fonctionne [nerf]plus du tout sur les effets périodiques[/nerf]. Les sorts canalisés ne comptent pas comme périodiques. Le premier nerf avait déjà réduit, d'un pourcentage fixe, la réduction de coût de ressource.",
-            "body": [
-                ("cards", [("race_gnome_male", "Eureka! (Gnome)", "Plus d'effet sur les DoT", "nerf"),
-                           ("ability_rogue_rupture", "Rupture (Rogue)", "Perd le bonus de 10 %", "nerf"),
-                           ("ability_rogue_garrote", "Garrot (Rogue)", "Perd le bonus de 10 %", "nerf"),
-                           ("ability_gouge", "Rend (Warrior)", "Perd le bonus de 10 %", "nerf")]),
-                ("h2", "Eureka! du Gnome : ce qui change dans WoW Forever"),
-                ("list", [
-                    "{nerf} **Eureka!** ne profite plus aux dégâts périodiques : l'effet qui augmentait de 10 % les dégâts périodiques est [nerf]supprimé[/nerf].",
-                    "{nerf} {i:ability_rogue_rupture} **Rupture** et {i:ability_rogue_garrote} **Garrote** (Garrot) du Voleur perdent ce bonus de dégâts.",
-                    "{nerf} {i:ability_gouge} **Rend** (Pourfendre) du Guerrier perd lui aussi ce bonus.",
-                    "{eq} Les trois prochaines attaques directes gardent le bonus : **-10 % de coût** (énergie, rage ou mana selon la classe) et **+10 % de dégâts**.",
-                ]),
-                ("h2", "Que vaut encore le Gnome après ce nerf"),
-                ("list", [
-                    "**Voleur et Guerrier** sont les plus touchés : leurs saignements (Rupture, Garrot, Pourfendre) étaient les sorts concernés par le bonus.",
-                    "**Les classes à mana** perdent moins : le texte du racial reste le même pour leurs sorts directs.",
-                    "Nous ne chiffrons pas ce nerf : le racial Eureka! [eq]n'est pas simulé[/eq] dans notre simulateur niveau 60, donc aucun pourcentage de DPS n'est donné ici.",
-                ]),
-                ("note", "Méthode : faits tirés des notes de build relayées par Wowhead, réécrits ; aucune simulation. La bêta change souvent : ces informations valent pour le build du 2 octobre 2026."),
-            ],
-            "faq": [
-                ("Eureka! du Gnome a-t-il été nerfé dans WoW Forever ?", "Oui, deux fois. Après une première baisse de la réduction de coût, le build du 2 octobre 2026 retire tout effet d'Eureka! sur les dégâts périodiques. Les sorts canalisés ne comptent pas comme périodiques."),
-                ("Le Gnome est-il encore un bon choix pour le Voleur ou le Guerrier ?", "Le racial perd son bonus sur Rupture, Garrot et Pourfendre. Nous ne l'avons pas simulé, donc nous ne donnons pas de chiffre : consulte nos guides de spécialisation."),
-            ],
-            "links": [
-                ("Guide Voleur Assassinat", "wow-forever/guides/rogue/assassination/"),
-                ("Guide Guerrier Armes", "wow-forever/guides/warrior/arms/"),
-                ("Simulateur de DPS niveau 60", "wow-forever/simulateur-dps/"),
-            ],
-        },
-        "en": {
-            "title": "Gnome nerf in WoW Forever: Eureka! no longer hits DoTs",
-            "description": "Eureka!, the Gnome racial in WoW Forever, no longer applies to periodic effects at all. Rupture, Garrote and Rend lose their bonus.",
-            "h1": "Gnome in WoW Forever: Eureka! nerfed a second time",
-            "lede": "Second **nerf** to the **Gnome** racial in the **WoW Forever** beta: in the October 2, 2026 build, **Eureka!** [nerf]no longer works at all on periodic effects[/nerf]. Channeled spells do not count as periodic. The first nerf had already cut the resource discount by a flat percentage.",
-            "body": [
-                ("cards", [("race_gnome_male", "Eureka! (Gnome)", "No more effect on DoTs", "nerf"),
-                           ("ability_rogue_rupture", "Rupture (Rogue)", "Loses the 10% bonus", "nerf"),
-                           ("ability_rogue_garrote", "Garrote (Rogue)", "Loses the 10% bonus", "nerf"),
-                           ("ability_gouge", "Rend (Warrior)", "Loses the 10% bonus", "nerf")]),
-                ("h2", "Gnome Eureka! in WoW Forever: what changed"),
-                ("list", [
-                    "{nerf} **Eureka!** no longer benefits periodic damage: the effect that raised periodic damage by 10% is [nerf]removed[/nerf].",
-                    "{nerf} {i:ability_rogue_rupture} **Rupture** and {i:ability_rogue_garrote} **Garrote** for Rogues lose this damage bonus.",
-                    "{nerf} {i:ability_gouge} Warrior **Rend** loses it as well.",
-                    "{eq} Your next three direct attacks keep the bonus: **10% lower cost** (energy, rage or mana depending on the class) and **10% more damage**.",
-                ]),
-                ("h2", "How good is the Gnome after this nerf"),
-                ("list", [
-                    "**Rogue and Warrior** are hit hardest: their bleeds (Rupture, Garrote, Rend) were the spells the bonus applied to.",
-                    "**Mana classes** lose less: the racial text is unchanged for their direct spells.",
-                    "We do not put a number on this nerf: Eureka! is [eq]not simulated[/eq] in our level-60 simulator, so no DPS percentage is given here.",
-                ]),
-                ("note", "Method: facts taken from the build notes relayed by Wowhead, rewritten; no simulation. The beta changes often: this is valid for the October 2, 2026 build."),
-            ],
-            "faq": [
-                ("Was the Gnome racial Eureka! nerfed in WoW Forever?", "Yes, twice. After a first cut to the cost discount, the October 2, 2026 build removes all Eureka! effect on periodic damage. Channeled spells do not count as periodic."),
-                ("Is Gnome still a good pick for Rogue or Warrior?", "The racial loses its bonus on Rupture, Garrote and Rend. We have not simulated it, so we give no figure: see our spec guides."),
-            ],
-            "links": [
-                ("Assassination Rogue guide", "wow-forever/guides/rogue/assassination/"),
-                ("Arms Warrior guide", "wow-forever/guides/warrior/arms/"),
-                ("Level-60 DPS simulator", "wow-forever/simulateur-dps/"),
-            ],
-        },
-    },
+    {"slug": "gnome-eureka-nerf-wow-forever"},   # text in wow_articles_jan01.py
     {
         "slug": "verigans-fist-buff-paladin-wow-forever",
         "date": "2026-10-05",
@@ -518,61 +435,7 @@ ARTICLES = [
             ],
         },
     },
-    {
-        "slug": "livres-bibliotheque-arc-niveau-30-wow-forever",
-        "format": "brief",
-        "date": "2026-10-06",
-        "updated": "2026-10-06",
-        "draft": False,
-        "tag": "news",
-        "kind": None,
-        "class": "hunter",
-        "image": "https://wow.zamimg.com/images/wow/icons/large/inv_weapon_bow_08.jpg",
-        "sources": [
-            ("Wowhead : New Library Book Return Quest Unlocked at Level 30 in WoW: Forever (6 Oct. 2026)",
-             "https://www.wowhead.com/news=383251/new-reward-for-handing-in-library-books-at-level-30"),
-        ],
-        "fr": {
-            "title": "WoW Forever : quête des 25 livres, un arc au niveau 30",
-            "description": "WoW Forever : au niveau 30, rapportez 25 livres de bibliothèque pour choisir entre l'arc Truthseeker's Bow et deux autres récompenses.",
-            "h1": "WoW Forever : la quête des 25 livres débloquée au niveau 30",
-            "lede": "Dans la bêta de **WoW Forever**, les joueurs de **niveau 30** peuvent désormais rapporter **25 livres de bibliothèque** pour une récompense plus grosse. Il s'agit d'une seconde « Greater Friend of the Library » : on y choisit entre l'arc **Truthseeker's Bow**, le **Crest of Elucidation** et la **Researcher's Night Light**. Les deux dernières récompenses demandent le niveau 40, et l'arc pourrait lui aussi être verrouillé plus tard.",
-            "body": [
-                ("h2", "Ce que ça change pour toi"),
-                ("list", [
-                    "**25 livres** au niveau 30 : un choix unique entre le **Truthseeker's Bow**, le **Crest of Elucidation** et la **Researcher's Night Light**.",
-                    "**Chasseurs** : l'arc vaut le détour, mais il se pourrait qu'il reçoive aussi une restriction de niveau 40.",
-                    "Les paliers précédents restent : **10 livres** (collier) et **20 livres** (anneau).",
-                    "Les livres se rendent au bibliothécaire de ta faction : **Garion Wendell** à Hurlevent (Alliance), **Owen Thadd** à Fossoyeuse (Horde).",
-                ]),
-            ],
-            "faq": [],
-            "links": [
-                ("Guide Chasseur Précision", "wow-forever/guides/hunter/marksmanship/"),
-                ("Calculateur de talents Chasseur", "wow-forever/talents/hunter/"),
-            ],
-        },
-        "en": {
-            "title": "WoW Forever: 25-Book Quest Unlocks a Bow at Level 30",
-            "description": "WoW Forever: at level 30, hand in 25 library books to pick Truthseeker's Bow or two other rewards. What we know from the beta.",
-            "h1": "WoW Forever: the 25-book library quest opens at level 30",
-            "lede": "In the **WoW Forever** beta, **level 30** players can now hand in **25 library books** for a bigger reward. It is a second \"Greater Friend of the Library\" quest: you pick between the **Truthseeker's Bow**, the **Crest of Elucidation** and the **Researcher's Night Light**. The last two require level 40, so the bow may also get a level lock later.",
-            "body": [
-                ("h2", "What it means for you"),
-                ("list", [
-                    "**25 books** at level 30: a single choice between the **Truthseeker's Bow**, the **Crest of Elucidation** and the **Researcher's Night Light**.",
-                    "**Hunters**: the bow is worth the trip, but it may end up with a level 40 requirement too.",
-                    "The earlier tiers stay: **10 books** (necklace) and **20 books** (ring).",
-                    "Hand books in to your faction's librarian: **Garion Wendell** in Stormwind (Alliance), **Owen Thadd** in Undercity (Horde).",
-                ]),
-            ],
-            "faq": [],
-            "links": [
-                ("Marksmanship Hunter guide", "wow-forever/guides/hunter/marksmanship/"),
-                ("Hunter talent calculator", "wow-forever/talents/hunter/"),
-            ],
-        },
-    },
+    {"slug": "livres-bibliotheque-arc-niveau-30-wow-forever"},   # text in wow_articles_jan01.py
     {
         "slug": "lfg-style-de-jeu-obligatoire-wow-forever",
         "format": "brief",
@@ -1587,45 +1450,7 @@ ARTICLES = [
             ],
         },
     },
-    {
-        "slug": 'penalite-resurrection-durabilite-wow-forever',
-        "format": "brief",
-        "date": "2026-10-10",
-        "updated": "2026-10-10",
-        "draft": False,
-        "tag": 'tuning',
-        "kind": 'up',
-        "class": None,
-        "image": 'https://wow.zamimg.com/images/wow/icons/large/spell_holy_resurrection.jpg',
-        "sources": [
-            ('Wowhead : Durability Loss from Resurrection Penalty Reduced in WoW: Forever Beta Build 4 (8 Oct. 2026)',
-             'https://www.wowhead.com/news=383325/durability-loss-from-resurrection-penalty-reduced-in-wow-forever-beta-build-4'),
-        ],
-        "fr": {
-            "title": 'WoW Forever : mort moins chère chez le Spirit Healer',
-            "description": 'WoW Forever, bêta build 4 : ressusciter chez le Spirit Healer coûte 25 % de durabilité au lieu de 50 %. La maladie de résurrection reste.',
-            "h1": 'WoW Forever : la pénalité de durabilité à la résurrection est divisée par deux',
-            "lede": "Dans le **build 4** de la bêta de **WoW Forever**, la pénalité pour revenir à la vie chez un **Spirit Healer** (guérisseur des esprits) baisse : la perte de durabilité de l'équipement passe de **50 % à 25 %**. Courir jusqu'à son cadavre reste gratuit et la **maladie de résurrection**, qui affaiblit le personnage un court moment, s'applique toujours à ceux qui préfèrent le Spirit Healer.",
-            "body": [
-                ("h2", 'Ce que ça change pour toi'),
-                ("list", ["**Réparations** : une mort chez le Spirit Healer coûte deux fois moins de durabilité, donc moins d'or chez le réparateur.", '**Maladie de résurrection** : inchangée, tu restes affaibli un court moment.', "**Courir à son corps** reste le choix sans aucune pénalité quand c'est possible, surtout en donjon."]),
-            ],
-            "faq": [],
-            "links": [('Donjons de WoW Forever', 'wow-forever/dungeons/'), ('Bêta de WoW Forever', 'wow-forever/sortie/'), ('FAQ WoW Forever', 'wow-forever/faq/')],
-        },
-        "en": {
-            "title": 'WoW Forever: Cheaper Spirit Healer Resurrection',
-            "description": 'WoW Forever beta build 4: resurrecting at a Spirit Healer now costs 25% durability instead of 50%. Resurrection Sickness still applies.',
-            "h1": 'WoW Forever: the resurrection durability penalty is cut in half',
-            "lede": 'In **build 4** of the **WoW Forever** beta, the penalty for coming back at a **Spirit Healer** is lighter: the durability lost on your gear drops from **50% to 25%**. Running back to your corpse remains free, and **Resurrection Sickness**, which weakens your character for a short time, still applies to anyone who picks the Spirit Healer.',
-            "body": [
-                ("h2", 'What it means for you'),
-                ("list", ['**Repairs**: a death at the Spirit Healer costs half the durability, so less gold at the repair vendor.', '**Resurrection Sickness**: unchanged, you stay weakened for a short time.', '**Running to your corpse** is still the penalty-free choice when you can, especially in dungeons.']),
-            ],
-            "faq": [],
-            "links": [('WoW Forever dungeons', 'wow-forever/dungeons/'), ('WoW Forever beta', 'wow-forever/sortie/'), ('WoW Forever FAQ', 'wow-forever/faq/')],
-        },
-    },
+    {"slug": "penalite-resurrection-durabilite-wow-forever"},   # text in wow_articles_jan01.py
     {
         "slug": 'recompenses-quetes-donjon-wetlands-wow-forever',
         "format": "brief",
@@ -3295,6 +3120,8 @@ from wow_articles_dec11 import DEC11_ARTICLES  # noqa: E402  (raids opening, rai
 ARTICLES[1:1] = DEC11_ARTICLES
 from wow_articles_dec15 import DEC15_BRIEFS  # noqa: E402  (briefs of 15 Dec 2026: raid items, Frost Mage Winter's Chill, PvP gear, weekly gold quest)
 ARTICLES[1:1] = DEC15_BRIEFS
+from wow_articles_jan01 import REWRITES  # noqa: E402  (four October news rewritten as full articles, 1 Jan 2027: same slugs, the old text is replaced)
+ARTICLES[:] = [REWRITES.get(_a["slug"], _a) for _a in ARTICLES]
 from wow_articles_summaries import SUMMARIES  # noqa: E402  ('L'essentiel' boxes of the analysis articles, 2026-12-05)
 for _a in ARTICLES:
     for _l in ("fr", "en"):
@@ -3331,7 +3158,6 @@ check()
 BRIEFS_INDEXED = {
     "downranking-sorts-nerf-wow-forever",
     "interview-jackediq-chaman-tank-collections-wow-forever",
-    "livres-bibliotheque-arc-niveau-30-wow-forever",
     "pelle-fossoyeur-mousse-des-tombes-wow-forever",
     "skyborne-modeles-sd-formes-druide-2027-wow-forever",
 }
