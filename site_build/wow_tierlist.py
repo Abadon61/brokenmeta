@@ -217,6 +217,18 @@ STYLE = {
 }
 
 
+# 3D outfit shown on the stage for each spec: the tier 1 set of its class (site_build/video/tierlist/<name>.mp4 + .webp,
+# rendered by social_content/reels/onyxia/tour_tier.py)
+TURN = {s: s.split("_")[0] + ("_caster" if s == "priest_shadow" else "_dps") for s in STYLE}
+
+
+def stage_v():
+    """Version of the stage's loops, so a new render is not served from a browser's cache."""
+    import hashlib
+    d = Path(__file__).resolve().parent / "video" / "tierlist"
+    return hashlib.sha256("".join(f"{f.name}{f.stat().st_size}" for f in sorted(d.iterdir())).encode()).hexdigest()[:8]
+
+
 def _join(names, lang):
     names = list(names)
     if len(names) <= 1:

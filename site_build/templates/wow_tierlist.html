@@ -8,39 +8,101 @@
 <script type="application/ld+json">{{ article_schema|tojson }}</script>
 <script type="application/ld+json">{{ faq_schema|tojson }}</script>
 {% endblock %}
+{% set fr = lang == 'fr' %}
 {% macro num(v) %}{{ '{:,.0f}'.format(v).replace(',', ' ' if lang == 'fr' else ',') }}{% endmacro %}
-{% macro tier_block(groups, unit) %}
-{% for g in groups %}
-<div class="tlw-tier" data-tier="{{ g.tier }}">
-  <div class="tlw-badge"><b>{{ g.tier }}</b><span>{% if g.min > 0 %}{{ tx.tier_rule.format(lo=g.min|int) }}{% else %}{{ tx.tier_rule_d.format(hi=(groups[loop.index0 - 1].min if loop.index0 else 72)|int) }}{% endif %}</span></div>
-  <div class="tlw-rows">
-    {% for r in g.rows %}
-    <a class="tlw-row" href="{{ root }}{{ r.page_path }}" style="--rc: {{ r.class_color or '#8a6cff' }}">
-      {% if r.spec_icon %}<img src="{{ root }}{{ r.spec_icon }}" alt="" width="32" height="32" loading="lazy">{% endif %}
-      <span class="tlw-name"><b>{{ r.spec_name }}</b><small>{{ r.class_name }} · {{ r.pct|string|replace('.', ',' if lang == 'fr' else '.') }} % {{ tx.of_top }}</small></span>
-      <span class="tlw-val nums">{{ num(r.value) }} {{ unit }}<small>± {{ '%.1f'|format(r.sem or 0)|replace('.', ',' if lang == 'fr' else '.') }}</small></span>
-    </a>
-    {% endfor %}
-  </div>
-</div>
-{% endfor %}
+{% macro dec(v) %}{{ v|string|replace('.', ',' if fr else '.') }}{% endmacro %}
+{% macro pc(v) %}{{ dec(v) }}{{ ' %' if fr else '%' }}{% endmacro %}
+{% macro nb(t) %}{{ t|replace(' :', ' :')|replace(' ?', ' ?')|replace(' ;', ' ;')|replace(' %', ' %') }}{% endmacro %}
+{# one ranking line: rank, icon, name, bar (share of the best spec, from zero), value #}
+{% macro line(r, n, unit) %}
+<li class="tlx-row" data-style="{{ styles.get(r.spec_id, '') }}" style="--cc: {{ r.class_color or '#8a6cff' }}; --w: {{ r.pct }}%">
+  <a href="{{ root }}{{ r.page_path }}">
+    <span class="tlx-n">{{ n }}</span>
+    {% if r.spec_icon %}<img src="{{ root }}{{ r.spec_icon }}" alt="" width="40" height="40" loading="lazy">{% endif %}
+    <span class="tlx-nm"><b>{{ r.spec_name }}</b><small>{{ r.class_name }}</small></span>
+    <span class="tlx-bar" aria-hidden="true"><i></i></span>
+    <span class="tlx-pc">{{ pc(r.pct) }}<small>{{ tx.of_top }}</small></span>
+    <span class="tlx-v nums"><b>{{ num(r.value) }}</b> {{ unit }}<small>± {{ '%.1f'|format(r.sem or 0)|replace('.', ',' if fr else '.') }}</small></span>
+  </a>
+</li>
 {% endmacro %}
 {% block content %}
-{# Tier list niveau 60 (2026-10-13): every tier comes from data/wow_ranking60.json, see wow_tierlist.py. #}
-<section class="gh-hero is-flat">
-  <div class="gh-in"><div class="gh-main">
+{# Tier list niveau 60 (2026-10-13, scene redesign 2027-01-01): every tier comes from the ranking data, see wow_tierlist.py.
+   The stage (js/bm-tierlist.js) reads the 20 specs from the rail buttons; without JS the best spec is simply shown. #}
+{% set all = [] %}{% for g in tl.dps %}{% for r in g.rows %}{% if all.append((g.tier, r)) %}{% endif %}{% endfor %}{% endfor %}
+{% set top = all[0][1] %}
+<section class="tlx-hero" id="tlStage" style="--cc: {{ top.class_color or '#8a6cff' }}" data-root="{{ root }}" data-v="{{ stage_v }}">
+  <div class="tlx-copy">
     <div class="fiche-kicker">{{ tx.kicker }}</div>
-    <h1 class="gh-title">{{ g_h1 }}</h1>
-    <div class="gh-chips">{% for c in tx.chips %}<span class="gh-chip{{ ' is-role' if loop.first }}">{{ c.format(build=tl.build, date=tl.date_txt, hotfix=tl.hotfix_txt) }}</span>{% endfor %}</div>
-    <p class="gh-lede">{{ g_intro }}</p>
-    <div class="gh-chips"><a class="gh-chip is-role" href="{{ root }}wow-forever/simulateur-dps/">{{ tx.cta_sim }}</a>{% for h, l in tx.jump %}<a class="gh-chip" href="{{ h }}">{{ l }}</a>{% endfor %}</div>
-    <p class="gh-lede"><b>{{ tx.best.format(name=tl.top.class_name ~ ' ' ~ tl.top.spec_name, dps=num(tl.top.value)) }}</b></p>
-    {% if tl.ws_credit %}<p class="gh-lede">{{ tl.ws_credit|safe }}</p>{% endif %}
-  </div></div>
+    <h1>{{ nb(g_h1) }}</h1>
+    <p class="tlx-best">{{ nb(tx.best.format(name=top.class_name ~ ' ' ~ top.spec_name, dps=num(top.value)|replace(' ', ' ')))|replace(' DPS', ' DPS') }}</p>
+    <div class="ax-btns"><a class="ax-btn is-primary" href="#dps">{{ 'Voir le classement' if fr else 'See the ranking' }}</a><a class="ax-btn" href="{{ root }}wow-forever/simulateur-dps/">{{ tx.cta_sim }}</a></div>
+    <p class="tlx-meta">{% for c in tx.chips %}<span>{{ c.format(build=tl.build, date=tl.date_txt, hotfix=tl.hotfix_txt) }}</span>{% endfor %}</p>
+  </div>
+  <div class="tlx-stage" id="tlModel">
+    <canvas aria-hidden="true"></canvas>
+    <div class="tlx-fig"><img src="{{ root }}assets/video/tierlist/{{ turns[top.spec_id] }}.webp?v={{ stage_v }}" alt="{{ ('Tenue T1 de la classe ' if fr else 'Tier 1 outfit: ') ~ top.class_name }}" width="960" height="720" fetchpriority="high"><video muted loop playsinline preload="none" aria-hidden="true"></video></div>
+    <i class="tlx-scan" aria-hidden="true"></i>
+    <p class="tlx-cap">{{ 'Tenue T1 de la classe en 3D. Fais glisser pour la tourner.' if fr else 'Tier 1 outfit of the class in 3D. Drag to turn it.' }}</p>
+  </div>
+  <div class="tlx-read" aria-live="polite">
+    <p class="tlx-rk"><span>{{ 'N°' if fr else '#' }}</span><b data-k="n">1</b></p>
+    <p class="tlx-who"><b data-k="spec">{{ top.spec_name }}</b><span data-k="cls">{{ top.class_name }}</span></p>
+    <p class="tlx-dps"><b data-k="dps" class="nums">{{ num(top.value) }}</b> {{ tx.unit_dps }}</p>
+    <dl><div><dt>{{ tx.tier_word }}</dt><dd><span class="tlx-t" data-k="tier" data-tier="{{ all[0][0] }}">{{ all[0][0] }}</span></dd></div><div><dt>{{ 'Écart au n° 1' if fr else 'Gap to #1' }}</dt><dd data-k="gap">{{ 'Référence' if fr else 'Reference' }}</dd></div></dl>
+    <div class="tlx-go"><a data-k="build" href="{{ root }}{{ top.page_path }}">{{ 'Voir le build' if fr else 'See the build' }}</a><a data-k="guide" href="{{ root }}{{ top.guide_path }}">{{ tx.open_guide }}</a><a data-k="sim" href="{{ root }}wow-forever/simulateur-dps/?spec={{ top.spec_id }}">{{ tx.open_sim }}</a></div>
+  </div>
+  <div class="tlx-rail" role="group" aria-label="{{ 'Choisir une spécialisation' if fr else 'Pick a spec' }}">
+    {% for t, r in all %}<button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" title="{{ r.class_name }} {{ r.spec_name }}" aria-label="{{ loop.index }}. {{ r.class_name }} {{ r.spec_name }}, {{ num(r.value) }} {{ tx.unit_dps }}" data-tier="{{ t }}" data-turn="{{ turns.get(r.spec_id, '') }}" data-spec="{{ r.spec_name }}" data-cls="{{ r.class_name }}" data-dps="{{ r.value }}" data-c="{{ r.class_color or '#8a6cff' }}" data-build="{{ r.page_path }}" data-guide="{{ r.guide_path }}" data-id="{{ r.spec_id }}"><img src="{{ root }}{{ r.spec_icon }}" alt="" width="40" height="40"><span>{{ loop.index }}</span></button>{% endfor %}
+  </div>
 </section>
 
-<section class="gs-tile tlw-quick"><div class="gs-th"><h2 class="gs-h2">{{ tx.quick_h }}</h2></div>
-<p class="tlw-quick-p">{{ tl.quick }}</p>
+<section class="tlx-brief"><div><h2 class="gs-h2">{{ nb(tx.quick_h) }}</h2><p>{{ nb(tl.quick) }}</p></div>
+<div class="tlx-side"><p>{{ nb(g_intro) }}</p>{% if tl.ws_credit %}<p>{{ tl.ws_credit|safe }}</p>{% endif %}<p class="tlx-jump">{% for h, l in tx.jump %}<a href="{{ h }}">{{ l }}</a>{% endfor %}</p></div>
+</section>
+
+<section class="tlx-sec" id="dps">
+<div class="tlx-head"><h2>{{ tx.h_dps }}</h2><div class="ax-filters" id="tlFilters" hidden>{% for k, l in [('', 'Toutes' if fr else 'All')] + tx.style_labels.items()|list %}<button type="button" data-f="{{ k }}" aria-pressed="{{ 'true' if not k else 'false' }}">{{ l }}</button>{% endfor %}</div></div>
+{% set ns = namespace(n=0) %}
+{% for g in tl.dps %}
+<div class="tlx-tier" data-tier="{{ g.tier }}">
+  <div class="tlx-badge"><b>{{ g.tier }}</b><span>{% if g.min > 0 %}{{ tx.tier_rule.format(lo=g.min|int) }}{% else %}{{ tx.tier_rule_d.format(hi=(tl.dps[loop.index0 - 1].min if loop.index0 else 72)|int) }}{% endif %}</span></div>
+  <ol class="tlx-rows">{% for r in g.rows %}{% set ns.n = ns.n + 1 %}{{ line(r, ns.n, tx.unit_dps) }}{% endfor %}</ol>
+</div>
+{% endfor %}
+</section>
+
+{% if tl.tank %}
+<section class="tlx-sec" id="tanks"><div class="tlx-head"><h2>{{ tx.h_tank }}</h2></div>
+<ol class="tlx-rows is-tank">{% for r in tl.tank %}{{ line(r, loop.index, tx.unit_tps) }}{% endfor %}</ol>
+<p class="tlw-note">{{ nb(tx.tank_note) }}</p>
+</section>
+{% endif %}
+
+<section class="tlx-sec"><div class="tlx-head"><h2>{{ nb(tx.choose_h) }}</h2><p>{{ nb(tx.choose_intro) }}</p></div>
+<div class="tlx-choose">
+  {% for c in tl.choose %}{% if c.row %}
+  <a class="tlx-pick" href="{{ root }}{{ c.row.page_path }}" style="--cc: {{ c.row.class_color or '#8a6cff' }}"><small>{{ c.h }}</small><img src="{{ root }}{{ c.row.spec_icon }}" alt="" width="56" height="56" loading="lazy"><b>{{ c.row.class_name }} {{ c.row.spec_name }}</b><span class="nums">{{ c.val }} {{ c.unit }}</span>{% if c.p %}<em>{{ nb(c.p[0]|upper ~ c.p[1:]) }}</em>{% endif %}</a>
+  {% endif %}{% endfor %}
+</div>
+<div class="tlx-tips">{% for c in tl.choose %}{% if not c.row %}<p><b>{{ c.h }}</b>{{ nb(c.p[0]|upper ~ c.p[1:]) }}{% if c.link %} <a href="{{ root }}{{ c.link[0] }}">{{ c.link[1] }}</a>.{% endif %}</p>{% endif %}{% endfor %}</div>
+</section>
+
+<section class="tlx-sec"><div class="tlx-head"><h2>{{ tx.h_class }}</h2></div>
+<div class="tlx-classes">
+  {% for c in tl.classes %}
+  <article class="tlx-class" style="--cc: {{ c.color or '#8a6cff' }}">
+    <img src="{{ root }}assets/img/class-sets/{{ c.id }}-t1-{{ 'caster' if c.id == 'priest' else 'dps' }}.webp" alt="" width="460" height="640" loading="lazy">
+    <h3>{{ c.name }}</h3>
+    <ul>
+      {% for r in c.specs %}
+      <li><span class="tlx-t" data-tier="{{ r.tier }}">{{ r.tier }}</span><div><a href="{{ root }}{{ r.page_path }}">{{ r.spec_name }}</a><em class="nums">{{ num(r.value) }} {{ tx.unit_tps if r.tier == 'T' else tx.unit_dps }}</em><p><a href="{{ root }}{{ r.guide_path }}">{{ tx.open_guide }}</a><a href="{{ root }}wow-forever/simulateur-dps/?spec={{ r.spec_id }}">{{ tx.open_sim }}</a></p></div></li>
+      {% endfor %}
+    </ul>
+  </article>
+  {% endfor %}
+</div>
+<p class="tlw-note">{{ tx.art_credit }}</p>
 </section>
 
 {% if tl.changes %}
@@ -59,53 +121,6 @@
 <p class="tlw-note">{{ tx.chg_note.format(hotfix=tl.hotfix_txt) }}</p>
 </section>
 {% endif %}
-
-<section class="gs-tile" id="dps"><div class="gs-th"><h2 class="gs-h2">{{ tx.h_dps }}</h2></div>
-{{ tier_block(tl.dps, tx.unit_dps) }}
-</section>
-
-{% if tl.tank %}
-<section class="gs-tile" id="tanks"><div class="gs-th"><h2 class="gs-h2">{{ tx.h_tank }}</h2></div>
-<div class="tlw-rows tlw-flat">
-  {% for r in tl.tank %}
-  <a class="tlw-row" href="{{ root }}{{ r.page_path }}" style="--rc: {{ r.class_color or '#8a6cff' }}">
-    {% if r.spec_icon %}<img src="{{ root }}{{ r.spec_icon }}" alt="" width="32" height="32" loading="lazy">{% endif %}
-    <span class="tlw-name"><b>{{ r.spec_name }}</b><small>{{ r.class_name }} · {{ r.pct|string|replace('.', ',' if lang == 'fr' else '.') }} % {{ tx.of_top }}</small></span>
-    <span class="tlw-val nums">{{ num(r.value) }} {{ tx.unit_tps }}<small>± {{ '%.1f'|format(r.sem or 0)|replace('.', ',' if lang == 'fr' else '.') }}</small></span>
-  </a>
-  {% endfor %}
-</div>
-<p class="tlw-note">{{ tx.tank_note }}</p>
-</section>
-{% endif %}
-
-<section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">{{ tx.choose_h }}</h2></div>
-<p>{{ tx.choose_intro }}</p>
-<ul class="tlw-choose">
-  {% for c in tl.choose %}
-  <li><b>{{ c.h }}</b> : {% if c.row %}<a href="{{ root }}{{ c.row.page_path }}">{{ c.row.class_name }} {{ c.row.spec_name }}</a> ({{ c.val }} {{ c.unit }}){% if c.p %}, {{ c.p }}{% endif %}{% else %}{{ c.p }}{% endif %}{% if c.link %} <a href="{{ root }}{{ c.link[0] }}">{{ c.link[1] }}</a>.{% endif %}</li>
-  {% endfor %}
-</ul>
-</section>
-
-<section class="gs-tile"><div class="gs-th"><h2 class="gs-h2">{{ tx.h_class }}</h2></div>
-<div class="tlw-classes">
-  {% for c in tl.classes %}
-  <article class="tlw-class" style="--cc: {{ c.color or '#8a6cff' }}">
-    {% if c.banner %}<div class="tlw-art" style="background-image: url('{{ root }}{{ c.banner }}')"></div>{% endif %}
-    <div class="tlw-class-in">
-      <h3>{{ c.name }}</h3>
-      <ul>
-        {% for r in c.specs %}
-        <li><a href="{{ root }}{{ r.page_path }}"><span class="tlw-t" data-tier="{{ r.tier }}">{{ r.tier }}</span>{{ r.spec_name }}<em class="nums">{{ num(r.value) }} {{ tx.unit_tps if r.tier == 'T' else tx.unit_dps }}</em></a><a class="tlw-g" href="{{ root }}{{ r.guide_path }}">{{ tx.open_guide }}</a><a class="tlw-g" href="{{ root }}wow-forever/simulateur-dps/?spec={{ r.spec_id }}">{{ tx.open_sim }}</a></li>
-        {% endfor %}
-      </ul>
-    </div>
-  </article>
-  {% endfor %}
-</div>
-<p class="tlw-note">{{ tx.art_credit }}</p>
-</section>
 
 <section class="gs-tile" id="healers"><div class="gs-th"><h2 class="gs-h2">{{ tx.heal_h }}</h2></div>
 <p>{{ tx.heal_p }} <a href="{{ root }}wow-forever/classes/">{{ tx.heal_link }}</a>.</p>
@@ -140,4 +155,5 @@
 <details class="gs-more gs-sources" open><summary>{{ tx.meth_h }}</summary>
 <ul class="gd-list">{% for item in tl.meth %}<li>{{ item|safe }}</li>{% endfor %}</ul></details>
 <p class="wow-note">{{ wow_disclaimer }}</p>
+<script src="{{ root }}assets/js/bm-tierlist.js?v={{ js_v('bm-tierlist.js') }}" defer></script>
 {% endblock %}
