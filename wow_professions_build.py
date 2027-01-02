@@ -4,6 +4,7 @@ Inputs (all local, nothing is invented):
   - data/wow_wowhead_raw/<prof>_spells.json        recipe list of the Wowhead Forever database (skill colours, reagents, source, trainer cost)
   - data/wow_wowhead_raw/<prof>_recipe_items.json  recipe items (plans) of the same database: source, vendor NPC
   - data/wow_wowhead_raw/tradegoods.json           trade goods with their sources (5 = sold by a vendor)
+  - data/wow_professions_patch.json                reagents changed by a hotfix since those lists were read (replaces the whole reagent list of a recipe)
   - data/wow_talents_raw/<build>/*.csv             beta client tables (item names, vendor buy price, vendor sell price, icons, rank texts)
 
 Method for the levelling route (documented on the page):
@@ -28,6 +29,8 @@ RAW = P / "data" / "wow_talents_raw" / BUILD
 WH = P / "data" / "wow_wowhead_raw"
 OUT = P / "data" / "wow_professions"
 ICON_BASE = "https://wow.zamimg.com/images/wow/icons/large/"
+PATCH = P / "data" / "wow_professions_patch.json"
+RANK_MIN_LEVEL = {"Apprentice": 1, "Journeyman": 10, "Expert": 20, "Artisan": 35}     # character level the trainer asks for
 CAP = 300      # default; each profession's real cap is read from its rank spells
 RANK_CAP = {"Apprentice": 75, "Journeyman": 150, "Expert": 225, "Artisan": 300}     # read from the rank spells' descriptions in the client
 
@@ -54,6 +57,8 @@ def main(prof: str = "alchemy") -> None:
     spells = json.loads((WH / f"{cfg['wh_key']}_spells.json").read_text(encoding="utf-8"))
     plans_file = WH / f"{cfg['wh_key']}_recipe_items.json"
     plans = json.loads(plans_file.read_text(encoding="utf-8")) if plans_file.exists() else []
+    patch = json.loads(PATCH.read_text(encoding="utf-8")) if PATCH.exists() else {"recipes": {}}
+    patched = 0
     tradegoods = {r[0]: r for r in json.loads((WH / "tradegoods.json").read_text(encoding="utf-8"))}
 
     # ---- client tables
@@ -107,7 +112,7 @@ def main(prof: str = "alchemy") -> None:
         if rname in RANK_CAP and not any(r["name"] == rname for r in ranks):
             m = re.search(r"skill of (\d+)", spell_desc.get(str(s_[0]), ""))
             ranks.append({"name": rname, "cap": int(m.group(1)) if m else RANK_CAP[rname], "learn_at": s_[2] if s_[2] < 9000 else LEARN_AT[rname],
-                          "cost": s_[7], "cap_from_client": bool(m), "trainer": bool(s_[7])})
+                          "cost": s_[7], "cap_from_client": bool(m), "trainer": bool(s_[7]), "min_char_level": None if (prof, rname) == ("first-aid", "Expert") else RANK_MIN_LEVEL[rname]})
     ranks.sort(key=lambda r: r["cap"])
     assert len(ranks) == 4, (prof, ranks)
     cap_total = ranks[-1]["cap"]
@@ -127,6 +132,9 @@ def main(prof: str = "alchemy") -> None:
         sid, name, learnedat, colors, creates, reagents, source, tcost, rank = s
         if rank or not colors:
             continue
+        if str(sid) in patch["recipes"]:
+            reagents = patch["recipes"][str(sid)]["reagents"]
+            patched += 1
         rag = []
         total = 0
         ok = True
@@ -262,6 +270,8 @@ def main(prof: str = "alchemy") -> None:
         "method": {"orange_first": True, "farm_valued_at": "vendor sell price", "start_recipes_assumed": [r["id"] for r in recipes if r["acquire"]["type"] == "start"]},
         "sources": {"wowhead": "https://www.wowhead.com/forever/spells/" + cfg["wh_path"], "client": "https://wago.tools/"},
     }
+    if patched:
+        data["patch"] = {"date": patch["date"], "recipes": patched, "url": patch["url"]}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{prof}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(prof, "cap", cap_total, "recipes", len(recipes), "usable", len(usable), "route steps", len(route), "reach", end, "gaps", gaps, "| yellow pts", totals["yellow_points"], "green pts", totals["green_points"], "| unknown plans", unknown_plans, "| unpriced reagent items:", len(unknown_items))
