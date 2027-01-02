@@ -18,21 +18,24 @@
   document.querySelectorAll('.copy-comp-btn').forEach(function (btn) {
     var originalHTML = btn.innerHTML;
     var originalTitle = btn.title;
+    var label = btn.querySelector('span');      // comp sheet: button with a text label, kept during the "copied" state
+    var labelText = label && label.textContent;
     btn.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
       copyToClipboard(btn.dataset.code).then(function () {
         btn.dataset.copied = 'true';
-        btn.innerHTML = CHECK_SVG;
-        btn.title = btn.dataset.copiedTitle;
+        if (label) label.textContent = btn.dataset.copiedLabel;
+        else { btn.innerHTML = CHECK_SVG; btn.title = btn.dataset.copiedTitle; }
         if (window.gtag) gtag('event', 'copy_comp_code');
       }, function () {
-        btn.title = btn.dataset.failedTitle;
+        if (label) label.textContent = btn.dataset.failedLabel;
+        else btn.title = btn.dataset.failedTitle;
       });
       setTimeout(function () {
         btn.dataset.copied = 'false';
-        btn.innerHTML = originalHTML;
-        btn.title = originalTitle;
+        if (label) label.textContent = labelText;
+        else { btn.innerHTML = originalHTML; btn.title = originalTitle; }
       }, 2200);
     });
   });
