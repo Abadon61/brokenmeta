@@ -642,22 +642,24 @@ def build_augment_data(set_mutator: str, refresh: bool = False) -> list[dict]:
     augment_api_names = set(set_entry.get("augments") or [])
     by_api = {it["apiName"]: it for it in data.get("items", []) if it.get("apiName")}
 
-    by_name: dict[str, dict] = {}
+    by_name: dict[str, tuple] = {}
     for api_name in augment_api_names:
         it = by_api.get(api_name)
         if not it or not it.get("name"):
             continue
         name = it["name"]
         # Prefer this set's own "DA_"-prefixed variant over an older base
-        # apiName sharing the same name (see docstring) -- first DA_ variant
-        # seen wins if somehow more than one exists.
-        existing = by_name.get(name)
-        if existing is not None and existing["apiName"].startswith("DA_") and not api_name.startswith("DA_"):
-            continue
-        by_name[name] = it
+        # apiName sharing the same name (see docstring). Several DA_ variants
+        # can share a name (Set 19: "Blind Box" x3): the one whose text has no
+        # unresolved "<em>" value wins, then the shortest apiName. A fixed
+        # order matters: the pool is a set, so "first seen" changed the icon
+        # and the text from one build to the next.
+        rank = (not api_name.startswith("DA_"), "<em>" in _clean_item_desc(it.get("desc"), it.get("effects")), len(api_name), api_name)
+        if name not in by_name or rank < by_name[name][0]:
+            by_name[name] = (rank, it)
 
     augments = []
-    for name, it in by_name.items():
+    for name, (_, it) in by_name.items():
         tags = set(it.get("tags") or [])
         tier = next((label for h, label in _AUGMENT_TIER_BY_HASH.items() if h in tags), None)
         if not tier:

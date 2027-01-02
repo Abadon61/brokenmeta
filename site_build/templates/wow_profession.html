@@ -165,6 +165,7 @@
   <ul class="gd-list wow-sources">
     <li><a href="{{ prof.sources.wowhead }}" rel="noopener nofollow" target="_blank">{{ tx.sources_wh.format(name=prof.name.en) }}</a></li>
     <li><a href="{{ prof.sources.client }}" rel="noopener nofollow" target="_blank">{{ tx.sources_client.format(build=prof.build) }}</a></li>
+    {% if prof.patch %}<li><a href="{{ prof.patch.url }}" rel="noopener nofollow" target="_blank">{{ tx.sources_patch.format(n=prof.patch.recipes) }}</a></li>{% endif %}
     <li><a href="https://www.wow-professions.com/forever" rel="noopener nofollow" target="_blank">{{ tx.sources_wp }}</a></li>
   </ul>
 </details>

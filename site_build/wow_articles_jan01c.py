@@ -21,7 +21,7 @@ _prof = lambda fr: [["{i:%s} %s" % (i, f if fr else e), str(n)] for i, f, e, n i
 
 CRAFT = {
     "slug": "artisanat-couts-reduits-191-recettes-wow-forever",
-    "date": "2026-12-11", "updated": "2027-01-01", "draft": False, "tag": "news", "kind": None, "class": None,
+    "date": "2026-12-11", "updated": "2027-01-02", "draft": False, "tag": "news", "kind": None, "class": None,
     "image": ICON + "trade_tailoring.jpg",
     "sources": [
         ("Wowhead : Massive Crafting Cost Nerfs in WoW: Forever (8 déc. 2026)", "https://www.wowhead.com/forever/news/massive-crafting-cost-nerfs-in-wow-forever-384156"),
@@ -34,7 +34,7 @@ CRAFT = {
         "h1": "Artisanat dans WoW Forever : 191 recettes moins chères, lesquelles valent le coup ?",
         "lede": "Depuis le 8 décembre 2026, **191 recettes** de **WoW Forever** demandent moins de composants : [up]un quart de moins[/up] au total. La Couture en profite le plus. Mais nous avons comparé la liste avec nos meilleurs équipements du niveau 60 : **un seul objet fabriqué y a baissé**. C'est une bonne nouvelle pour ta progression, pas pour ton équipement de raid.",
         "summary": [
-            "**Au total** : 5 407 composants avant, [up]4 059 après[/up], soit 25 % de moins.",
+            "**Au total** : 5 507 composants avant, [up]4 059 après[/up], soit 26 % de moins.",
             "**Les plus fortes baisses** : perles dorées (−84 %), grands éclats radieux (−70 %), rouleaux de tisse-mage (−57 %).",
             "**Où sont ces recettes** : 140 sur 191 s'achètent avec la monnaie des marchands, Merchant's Favor.",
             "**En raid** : Lionheart Helm, Belt of the Archmage ou Arcanite Dragonling coûtent toujours autant.",
@@ -61,14 +61,14 @@ CRAFT = {
             ]),
             ("h2", "Ce que tu peux faire maintenant"),
             ("list", [
-                "**Tu montes un métier** : relis le coût dans le jeu avant d'acheter. Les vieux guides, et une partie des listes de recettes, donnent encore les anciennes quantités.",
+                "**Tu montes un métier** : relis le coût dans le jeu avant d'acheter. Les vieux guides donnent encore les anciennes quantités ; nos pages de métiers sont à jour depuis le 2 janvier 2027.",
                 "**Tu montes une faction marchande** : c'est le bon moment. Les objets coûtent moins et rapportent plus.",
                 "**Tu vends des composants** : ne fais pas de stock de perles dorées. Seize recettes en demandaient 110, elles n'en demandent plus que 18.",
                 "**Tu prépares le raid** : garde ton or pour les pièces de la deuxième liste ci-dessus.",
             ]),
             ("h2", "Ce qu'il faut retenir"),
             ("p", "Le correctif rend l'artisanat de progression bien plus abordable, surtout en Couture. Il ne rend pas moins chers les objets que tout le monde cherche au niveau 60."),
-            ("note", "Méthode : quantités avant et après relevées par wow.gg dans les données du jeu ; totaux généraux repris par Kami-Labs pour la version 1.60.1.71346. Les sommes par composant sont les nôtres, sauf perles et teinture céruléenne. Nos meilleurs équipements viennent de nos simulations du 23 décembre 2026."),
+            ("note", "Méthode : quantités avant et après relevées par wow.gg dans les données du jeu ; nouvelles quantités contrôlées une par une sur Wowhead le 2 janvier 2027. Les totaux sont les nôtres ; Kami-Labs compte 5 407 composants avant et le même total après. Nos meilleurs équipements viennent de nos simulations du 23 décembre 2026."),
         ],
         "faq": [
             ("Quelles recettes sont moins chères dans WoW Forever ?", "191 recettes : 101 en Couture, 35 en Travail du cuir, 32 en Forge, 18 en Enchantement et 5 en Ingénierie."),
@@ -88,7 +88,7 @@ CRAFT = {
         "h1": "Crafting in WoW Forever: 191 cheaper recipes, and which ones are worth it",
         "lede": "Since December 8, 2026, **191 recipes** in **WoW Forever** need fewer materials: [up]a quarter less[/up] overall. Tailoring gains the most. But we checked the list against our best level 60 gear: **only one crafted item in it got cheaper**. Good news for your progress, not for your raid gear.",
         "summary": [
-            "**Overall**: 5,407 materials before, [up]4,059 after[/up], or 25% fewer.",
+            "**Overall**: 5,507 materials before, [up]4,059 after[/up], or 26% fewer.",
             "**Biggest drops**: Golden Pearls (−84%), Large Radiant Shards (−70%), Bolts of Mageweave (−57%).",
             "**Where these recipes are**: 140 of the 191 are bought with Merchant's Favor.",
             "**For raiding**: Lionheart Helm, Belt of the Archmage and Arcanite Dragonling cost the same as before.",
@@ -115,14 +115,14 @@ CRAFT = {
             ]),
             ("h2", "What to do now"),
             ("list", [
-                "**Leveling a profession**: check the cost in game before you buy. Older guides, and some recipe lists, still show the old amounts.",
+                "**Leveling a profession**: check the cost in game before you buy. Older guides still show the old amounts; our profession pages are up to date since January 2, 2027.",
                 "**Working on a merchant faction**: now is the time. Items cost less and give more.",
                 "**Selling materials**: do not stock Golden Pearls. Sixteen recipes used to need 110 of them, now they need 18.",
                 "**Getting ready to raid**: keep your gold for the items in the second line above.",
             ]),
             ("h2", "The bottom line"),
             ("p", "The hotfix makes crafting much more affordable while you progress, above all in Tailoring. It does not make the items everyone wants at level 60 any cheaper."),
-            ("note", "Method: before and after amounts listed by wow.gg from the game data; overall totals reported by Kami-Labs for build 1.60.1.71346. The sums per material are ours, except pearls and Cerulean Dye. Our best gear comes from our simulations of December 23, 2026."),
+            ("note", "Method: before and after amounts listed by wow.gg from the game data; new amounts checked one by one on Wowhead on January 2, 2027. The totals are ours; Kami-Labs counts 5,407 materials before and the same total after. Our best gear comes from our simulations of December 23, 2026."),
         ],
         "faq": [
             ("Which recipes are cheaper in WoW Forever?", "191 recipes: 101 in Tailoring, 35 in Leatherworking, 32 in Blacksmithing, 18 in Enchanting and 5 in Engineering."),
