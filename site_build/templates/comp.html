@@ -3,82 +3,150 @@
 {% block title %}BrokenMeta.gg | {% if lang == 'fr' %}Compo {{ c.display_label }}{% else %}{{ c.display_label }} Comp{% endif %} — {{ SET_LABEL }} ({% if c.tier == 'HM' %}{{ t(lang, 'tier_hors_meta') }}{% else %}Tier {{ c.tier }}{% endif %}){% endblock %}
 {% block description %}{% if comp_note and comp_note.meta %}{{ comp_note.meta }}{% elif lang == 'fr' %}{{ c.display_label }} — Tier {{ c.tier }}, TFT Set 19 : {{ '%.2f'|format(c.avg_placement) }} placement moyen, {{ c.top4_pct }} top 4 sur {{ c.play_count }} parties réelles. Composition, objets et matchups.{% else %}{{ c.display_label }} — Tier {{ c.tier }}, TFT Set 19: {{ '%.2f'|format(c.avg_placement) }} avg placement, {{ c.top4_pct }} top 4 over {{ c.play_count }} real games. Composition, items and matchups.{% endif %}{% endblock %}
 {% block content %}
-<div class="fiche-header">
-  <div class="fiche-tier-badge{% if c.tier == 'HM' %} fiche-tier-badge-hm{% endif %}" style="--tc:{{ c.tier_var }}">{{ c.tier }}</div>
-  <div>
-    <div class="fiche-kicker">{{ SET_LABEL }}</div>
-    <h1 class="fiche-title">{{ c.display_label }}{% if c.trend %}<span class="trend-badge trend-{{ c.trend.state }}">{{ c.trend.arrow }} {{ '%.2f'|format(c.trend.delta) }}</span>{% endif %}</h1>
-    {% if c.level_badge_n %}<div class="fiche-meta">{{ t(lang, 'level_badge', c.level_badge_n) }}</div>{% endif %}
-    {% if not c.is_hors_meta %}<div class="fiche-meta" data-confidence="{{ c.confidence_level|lower }}">{{ t(lang, 'confidence_note', t(lang, 'confidence_' + c.confidence_level|lower), c.play_count) }} <a href="{{ root }}methodologie/">{{ t(lang, 'methodology_link_text') }}</a></div>{% endif %}
-  </div>
-  <div>
-    <div class="fiche-stats tx-dials">
-      {{ m.dial(t(lang, 'placement_label'), '%.2f'|format(c.avg_placement), (8 - c.avg_placement) / 7) }}
-      {{ m.dial(t(lang, 'top4_label'), c.top4_pct, (c.top4_pct|string|replace('%', '')|replace(',', '.')|replace(' ', '')|float(0)) / 100) }}
-      {{ m.dial(t(lang, 'contest_label'), c.contestation_index|round|int, c.contestation_index / 100, c.contestation_level) }}
+{# 2027-01-02: the comp comes first, standing on the arena; then the traits, the written guide and the figures. Styles: theme_tft.css, "fiche de compo". #}
+<div class="tc-arena" aria-hidden="true"><i style="background-image:url('{{ root }}assets/img/tft/arena-neon-stage.webp')"></i></div>
+<section class="tc-stage" style="--tc:{{ c.tier_var }}">
+  <div class="tc-head">
+    <div class="fiche-tier-badge{% if c.tier == 'HM' %} fiche-tier-badge-hm{% endif %}">{{ c.tier }}</div>
+    <div class="tc-id">
+    <div class="fiche-kicker">{{ SET_LABEL }}{% if c.level_badge_n %} · {{ t(lang, 'level_badge', c.level_badge_n) }}{% endif %}</div>
+    <h1 class="tc-title">{{ c.display_label }}{% if c.trend %}<span class="trend-badge trend-{{ c.trend.state }}">{{ c.trend.arrow }} {{ '%.2f'|format(c.trend.delta) }}</span>{% endif %}</h1>
     </div>
-    {% if c.sparkline %}
-    <div class="comp-sparkline comp-sparkline-{{ c.sparkline.direction }}" title="{{ t(lang, 'sparkline_tooltip') }}">
-      {{ c.sparkline.svg|safe }}
-    </div>
-    {% endif %}
+    <div class="tc-actions">{{ m.favorite_button(c, lang) }}{# The game's Team Planner code when Riot has published this set's codes, the comp as text until then. #}
+      {%- set ns = namespace(txt=c.display_label ~ ' (' ~ SET_LABEL ~ (', ' ~ t(lang, 'level_badge', c.level_badge_n) if c.level_badge_n else '') ~ ')') %}
+      {%- for u in c.core_units_display %}
+        {%- set ns.items = [] %}
+        {%- for it in u.shown_items %}{% set ns.items = ns.items + [it.name_fr if lang == 'fr' and it.name_fr else it.name] %}{% endfor %}
+        {%- set ns.txt = ns.txt ~ '\n- ' ~ u.champion ~ (' ★★★' if u.three_star else '') ~ ((' : ' if lang == 'fr' else ': ') ~ ns.items|join(', ') if ns.items else '') %}
+      {%- endfor %}
+      <button type="button" class="copy-comp-btn tc-copy" data-code="{{ c.planner_code or (ns.txt ~ '\n' ~ canonical) }}" data-copied-label="{{ 'Copiée' if lang == 'fr' else 'Copied' }}" data-failed-label="{{ 'Échec de la copie' if lang == 'fr' else 'Copy failed' }}" title="{{ t(lang, 'copy_comp_title') if c.planner_code else ('Copie les champions, leurs objets et le lien de la fiche' if lang == 'fr' else 'Copies the champions, their items and the link to this page') }}">{{ copy_svg|safe }}<span aria-live="polite">{{ 'Copier la compo' if lang == 'fr' else 'Copy comp' }}</span></button></div>
   </div>
-  {{ m.favorite_button(c, lang) }}
-  {{ m.copy_comp_button(c.planner_code, lang) }}
-</div>
-{% if c.is_hors_meta %}<p class="page-intro hors-meta-note">{{ t(lang, 'hors_meta_note', c.last_known_tier, short_date(c.last_seen_date_iso, lang)) }}</p>{% endif %}
-{% if comp_note and comp_note.intro %}<p class="page-intro">{{ comp_note.intro|safe }}</p>{% endif %}
+  <h2 class="tc-sr">{{ t(lang, 'full_composition_title') }}</h2>
+  <div class="tc-board tx-hexboard" data-n="{{ c.core_units_display|length }}">
+    {% for u in c.core_units_display %}
+    <div class="unit-cell{% if u.is_top %} tc-carry{% endif %}">
+      <div class="unit-icon-wrap" style="--cc:var(--cost-{{ u.cost or 1 }})">
+        <img class="unit-icon champ-link-icon" src="{{ root }}assets/champions/{{ u.slug }}.png" alt="{{ u.champion }}" data-champ-slug="{{ u.slug }}" data-champ-href="{{ root }}champions/{{ u.slug }}/">
+        {% if u.three_star %}<span class="star-row">{{ star_svg|safe }}{{ star_svg|safe }}{{ star_svg|safe }}</span>{% endif %}
+      </div>
+      <span class="tc-name">{{ u.champion }}</span>
+      <div class="unit-items">{% for item in u.shown_items %}{% set iname = item.name_fr if lang == 'fr' and item.name_fr else item.name %}<img class="item-icon" src="{{ root }}assets/items/{{ item.slug }}.png" alt="{{ iname }}" title="{{ iname }}">{% endfor %}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+<div class="tc-panels">
+<section class="tc-panel tc-overview" style="--tc:{{ c.tier_var }}" id="p-overview" data-tab="{{ 'Aperçu' if lang == 'fr' else 'Overview' }}">
+  <div class="tx-dials tc-dials">
+    {{ m.dial(t(lang, 'placement_label'), '%.2f'|format(c.avg_placement), (8 - c.avg_placement) / 7) }}
+    {{ m.dial(t(lang, 'top4_label'), c.top4_pct, (c.top4_pct|string|replace('%', '')|replace(',', '.')|replace(' ', '')|float(0)) / 100) }}
+    {{ m.dial(t(lang, 'contest_label'), c.contestation_index|round|int, c.contestation_index / 100, c.contestation_level) }}
+    {% if c.sparkline %}<div class="comp-sparkline comp-sparkline-{{ c.sparkline.direction }}" title="{{ t(lang, 'sparkline_tooltip') }}">{{ c.sparkline.svg|safe }}</div>{% endif %}
+  </div>
+  <h2 class="tc-sr">{{ t(lang, 'builder_traits_title') }}</h2>
+  {% if c.comp_traits %}
+  <div class="tc-traits">
+    {% for tr in c.comp_traits %}
+    <div class="trait-row" data-active="{{ tr.active|lower }}"{% if tr.active %} data-tier="{{ tr.tier }}"{% endif %}>
+      <img src="{{ root }}assets/traits/{{ tr.slug }}.png" alt="">
+      <span class="trait-row-name">{{ trait_label(tr.name, lang) }}</span>
+      <span class="trait-row-count">{{ tr.count }}{% if tr.next_min %}/{{ tr.next_min }}{% endif %}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}<div class="matchup-empty">{{ t(lang, 'builder_no_traits') }}</div>{% endif %}
+  {% if not c.is_hors_meta %}<p class="fiche-meta" data-confidence="{{ c.confidence_level|lower }}">{{ t(lang, 'confidence_note', t(lang, 'confidence_' + c.confidence_level|lower), c.play_count) }} <a href="{{ root }}methodologie/">{{ t(lang, 'methodology_link_text') }}</a></p>{% endif %}
+{% if c.is_hors_meta %}<p class="page-intro hors-meta-note tc-center">{{ t(lang, 'hors_meta_note', c.last_known_tier, short_date(c.last_seen_date_iso, lang)) }}</p>{% endif %}
+{% if comp_note and comp_note.intro %}<p class="page-intro tc-center">{{ comp_note.intro|safe }}</p>{% endif %}
+</section>
+{% if placement %}
+{% set zones = ['Devant', 'Deuxième ligne', 'Troisième ligne', 'Au fond'] if lang == 'fr' else ['Front', 'Second row', 'Third row', 'Back'] %}
+<section class="tc-panel tc-placement" id="p-placement" data-tab="{{ 'Placement' if lang == 'fr' else 'Positioning' }}">
+  <h2 class="fiche-section-title">{{ 'Placement conseillé' if lang == 'fr' else 'Suggested positioning' }}</h2>
+  <div class="tc-place">
+    <div class="tc-field" aria-hidden="true">
+      <div class="tc-side">{{ 'Côté adverse' if lang == 'fr' else 'Enemy side' }}</div>
+      <div class="tc-grid">
+        {% set k = namespace(n=0) %}
+        {% for row in placement.rows %}
+        <div class="tc-row">
+          {% for u in row %}{% if u %}{% set k.n = k.n + 1 %}<span class="tc-cell on{% if not u.named %} guess{% endif %}" style="--cc:var(--cost-{{ u.cost or 1 }});--i:{{ k.n }}"><i class="tc-hex"><img class="champ-link-icon" src="{{ root }}assets/champions/{{ u.slug }}.png" alt="" data-champ-slug="{{ u.slug }}" data-champ-href="{{ root }}champions/{{ u.slug }}/"></i><b>{{ u.champion }}</b></span>{% else %}<span class="tc-cell"><i class="tc-hex"></i></span>{% endif %}{% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+      <div class="tc-side">{{ 'Ton côté' if lang == 'fr' else 'Your side' }}</div>
+    </div>
+    <div class="tc-card tc-place-text">
+      {% for para in placement.advice %}<p class="tc-say">{{ para|guide_md }}</p>{% endfor %}
+      <dl>{% for row in placement.rows %}{% set names = row|select|map(attribute='champion')|list %}{% if names %}<div><dt>{{ zones[loop.index0] }}</dt><dd>{{ names|join(', ') }}</dd></div>{% endif %}{% endfor %}</dl>
+      <p class="tc-key"><i class="tc-hex on"></i>{{ 'Placé par le guide' if lang == 'fr' else 'Placed by the guide' }}</p>
+      <p class="tc-key"><i class="tc-hex guess"></i>{{ "Placé d'après son rôle" if lang == 'fr' else 'Placed by its role' }}</p>
+      <p class="tc-note">{{ "C'est un conseil, pas une statistique : Riot ne publie pas la position des champions. Adapte-le à tes adversaires." if lang == 'fr' else 'This is advice, not a statistic: Riot does not publish unit positions. Adapt it to your opponents.' }}</p>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% if c.gameplan %}
+{% set p = c.gameplan %}
+{% set fr = lang == 'fr' %}
+{% macro names(list) %}{% for n in list %}{{ n }}{% if loop.revindex == 2 %}{{ ' et ' if fr else ' and ' }}{% elif not loop.last %}, {% endif %}{% endfor %}{% endmacro %}
+{% macro faces(units) %}<div class="tc-faces">{% for u in units %}<span style="--cc:var(--cost-{{ u.cost }})"><img class="champ-link-icon" src="{{ root }}assets/champions/{{ u.slug }}.png" alt="{{ u.name }}" title="{{ u.name }}" data-champ-slug="{{ u.slug }}" data-champ-href="{{ root }}champions/{{ u.slug }}/">{% if u.star %}<em>{{ '★' * u.star }}</em>{% endif %}</span>{% endfor %}</div>{% endmacro %}
+{% set goal_names = names(p.goal|map(attribute='name')|list) %}
+<section class="tc-panel" id="p-plan" data-tab="{{ 'Plan de jeu' if fr else 'Game plan' }}">
+<h2 class="fiche-section-title">{{ 'Plan de jeu' if fr else 'Game plan' }}</h2>
+<ol class="tc-plan">
+  <li class="tc-card">
+    <span class="tc-when">{{ 'Début de partie' if fr else 'Early game' }}</span>
+    <h3>{{ ('Garde chaque copie' if fr else 'Keep every copy') if p.style == 'reroll' else ('Tiens avec les champions pas chers' if fr else 'Hold with the cheap champions') }}</h3>
+    {{ faces(p.early) }}
+    {% if p.style == 'reroll' %}<p>{{ 'Achète ces champions dès qu\'ils passent, sans relancer la boutique.' if fr else 'Buy these champions whenever they show up, without rerolling the shop.' }}</p>
+    {% else %}<p>{{ 'Ils font partie du plateau final : joue ceux que la boutique te donne, sans relancer.' if fr else 'They are part of the final board: play the ones your shop gives you, without rerolling.' }}</p>{% endif %}
+    {% if p.holder %}<p>{% if fr %}En attendant {{ c.carry }}, pose ses objets sur <strong>{{ p.holder }}</strong> : dans nos parties, les mêmes reviennent souvent sur ce champion.{% else %}Until you find {{ c.carry }}, put the items on <strong>{{ p.holder }}</strong>: in our games, the same ones often end up on that champion.{% endif %}</p>{% endif %}
+    <p>{{ 'Monte ton or jusqu\'à 50 : tu touches alors le maximum d\'intérêts, 5 or par manche.' if fr else 'Build up to 50 gold: that gives the maximum interest, 5 gold per round.' }}</p>
+  </li>
+  <li class="tc-card tc-key-step">
+    <span class="tc-when">{{ 'Milieu de partie' if fr else 'Mid game' }}</span>
+    <h3>{{ ('Relance au niveau %d' if fr else 'Reroll at level %d')|format(p.level) }}</h3>
+    {{ faces(p.goal) }}
+    {% if p.style == 'reroll' %}<p>{% if fr %}Reste au niveau {{ p.level }} et dépense seulement ce qui dépasse 50 or, jusqu'à avoir {{ goal_names }} en 3 étoiles.{% else %}Stay at level {{ p.level }} and only spend what you have above 50 gold, until {{ goal_names }} {{ 'is' if p.goal|length == 1 else 'are' }} 3-star.{% endif %}</p>
+    {% else %}<p>{% if fr %}Garde ton or pour monter au niveau {{ p.level }}, puis relance jusqu'à avoir {{ goal_names }} en 2 étoiles.{% else %}Save your gold to reach level {{ p.level }}, then reroll until {{ goal_names }} {{ 'is' if p.goal|length == 1 else 'are' }} 2-star.{% endif %}</p>{% endif %}
+    <div class="tc-gold"><b>{{ p.gold.p25 }} {{ 'à' if fr else 'to' }} {{ p.gold.p75 }}</b> {{ 'or de relances' if fr else 'gold of rerolls' }}<small>{% if fr %}plus {{ p.copies_gold }} or pour acheter les champions{% else %}plus {{ p.copies_gold }} gold to buy the champions{% endif %}</small></div>
+    <div class="tc-odds" role="img" aria-label="{{ ('Chances en boutique au niveau %d' if fr else 'Shop odds at level %d')|format(p.level) }}{% for o in p.odds %}, {{ loop.index }} {{ 'or' if fr else 'gold' }} {{ o }} %{% endfor %}">
+      <span>{{ ('Chances en boutique au niveau %d' if fr else 'Shop odds at level %d')|format(p.level) }}</span>
+      <div>{% for o in p.odds %}<i style="--cc:var(--cost-{{ loop.index }});--h:{{ o }}"{% if loop.index in p.goal|map(attribute='cost')|list %} class="on"{% endif %}><u></u><b>{{ o }} %</b>{{ loop.index }} {{ 'or' if fr else 'gold' }}</i>{% endfor %}</div>
+    </div>
+  </li>
+  <li class="tc-card">
+    <span class="tc-when">{{ 'Fin de partie' if fr else 'Late game' }}</span>
+    <h3>{% if p.final_level > p.level %}{{ ('Monte au niveau %d' if fr else 'Go to level %d')|format(p.final_level) }}{% else %}{{ ('Complète au niveau %d' if fr else 'Finish at level %d')|format(p.final_level) }}{% endif %}</h3>
+    {% if p.late %}{{ faces(p.late) }}<p>{{ 'Ajoute ces champions pour finir le plateau.' if fr else 'Add these champions to finish the board.' }}</p>
+    {% else %}<p>{{ 'Ton plateau est déjà complet : renforce tes champions et finis leurs objets.' if fr else 'Your board is already complete: upgrade your champions and finish their items.' }}</p>{% endif %}
+    {% if p.xp_gold %}<p>{% if fr %}Il faut {{ p.xp_gold }} XP depuis le niveau {{ p.level }}, soit {{ p.xp_gold }} or au plus : chaque manche en donne aussi gratuitement.{% else %}It takes {{ p.xp_gold }} XP from level {{ p.level }}, so {{ p.xp_gold }} gold at most: every round also gives some for free.{% endif %}</p>{% endif %}
+    {% if p.extra %}<p>{% if fr %}Avec une place de plus, les joueurs ajoutent surtout {{ names(p.extra) }}.{% else %}With one more slot, players mostly add {{ names(p.extra) }}.{% endif %}</p>{% endif %}
+  </li>
+</ol>
+<p class="variants-note">{% if fr %}Le début de partie est un conseil : Riot ne publie que les plateaux finaux. L'or vient d'une simulation avec les probabilités du set 19, pour un joueur qui part de zéro copie et que personne ne conteste : une fois sur deux, le total tombe dans cette fourchette. Il monte si d'autres joueurs visent les mêmes champions. Le niveau final est la moyenne de nos parties ({{ ('%.1f'|format(p.avg_level))|replace('.', ',') }}).{% else %}The early game is advice: Riot only publishes final boards. The gold comes from a simulation with the Set 19 shop odds, for a player starting from zero copies with nobody contesting: half of the time the total falls in this range. It goes up when other players want the same champions. The final level is the average of our games ({{ '%.1f'|format(p.avg_level) }}).{% endif %}</p>
+</section>
+{% endif %}
 {% if comp_guide %}
-<section class="comp-guide{% if comp_guide_draft %} comp-guide-draft{% endif %}">
+<section class="tc-panel tc-guide{% if comp_guide_draft %} comp-guide-draft{% endif %}" id="p-guide" data-tab="{{ 'Guide' if lang == 'fr' else 'Guide' }}">
   {% if comp_guide_draft %}<p class="comp-guide-draft-note">Brouillon local, non publié (BM_PREVIEW_DRAFTS=1).</p>{% endif %}
   <h2 class="fiche-section-title">{{ 'Guide de la compo' if lang == 'fr' else 'Comp guide' }}</h2>
+  <div class="tc-guide-grid">
   {% for title, paras in comp_guide.sections %}
-  <h3>{{ title }}</h3>
-  {% for para in paras %}<p>{{ para|guide_md }}</p>{% endfor %}
+  <div class="tc-card{% if loop.first %} tc-lead{% elif paras|length > 2 %} tc-wide{% endif %}">
+    <h3>{{ title }}</h3>
+    <div class="tc-paras">{% for para in paras %}<p>{{ para|guide_md }}</p>{% endfor %}</div>
+  </div>
   {% endfor %}
+  </div>
 </section>
 {% endif %}
 
-<h2 class="fiche-section-title">{{ t(lang, 'full_composition_title') }}</h2>
-<div class="fiche-board-wrap">
-  <div class="fiche-board tx-hexboard" style="--tc:{{ c.tier_var }}">{{ m.units_row(c.core_units_display, root, lang) }}</div>
-</div>
-
-{% if c.gameplan %}
-<h2 class="fiche-section-title">{{ t(lang, 'gameplan_title') }}</h2>
-<div class="gameplan-block">
-  {% if lang == 'en' %}<div class="metascope-lang-note">{{ t(lang, 'gameplan_fr_only') }}</div>{% endif %}
-  <div class="gameplan-tabs" role="tablist">
-    {% for step in c.gameplan %}
-    <button type="button" class="gameplan-tab-btn" role="tab" data-gameplan-tab="{{ loop.index0 }}" {% if loop.first %}data-active="true"{% endif %} aria-selected="{{ (loop.first)|lower }}">{{ gameplan_tab_label(step.tab, lang) }}</button>
-    {% endfor %}
-  </div>
-  {% for step in c.gameplan %}
-  <div class="gameplan-tab-panel" role="tabpanel" data-gameplan-panel="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
-    <h3 class="gameplan-step-title">{{ step.title }}</h3>
-    <p class="gameplan-step-desc">{{ step.description }}</p>
-  </div>
-  {% endfor %}
-  <p class="gameplan-disclaimer">{{ t(lang, 'gameplan_disclaimer') }}</p>
-</div>
-{% endif %}
-
-<h2 class="fiche-section-title">{{ t(lang, 'builder_traits_title') }}</h2>
-{% if c.comp_traits %}
-<div class="comp-traits-list">
-  {% for tr in c.comp_traits %}
-  <div class="trait-row" data-active="{{ tr.active|lower }}"{% if tr.active %} data-tier="{{ tr.tier }}"{% endif %}>
-    <img src="{{ root }}assets/traits/{{ tr.slug }}.png" alt="{{ trait_label(tr.name, lang) }}" loading="lazy">
-    <span class="trait-row-name">{{ trait_label(tr.name, lang) }}</span>
-    <span class="trait-row-count">{{ tr.count }}{% if tr.next_min %}/{{ tr.next_min }}{% endif %}</span>
-  </div>
-  {% endfor %}
-</div>
-{% else %}<div class="matchup-empty">{{ t(lang, 'builder_no_traits') }}</div>{% endif %}
-
+<section class="tc-panel" id="p-items" data-tab="{{ 'Objets' if lang == 'fr' else 'Items' }}">
 <h2 class="fiche-section-title">{{ t(lang, 'item_combos_title') }}</h2>
 {% if c.item_combo_blocks %}
-<div class="champ-combo-grid">
+<div class="champ-combo-grid tc-combos">
   {% for block in c.item_combo_blocks %}
   <div class="champ-combo-block">
     <div class="champ-combo-header">
@@ -88,7 +156,7 @@
     <div class="table-wrap"><table class="item-stats-table">
       <thead><tr><th>{{ t(lang, 'combo_col_header') }}</th><th>{{ t(lang, 'avg_placement_col') }}</th></tr></thead>
       <tbody>
-        {% for row in block.rows %}<tr>
+        {% set best = block.rows|map(attribute='avg_placement')|min %}{% for row in block.rows %}<tr{% if row.avg_placement == best %} class="tc-best"{% endif %}>
           <td><div class="item-name-cell">{% for it in row.item_icons %}<img class="item-icon-sm" src="{{ root }}assets/items/{{ it.slug }}.png" alt="{{ it.name }}" title="{{ it.name }}" loading="lazy">{% endfor %}</div></td>
           <td class="num">{{ '%.2f'|format(row.avg_placement) }}</td>
         </tr>{% endfor %}
@@ -99,7 +167,10 @@
 </div>
 {% else %}<div class="matchup-empty">{{ t(lang, 'no_main_carries') }}</div>{% endif %}
 
-{# Players' Riot IDs from the daily ladder: hidden while the Riot-key pages are off (site_policy.RIOT_LIVE_FEATURES). #}{% if riot_live %}<h2 class="fiche-section-title">{{ t(lang, 'top_ladders_title') }}</h2>
+</section>
+
+{# Players' Riot IDs from the daily ladder: hidden while the Riot-key pages are off (site_policy.RIOT_LIVE_FEATURES). #}{% if riot_live %}<section class="tc-panel" id="p-ladder" data-tab="{{ 'Ladder' if lang == 'fr' else 'Ladder' }}">
+<h2 class="fiche-section-title">{{ t(lang, 'top_ladders_title') }}</h2>
 {% if c.ladder_sightings %}
 <div class="profile-comp-list">
   {% for s in c.ladder_sightings %}
@@ -112,26 +183,40 @@
   </div>
   {% endfor %}
 </div>
-{% else %}<div class="matchup-empty">{{ t(lang, 'no_ladder_sightings') }}</div>{% endif %}{% endif %}
+{% else %}<div class="matchup-empty">{{ t(lang, 'no_ladder_sightings') }}</div>{% endif %}</section>{% endif %}
 
+<section class="tc-panel" id="p-matchups" data-tab="{{ 'Match-ups' if lang == 'fr' else 'Matchups' }}">
 <h2 class="fiche-section-title">{{ t(lang, 'matchups_vs_title') }}</h2>
 {% if c.matchups %}
-<div class="fiche-matchup-list">
-  {% for mu in c.matchups %}
-  <div class="fiche-matchup-row" data-side="{{ mu.side }}">
-    {% if mu.opp_slug %}<img class="item-icon-sm" src="{{ root }}assets/champions/{{ mu.opp_slug }}.png" alt="" loading="lazy">{% endif %}
-    <span class="m-name">{{ t(lang, 'vs_word') }} {% if mu.opp_url_slug %}<a href="{{ root }}compo/{{ mu.opp_url_slug }}/" style="color:inherit">{{ mu.opp_label }}</a>{% else %}{{ mu.opp_label }}{% endif %}</span>
-    <span class="m-encounters nums">{{ t(lang, 'encounters_count', mu.encounters) }}</span>
-    <span class="matchup-bar-wrap"><span class="matchup-bar" style="width:{{ mu.pct_int }}%"></span></span>
-    <span class="m-pct nums">{{ mu.pct }}</span>
+<div class="tc-mu">
+  {% for side, mtitle in (('ahead', 'Elle finit devant' if lang == 'fr' else 'Finishes ahead of'), ('behind', 'Elle finit derrière' if lang == 'fr' else 'Finishes behind')) %}
+  {% set mus = c.matchups|selectattr('side', 'equalto', side)|sort(attribute='pct_int', reverse=(side == 'ahead')) %}
+  {% if mus %}
+  <div class="tc-mu-col" data-side="{{ side }}">
+    <h3>{{ mtitle }} <span class="nums">{{ mus|length }}</span></h3>
+    <div class="fiche-matchup-list">
+      {% for mu in mus %}
+      <div class="fiche-matchup-row" data-side="{{ mu.side }}">
+        {% if mu.opp_slug %}<img class="item-icon-sm" src="{{ root }}assets/champions/{{ mu.opp_slug }}.png" alt="" loading="lazy">{% endif %}
+        <span class="m-name">{{ t(lang, 'vs_word') }} {% if mu.opp_url_slug %}<a href="{{ root }}compo/{{ mu.opp_url_slug }}/" style="color:inherit">{{ mu.opp_label }}</a>{% else %}{{ mu.opp_label }}{% endif %}</span>
+        <span class="m-encounters nums">{{ t(lang, 'encounters_count', mu.encounters) }}</span>
+        <span class="matchup-bar-wrap"><span class="matchup-bar" style="width:{{ mu.pct_int }}%"></span></span>
+        <span class="m-pct nums">{{ mu.pct }}</span>
+      </div>
+      {% endfor %}
+    </div>
   </div>
+  {% endif %}
   {% endfor %}
 </div>
 {% else %}<div class="matchup-empty">{{ t(lang, 'not_enough_shared_lobby_comp') }}</div>{% endif %}
 
+</section>
+
+<section class="tc-panel" id="p-variants" data-tab="{{ 'Variantes' if lang == 'fr' else 'Variants' }}">
 <h2 class="fiche-section-title">{{ t(lang, 'board_variants_title') }}</h2>
 {% if c.board_variants %}
-<div class="board-variants">
+<div class="board-variants tc-variants">
   {% for v in c.board_variants %}
   <div class="variant-row">
     <div class="variant-icons">{% for slug, name in v.icons %}<img class="champ-link-icon" src="{{ root }}assets/champions/{{ slug }}.png" alt="{{ name }}" title="{{ name }}" loading="lazy" data-champ-slug="{{ slug }}" data-champ-href="{{ root }}champions/{{ slug }}/">{% endfor %}</div>
@@ -153,9 +238,12 @@
 <div class="variants-note">{{ t(lang, 'board_variants_note') }}</div>
 {% else %}<div class="matchup-empty">{{ t(lang, 'not_enough_variants') }}</div>{% endif %}
 
+</section>
+
+<section class="tc-panel" id="p-addons" data-tab="{{ '9e et 10e unité' if lang == 'fr' else '9th and 10th unit' }}">
 <h2 class="fiche-section-title">{{ t(lang, 'board_addons_title') }}</h2>
 {% if c.bonus_base %}
-<div class="bonus-slots">
+<div class="bonus-slots tc-bonus">
   <div class="bonus-base-row">
     <span class="bonus-base-label">{{ t(lang, 'base_board_label', c.bonus_base.core_size) }}</span>
     <span class="bonus-stats">{% if c.bonus_base.avg_placement is not none %}<b class="nums">{{ '%.2f'|format(c.bonus_base.avg_placement) }}</b> {{ t(lang, 'avg_placement_inline') }} · {{ t(lang, 'games_count', c.bonus_base.games) }}{% else %}{{ t(lang, 'not_enough_exact_board') }}{% endif %}</span>
@@ -192,8 +280,13 @@
 <div class="variants-note">{{ t(lang, 'similar_variants_note') }}</div>
 {% endif %}
 
+</section>
+
+<section class="tc-panel" id="p-augments" data-tab="{{ 'Augments' if lang == 'fr' else 'Augments' }}">
 <h2 class="fiche-section-title">{{ t(lang, 'augments_title') }}</h2>
 <div class="augments-note">{{ t(lang, 'augments_note')|safe }}</div>
+</section>
+</div>
 {% endblock %}
 {% block extra_head %}
 <script type="application/ld+json">{{ article_schema|tojson }}</script>
@@ -201,7 +294,6 @@
 <script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
 {% endblock %}
 {% block extra_body %}
-{% if c.gameplan %}<script src="{{ root }}assets/js/gameplan-tabs.js?v={{ css_v }}" defer></script>{% endif %}
 {# Read by favorites.js to passively record this page in "Vus récemment" on
    /favoris/ -- not tied to the ★ button, every real comp-page visit counts. #}
 <script>window.BM_CURRENT_COMP = {{ {"key": c.key, "slug": c.slug, "label": c.display_label, "tier": c.tier, "carrySlug": c.carry_slug}|tojson }};</script>

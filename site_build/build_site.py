@@ -17,6 +17,7 @@ import json
 import os
 import zipfile
 import re
+import unicodedata
 import shutil
 import subprocess
 import sys
@@ -1499,21 +1500,24 @@ COPY_COMP_JS = """
   document.querySelectorAll('.copy-comp-btn').forEach(function (btn) {
     var originalHTML = btn.innerHTML;
     var originalTitle = btn.title;
+    var label = btn.querySelector('span');      // comp sheet: button with a text label, kept during the "copied" state
+    var labelText = label && label.textContent;
     btn.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
       copyToClipboard(btn.dataset.code).then(function () {
         btn.dataset.copied = 'true';
-        btn.innerHTML = CHECK_SVG;
-        btn.title = btn.dataset.copiedTitle;
+        if (label) label.textContent = btn.dataset.copiedLabel;
+        else { btn.innerHTML = CHECK_SVG; btn.title = btn.dataset.copiedTitle; }
         if (window.gtag) gtag('event', 'copy_comp_code');
       }, function () {
-        btn.title = btn.dataset.failedTitle;
+        if (label) label.textContent = btn.dataset.failedLabel;
+        else btn.title = btn.dataset.failedTitle;
       });
       setTimeout(function () {
         btn.dataset.copied = 'false';
-        btn.innerHTML = originalHTML;
-        btn.title = originalTitle;
+        if (label) label.textContent = labelText;
+        else { btn.innerHTML = originalHTML; btn.title = originalTitle; }
       }, 2200);
     });
   });
@@ -1959,32 +1963,6 @@ GLOSSARY_ITEM_JS = """
   });
   document.addEventListener('mouseout', function (e) {
     if (e.target.closest('.item-tt-icon')) hideTooltip();
-  });
-})();
-"""
-
-# Gameplan tabs on a comp fiche (see build_comp_vm's "gameplan" field, itself
-# precomputed offline by compute_gameplans.py) -- delegated on document like
-# CHAMP_ICON_JS above, one static block per page, no re-init needed. Panels
-# default to only the first one visible (server-rendered, see comp.html) so
-# there's a sane no-JS fallback: the tabs just don't switch, first step
-# still reads fine on its own.
-GAMEPLAN_TABS_JS = """
-(function () {
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest('.gameplan-tab-btn');
-    if (!btn) return;
-    var block = btn.closest('.gameplan-block');
-    if (!block) return;
-    var idx = btn.dataset.gameplanTab;
-    block.querySelectorAll('.gameplan-tab-btn').forEach(function (b) {
-      var active = b.dataset.gameplanTab === idx;
-      b.dataset.active = String(active);
-      b.setAttribute('aria-selected', String(active));
-    });
-    block.querySelectorAll('.gameplan-tab-panel').forEach(function (p) {
-      p.hidden = p.dataset.gameplanPanel !== idx;
-    });
   });
 })();
 """
@@ -4423,9 +4401,6 @@ I18N: dict[str, dict] = {
         "matchups_vs_title": "Match-up vs", "vs_word": "vs",
         "encounters_count": lambda n: f"{n} rencontres",
         "not_enough_shared_lobby_comp": "Pas assez de rencontres en lobby partagée pour cette comp dans cet échantillon.",
-        "gameplan_title": "Plan de jeu",
-        "gameplan_disclaimer": "Ces chiffres supposent un joueur seul, sans contestation par les autres joueurs de la partie. Une contestation réelle sur ces champions peut rendre ces estimations optimistes.",
-        "gameplan_fr_only": "Le détail de chaque étape est pour l'instant généré uniquement en français.",
         "board_variants_title": "Variantes de board",
         "not_enough_variants": "Pas assez de parties pour dégager des variantes fiables de cette comp.",
         "baseline_tag": "Référence", "share_of_games": lambda p: f"{p} des parties", "avg_placement_inline": "placement moyen",
@@ -4801,9 +4776,6 @@ I18N: dict[str, dict] = {
         "matchups_vs_title": "Matchups vs", "vs_word": "vs",
         "encounters_count": lambda n: f"{n} encounters",
         "not_enough_shared_lobby_comp": "Not enough shared-lobby encounters for this comp in this sample.",
-        "gameplan_title": "Game Plan",
-        "gameplan_disclaimer": "These numbers assume a solo player with no contest from other players in the lobby. Real contest on these champions can make these estimates optimistic.",
-        "gameplan_fr_only": "Each step's detail is currently only generated in French.",
         "board_variants_title": "Board variants",
         "not_enough_variants": "Not enough games to identify reliable variants for this comp.",
         "baseline_tag": "Baseline", "share_of_games": lambda p: f"{p} of games", "avg_placement_inline": "avg placement",
@@ -5870,13 +5842,12 @@ def main() -> None:
     lol_matchups_by_role: dict = lol_matchups_raw.get("by_role", {})
     lol_runes_raw = load("lol_champion_runes.json") if (OUT / "lol_champion_runes.json").exists() else {"by_champion": {}}
     lol_runes_by_champion: dict = lol_runes_raw.get("by_champion", {})
-    # Precomputed by the separate compute_gameplans.py (real Monte Carlo
-    # simulation, ~5-7s/comp -- far too slow to run from here, which needs
-    # to stay fast for routine template/CSS iteration). {comp_key: [{"tab",
-    # "title", "description"}, ...]}. Missing/empty until that script has
-    # been run at least once; comps without an entry just show no gameplan
-    # section rather than erroring.
-    gameplans_by_key = load("gameplans.json") if (OUT / "gameplans.json").exists() else {}
+    # Game plans, written by compute_gameplans.py (run after each match-data refresh). No file, or a file made from
+    # another tierlist.json: the "Plan de jeu" tab is left out.
+    _gameplans = load("gameplans.json") if (OUT / "gameplans.json").exists() else {}
+    gameplans_by_key = _gameplans.get("plans", {}) if _gameplans.get("tierlist") == combined["generated_at"] else {}
+    if not gameplans_by_key:
+        print("[gameplan] data/output/gameplans.json missing or outdated: run compute_gameplans.py, tab left out")
 
     # ---- Fresh clean output dir ----
     if DIST.exists():
@@ -5926,18 +5897,6 @@ def main() -> None:
 
     def trait_label(name: str, lang: str) -> str:
         return TRAIT_NAME_FR.get(name, name) if lang == "fr" else name
-
-    # Gameplan tab labels: real, hand-written per language (unlike the step
-    # title/description text below them, which stays French-only -- see
-    # gameplan_fr_only). Keyed by generate_gameplan()'s stable "tab" value,
-    # not parsed from any generated text.
-    GAMEPLAN_TAB_LABELS = {
-        "fr": {"reroll": "Reroll", "level_up": "Montée de niveau", "complete_board": "Compléter le board", "end_game": "Fin de partie"},
-        "en": {"reroll": "Reroll", "level_up": "Level up", "complete_board": "Complete the board", "end_game": "End of game"},
-    }
-
-    def gameplan_tab_label(tab_key: str, lang: str) -> str:
-        return GAMEPLAN_TAB_LABELS.get(lang, GAMEPLAN_TAB_LABELS["fr"]).get(tab_key, tab_key)
 
     def localize_champion_vm(d: dict, lang: str) -> dict:
         """d (champion_vms) is built once and reused for both languages --
@@ -6265,6 +6224,14 @@ def main() -> None:
             "last_seen_date_iso": c.get("_last_seen"),
         }
 
+    def build_plan_vm(plan: dict | None) -> dict | None:
+        """Plan from gameplans.json with the champion slugs the template needs."""
+        if not plan:
+            return None
+        def with_slug(units: list[dict]) -> list[dict]:
+            return [dict(u, slug=champ_slug_and_download(u["name"])) for u in units]
+        return dict(plan, goal=with_slug(plan["goal"]), early=with_slug(plan["early"]), late=with_slug(plan["late"]))
+
     def build_comp_vm(c: dict) -> dict:
         row = build_row_vm(c)
         core_display = row["core_units_display"]
@@ -6345,7 +6312,7 @@ def main() -> None:
             "bonus_base": bonus_base, "bonus_groups": bonus_groups,
             "similar_variants": similar,
             "comp_traits": compute_comp_traits(c.get("core_units")),
-            "gameplan": gameplans_by_key.get(c["key"]) or [],
+            "gameplan": build_plan_vm(gameplans_by_key.get(c["key"])),
             "sparkline": build_comp_sparkline(history_by_key.get(c["key"], [])),
         })
         return row
@@ -7561,7 +7528,6 @@ def main() -> None:
     # "Theorycraft" menu (2026-09-26, user request): talent calculator, Builder Craft (the Item builder until 2026-12-18), simulate my character.
     env.globals["wow_theorycraft_group"] = ["tier-list", "mon-personnage", "talents", "optimisation", "simulateur-dps"]
     env.globals["trait_label"] = trait_label
-    env.globals["gameplan_tab_label"] = gameplan_tab_label
     env.globals["short_date"] = short_date
     # Cache-buster for the one stylesheet URL every page shares: without it,
     # a CSS-only change (like this session's icon-size fix) never reaches a
@@ -7777,6 +7743,26 @@ def main() -> None:
         if os.environ.get("BM_PREVIEW_DRAFTS") == "1":
             return {"comp_guide": block, "comp_guide_draft": True}
         return {}
+
+    tft_positions = json.loads((ROOT / "content" / "tft_positions.json").read_text(encoding="utf-8"))
+
+    def comp_placement(c: dict, lang: str) -> dict:
+        """Suggested board (content/tft_positions.json) for the "Placement" tab, only next to a validated guide. Left out, with a
+        warning, as soon as the comp's units are no longer the ones placed by hand. "named" = the guide itself places that unit."""
+        cells = tft_positions.get(c["slug"])
+        if not cells or not site_policy.comp_text_validated(c["slug"], lang):
+            return {}
+        units = {u["champion"]: u for u in c["core_units_display"]}
+        if set(units) != set(cells):
+            print(f"[placement] {c['slug']}: units changed, tab left out ({sorted(set(units) ^ set(cells))})")
+            return {}
+
+        def plain(v: str) -> str:
+            return unicodedata.normalize("NFD", v).encode("ascii", "ignore").decode().lower()
+        advice = site_policy.comp_text(c["slug"])[lang]["sections"][3][1]
+        told = plain(" ".join(site_policy.comp_text(c["slug"])["fr"]["sections"][3][1]))
+        at = {v: dict(units[k], named=re.search(r"\b" + re.escape(plain(k.split("/DA ")[-1])) + r"\b", told) is not None) for k, v in cells.items()}
+        return {"placement": {"rows": [[at.get(f"{row}{col}") for col in range(1, 8)] for row in range(1, 5)], "advice": advice}}
 
     def render(template_name: str, url_path: str, lang: str, **ctx) -> None:
         # Site rules (site_policy.py): pages that need a live Riot key are not generated (404),
@@ -9344,7 +9330,7 @@ def main() -> None:
                        (c["display_label"], comp_url),
                    ]),
                    comp_note=COMP_NOTES[lang].get(c["key"]),
-                   **comp_guide_ctx(c["slug"], lang))
+                   **comp_placement(c, lang), **comp_guide_ctx(c["slug"], lang))
 
         # ---- Player profile pages: one per leaderboard row, opened from
         # the leaderboard table (see player.html + leaderboard.html link) ----
@@ -10166,6 +10152,7 @@ def main() -> None:
     # by wow_class_art_build.py into logo/wow_class_art/<class>.jpg, 1200x630; credited on every page that shows one).
     if wow_class_sets.IMG.is_dir():
         shutil.copytree(wow_class_sets.IMG, DIST / "assets" / "img" / "class-sets", dirs_exist_ok=True)
+    shutil.copytree(ROOT / "assets_src" / "tft", DIST / "assets" / "img" / "tft", dirs_exist_ok=True)      # arena behind the comp sheets (Riot, Data Dragon tft-arena 113 "Neon Stage")
     _class_art_dst = DIST / "assets" / "img" / "wow-class"
     _class_art_dst.mkdir(parents=True, exist_ok=True)
     for _art in sorted((LOGO_DIR / "wow_class_art").glob("*.jpg")):
@@ -10243,7 +10230,6 @@ def main() -> None:
         shutil.copy(ROOT / "vendor" / "bm-charts.js", DIST / "assets" / "js" / "bm-charts.js")
     (DIST / "assets" / "js" / "champ-icons.js").write_text(CHAMP_ICON_JS, encoding="utf-8")
     (DIST / "assets" / "js" / "glossary-items.js").write_text(GLOSSARY_ITEM_JS, encoding="utf-8")
-    (DIST / "assets" / "js" / "gameplan-tabs.js").write_text(GAMEPLAN_TABS_JS, encoding="utf-8")
     (DIST / "assets" / "js" / "metascope.js").write_text(METASCOPE_JS, encoding="utf-8")
     (DIST / "assets" / "js" / "league.js").write_text(LEAGUE_JS.replace("__BM_CHARTS_V__", env.globals["css_v"]), encoding="utf-8")
     (DIST / "assets" / "js" / "lol-compare.js").write_text(LOL_COMPARE_JS.replace("__BM_CHARTS_V__", env.globals["css_v"]), encoding="utf-8")

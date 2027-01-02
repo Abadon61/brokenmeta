@@ -50,7 +50,7 @@
 
   // ---- long pages: shortcut bar to the sections
   var heads = Array.prototype.slice.call(document.querySelectorAll('.page h2.fiche-section-title')).filter(function (h) { return h.textContent.trim() && !h.closest('.faq-block'); });
-  if (heads.length < 4 || document.querySelector('.tl-nav, .lb-nav, .tf-bar')) return;      // the tier list and the leaderboard have their own bar
+  if (heads.length < 4 || document.querySelector('.tl-nav, .lb-nav, .tf-bar, .tc-panels')) return;      // the tier list, the leaderboard and the comp sheets have their own bar
   var nav = el('nav', 'tf-bar ts-bar'); nav.setAttribute('aria-label', fr ? 'Sections' : 'Sections');
   var links = [];
   heads.forEach(function (h, i) {

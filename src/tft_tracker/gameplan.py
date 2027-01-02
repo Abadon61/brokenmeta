@@ -1,21 +1,20 @@
-"""Reroll/leveling gameplan generator -- Python port of gameplan.js (the
-user's own validated reference implementation, JS). Ported line-for-line,
-not reinvented: same LEVEL_ODDS/BAG_SIZE/UNIQUE_CHAMPS/XP_STEP tables, same
-simulation-based best-level search (a shortcut without simulation gave a
-wrong answer on the Eclipse Kayle case per the original's own comment), same
-percentile-based gold estimate. See gameplan.js at the project root for the
-original this was ported from -- keep the two in sync if the reference ever
-changes.
+"""Three-step game plan of a comp (early / mid / late), from our match data plus a shop simulation.
 
-Runs a real Monte Carlo simulation (up to ~1500 trials x 150 reroll-rounds
-x 5 shop slots for the biggest calls) -- multiple hundreds of ms per comp.
-NEVER call this per-request; it is meant to be invoked once per comp at
-site-build time and its output (a list of {"title","description"} steps)
-baked into the static page. See build_site.py's gameplan precompute step.
+Started as a port of gameplan.js (kept at the project root as the original reference). Rewritten 2027-01-02 for Set 19:
+vectorised with numpy (well under a second per comp), returns numbers and names only, the FR/EN sentences live in comp.html.
+
+Shop odds, copies per champion and XP checked on 2027-01-02 against esportstales.com, metabot.gg and tftacademy.com
+(identical); the 60 XP from level 7 to 8 and the 9 copies of every unit above 4 gold are in Riot's patch 19.1 notes.
+Recheck them at every new set.
+
+What the simulation assumes: one player, nobody else buying the same champions, starting from zero copies, every champion
+that has to be unlocked left out of the pool. Riot only publishes final boards, so the early game is advice, never a measure.
 """
 from __future__ import annotations
 
-import random
+from functools import lru_cache
+
+import numpy as np
 
 LEVEL_ODDS = {
     1: [100, 0, 0, 0, 0], 2: [100, 0, 0, 0, 0], 3: [75, 25, 0, 0, 0],
@@ -24,160 +23,107 @@ LEVEL_ODDS = {
     10: [5, 10, 20, 40, 25], 11: [1, 2, 12, 50, 35],
 }
 BAG_SIZE = {1: 30, 2: 25, 3: 18, 4: 10, 5: 9}
-UNIQUE_CHAMPS = {1: 14, 2: 13, 3: 14, 4: 14, 5: 10}
-TOTAL_IN_POOL = {c: BAG_SIZE[c] * UNIQUE_CHAMPS[c] for c in BAG_SIZE}
-XP_STEP = {1: 2, 2: 2, 3: 6, 4: 10, 5: 20, 6: 36, 7: 60, 8: 68, 9: 68, 10: 84}
+# Champions every shop starts with in Set 19 (the locked ones only join the pool of players who unlock them).
+UNIQUE_CHAMPS = {1: 14, 2: 13, 3: 14, 4: 13, 5: 8}
+XP_STEP = {1: 2, 2: 2, 3: 6, 4: 10, 5: 20, 6: 36, 7: 60, 8: 68, 9: 68, 10: 84}  # 1 XP = 1 gold when bought
+COPIES = {1: 1, 2: 3, 3: 9}
+THREE_STAR_TARGET = 0.5  # a unit is a 3-star goal when at least half of its final boards have it at 3 stars
+GOAL_FREQUENCY = 0.5  # and when at least half of the comp's boards play it: an optional unit is never a goal
 
 
 def level_up_cost(a: int, b: int) -> int:
-    if b <= a:
-        return 0
-    return sum(XP_STEP.get(lvl, 0) for lvl in range(a, b))
+    return sum(XP_STEP[lvl] for lvl in range(a, b))
 
 
-def star_to_copies(star: int) -> int:
-    return 1 if star == 1 else 3 if star == 2 else 9
+def reroll_gold(group: list[dict], level: int) -> dict:
+    return _reroll_gold(tuple(sorted((u["cost"], u["star"]) for u in group)), level)
 
 
-def _sample_cost(level: int) -> int:
-    odds = LEVEL_ODDS[level]
-    r = random.random() * 100
-    cum = 0.0
-    for i in range(5):
-        cum += odds[i]
-        if r < cum:
-            return i + 1
-    return 5
-
-
-def estimate_gold_for_target(group: list[dict], level: int, trials: int = 1500, max_rerolls: int = 150) -> dict:
-    """{"p25", "median", "p75"} reroll gold needed to complete `group` at
-    `level` -- percentiles over `trials` simulated single-player (no
-    contestation) climbs to the target copy counts."""
-    if not group:
-        return {"p25": 0, "median": 0, "p75": 0}
-    needed = {t["id"]: star_to_copies(t["star"]) for t in group}
-    rerolls_to_complete = []
-    for _ in range(trials):
-        owned = {t["id"]: 0 for t in group}
-        r = 0
-        while r < max_rerolls:
-            done = all(owned[t["id"]] >= needed[t["id"]] for t in group)
-            if done:
+@lru_cache(maxsize=None)  # most comps share their group of costs
+def _reroll_gold(group: tuple, level: int, trials: int = 4000, max_rolls: int = 600, seed: int = 19) -> dict:
+    """Gold spent on rerolls at `level` until every (cost, star) of `group` is complete: {"p25", "median", "p75"}."""
+    rng = np.random.default_rng(seed)
+    cost = np.array([c for c, _ in group])
+    need = np.array([COPIES[st] for _, st in group])
+    bag = np.array([BAG_SIZE[c] for c in cost])
+    pool = np.array([BAG_SIZE[c] * UNIQUE_CHAMPS[c] for c in cost])
+    odds = np.array([LEVEL_ODDS[level][c - 1] / 100 for c in cost])
+    same_cost = (cost[:, None] == cost[None, :]).astype(int)
+    owned = np.zeros((trials, len(group)), dtype=int)
+    rolls = np.full(trials, max_rolls)
+    alive = np.arange(trials)
+    for r in range(1, max_rolls + 1):
+        for _slot in range(5):
+            p = np.where(owned < need, odds * (bag - owned) / (pool - owned @ same_cost), 0.0)
+            hit = (rng.random(len(owned))[:, None] >= np.cumsum(p, axis=1)).sum(axis=1)
+            got = hit < len(group)
+            owned[np.nonzero(got)[0], hit[got]] += 1
+        done = (owned >= need).all(axis=1)
+        if done.any():
+            rolls[alive[done]] = r
+            alive, owned = alive[~done], owned[~done]
+            if not len(alive):
                 break
-            for _s in range(5):
-                cost = _sample_cost(level)
-                cand = [t for t in group if t["cost"] == cost and owned[t["id"]] < needed[t["id"]]]
-                if not cand:
-                    continue
-                sub = sum(owned[t["id"]] for t in group if t["cost"] == cost)
-                tot = TOTAL_IN_POOL[cost] - sub
-                if tot <= 0:
-                    continue
-                roll = random.random() * tot
-                picked = None
-                for c in cand:
-                    rem = BAG_SIZE[c["cost"]] - owned[c["id"]]
-                    if roll < rem:
-                        picked = c
-                        break
-                    roll -= rem
-                if picked is not None:
-                    owned[picked["id"]] += 1
-            r += 1
-        rerolls_to_complete.append(r)
-    rerolls_to_complete.sort()
-
-    def pct(p: float) -> int:
-        idx = int(p * (trials - 1))
-        return rerolls_to_complete[idx] * 2
-
-    return {"p25": pct(0.25), "median": pct(0.5), "p75": pct(0.75)}
+    p25, median, p75 = (int(round(v)) * 2 for v in np.percentile(rolls, [25, 50, 75]))
+    return {"p25": p25, "median": median, "p75": p75}
 
 
-def best_level_for_group(group: list[dict], level_candidates: list[int], trials: int = 400) -> int:
-    """The level minimizing median reroll gold for `group` -- found by
-    simulating every candidate level, not a closed-form shortcut (see
-    module docstring: a shortcut gave a wrong answer on a real case)."""
-    best_level = level_candidates[0]
-    best_median = float("inf")
-    for level in level_candidates:
-        result = estimate_gold_for_target(group, level, trials)
-        if result["median"] < best_median:
-            best_level, best_median = level, result["median"]
-    return best_level
+def _unit(u: dict, star: int = 0) -> dict:
+    return {"name": u["champion"], "cost": u["cost"], "star": star}
 
 
-def generate_gameplan(targets: list[dict]) -> list[dict]:
-    """targets: [{"id", "name", "cost", "star"}, ...] (star: 1, 2, or 3).
-    Returns [{"tab", "title", "description"}, ...] -- "tab" is a short,
-    stable KEY (not part of the original JS reference's output; not a
-    display string itself), one of "reroll"/"level_up"/"complete_board"/
-    "end_game", added purely to drive a tabbed UI since "title" here is a
-    full sentence, not tab-length. It's assigned by construction (which
-    branch produced the step), never parsed back out of the text, so it
-    can't drift from what the step actually is. build_site.py maps this key
-    to a real per-language label (French "title"/"description" text stays
-    French either way -- see gameplan_fr_only)."""
-    priority = [t for t in targets if t["star"] >= 2]  # needs a real dedicated reroll (3 or 9 copies)
-    flex = [t for t in targets if t["star"] == 1]       # picked up along the way
+def _item_holder(comp: dict, usual_items: dict[str, dict[str, float]], costs: dict[str, int]) -> str | None:
+    """Cheap champion (1-2 gold) that most often carries the same three items as the carry, in our own data."""
+    best = next((r["items"] for r in comp.get("item_combo_stats") or [] if r["champion"] == comp["carry"]), None)
+    if not best:
+        return None
+    score = {n: sum(usual_items[n].get(i, 0) for i in set(best)) / len(set(best))
+             for n, c in costs.items() if c <= 2 and n in usual_items and n != comp["carry"]}
+    name = max(score, key=score.get, default=None)
+    return name if name and score[name] >= 0.6 else None
 
-    steps: list[dict] = []
 
-    if priority:
-        reroll_level = best_level_for_group(priority, [3, 4, 5, 6, 7, 8, 9])
-        gold = estimate_gold_for_target(priority, reroll_level)
-        costs_str = "/".join(str(c) for c in sorted({t["cost"] for t in priority}))
-        names_str = ", ".join(t.get("name") or t["id"] for t in priority)
-        steps.append({
-            "tab": "reroll",
-            "title": f"Se poser au niveau {reroll_level} pour rerolls {names_str}",
-            "description": (
-                f"Niveau qui minimise l'or nécessaire pour {costs_str}-coût(s) en même temps. "
-                f"Compter environ {gold['p25']}-{gold['p75']} or pour une chance de 25% à 75% "
-                f"d'obtenir toutes les copies visées (médiane ~{gold['median']} or)."
-            ),
-        })
-
-        if flex:
-            candidates = [lvl for lvl in [reroll_level, reroll_level + 1, reroll_level + 2, 7, 8, 9, 10, 11]
-                          if lvl >= reroll_level]
-            final_level = best_level_for_group(flex, candidates)
-        else:
-            final_level = reroll_level
-
-        if final_level > reroll_level and flex:
-            lvl_cost = level_up_cost(reroll_level, final_level)
-            steps.append({
-                "tab": "level_up",
-                "title": f"Une fois les carries obtenus, monter au niveau {final_level} ({lvl_cost} or)",
-                "description": (
-                    f"Passage direct sans s'arrêter aux niveaux intermédiaires : ils n'apportent rien "
-                    f"de plus une fois qu'on a fini de rerolls les coûts {costs_str}."
-                ),
-            })
-
-        if flex:
-            gold_flex = estimate_gold_for_target(flex, final_level)
-            flex_names = ", ".join(t.get("name") or t["id"] for t in flex)
-            steps.append({
-                "tab": "complete_board",
-                "title": f"Compléter {flex_names} (1★ chacun)",
-                "description": f"Peu de regards nécessaires : médiane ~{gold_flex['median']} or pour tout obtenir à ce niveau.",
-            })
-    elif flex:
-        level = best_level_for_group(flex, [4, 5, 6, 7, 8, 9])
-        gold = estimate_gold_for_target(flex, level)
-        steps.append({
-            "tab": "reroll",
-            "title": f"Niveau {level}, quelques rerolls suffisent",
-            "description": f"Aucun carry à 2-3★ dans cette compo : médiane ~{gold['median']} or pour compléter le board.",
-        })
-
-    steps.append({
-        "tab": "end_game",
-        "title": "Garder le reste de l'or pour les objets et la vie",
-        "description": "Une fois la compo posée, prioriser la sécurité du board plutôt que le sur-reroll.",
-    })
-
-    return steps
+def make_plan(comp: dict, usual_items: dict[str, dict[str, float]], costs: dict[str, int]) -> dict | None:
+    core = [u for u in comp.get("core_units") or [] if u.get("cost")]
+    carry = next((u for u in core if u["champion"] == comp.get("carry")), None)
+    if not carry or not comp.get("avg_level"):
+        return None
+    usual = [u for u in core if u is carry or (u.get("frequency") or 0) >= GOAL_FREQUENCY]
+    three = [u for u in usual if u["cost"] <= 3 and (u.get("threeStarRate") or 0) >= THREE_STAR_TARGET]
+    final = round(comp["avg_level"])
+    reroll = carry in three
+    if reroll:
+        goal = [_unit(u, 3) for u in three]
+        levels = range(4 if all(u["cost"] == 1 for u in three) else 5, 9)
+        gold = {lvl: reroll_gold(goal, lvl) for lvl in levels}
+        low = min(g["median"] for g in gold.values())
+        # Same price within 10 %: the higher level, which fields one more champion.
+        level = max(lvl for lvl, g in gold.items() if g["median"] <= low * 1.1)
+    else:
+        # Carry and most itemised other 4-cost at 2 stars.
+        itemised = [r["champion"] for r in sorted(comp.get("item_combo_stats") or [], key=lambda r: -r["games"])]
+        fours = sorted((u for u in usual if u["cost"] == 4 and u is not carry),
+                       key=lambda u: itemised.index(u["champion"]) if u["champion"] in itemised else 99)
+        goal = [_unit(u, 2) for u in ([carry] if carry["cost"] >= 3 else []) + fours[:1]]
+        if not goal:
+            return None
+        gold = {lvl: reroll_gold(goal, lvl) for lvl in (7, 8, 9)}
+        level = min(gold, key=lambda lvl: gold[lvl]["median"] + level_up_cost(7, lvl))
+        # A board built on three or more 5-costs is rolled at 9 (15 % of the shop against 3 % at level 8).
+        if sum(u["cost"] >= 5 for u in core) >= 3 and final >= 9:
+            level = 9
+    final = max(final, level)
+    goal_names = {u["name"] for u in goal}
+    early = [_unit(u) for u in sorted((u for u in core if u["cost"] <= (2 if reroll else 3)), key=lambda u: u["cost"])][:5]
+    if reroll:
+        early = [u for u in goal if u["cost"] <= 2] or early
+    late = [_unit(u) for u in sorted(core, key=lambda u: -u["cost"])
+            if u["champion"] not in goal_names and u["cost"] >= (3 if reroll else 5)]
+    extra = [r["champions"][0] for r in (comp.get("bonus_slots") or {}).get("plusOne") or [] if r["games"] >= 10][:3]
+    return {
+        "style": "reroll" if reroll else "fast", "level": level, "final_level": final, "avg_level": comp["avg_level"],
+        "goal": goal, "gold": gold[level], "odds": LEVEL_ODDS[level],
+        "copies_gold": sum(COPIES[u["star"]] * u["cost"] for u in goal),
+        "xp_gold": level_up_cost(level, final), "early": early, "late": late[:5], "extra": extra,
+        "holder": None if carry["cost"] <= 2 else _item_holder(comp, usual_items, costs),
+    }

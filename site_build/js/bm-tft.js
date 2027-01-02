@@ -56,4 +56,62 @@
     });
     host.addEventListener('pointerleave', function () { arena.style.transform = ''; });
   }
+
+  // comp sheet: each .tc-panel becomes a tab. A click swaps the content in place: the page does not scroll, the panel slides in
+  // from the side of the clicked tab. When the bar is already stuck under the header, the new panel starts right below it.
+  var box = document.querySelector('.tc-panels'), panels = box ? Array.prototype.slice.call(box.querySelectorAll('.tc-panel')) : [];
+  if (panels.length > 1) {
+    var bar = document.createElement('div'), tabs = [], cur = 0;
+    bar.className = 'tc-tabs'; bar.setAttribute('role', 'tablist');
+    var pick = function (i, focus) {
+      if (i === cur) return;
+      var stuck = box.getBoundingClientRect().top < bar.getBoundingClientRect().bottom - 2, old = cur;
+      cur = i;
+      tabs.forEach(function (b, k) { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; panels[k].classList.remove('is-in'); });
+      panels[i].style.setProperty('--dir', i > old ? 1 : -1);
+      panels[i].classList.add('is-in');
+      bar.scrollLeft = tabs[i].offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2;
+      if (stuck) window.scrollTo({ top: window.scrollY + box.getBoundingClientRect().top - bar.getBoundingClientRect().bottom, behavior: 'instant' });
+      window.dispatchEvent(new Event('scroll'));      // the arena dims behind a text tab
+      if (focus) tabs[i].focus({ preventScroll: true });
+    };
+    var fromHash = function () { panels.forEach(function (p, i) { if (p.id === 'p-' + location.hash.slice(1)) pick(i); }); };
+    panels.forEach(function (p, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = p.getAttribute('data-tab'); b.id = 't-' + p.id.slice(2);
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', p.id); b.setAttribute('aria-selected', i === 0); b.tabIndex = i ? -1 : 0;
+      p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); p.hidden = i > 0;
+      b.addEventListener('click', function () { pick(i); history.replaceState(null, '', '#' + p.id.slice(2)); });
+      tabs.push(b); bar.appendChild(b);
+    });
+    bar.addEventListener('keydown', function (e) {
+      var n = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); pick((n + tabs.length) % tabs.length, true);
+    });
+    box.parentNode.insertBefore(bar, box); box.classList.add('is-tabbed');
+    fromHash(); window.addEventListener('hashchange', fromHash);
+  }
+
+  // comp sheet: the fixed arena darkens as the board leaves the screen, so the texts stay readable
+  var veil = document.querySelector('.tc-arena'), stage = document.querySelector('.tc-stage');
+  if (veil && stage) {
+    var vraf = 0, dim = function () {
+      vraf = 0;
+      var start = stage.offsetHeight * .25, span = stage.offsetHeight * .6;
+      veil.style.setProperty('--dim', Math.max(cur ? .7 : 0, Math.min(1, (window.scrollY - start) / span)).toFixed(2));
+    };
+    window.addEventListener('scroll', function () { if (!vraf) vraf = requestAnimationFrame(dim); }, { passive: true });
+    dim();
+  }
+
+  // comp sheet: the arena behind the board drifts a few pixels against the pointer (desktop only)
+  var ground = document.querySelector('.tc-arena i');
+  if (ground && !reduce && window.matchMedia('(hover: hover)').matches) {
+    var gx = 0, graf = 0;
+    window.addEventListener('pointermove', function (e) {
+      gx = (e.clientX / window.innerWidth - .5) * -20;
+      if (!graf) graf = requestAnimationFrame(function () { graf = 0; ground.style.setProperty('--ax', gx.toFixed(1) + 'px'); });
+    }, { passive: true });
+  }
 })();
