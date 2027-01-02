@@ -2,16 +2,12 @@
 {% block title %}BrokenMeta.gg | {{ it.name }} — {{ t(lang, 'glossary_items_title') }}{% endblock %}
 {% block description %}{{ t(lang, 'item_detail_desc', it.name) }}{% endblock %}
 {% block content %}
-<div class="item-fiche-header">
-  <img class="item-fiche-icon" src="{{ root }}assets/items/{{ it.icon_slug }}.png" alt="{{ it.name }}">
-  <div>
-    <div class="fiche-kicker">{{ t(lang, 'nav_glossary_items') }}</div>
-    <h1 class="champ-fiche-name">{{ it.name }}</h1>
-  </div>
-</div>
-{% if it.desc %}<div class="item-fiche-desc">{{ it.desc|safe }}</div>{% endif %}
-
-<h2 class="fiche-section-title">{{ t(lang, 'item_composition_title') }}</h2>
+<section class="tc-stage tc-solo">
+  <div class="fiche-kicker">{{ t(lang, 'nav_glossary_items') }}</div>
+  <h1 class="tc-title">{{ it.name }}</h1>
+  <div class="tc-bust"><span class="tx-portrait"><img class="champ-fiche-icon" src="{{ root }}assets/items/{{ it.icon_slug }}.png" alt="{{ it.name }}"></span></div>
+  {% if it.desc %}<div class="tc-ability">{{ it.desc|safe }}</div>{% endif %}
+  <h2 class="tc-sr">{{ t(lang, 'item_composition_title') }}</h2>
 <div class="item-composition-row">
   {% for comp in it.composition %}
   {% if not loop.first %}<span class="item-composition-plus">+</span>{% endif %}
@@ -22,6 +18,9 @@
   {% endfor %}
 </div>
 
+</section>
+
+<div class="tc-panels">
 <h2 class="fiche-section-title">{{ t(lang, 'item_top_champions_title') }}</h2>
 {% if it.champion_rows %}
 <div class="table-wrap"><table class="item-champ-table">
@@ -42,6 +41,7 @@
   </tbody>
 </table></div>
 {% else %}<div class="matchup-empty">{{ t(lang, 'item_no_champion_data') }}</div>{% endif %}
+</div>
 {% endblock %}
 {% block extra_head %}
 <script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>

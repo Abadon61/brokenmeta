@@ -82,7 +82,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 {% endif %}
 {% block extra_head %}{% endblock %}
 </head>
-<body{% if active_nav == 'wow' %} class="g-wow"{% endif %}>
+{% set tft_page = active_nav in ('comps', 'champions', 'items', 'trends', 'changelog', 'counters', 'sleepers', 'combos', 'glossary', 'leaderboard', 'patchnotes', 'metascope', 'builder', 'tnews', 'favorites', 'discord') %}
+<body{% if active_nav == 'wow' %} class="g-wow"{% elif tft_page %} class="g-tft"{% endif %}>
+{% if tft_page %}{# every TFT page stands on the same arena (theme_tft.css, .tc-arena) #}<div class="tc-arena" aria-hidden="true"><i style="background-image:url('{{ root }}assets/img/tft/arena-neon-stage.webp')"></i></div>{% endif %}
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKTX2HNH"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

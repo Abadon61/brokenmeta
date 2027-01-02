@@ -7,6 +7,16 @@
 
 <div class="builder-layout">
   <div class="builder-main">
+    <div class="hex-board-wrap"><div class="hex-board" id="hexBoard"></div></div>
+    <p class="builder-empty-hint" id="builderEmptyHint">{{ t(lang, 'builder_empty_hint') }}</p>
+
+    <div class="builder-actions">
+      <button type="button" class="metascope-search-button" id="builderReset">{{ t(lang, 'builder_reset') }}</button>
+      <button type="button" class="metascope-search-button" id="builderShare">{{ t(lang, 'builder_share') }}</button>
+      <button type="button" class="metascope-search-button" id="builderCopyGame" title="{{ t(lang, 'copy_comp_title') }}">{{ t(lang, 'builder_copy_game') }}</button>
+      <span id="builderShareStatus" class="metascope-status" hidden></span>
+    </div>
+
     <div class="search-row">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       <input type="search" id="builderSearch" class="search-input" placeholder="{{ t(lang, 'builder_search_placeholder') }}" autocomplete="off">
@@ -21,16 +31,6 @@
       <button type="button" class="chip" data-cost-filter="7">7</button>
     </div>
     <div class="champ-picker" id="champPicker"></div>
-
-    <div class="hex-board-wrap"><div class="hex-board" id="hexBoard"></div></div>
-    <p class="builder-empty-hint" id="builderEmptyHint">{{ t(lang, 'builder_empty_hint') }}</p>
-
-    <div class="builder-actions">
-      <button type="button" class="metascope-search-button" id="builderReset">{{ t(lang, 'builder_reset') }}</button>
-      <button type="button" class="metascope-search-button" id="builderShare">{{ t(lang, 'builder_share') }}</button>
-      <button type="button" class="metascope-search-button" id="builderCopyGame" title="{{ t(lang, 'copy_comp_title') }}">{{ t(lang, 'builder_copy_game') }}</button>
-      <span id="builderShareStatus" class="metascope-status" hidden></span>
-    </div>
   </div>
 
   <div class="builder-sidebar">

@@ -6,48 +6,37 @@
 {% set fr = lang == 'fr' %}
 {% if hero %}
 {% set top = hero.top[0] %}
-<section class="th-hero" id="thHero"{% if hero.art %} style="--th-art: url('{{ hero.art }}')"{% endif %}>
-  <div class="th-hero-text">
-    <div class="fiche-kicker">Teamfight Tactics · Set 19</div>
-    <h1 class="th-title">{{ h1 }}</h1>
-    <p class="th-lede">{{ tft_home.intro if tft_home else intro }}</p>
-    <div class="th-stats">
-      <div><b class="nums">{{ hero.n_comps }}</b><span>{{ 'compos analysées' if fr else 'comps analysed' }}</span></div>
-      <div><b class="nums">{{ hero.matches }}</b><span>{{ 'parties réelles' if fr else 'real games' }}</span></div>
-      <div><b class="nums">{{ hero.n_s }}</b><span>{{ 'en tier S' if fr else 'in S tier' }}</span></div>
-    </div>
-    <a class="th-fav" href="{{ root }}favoris/">{{ star_svg|safe }} {{ t(lang, 'favorites_promo_hint') }} →</a>
+<section class="ho" id="thHero" style="--tc:{{ top.tier_var }}">
+  <h1 class="tc-title">{{ h1 }}</h1>
+  <p class="ho-facts"><b>{{ hero.n_comps }}</b> {{ 'compos analysées' if fr else 'comps analysed' }} · <b>{{ hero.matches }}</b> {{ 'parties réelles' if fr else 'real games' }} · <b>{{ hero.n_s }}</b> {{ 'en tier S' if fr else 'in S tier' }}</p>
+  {# The three best comps: the first one stands on a 3D board (cells of its "Placement" tab when it has one, else a plain row), the next two on each side. #}
+  <div class="ho-podium">
+    <a class="ho-top" href="{{ root }}compo/{{ top.slug }}/">
+      {% if hero.placement %}
+      <span class="ho-board" aria-hidden="true"><span class="ho-grid">
+        {% set k = namespace(n=0) %}
+        {% for row in hero.placement.rows %}<span class="ho-row">{% for u in row %}<span class="ho-cell{% if u %} on{% endif %}"{% if u %}{% set k.n = k.n + 1 %} style="--cc:var(--cost-{{ u.cost or 1 }});--i:{{ k.n }}"{% endif %}><i class="tc-hex"></i>{% if u %}<span class="ho-unit"><span><img src="{{ root }}assets/champions/{{ u.slug }}.png" alt="" width="96" height="108"></span></span>{% endif %}</span>{% endfor %}</span>{% endfor %}
+      </span></span>
+      {% else %}
+      <span class="ho-line" aria-hidden="true">{% for u in top.core_units_display %}<span class="ho-face" style="--cc:var(--cost-{{ u.cost or 1 }})"><img src="{{ root }}assets/champions/{{ u.slug }}.png" alt="" width="96" height="108"></span>{% endfor %}</span>
+      {% endif %}
+      <span class="ho-plate">
+        <span class="tx-tier">{{ top.tier }}</span>
+        <span class="ho-id"><small>{{ 'Meilleure compo de la tier list' if fr else 'Top comp of the tier list' }}</small><b>{{ top.display_label }}</b></span>
+        <span class="ho-nums"><span><b class="nums">{{ '%.2f'|format(top.avg_placement) }}</b>{{ 'place moyenne' if fr else 'avg. place' }}</span><span><b class="nums">{{ top.top4_pct }}</b>top 4</span></span>
+      </span>
+    </a>
+    {% for c in hero.top[1:] %}
+    <a class="ho-side" href="{{ root }}compo/{{ c.slug }}/" style="--tc:{{ c.tier_var }}">
+      {% if c.carry_slug %}<span class="ho-face ho-carry"><img src="{{ root }}assets/champions/{{ c.carry_slug }}.png" alt="" width="128" height="144"></span>{% endif %}
+      <span class="ho-tag"><span class="ho-rank">{{ ('2e' if loop.first else '3e') if fr else ('2nd' if loop.first else '3rd') }}</span>
+      <b>{{ c.display_label }}</b>
+      <span class="ho-sub"><i class="nums">{{ '%.2f'|format(c.avg_placement) }}</i> {{ 'place moyenne' if fr else 'avg. place' }} · <i class="nums">{{ c.top4_pct }}</i> top 4</span></span>
+    </a>
+    {% endfor %}
   </div>
-  {# War table: the best comp laid out on a hex arena (4 rows x 7 cells), front line at the bottom. #}
-  {% set pos = [[3,3],[3,1],[3,5],[2,2],[2,4],[3,0],[3,6],[2,0],[2,5],[1,3],[1,1],[1,5]] %}
-  {% set cm = {} %}
-  {% for u in top.core_units_display %}{% if loop.index0 < pos|length %}{% set _ = cm.update({(pos[loop.index0][0]|string) ~ '-' ~ (pos[loop.index0][1]|string): u}) %}{% endif %}{% endfor %}
-  <a class="th-spot tx-table" href="{{ root }}compo/{{ top.slug }}/" style="--tc:{{ top.tier_var }}">
-    <span class="tx-table-top"><span class="th-spot-k">{{ 'Meilleure compo de la tier list' if fr else 'Top comp of the tier list' }}</span>{% if riot_live %}<span class="tx-live"><i></i>LIVE</span>{% endif %}</span>
-    <span class="tx-arena" aria-hidden="true">
-      <span class="tx-scan"></span>
-      {% for r in range(4) %}<span class="tx-hrow{% if r % 2 %} odd{% endif %}">{% for c in range(7) %}{% set u = cm.get((r|string) ~ '-' ~ (c|string)) %}<span class="tx-hex{% if u %} on{% endif %}"{% if u %} style="--cc:var(--cost-{{ u.cost or 1 }});--i:{{ loop.index0 + r * 7 }}"{% endif %}>{% if u %}<img src="{{ root }}assets/champions/{{ u.slug }}.png" alt="" width="64" height="64" loading="lazy">{% endif %}</span>{% endfor %}</span>{% endfor %}
-    </span>
-    <span class="th-spot-head">
-      <span class="tx-tier">{{ top.tier }}</span>
-      <span><b class="th-spot-name">{{ top.display_label }}</b><span class="th-spot-tier">{{ top.core_units_display|map(attribute='champion')|join(' · ') }}</span></span>
-    </span>
-    <span class="tx-dials">
-      {{ m.dial(t(lang, 'placement_label'), '%.2f'|format(top.avg_placement), (8 - top.avg_placement) / 7) }}
-      {{ m.dial(t(lang, 'top4_label'), top.top4_pct, (top.top4_pct|string|replace('%', '')|replace(',', '.')|replace(' ', '')|float(0)) / 100) }}
-      {{ m.dial(t(lang, 'contest_label'), top.contestation_index|round|int, top.contestation_index / 100, top.contestation_level) }}
-    </span>
-  </a>
+  <p class="ho-intro">{{ tft_home.intro if tft_home else intro }}</p>
 </section>
-<div class="th-runners">
-  {% for c in hero.top[1:] %}
-  <a class="th-runner" href="{{ root }}compo/{{ c.slug }}/">
-    {% if c.carry_slug %}<img src="{{ root }}assets/champions/{{ c.carry_slug }}.png" alt="" width="40" height="40">{% endif %}
-    <span><b>{{ c.display_label }}</b><em class="nums">{{ '%.2f'|format(c.avg_placement) }} · Top 4 {{ c.top4_pct }}</em></span>
-    <span class="th-runner-tier">{{ c.tier }}</span>
-  </a>
-  {% endfor %}
-</div>
 {% if riot_live %}<section class="th-search">
   <div class="th-search-head"><b>{{ t(lang, 'nav_metascope') }}</b><span>{{ 'Ton rang, tes habitudes de jeu et le détail de tes dernières parties TFT.' if fr else 'Your rank, playstyle habits and a breakdown of your latest TFT games.' }}</span></div>
   <form id="metascopeForm" class="metascope-search-form th-search-form">
@@ -63,17 +52,6 @@
   <div id="metascopeStatus" class="metascope-status" hidden></div>
 </section>
 <div id="metascopeResults"></div>{% endif %}
-<h2 class="lh-h2">{{ 'Aller plus loin' if fr else 'Go further' }}</h2>
-<div class="lh-cards th-cards">
-  <a class="lh-card lh-card-accent" href="{{ root }}team-builder/"><span class="lh-card-k">{{ 'Outil' if fr else 'Tool' }}</span><b>Team Builder</b><span>{{ 'Compose ta board et exporte le code pour le jeu.' if fr else 'Build your board and export the in-game code.' }}</span></a>
-{% if riot_live %}  <a class="lh-card" href="{{ root }}tendances/"><span class="lh-card-k">{{ 'Méta' if fr else 'Meta' }}</span><b>{{ t(lang, 'nav_trends') }}</b><span>{{ 'Les compos qui montent et celles qui chutent.' if fr else 'Comps rising and falling.' }}</span></a>{% endif %}
-  <a class="lh-card" href="{{ root }}contres/"><span class="lh-card-k">{{ 'Méta' if fr else 'Meta' }}</span><b>{{ t(lang, 'nav_counters') }}</b><span>{{ 'Que jouer contre la compo adverse.' if fr else 'What to play against the enemy comp.' }}</span></a>
-  <a class="lh-card" href="{{ root }}pepites-cachees/"><span class="lh-card-k">{{ 'Astuce' if fr else 'Tip' }}</span><b>{{ t(lang, 'nav_sleepers') }}</b><span>{{ 'Des compos performantes, encore peu jouées.' if fr else 'Strong comps that few players run.' }}</span></a>
-</div>
-{% if tft_home %}<section class="comp-guide">
-<h2 class="lh-h2">{{ tft_home.tiers_title }}</h2>
-{% for p in tft_home.tiers %}<p>{{ p }}</p>{% endfor %}
-</section>{% endif %}
 <h2 class="lh-h2">{{ 'Toutes les compos, par tier' if fr else 'All comps, by tier' }}</h2>
 {% else %}
 <div class="page-header-with-promo">
@@ -120,6 +98,20 @@
 </div>
 {% endfor %}
 <div class="empty-state" id="emptyState" hidden></div>
+
+{% if hero %}
+<h2 class="lh-h2">{{ 'Aller plus loin' if fr else 'Go further' }}</h2>
+<div class="lh-cards th-cards">
+  <a class="lh-card lh-card-accent" href="{{ root }}team-builder/"><span class="lh-card-k">{{ 'Outil' if fr else 'Tool' }}</span><b>Team Builder</b><span>{{ 'Compose ta board et exporte le code pour le jeu.' if fr else 'Build your board and export the in-game code.' }}</span></a>
+{% if riot_live %}  <a class="lh-card" href="{{ root }}tendances/"><span class="lh-card-k">{{ 'Méta' if fr else 'Meta' }}</span><b>{{ t(lang, 'nav_trends') }}</b><span>{{ 'Les compos qui montent et celles qui chutent.' if fr else 'Comps rising and falling.' }}</span></a>{% endif %}
+  <a class="lh-card" href="{{ root }}contres/"><span class="lh-card-k">{{ 'Méta' if fr else 'Meta' }}</span><b>{{ t(lang, 'nav_counters') }}</b><span>{{ 'Que jouer contre la compo adverse.' if fr else 'What to play against the enemy comp.' }}</span></a>
+  <a class="lh-card" href="{{ root }}pepites-cachees/"><span class="lh-card-k">{{ 'Astuce' if fr else 'Tip' }}</span><b>{{ t(lang, 'nav_sleepers') }}</b><span>{{ 'Des compos performantes, encore peu jouées.' if fr else 'Strong comps that few players run.' }}</span></a>
+</div>
+{% if tft_home %}<section class="ho-method">
+<h2 class="lh-h2">{{ tft_home.tiers_title }}</h2>
+<div class="tc-guide-grid">{% for p in tft_home.tiers %}<div class="tc-card"><p>{{ p }}</p></div>{% endfor %}</div>
+</section>{% endif %}
+{% endif %}
 
 {% if faq %}
 <div class="faq-block">

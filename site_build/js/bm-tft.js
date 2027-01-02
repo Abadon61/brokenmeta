@@ -45,16 +45,16 @@
     });
   }
 
-  // war table: slight 3D tilt following the pointer (desktop only)
-  var arena = document.querySelector('.tx-arena');
+  // TFT home: the 3D board tilts slightly with the pointer (desktop only)
+  var arena = document.querySelector('.ho-grid');
   if (arena && !reduce && window.matchMedia('(hover: hover)').matches) {
-    var host = arena.closest('.tx-table'), raf = 0, tx = 0, ty = 0;
+    var host = arena.closest('.ho'), raf = 0, tx = 0, ty = 0;
     host.addEventListener('pointermove', function (e) {
       var r = arena.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width - .5) * 8; ty = ((e.clientY - r.top) / r.height - .5) * -6;
-      if (!raf) raf = requestAnimationFrame(function () { raf = 0; arena.style.transform = 'rotateX(' + (14 + ty) + 'deg) rotateY(' + tx + 'deg)'; });
+      tx = ((e.clientX - r.left) / r.width - .5) * 6; ty = ((e.clientY - r.top) / r.height - .5) * -4;
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; arena.style.setProperty('--rx', ty.toFixed(1) + 'deg'); arena.style.setProperty('--ry', tx.toFixed(1) + 'deg'); });
     });
-    host.addEventListener('pointerleave', function () { arena.style.transform = ''; });
+    host.addEventListener('pointerleave', function () { arena.style.removeProperty('--rx'); arena.style.removeProperty('--ry'); });
   }
 
   // comp sheet: each .tc-panel becomes a tab. A click swaps the content in place: the page does not scroll, the panel slides in
@@ -93,13 +93,14 @@
     fromHash(); window.addEventListener('hashchange', fromHash);
   }
 
-  // comp sheet: the fixed arena darkens as the board leaves the screen, so the texts stay readable
-  var veil = document.querySelector('.tc-arena'), stage = document.querySelector('.tc-stage');
+  // every TFT page: the fixed arena darkens as the page header leaves the screen, so the texts stay readable
+  var veil = document.querySelector('.tc-arena'), stage = document.querySelector('.tc-stage, .ho, .ph, .page-h1');
   if (veil && stage) {
+    var base = stage.matches('.ph, .page-h1') ? .85 : 0;      // list pages: text from the top, so the arena stays dark
     var vraf = 0, dim = function () {
       vraf = 0;
       var start = stage.offsetHeight * .25, span = stage.offsetHeight * .6;
-      veil.style.setProperty('--dim', Math.max(cur ? .7 : 0, Math.min(1, (window.scrollY - start) / span)).toFixed(2));
+      veil.style.setProperty('--dim', Math.max(cur ? .7 : base, Math.min(1, (window.scrollY - start) / span)).toFixed(2));
     };
     window.addEventListener('scroll', function () { if (!vraf) vraf = requestAnimationFrame(dim); }, { passive: true });
     dim();

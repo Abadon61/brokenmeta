@@ -3,16 +3,16 @@
 {% block title %}BrokenMeta.gg | {% if lang == 'fr' %}Compo {{ trait_label(f.name, lang) }} TFT Set 19 : champions et compos{% else %}{{ trait_label(f.name, lang) }} TFT Set 19: comps and champions{% endif %}{% endblock %}
 {% block description %}{{ t(lang, 'family_detail_desc', trait_label(f.name, lang)) }}{% endblock %}
 {% block content %}
-<div class="family-fiche-header">
-  <img class="family-fiche-icon" src="{{ root }}assets/traits/{{ f.icon_slug }}.png" alt="{{ trait_label(f.name, lang) }}">
-  <div>
-    <div class="fiche-kicker">{{ t(lang, 'nav_glossary_families') }}</div>
-    <h1 class="champ-fiche-name">{{ t(lang, 'family_h1_dynamic', trait_label(f.name, lang)) }}</h1>
-  </div>
-</div>
-{% if f.intro %}<p class="family-fiche-intro">{{ f.intro }}</p>{% endif %}
+<section class="tc-stage tc-solo">
+  <div class="fiche-kicker">{{ t(lang, 'nav_glossary_families') }}</div>
+  <h1 class="tc-title">{{ t(lang, 'family_h1_dynamic', trait_label(f.name, lang)) }}</h1>
+  <div class="tc-bust"><span class="tx-portrait tc-emblem"><img src="{{ root }}assets/traits/{{ f.icon_slug }}.png" alt="{{ trait_label(f.name, lang) }}"></span></div>
+  {% if f.intro %}<p class="tc-ability">{{ f.intro }}</p>{% endif %}
+</section>
 
+<div class="tc-panels">
 {% if f.breakpoints %}
+<section class="tc-panel" id="p-levels" data-tab="{{ 'Paliers' if lang == 'fr' else 'Breakpoints' }}">
 <h2 class="fiche-section-title">{{ t(lang, 'family_breakpoints_title') }}</h2>
 <div class="family-breakpoint-list">
   {% for bp in f.breakpoints %}
@@ -22,8 +22,10 @@
   </div>
   {% endfor %}
 </div>
+</section>
 {% endif %}
 
+<section class="tc-panel" id="p-champions" data-tab="Champions">
 <h2 class="fiche-section-title">{{ t(lang, 'family_members_title') }}</h2>
 {% if f.members %}
 <div class="glossary-icon-grid">
@@ -43,10 +45,14 @@
 </div>
 {% else %}<div class="matchup-empty">{{ t(lang, 'family_no_members') }}</div>{% endif %}
 
+</section>
+<section class="tc-panel" id="p-comps" data-tab="{{ 'Compos' if lang == 'fr' else 'Comps' }}">
 <h2 class="fiche-section-title">{{ t(lang, 'family_comps_title') }}</h2>
 {% if f.comps %}
 <div>
   {% for c in f.comps %}{{ m.comp_summary_row(c, root, lang) }}{% endfor %}
 </div>
 {% else %}<div class="matchup-empty">{{ t(lang, 'family_no_comps') }}</div>{% endif %}
+</section>
+</div>
 {% endblock %}
